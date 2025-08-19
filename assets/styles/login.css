@@ -1,0 +1,59 @@
+.login-head-title {
+  text-align: left;
+  font-size: 28px;
+  margin: 36px 0;
+}
+.login-input-box {
+  margin-bottom: 18px;
+  background: var(--dx-search-tag-bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  :deep(input::placeholder) {
+    color: #777;
+  }
+}
+:deep(.van-field__control) {
+  text-align: center !important;
+  font-size: 16px;
+}
+:deep(.van-cell) {
+  padding: 0 12px 0 0;
+}
+:deep(.van-field__label) {
+  background-color: var(--dx-base1-color);
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dx-font-color);
+}
+
+.login-head {
+  .login-head-avatar {
+    width: 2rem;
+    height: 2rem;
+    margin: 2rem auto 1.3rem;
+    border: 0.02rem solid #fff;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  }
+}
+
+.login-swiper-box {
+  padding: 18px;
+  overflow: hidden;
+}
+
+.login-active-box {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 48px;
+}

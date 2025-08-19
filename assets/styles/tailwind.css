@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+    .dx-grid-4 {
+        @apply grid grid-cols-4 gap-1 px-1
+    }
+
+    .dx-video-container {
+        @apply aspect-w-16 aspect-h-9;
+
+        &.is-vertical {
+            @apply aspect-w-9 aspect-h-16
+        }
+
+    }
+}
+
+@layer components {
+    .dx-grid-1 {
+        @apply grid grid-cols-1 gap-1 px-1
+    }
+
+    .dx-grid-2 {
+        @apply grid grid-cols-2 gap-1 px-1
+    }
+
+    .dx-grid-3 {
+        @apply grid grid-cols-3 gap-1 px-1
+    }
+
+    .dx-grid-4 {
+        @apply grid grid-cols-4 gap-1 px-1
+    }
+
+    .dx-duration {
+        @apply absolute bottom-0.5 right-0.5 rounded-sm text-sm text-white;
+    }
+
+    .dx-duration-bg {
+        padding: 2px 4px;
+        background: rgba(0, 0, 0, 0.5);
+        @apply text-mini rounded-sm;
+    }
+
+    .dx-cover-bottom-left {
+        @apply absolute bottom-0.5 left-0.5 text-mini text-white;
+    }
+
+
+    .dx-cover-bottom-right {
+        @apply absolute bottom-0.5 right-0.5 text-mini text-white;
+    }
+
+    .dx-cover-top-left {
+        @apply absolute top-0.5 left-0.5 text-mini text-white;
+    }
+
+    .dx-cover-top-right {
+        @apply absolute top-0.5 right-0.5 text-mini text-white;
+    }
+
+    .dx-media-auto {
+        @apply !max-w-full !h-auto
+    }
+
+    .dx-border-primary {
+        @apply border border-solid border-primary
+    }
+
+    .dx-opacity-bg {
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    .dx-coin-tag {
+        background: linear-gradient(to right, #fbc036, #ff6d00);
+        border-radius: 6px 0px 6px 0px;
+        @apply py-[3px] px-[6px];
+    }
+
+    .dx-vip-tag {
+        background: linear-gradient(to right, #41f3ea, #f006d1);
+        border-radius: 6px 0px 6px 0px;
+        @apply py-[3px] px-[6px];
+    }
+}

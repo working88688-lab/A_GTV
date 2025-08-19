@@ -1,0 +1,42 @@
+.activity-dialog-content {
+  transition: all 0.3s;
+}
+
+.modal-enter-from .activity-dialog-content {
+  transform: scale(0.5) translateY(100px);
+  opacity: 0;
+}
+
+.modal-leave-to .activity-dialog-content {
+  transform: translateY(100px) scale(0);
+  opacity: 0;
+}
+
+
+.page-in-enter-from {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+.page-in-enter-active {
+  transition: all 0.3s;
+}
+
+
+.page-out-leave-active {
+  transition: all 0.3s;
+}
+
+.page-out-enter-active {
+  position: absolute;
+}
+
+.page-out-enter-from {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.page-out-leave-to {
+  opacity: 0;
+  transform: translateX(100%);
+}

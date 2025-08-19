@@ -1,0 +1,17 @@
+.is-essence {
+  background: rgba(224, 121, 25, 0.1);
+  padding: 2px 6px;
+  border-radius: 2px;
+  margin-right: 4px;
+  color: #e07919;
+  border: 1px solid #e07919;
+}
+
+.is-top {
+  background-color: rgba(239, 15, 49, 0.1);
+  padding: 2px 6px;
+  border-radius: 2px;
+  margin-right: 4px;
+  border: 1px solid #ef0f31;
+  color: #ef0f31;
+}

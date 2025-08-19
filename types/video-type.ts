@@ -1,0 +1,114 @@
+import type { AdItem, UserInfo } from '~/types'
+
+export interface MvData {
+  detail: VideoItem
+  banner: AdItem[]
+  recommend: VideoItem[]
+  collect: {
+    row: {
+      title: string
+      id: number
+    }
+    list: VideoItem[]
+  }
+
+  comment: VideoCommentItem[]
+}
+
+export interface CollectItem {
+  id: number
+  like: number
+  video_count: number
+  is_top: 0 | 1
+  image_url: string
+  like_count: number
+  title: string
+  count: number
+  image: string
+}
+
+export interface VideoCommentItem {
+  id: number
+  comment: string
+  createdAt: string
+  createdAtStr: string
+  hasLike: boolean
+  like_num: number
+  mvID: number
+  user: UserInfo
+  is_like: boolean
+  child: VideoCommentItem[]
+  created_at: string
+  comments: VideoCommentItem[]
+  member: UserInfo
+  reply_num: number
+}
+
+export interface VideoGroup {
+  id: number
+  name: string
+  sort: number
+}
+
+export interface HotConf {
+  content: string
+  title: string
+  font_color: string
+  icon: string
+  type: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11
+}
+
+export interface VideoItem {
+  play_url: string
+  comment: number
+  user: UserInfo
+  is_like: 0 | 1 | boolean
+  is_aw: 0 | 1
+  like: number
+  is_top: number
+  duration_str: string
+  rating: number
+  title: string
+  uid: number
+  created_str: string
+  coins: number
+  tags_list: string[]
+  count_like_str: number
+  count_like: number
+  nickname: string
+  mv_type: number
+  discount: number
+  origin_coins: number
+  id: number
+  thumb_cover: string
+  is_club: boolean
+  is_pay: 0 | 1 | boolean
+  isfree: 0 | 1
+  is_original: 0 | 1
+  is_feature: 0 | 1
+  source_240: string
+  preview_video: string
+  preview_tip: string
+  count_comment: number
+  member: UserInfo
+  count_play_str: string
+  created_at: string
+  tags: string[]
+  count_play: number
+  cover: string
+  media_url: string
+  refresh_at: string
+  refresh_text: string
+
+  hot_conf?: HotConf
+
+  short_date: string
+
+  reject_reason: string
+  status: number
+  self_tag: string
+}
+
+export interface TwoColumnItem extends UserInfo {
+  items: VideoItem[]
+}

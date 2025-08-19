@@ -1,0 +1,107 @@
+<!--
+    desc: 首页官方消息
+    date: 2024.03.27
+-->
+<script setup lang="ts">
+const props = defineProps<{
+  content?: string
+}>()
+
+const emit = defineEmits<{
+  close: []
+  confirm: []
+}>()
+
+function onClose() {
+  emit('close')
+}
+
+function onConfirm() {
+  emit('confirm')
+}
+
+const official_content = computed(() => {
+  return props.content
+    ?.replaceAll(/([\w.%+-]+@[a-z0-9.-]+\.[a-z]{2,})/gi, ($1) => {
+      return `<a href="mailto:${$1}" class="dialog-item-link" target="__blank">${$1}</a>`
+    })
+    ?.replaceAll('【', '<div class="dialog-item-title" >【')
+    .replaceAll('】', '】</div>')
+    .replaceAll(/(https?:\/\/\S+)/gi, ($1) => {
+      return `<a href="${$1}" class="dialog-item-link" target="__blank">${$1}</a>`
+    })
+    .replaceAll(/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/g, ($1) => {
+      return `<strong class="dialog-item-strong" ">${$1}</strong>`
+    })
+
+    .replaceAll('\n', '<br />')
+})
+</script>
+
+<template>
+  <van-dialog
+    v-bind="$attrs"
+    class="offical-dialog text-base4"
+    :close-on-popstate="true"
+    :lock-scroll="false"
+    teleport="body"
+    close-on-click-overlay
+  >
+    <template #title>
+      <img style="width: 100%; height: auto" src="/images/modal/notice_head.png" alt="">
+    </template>
+    <div class="dx-list">
+      <dx-list>
+        <!-- eslint-disable-next-line -->
+        <div class="text-default whitespace-pre-line" v-html="official_content"></div>
+      </dx-list>
+    </div>
+
+    <template #footer>
+      <div class="my-1.5 grid grid-cols-2 gap-1 px-1">
+        <dx-button class="!h-[38px]" :round="false" @click="onClose">
+          应用中心
+        </dx-button>
+
+        <dx-button
+          class="!h-[38px]"
+          color="var(--dx-red-color)"
+          :round="false"
+          @click="onConfirm"
+        >
+          朕知道了
+        </dx-button>
+      </div>
+    </template>
+  </van-dialog>
+</template>
+
+<style lang="less">
+.offical-dialog {
+  width: 304px;
+  .van-dialog__header {
+    padding-top: 0;
+  }
+}
+</style>
+
+<style lang="less" scoped>
+:deep(.dialog-item-title) {
+  color: var(--van-button-warning-background);
+  margin: 4px 0;
+  & + br {
+    display: none;
+  }
+}
+:deep(.scroller) {
+  padding: 0 !important;
+}
+:deep(.dialog-item-link) {
+  color: var(--van-primary-color);
+}
+.scroller {
+  padding: 12px;
+  overflow: hidden;
+  z-index: 99;
+}
+</style>

@@ -1,0 +1,132 @@
+/* 颜色变量 */
+:root {
+  --dx-red-color: #f34751;
+  --dx-primary-color: #ff0136;
+  --dx-gray-color: #3b3b3b;
+  --dx-blue-color: #009dff;
+  --dx-base1-color: #1b1617;
+  --dx-base2-color: rgba(255, 255, 255, 0.08);
+  --dx-base3-color: rgba(255, 255, 255, 0.7);
+  --dx-base4-color: rgba(255, 255, 255, 0.4);
+  --dx-base5-color: rgba(0, 0, 0, 0.4);
+  --dx-base6-color: #999999;
+  --dx-base7-color: #282828;
+
+
+  --dx-base8-color: #f3f3f4;
+  --dx-base9-color: #404040;
+  --dx-base10-color: #c6c6c6;
+  --dx-base11-color: #8a8b8c;
+  --dx-base12-color: #88898a;
+  --dx-base13-color: #e8e8e8;
+  --dx-yellow-color: #ffcc12;
+  --dx-orange-color: #fd5c18;
+  --dx-green-color: #1f9e36;
+
+  --color-text: #fff;
+
+  --dx-coin-color: #911e04;
+
+  --color-scroller: #fff;
+  /* --swiper-scrollbar-bg-color: rgba(204, 204, 204, 0.7); */
+}
+
+:root {
+  --dx-container-color: #070202;
+  --dx-search-tag-bg-color: var(--dx-base9-color);
+  --dx-search-tag-color: var(--dx-base4-color);
+  --dx-dialog-bg-color: var(--dx-base9-color);
+  --dx-image-bg: rgb(77, 77, 77);
+  --dx-video-title-color: #ffffff;
+  --dx-bg-color: #4f4f4f;
+  --dx-dialog-content-text-color: #bcbcbc;
+  --dx-popup-first-button-color: #666;
+
+  --dx-tag-active-color: #9e4800;
+  --van-field-value-bg-color: var(--dx-base2-color);
+
+  --dx-opacity-bg: rgba(0, 0, 0, 0.7);
+
+  --device-width: 100%
+}
+
+/* 字体 */
+:root {
+  --dx-title-color: var(--dx-base1-color);
+  --dx-font-color: var(--dx-base3-color);
+}
+
+/* 重置vant */
+:root:root {
+  --van-text-color: #fff;
+  --van-nav-bar-height: 50px;
+  --van-navbar-title-fontsize: 18px;
+  --van-nav-bar-title-text-color: #fff;
+  --van-nav-bar-arrow-size: 18px;
+  --van-nav-bar-icon-color: #fff;
+  --van-nav-bar-text-color: #fff;
+  --van-nav-bar-background: transparent;
+  --van-swipe-indicator-active-background: var(--dx-primary-color);
+  --van-swipe-indicator-inactive-background: #ffffff;
+  --van-field-placeholdert-extcolor: #aaaaaa;
+  --van-tab-active-text-color: #fff;
+  --van-primary-color: var(--dx-primary-color);
+  --van-border-color: #332d46;
+  --van-cell-border-color: #332d46;
+  --van-tabbar-item-font-size: 12px;
+  --van-tabbar-item-icon-size: 2.4rem;
+  --van-tabbar-background: var(--dx-container-color);
+  --van-tabbar-item-text-color: var(--dx-base3-color);
+  --van-tabbar-item-active-color: #fff;
+  --van-tabbar-item-active-background: transparent;
+  --van-dialog-confirm-button-text-color: var(--dx-primary-color);
+  --van-swipe-indicator-size: 6px;
+  --van-tabs-bottom-bar-width: 0px;
+  --van-tabs-bottom-bar-height: 0px;
+  --van-tab-text-color: var(--dx-base3-color);
+  --van-dialog-background: var(--dx-dialog-bg-color);
+  --van-action-bar-background: var(--dx-dialog-bg-color);
+  --van-cell-background: transparent;
+  --van-popup-background: #161515;
+  --van-action-bar-button-danger-color: var(--dx-primary-color);
+  --van-action-bar-button-warning-color: var(--dx-popup-first-button-color);
+  --van-sidebar-selected-background: var(--dx-container-color);
+  --van-sidebar-background: transparent;
+  --van-sidebar-selected-text-color: var(--dx-primary-color);
+  --van-sidebar-selected-border-width: 2px;
+  --van-cell-group-background: transparent;
+  --van-dropdown-menu-background: var(--dx-container-color);
+  /* --van-tabs-line-height: 58px; */
+  --van-tag-plain-background: var(--dx-search-tag-bg-color);
+  --van-sidebar-active-color: transparent;
+  --van-tag-default-color: #c5c5c5;
+  --van-button-plain-background: transparent;
+  --van-field-input-text-color: #fff;
+  --van-cell-active-color: var(--dx-search-tag-bg-color);
+  /* --van-overlay-background: linear-gradient(#212132, #210f2b); */
+
+  --van-notice-bar-background: transparent;
+  --van-notice-bar-padding: 0;
+  --van-button-default-background: transparent;
+  --van-empty-description-font-size: 12px;
+  --van-button-default-height: 40px;
+  --van-dialog-has-title-message-text-color: #fff;
+  --van-empty-description-margin-top: 12px;
+
+  --van-field-input-text-color: #000;
+  --van-search-action-text-color: #000;
+  --van-field-input-text-color: #fff;
+  --van-active-color: transparent;
+  --van-empty-padding: 8px 0;
+  --van-search-input-height: 36px;
+  --van-search-background: transparent;
+  --van-button-line-width: 84px;
+  --van-button-line-bg: var(--dx-gray-color);
+
+  --van-checkbox-checked-icon-color: #ff4149;
+
+  --van-uploader-size: 110px;
+
+  --van-action-sheet-item-background: #161515;
+
+}

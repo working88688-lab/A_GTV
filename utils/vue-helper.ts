@@ -1,0 +1,13 @@
+import type { MaybeComputedElementRef, MaybeElement, UnRefElementReturn, VueInstance } from '@types'
+
+import { toValue } from 'vue'
+
+/**
+ * Get the dom element of a ref of element or Vue component instance
+ *
+ * @param elRef
+ */
+export function unrefElement<T extends MaybeElement>(elRef: MaybeComputedElementRef<T>): UnRefElementReturn<T> {
+  const plain = toValue(elRef)
+  return (plain as VueInstance)?.$el ?? plain
+}

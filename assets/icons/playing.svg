@@ -1,0 +1,6 @@
+<svg width="40" height="40" >
+    <rect class="bar" x="10" width="2" y="0" height="10" />
+    <rect class="bar" x="15" width="2" y="0" height="20" />
+    <rect class="bar" x="19" width="2" y="0" height="10" />
+    <rect class="bar" x="23" width="2" y="0" height="20" />
+</svg>

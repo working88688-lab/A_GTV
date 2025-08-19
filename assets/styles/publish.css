@@ -1,0 +1,59 @@
+.container {
+  --van-cell-background: transparent;
+}
+
+.topic-picker {
+
+  :deep(.van-icon-arrow) {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+  }
+}
+
+.left-picker {
+  :deep(.van-icon-arrow) {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+  }
+}
+
+:deep(.van-field__label) {
+    align-items: center;
+    font-size: 13px;
+}
+
+:deep(.van-field__control) {
+    font-size: 14px;
+}
+
+:deep(.van-field__control::placeholder) {
+    color: #808080;
+}
+
+:deep(.van-cell-group--inset) {
+    margin: 0;
+}
+
+.topic-list {
+    height: 60vh;
+    overflow: auto;
+    padding-bottom: 12px;
+    &_item {
+        padding: 4px 8px;
+        margin: 4px;
+        border-radius: 3px;
+        background-color: var(--dx-base2-color);
+        font-size: 12px;
+        text-align: center;
+        line-height: 24px;
+        color: #fff;
+        min-width: 40px;
+        white-space: nowrap;
+    }
+
+    &_item-active {
+      background-color: var(--dx-primary-color);
+    }
+}

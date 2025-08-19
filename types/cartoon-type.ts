@@ -1,0 +1,51 @@
+import type { AdItem } from '~/types'
+
+export interface BaseCard {
+  id: number
+  thumb: string
+  title: string
+  is_free: number
+}
+
+export interface SeryItem {
+  episode: number
+  from: number
+  id: number
+  pid: number
+  episode_title: string
+  is_free: number
+  is_pay: number
+  view_money: number
+}
+
+export interface CartoonData {
+  banner: AdItem[]
+  detail: {
+    id: number
+    author: string
+    rating: number
+    tags_list: string[]
+    description: string
+    series: SeryItem[]
+    is_like: 0 | 1
+    favorites: number
+    coins: number
+    is_pay: 0 | 1
+    is_finish: 0 | 1
+    is_favorite: 0 | 1
+    sub_tips: string
+    newest_series: string
+    thumb: string
+    title: string
+    categories: string
+    views_count_str: string
+    likes_count_str: string
+    finished: 0 | 1
+    update_time: string
+    view_money: number
+    is_free: 0 | 1 | 2
+    tags: string
+    finished_str: string
+  }
+  recommend_list: BaseCard[]
+}

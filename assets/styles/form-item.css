@@ -1,0 +1,72 @@
+.dx-form-input {
+
+    .van-field__label {
+        align-items: center;
+        font-size: 15px;
+    }
+
+    .van-cell__value {
+        background-color: var(--van-field-value-bg-color);
+        padding: 14px;
+    }
+
+    .van-field__control {
+        font-size: 14px;
+    }
+
+
+    .my-uploader {
+        width: 110px;
+        height: 110px;
+        background-color: var(--van-field-value-bg-color);
+        border-radius: 5px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+
+        .close {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        &.black {
+            background: #000;
+        }
+
+        .icon-close {
+            width: 18px;
+            height: 18px;
+        }
+
+        .upload-status {
+            color: #888;
+            text-align: center;
+        }
+    }
+
+    .label-tips {
+        color: #808080;
+        font-size: 12px;
+        margin-left: 8px;
+    }
+
+    .my-video {
+        width: 100%;
+        height: 100%;
+    }
+
+    &.my-uploader-field {
+        .van-cell__value {
+            background-color: transparent;
+            padding: 0;
+        }
+    }
+}

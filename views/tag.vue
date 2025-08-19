@@ -1,0 +1,234 @@
+<script lang="tsx">
+import type { PageModuleConfig } from '~/types'
+
+import VideoItem from '~/components/pages/creator/video-item.vue'
+import RecommendItem from '~/components/pages/home/recommend-item.vue'
+import PostTopicItem from '~/components/pages/post/post-topic-item.vue'
+import GameItem from '~/components/pages/resource/game-item.vue'
+import SexyPhotoItem from '~/components/pages/resource/sexy-photo-item.vue'
+import ScandalousListItem from '~/components/pages/scandalous/scandalous-list-item.vue'
+
+interface PageModule {
+  [key: string]: PageModuleConfig
+}
+
+export default defineComponent({
+  name: 'Tag',
+  setup() {
+    useNavbarTitle()
+    const __ = useNuxtApp()
+    const route = useRoute()
+
+    const filter_keys = ['_type', 'title', 'api', 'has_sort']
+    const get_url_query = () => {
+      const query = route.query
+      return Object.keys(query).reduce(
+        (acc, cur) => {
+          if (!filter_keys.includes(cur)) {
+            acc[cur] = query[cur]
+          }
+
+          return acc
+        },
+        {} as unknown as Record<string, any>,
+      )
+    }
+
+    const tab_state = ref()
+    const MAP = {
+      game: {
+        config: (_params = {}) => ({
+          api: 'api/porngame/list',
+          params: {
+            size: 18,
+            ..._params,
+          },
+          routeQueries: ['tag'],
+        }),
+        key: () => route.query.tag as string,
+
+        className: 'dx-grid-2',
+        component: GameItem,
+      },
+      scandalous: {
+        config: () => ({
+          api: 'api/contents/list_contents_tag',
+          params: {},
+          routeQueries: ['tag'],
+        }),
+        key: () => route.query.tag as string,
+
+        props: {},
+        className: 'dx-grid-1',
+        component: ScandalousListItem,
+      },
+      picture: {
+        config: (_params = {}) => ({
+          api: 'api/picture/tag_picture',
+          params: {
+            size: 18,
+            ..._params,
+          },
+          routeQueries: ['tag'],
+        }),
+        key: () => route.query.tag as string,
+
+        className: 'dx-grid-2',
+        component: SexyPhotoItem,
+      },
+      post: {
+        config: (_params = {}) => ({
+          api: 'api/contents/list_contents_tag',
+          params: {
+            size: 18,
+            ..._params,
+          },
+          routeQueries: ['tag'],
+        }),
+        key: () => route.query.tag as string,
+
+        props: {},
+        className: 'dx-grid-1',
+        component: ScandalousListItem,
+      },
+      post_topic: {
+        config: (_params = {}) => ({
+          api: route.query.api as string,
+          params: {
+            ...get_url_query(),
+            ..._params,
+          },
+          pullup: route.query.more === 'yes',
+        }),
+        props: {},
+        className: 'dx-grid-1',
+        component: PostTopicItem,
+      },
+      video: {
+        config: (_params = {}) => ({
+          api: 'api/mvList/tagByName',
+          params: {
+            ...get_url_query(),
+            ..._params,
+          },
+        }),
+        props: {
+          showTop: false,
+        },
+        className: 'dx-grid-1',
+        component: VideoItem,
+        sortKey: 'name',
+      },
+      tag: {
+        config: (_params = {}) => ({
+          api: 'api/MvList/style',
+          params: {
+            ...get_url_query(),
+            ..._params,
+          },
+        }),
+        props: {
+          showTop: false,
+        },
+        className: 'dx-grid-1',
+        component: VideoItem,
+        sortKey: 'orderBy',
+      },
+      theme: {
+        config: (_params = {}) => ({
+          api: '/api/element/list_more',
+          params: {
+            ...get_url_query(),
+            ..._params,
+          },
+        }),
+        props: {
+          showTop: false,
+        },
+        className: 'dx-grid-2',
+        component: RecommendItem,
+      },
+
+    } as PageModule
+    const { porn_sort_tab, picture_sort_tab, post_sort_tab } = useGlobalStore()
+    const TABS = {
+      game: porn_sort_tab,
+      picture: picture_sort_tab,
+      post: post_sort_tab,
+      aw: post_sort_tab,
+      tag: [
+        { name: 'new', title: '最新' },
+        { name: 'hot', title: '最热' },
+      ],
+      theme: [
+        { name: 'new', title: '最新' },
+        { name: 'hot', title: '最热' },
+      ],
+    }
+
+    const module = computed(() => {
+      const type = route.query._type as keyof typeof MAP
+
+      return MAP[type]
+    })
+
+    const tabs = computed(() => {
+      const type = route.query._type as keyof typeof TABS
+
+      return TABS[type]
+    })
+    const { key } = useKeepAlive({
+      active() {
+        const _tabs = tabs.value
+
+        if (_tabs) {
+          tab_state.value = _tabs[0].name
+        }
+        else {
+          tab_state.value = undefined
+        }
+      },
+    })
+
+    const render_list = (_params = {}) => {
+      const slots = {
+        item: ({ item }: any) => {
+          return h(module.value.component, { key: item.id, item, ...(module.value?.props ?? {}) })
+        },
+      }
+      return (
+        <dx-hoc-list
+          class={['px-1', module.value.className]}
+          v-slots={slots}
+          {...module.value.config?.(_params)}
+        >
+        </dx-hoc-list>
+      )
+    }
+
+    const render_tab_list = () => {
+      return (
+        <dx-tabs class="first-no-padding" shrink v-model:active={tab_state.value}>
+          {tabs.value.map((tab: any) => {
+            return (
+              <van-tab {...tab}>
+                {render_list({
+                  [module.value.sortKey || 'sort']: tab.name,
+                })}
+              </van-tab>
+            )
+          })}
+        </dx-tabs>
+      )
+    }
+
+    return () => (
+      <div key={module.value?.key ? key.value + module.value.key() : key.value} class="container pb-1.5">
+        {key.value && module.value ? (tabs.value ? render_tab_list() : render_list()) : null}
+      </div>
+    )
+  },
+})
+</script>
+
+<style scoped></style>

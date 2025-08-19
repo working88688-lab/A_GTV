@@ -1,0 +1,614 @@
+/**
+ * 环境配置
+ */
+export default defineAppConfig({
+  title: '汤头条',
+  version: '9.3.0',
+  // 接口配置
+  api: {
+    baseURL: 'https://api3.vzabrvru.xyz/pwa.php',
+    withCredentials: false,
+    version: '9.3.2',
+    timeout: 50000,
+    contentType: 'application/x-www-form-urlencoded',
+    lines: ['https://api3.vzabrvru.xyz/pwa.php'],
+  },
+  // 页面路由
+  pages: [
+    // 落地页
+    {
+      name: 'splash',
+      path: '/',
+      meta: {},
+    },
+    // 首页
+    {
+      name: 'home',
+      path: '/home',
+      meta: {
+        keepalive: true,
+        bottom: true,
+      },
+    },
+    // 黑料
+    {
+      name: 'scandalous',
+      path: '/scandalous',
+      meta: {
+        keepalive: true,
+        bottom: true,
+      },
+    },
+    {
+      name: 'scandalous-rank',
+      path: '/scandalous/rank',
+      meta: {
+        keepalive: true,
+        title: '排行榜',
+      },
+    },
+    {
+      name: 'scandalous-detail',
+      path: '/scandalous/detail',
+      meta: {
+        title: '黑料详情',
+        keepalive: true,
+      },
+    },
+    {
+      name: 'collect',
+      path: '/home/collect',
+      meta: { title: '精选合集', keepalive: true },
+    },
+    {
+      name: 'collect-detail',
+      path: '/home/collect-detail',
+      meta: { keepalive: true, title: '' },
+    },
+    {
+      name: 'fan-rank',
+      path: '/user/fan-rank',
+      meta: {
+        keepalive: true,
+        title: '榜单',
+      },
+    },
+    {
+      name: 'search',
+      path: '/search',
+      meta: { keepalive: true },
+    },
+    {
+      name: 'search-result',
+      path: '/search/result',
+      meta: { keepalive: true },
+    },
+
+    {
+      name: 'post',
+      path: '/post',
+      meta: { bottom: true, keepalive: true },
+    },
+
+    {
+      name: 'my',
+      path: '/my',
+      meta: { bottom: true, keepalive: true },
+    },
+
+    {
+      name: 'creator',
+      path: '/home/creator',
+      meta: { title: '创作达人', keepalive: true },
+    },
+
+    {
+      name: 'lookmv',
+      path: '/lookmv',
+      meta: { title: '发布求片' },
+    },
+
+    {
+      name: 'dating',
+      path: '/dating',
+      meta: { keepalive: true },
+    },
+    // {
+    //   name: 'dating-certify',
+    //   path: '/dating/certify',
+    //   meta: { title: '约炮认证' },
+    // },
+    // {
+    //   name: 'datedetail',
+    //   path: '/dating/detail',
+    // },
+    {
+      name: 'nude-publish',
+      path: '/dating/nude-publish',
+      meta: { title: '发布裸聊', middleware: 'chat' },
+    },
+    {
+      name: 'nude-success',
+      path: '/dating/nude-success',
+      meta: { title: '预约成功', middleware: 'chat' },
+    },
+    {
+      name: 'nude-edit',
+      path: '/dating/nude-edit',
+      meta: { title: '编辑裸聊', middleware: 'chat' },
+    },
+    {
+      name: 'nude-certification',
+      path: '/dating/nude-certification',
+      meta: { title: '发布裸聊', middleware: 'chat' },
+    },
+    {
+      name: 'nude-store',
+      path: '/dating/nude-store',
+      meta: { middleware: 'chat', keepalive: true },
+    },
+    {
+      name: 'info',
+      path: '/my/info',
+      meta: { title: '个人设置' },
+    },
+    {
+      name: 'edit',
+      path: '/my/edit',
+      meta: { title: '个人管理' },
+    },
+
+    {
+      name: 'myshare',
+      path: '/share/index',
+    },
+    {
+      name: 'promotion',
+      path: '/share/promotion',
+    },
+    {
+      name: 'dcomment',
+      path: '/dating/dcomment',
+      meta: { title: '发布体验评价' },
+    },
+    {
+      name: 'promotion',
+      path: '/share/promotion',
+      meta: { title: '推广说明' },
+    },
+
+    {
+      name: 'records',
+      path: '/share/records',
+      meta: { title: '推广记录' },
+    },
+
+    {
+      name: 'fans',
+      path: '/user/fans',
+      meta: { title: '粉丝', keepalive: true },
+    },
+    {
+      name: 'follow',
+      path: '/user/follow',
+      meta: { title: '关注', keepalive: true },
+    },
+    {
+      name: 'fan-rule',
+      path: '/user/fan-rule',
+      meta: { title: '', keepalive: true },
+    },
+    {
+      name: 'fan-group',
+      path: '/user/fan-group',
+      meta: { title: '' },
+    },
+
+    {
+      name: 'daily-pick',
+      path: '/discovery/daily-pick',
+      meta: { keepalive: true },
+    },
+
+    {
+      name: 'app-center',
+      path: '/my/app-center',
+      meta: { title: '应用中心' },
+    },
+    {
+      name: 'club',
+      path: '/my/club',
+      meta: { title: '粉丝团', keepalive: true },
+    },
+    {
+      name: 'order',
+      path: '/my/order',
+      meta: { keepalive: true },
+    },
+
+    {
+      name: 'notice',
+      path: '/my/notice',
+      meta: { title: '我的消息', keepalive: true },
+    },
+    {
+      name: 'announcement',
+      path: '/my/announcement',
+      meta: {},
+    },
+
+    {
+      name: 'post-detail',
+      path: '/post/detail',
+      meta: { title: '帖子详情', keepalive: true },
+    },
+    {
+      name: 'qiupian-detail',
+      path: '/post/qiupian',
+      meta: { title: '求片' },
+    },
+    {
+      name: 'reward',
+      path: '/player/reward',
+      meta: { keepalive: true },
+    },
+    {
+      name: 'login',
+      path: '/login',
+      meta: {},
+    },
+    {
+      name: 'updatepwd',
+      path: '/my/updatepwd',
+      meta: {},
+    },
+    {
+      name: 'user',
+      path: '/user',
+      meta: { title: '', keepalive: true },
+    },
+    {
+      name: 'recharge-records',
+      path: '/my/recharge-records',
+      meta: {},
+    },
+    {
+      name: 'consumptions',
+      path: '/my/consumptions',
+      meta: {
+        keepalive: true,
+      },
+    },
+
+    {
+      name: 'webview',
+      path: '/webview',
+      meta: { title: '' },
+    },
+    {
+      name: 'player',
+      path: '/player',
+      meta: { keepalive: true },
+    },
+
+    {
+      name: 'customer',
+      path: '/user/customer',
+      meta: { title: '汤头条' },
+    },
+
+    {
+      name: 'recharge',
+      path: '/my/recharge',
+      meta: {
+        keepalive: true,
+      },
+    },
+    {
+      name: 'purse',
+      path: '/my/purse',
+      meta: {},
+    },
+    {
+      name: 'proxy',
+      path: '/my/proxy',
+    },
+    {
+      name: 'my-purchase',
+      path: '/my/purchase',
+      meta: { title: '我的购买', keepalive: true },
+    },
+    {
+      name: 'my-like',
+      path: '/my/like',
+      meta: { keepalive: true, title: '我的收藏' },
+    },
+    {
+      name: 'watched',
+      path: '/my/watched',
+      meta: { keepalive: true, title: '浏览记录' },
+    },
+    {
+      name: 'my-post',
+      path: '/my/post',
+      meta: { keepalive: true, title: '我的圈子' },
+    },
+    {
+      name: 'publish-post',
+      path: `/post/publish`,
+      meta: { keepalive: true },
+    },
+    {
+      name: 'post-rule',
+      path: `/post/rule`,
+      meta: {
+        keepalive: true,
+        title: '发布规则',
+      },
+    },
+
+    {
+      name: 'issues',
+      path: '/my/issues',
+      meta: { keepalive: true },
+    },
+    {
+      name: 'cartoon-detail',
+      path: '/cartoon/detail',
+      meta: { keepalive: true },
+    },
+    {
+      name: 'cartoon-reader',
+      path: '/cartoon/reader',
+      meta: { keepalive: true },
+    },
+    {
+      name: 'resource',
+      path: '/resource',
+      meta: { keepalive: true, bottom: true },
+    },
+    {
+      name: 'novel-detail',
+      path: '/novel/detail',
+      meta: {
+        keepalive: true,
+        title: '',
+        nav: {
+          icon: 'share2',
+          to: '/share/index',
+        },
+      },
+    },
+    {
+      name: 'novel-chapter',
+      path: '/novel/chapter',
+      meta: {
+        keepalive: true,
+      },
+    },
+    {
+      name: 'novel-reader',
+      path: '/novel/reader',
+      meta: {
+        title: '',
+        keepalive: true,
+        nav: {
+          // backgroundColor: 'rgba(0, 0, 0, 0.7)'
+        },
+      },
+    },
+    {
+      name: 'game-detail',
+      path: '/game/detail',
+      meta: { keepalive: true, title: '' },
+    },
+
+    {
+      name: 'replace-face',
+      path: '/ai/replace-face',
+      meta: {
+        title: '',
+        keepalive: true,
+      },
+    },
+    {
+      name: 'ai-record',
+      path: '/ai/record',
+      meta: {
+        keepalive: true,
+      },
+    },
+
+    {
+      name: 'preview-face',
+      path: '/ai/preview-face',
+      meta: {
+        title: '',
+      },
+    },
+    {
+      name: 'picture-detail',
+      path: '/picture/detail',
+      meta: {
+        keepalive: true,
+      },
+    },
+    {
+      name: 'audio-detail',
+      path: '/audio/detail',
+      meta: {
+        keepalive: true,
+      },
+    },
+
+    {
+      name: 'Tag',
+      path: '/tag',
+      meta: { keepalive: true, title: '' },
+    },
+    {
+      name: 'Series',
+      path: '/series',
+      meta: { keepalive: true },
+    },
+    {
+      name: 'category',
+      path: '/category',
+      meta: { keepalive: true, title: '' },
+    },
+
+    {
+      name: 'post-topic',
+      path: '/post/topic',
+      meta: { keepalive: true },
+    },
+    {
+      name: 'aw-category',
+      path: '/post/category',
+      meta: { keepalive: true },
+    },
+
+    {
+      name: 'add-group',
+      path: '/group/add',
+      meta: { keepalive: true },
+    },
+    {
+      name: 'nude',
+      path: '/dating/nude',
+      meta: { keepalive: true },
+    },
+    {
+      name: 'nude-buy',
+      path: '/dating/nude-buy',
+      meta: { title: '裸聊预约' },
+    },
+
+    {
+      name: 'tiktok',
+      path: '/tiktok',
+      meta: { keepalive: true, bottom: true },
+    },
+
+    {
+      name: 'short-player',
+      path: '/short-player',
+      meta: { keepalive: true },
+    },
+    {
+      name: 'ai-home',
+      path: '/ai/home',
+      meta: { keepalive: true },
+    },
+
+    {
+      name: 'upgrade',
+      path: '/my/upgrade',
+      meta: { keepalive: true },
+    },
+
+    {
+      name: 'blogger',
+      path: '/my/blogger',
+      meta: { title: '认证官方创作者' },
+    },
+
+    {
+      name: 'creation',
+      path: '/my/creation',
+      meta: { title: '创作中心', keepalive: true },
+    },
+
+    {
+      name: 'publish-video',
+      path: '/video/publish',
+      meta: { title: '发布视频', keepalive: true },
+    },
+    {
+      name: 'edit-video',
+      path: '/video/edit',
+      meta: { title: '编辑视频', keepalive: true },
+    },
+    {
+      name: 'create-club',
+      path: '/user/create-club',
+      meta: { title: '开通粉丝团', middleware: ['club'] },
+    },
+    {
+      name: 'edit-club',
+      path: '/user/edit-club',
+      meta: { title: '编辑粉丝团', middleware: ['club'] },
+    },
+    {
+      name: 'level',
+      path: '/my/level',
+      meta: { title: '等级中心' },
+    },
+
+    {
+      name: 'user-rank',
+      path: '/user/rank',
+      meta: { title: '', keepalive: true },
+    },
+
+    {
+      name: 'user-work',
+      path: '/user/work',
+      meta: { keepalive: true },
+    },
+    {
+      name: 'user-video',
+      path: '/user/video',
+      meta: { title: '更多视频', keepalive: true },
+    },
+    {
+      name: 'add-collect',
+      path: '/user/add-collect',
+      meta: { title: '' },
+    },
+  ],
+  // 底部菜单
+  tabBar: [
+    {
+      title: '首页',
+      icon: '/images/tabbar/tab-01.png',
+      iconselect: '/images/tabbar/tab-01-active.png',
+      router: '/home',
+    },
+    {
+      title: '短视频',
+      icon: '/images/tabbar/tab-02.png',
+      iconselect: '/images/tabbar/tab-02-active.png',
+      router: '/tiktok',
+    },
+    {
+      title: '黑料',
+      icon: '/images/tabbar/tab-03.png',
+      iconselect: '/images/tabbar/tab-03-active.png',
+      router: '/scandalous',
+    },
+    {
+      title: '资源',
+      icon: '/images/tabbar/tab-04.png',
+      iconselect: '/images/tabbar/tab-04-active.png',
+      router: '/resource',
+    },
+    {
+      title: '圈子',
+      icon: '/images/tabbar/tab-05.png',
+      iconselect: '/images/tabbar/tab-05-active.png',
+      router: '/post',
+    },
+    {
+      title: '我的',
+      icon: '/images/tabbar/tab-06.png',
+      iconselect: '/images/tabbar/tab-06-active.png',
+      router: '/my',
+    },
+  ],
+  tokenKey: '_USER__OAUTHID_',
+
+  splash: {
+    aff_code: 'aff_code',
+  },
+})

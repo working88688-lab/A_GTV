@@ -1,0 +1,141 @@
+.qp_card_content {
+  overflow: hidden;
+}
+
+.my_input {
+  flex: 1;
+  height: 0.96rem;
+  border-radius: 0.48rem;
+  padding: 0 0.42rem;
+  display: flex;
+  background: rgba(255, 255, 255, 0.3);
+  color: var(--dx-base4-color);
+  flex-direction: row;
+  align-items: center;
+  font-size: 0.4rem;
+}
+.recommendItem-focus {
+  color: var(--dx-primary-color);
+  font-size: 14px;
+  padding: 0 0.3rem;
+  border-radius: 35px;
+  display: flex;
+  align-items: center;
+  height: 0.8rem;
+  line-height: 0.8rem;
+  box-sizing: border-box;
+  flex-direction: row;
+  &.isLike {
+    color: #999;
+  }
+}
+
+.tt_card_fot_box {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding-bottom: 12px;
+
+  .tt_num_item {
+    margin-top: 0.32rem;
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.32rem;
+    color: #999999;
+
+    img {
+      width: 20px;
+      height: 0.53rem;
+      margin-right: 0.133rem;
+    }
+  }
+}
+
+.pl_title,
+.gl_title {
+  font-size: 0.427rem;
+  padding: 0.427rem 0;
+  font-weight: bold;
+
+  span {
+    font-size: 0.32rem;
+    font-weight: normal;
+  }
+}
+.my_thumb {
+  width: 0.96rem;
+  height: 0.96rem;
+  border-radius: 0.48rem;
+  overflow: hidden;
+  margin-right: 0.264rem;
+}
+
+.xique_video {
+  width: 100%;
+  height: 5.6rem;
+  overflow: hidden;
+}
+.featured_video {
+  position: relative;
+  overflow: hidden;
+  .buyLayer {
+    z-index: 10;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    .unlockButton {
+      background-color: rgb(253 92 24);
+      width: 135px;
+      height: 30px;
+      border-radius: 15px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+  }
+}
+
+.pics {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  .videoCover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cover_pic_layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    .playicon {
+      width: 33px;
+      height: 33px;
+      position: absolute;
+      top: 2rem;
+      left: 45%;
+    }
+    .pics_text {
+      color: white;
+    }
+  }
+}

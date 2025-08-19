@@ -1,0 +1,19 @@
+.chatset {
+  :deep(.van-field__value) {
+    --van-cell-background: var(--dx-base2-color);
+    .van-cell {
+      margin-bottom: 8px;
+      border-radius: 8px;
+    }
+
+  }
+  :deep(.van-icon) {
+    border-radius: 6px;
+    overflow: hidden;
+  }
+}
+
+.contact_type {
+  padding: 0 0 6px 0;
+  border-bottom: 1px solid #fff;
+}
