@@ -10,10 +10,10 @@
   --dx-base4-color: rgba(255, 255, 255, 0.4);
   --dx-base5-color: rgba(0, 0, 0, 0.4);
   --dx-base6-color: #999999;
-  --dx-base7-color: #282828;
+  --dx-base7-color: rgba(255, 255, 255, 0.1);
 
 
-  --dx-base8-color: #f3f3f4;
+  --dx-base8-color: rgba(255, 255, 255, 0.3);
   --dx-base9-color: #404040;
   --dx-base10-color: #c6c6c6;
   --dx-base11-color: #8a8b8c;
@@ -32,7 +32,7 @@
 }
 
 :root {
-  --dx-container-color: #070202;
+  --dx-container-color: #080816;
   --dx-search-tag-bg-color: var(--dx-base9-color);
   --dx-search-tag-color: var(--dx-base4-color);
   --dx-dialog-bg-color: var(--dx-base9-color);
@@ -69,7 +69,7 @@
   --van-swipe-indicator-active-background: var(--dx-primary-color);
   --van-swipe-indicator-inactive-background: #ffffff;
   --van-field-placeholdert-extcolor: #aaaaaa;
-  --van-tab-active-text-color: #fff;
+  --van-tab-active-text-color: #4577ff;
   --van-primary-color: var(--dx-primary-color);
   --van-border-color: #332d46;
   --van-cell-border-color: #332d46;
@@ -77,7 +77,7 @@
   --van-tabbar-item-icon-size: 2.4rem;
   --van-tabbar-background: var(--dx-container-color);
   --van-tabbar-item-text-color: var(--dx-base3-color);
-  --van-tabbar-item-active-color: #fff;
+  --van-tabbar-item-active-color: #3366ff;
   --van-tabbar-item-active-background: transparent;
   --van-dialog-confirm-button-text-color: var(--dx-primary-color);
   --van-swipe-indicator-size: 6px;
@@ -118,7 +118,7 @@
   --van-field-input-text-color: #fff;
   --van-active-color: transparent;
   --van-empty-padding: 8px 0;
-  --van-search-input-height: 36px;
+  --van-search-input-height: 32px;
   --van-search-background: transparent;
   --van-button-line-width: 84px;
   --van-button-line-bg: var(--dx-gray-color);

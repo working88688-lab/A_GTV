@@ -79,5 +79,8 @@
     "vite-plugin-wasm": "^3.3.0",
     "vue": "^3.3.7",
     "vue-router": "^4.2.5"
+  },
+  "volta": {
+    "node": "18.18.0"
   }
 }

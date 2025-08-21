@@ -61,7 +61,7 @@ onActivated(() => {
 
 <template>
   <div class="dx dx-flex dx-flex-col container">
-    <dx-navbar class="mt-0.5">
+    <dx-navbar>
       <template #title>
         <app-search ref="search_ref" @click-left="onBack" @search="onSearch" />
       </template>
@@ -77,15 +77,22 @@ onActivated(() => {
 </template>
 
 <style lang="postcss" scoped>
+:deep(.van-nav-bar__content) {
+  padding: 0 14px 0 9px;
+}
+
 :deep(.van-nav-bar__title) {
   max-width: 100%;
-  width: 340.5px;
+  flex: 1;
   font-weight: normal;
 }
 :deep(.van-nav-bar__left) {
   --van-nav-bar-arrow-size: 22px;
   position: static;
-  padding-right: 8.5px;
-  padding-left: 12px;
+  padding: 0;
+
+  .van-icon {
+    color: rgba(255, 255, 255, 0.8);
+  }
 }
 </style>

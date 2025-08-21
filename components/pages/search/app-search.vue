@@ -50,7 +50,7 @@ defineExpose({
     autocomplete="off"
     clear-trigger="always"
     class="search-input"
-    placeholder="视频/口味/用户"
+    placeholder="可搜索用户/视频/喜好"
     @clear="onClear"
   >
     <template #action>
@@ -66,14 +66,20 @@ defineExpose({
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 0 12px;
+  padding: 0;
   background-color: transparent;
   :deep(.van-search__content) {
     background-color: var(--dx-base7-color);
     border-radius: 50px;
+    margin-right: 22px;
+
+    input::placeholder {
+      color: #cccccc;
+      font-size: 12.5px;
+    }
   }
   :deep(.van-search__action) {
-    padding-right: 0;
+    padding: 0;
   }
 
   span {

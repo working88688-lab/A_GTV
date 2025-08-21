@@ -73,10 +73,6 @@ useEmitterListener('pay', (_config) => {
   height: 100%;
   z-index: 1;
   background-color: var(--dx-container-color);
-  background-image: url(~/assets/images/banner.png);
-  background-position: top center;
-  background-repeat: no-repeat;
-  background-size: contain;
   max-width: var(--device-width);
   color: #fff;
   .dx-header {
