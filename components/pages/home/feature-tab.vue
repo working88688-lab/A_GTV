@@ -6,6 +6,7 @@
       default-key="isDefault"
       api="api/tab/listv1"
     >
+    <!--  api="api/tab/index" -->
       <template #tab="{ tab, activeTab }">
 
         <recommend-tab-item v-if="tab.type === 'theme'" :item="tab" />

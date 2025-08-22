@@ -1,7 +1,8 @@
 /* 颜色变量 */
 :root {
   --dx-red-color: #f34751;
-  --dx-primary-color: #ff0136;
+  /* --dx-primary-color: #ff0136; */
+  --dx-primary-color: #4577ff;
   --dx-gray-color: #3b3b3b;
   --dx-blue-color: #009dff;
   --dx-base1-color: #1b1617;

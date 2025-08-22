@@ -7,11 +7,13 @@ export default defineAppConfig({
   // 接口配置
   api: {
     baseURL: 'https://api3.vzabrvru.xyz/pwa.php',
+    // baseURL: 'https://pwa.gwayapi100.com/pwa.php',
     withCredentials: false,
     version: '9.3.2',
-    timeout: 50000,
+    timeout: 30000,
     contentType: 'application/x-www-form-urlencoded',
     lines: ['https://api3.vzabrvru.xyz/pwa.php'],
+    // lines: ['https://pwa.gwayapi100.com/pwa.php'],
   },
   // 页面路由
   pages: [

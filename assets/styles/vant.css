@@ -26,9 +26,6 @@ body {
 .van-tabs__nav {
   align-items: center;
 }
-.van-tabs__line {
-  border-radius: 10px 10px 0 0 !important;
-}
 
 
 .van-dialog.primary-dialog {

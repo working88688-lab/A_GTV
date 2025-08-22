@@ -22,7 +22,7 @@ const scrollRef = ref<HTMLDivElement | null>(null)
 const contentRef = ref<HTMLDivElement | null>(null)
 
 const { isDesktop } = useDevice()
-const horizontalRef = useTemplateRef('horizontal')
+const horizontalRef = useTemplateRef<string>('horizontal')
 function initScroll() {
   if (scrollRef.value) {
     const option = {
@@ -95,7 +95,9 @@ defineExpose({
       }"
       class="custom-horizontal-scrollbar"
     >
+      <span class="custom-horizontal-point left"></span>
       <div class="custom-horizontal-indicator" />
+      <span class="custom-horizontal-point right"></span>
     </div>
   </div>
 </template>
@@ -109,15 +111,28 @@ defineExpose({
   overflow: hidden;
   touch-action: pan-y;
   .custom-horizontal-scrollbar {
-
     position: absolute;
     left: 50%;
     bottom: 1px;
-    width: 50px;
-    height: 4px;
+    width: 20px;
+    height: 3px;
     border-radius: 50px;
     transform: translateX(-50%) translateZ(0);
+  }
+
+  .custom-horizontal-point {
+    position: absolute;
+    top: 0;
+    width: 3px;
+    height: 3px;
+    border-radius: 4px;
     background-color: rgba(204, 204, 204, 0.7);
+    &.left {
+      left: 1px;
+    }
+    &.right {
+      right: 0;
+    }
   }
   .custom-horizontal-indicator {
 

@@ -43,8 +43,8 @@ if (props.stopPropagation) {
     lazy-render
     swipeable
     animated
-    :line-width="props.theme === 'line' ? 20 : 0"
-    :line-height="props.theme === 'line' ? 3 : 0"
+    :line-width="props.theme === 'line' ? 12 : 0"
+    :line-height="props.theme === 'line' ? 4 : 0"
     :shrink="center"
     v-bind="$attrs"
     :class="classNames"
@@ -198,5 +198,10 @@ if (props.stopPropagation) {
       font-weight: 600;
     }
   }
+}
+
+
+:deep(.van-tabs__line) {
+  background-color: var(--van-tab-active-text-color) !important;
 }
 </style>

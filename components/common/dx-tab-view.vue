@@ -42,6 +42,7 @@ const { data, loading, isError } = useMyFetch<TabItem[]>({
     gap="8px"
     shrink
     :duration="duration"
+    theme="line"
     stop-propagation
     v-bind="tabProps"
   >

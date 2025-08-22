@@ -13,3 +13,29 @@ export interface Dating {
   category_subscript: string
   title: string
 }
+
+export interface PageTabItem {
+  title: string
+  id: PageTabId
+}
+
+export interface CategoryItem {
+  name: string
+  data: string[]
+}
+
+export interface SearchListState {
+  hotSearch: Array<any>
+  recommend: Array<any>
+  rankingList: Array<any>
+  pageTab: PageTabItem[]
+  category: CategoryItem[]
+  pageStatus: 1 | 2 
+  pageTabActive: number
+}
+
+export enum PageTabId {
+  Video,
+  Juji,
+  User
+}
