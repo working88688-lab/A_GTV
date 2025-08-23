@@ -32,6 +32,15 @@ export default defineAppConfig({
         bottom: true,
       },
     },
+    // 标签详情页
+    {
+      name: 'labelDetail',
+      path: '/label-detail',
+      meta: {
+        keepalive: true,
+        title: ''
+      },
+    },
     // 黑料
     {
       name: 'scandalous',

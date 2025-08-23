@@ -36,6 +36,8 @@ const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetch
     restData.value = {
       ...rest,
     }
+    console.log(result.value);
+    
   },
 })
 function openShareDialog(_data: any) {
@@ -71,6 +73,7 @@ onMounted(() => {
         <dx-ads :list="restData?.banner" />
       </div>
       <template v-if="item.type === 'recommend'">
+        <!-- 推荐 -->
         <recommend-type :items="restData?.widget" class="my-1" />
         <!-- <rank-list /> -->
       </template>

@@ -31,6 +31,7 @@ export default {
         0.5: '4px',
         1.5: '0.32rem',
         2: '14px',
+        2.2: '16px',
         4.5: '40px',
       },
       borderRadius: {

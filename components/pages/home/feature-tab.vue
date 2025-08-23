@@ -8,10 +8,16 @@
     >
     <!--  api="api/tab/index" -->
       <template #tab="{ tab, activeTab }">
-
-        <recommend-tab-item v-if="tab.type === 'theme'" :item="tab" />
+        <!-- <recommend-tab-item v-if="tab.type === 'theme'" :item="tab" />
         <tab-item v-else-if="tab.type === 'follow' && activeTab === 0" :item="tab" />
-        <tab-item v-else :item="tab" />
+        <tab-item v-else :item="tab" /> -->
+        <!-- 关注 -->
+        <!-- <tab-follow-item v-if="tab.type === 'follow'" :item="tab"/> -->
+        <tab-item v-if="tab.type === 'follow' && activeTab === 0" :item="tab" />
+        <!-- 推荐 -->
+        <tab-recommend-item v-else-if="tab.type === 'home'" :item="tab"/>
+        <!-- 其他 -->
+        <tab-common-item v-else :item="tab" :type="tab.type"/>
       </template>
     </dx-tab-view>
   </div>

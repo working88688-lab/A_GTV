@@ -13,6 +13,14 @@ const globalStore = defineStore('global', {
     hasShowHomeNotice: false, // 是否已经展示首页弹框
     navbarTitle: '', // 全局导航栏标题，优先显示这个，没有就展示页面路由自带的标题
     rootFontSize: 37.5,
+    labelList: [
+      {id: 1, title: '正在看'},
+      {id: 2, title: '最热'},
+      {id: 3, title: '推荐'},
+      {id: 4, title: '最新'},
+      {id: 5, title: '畅销'},
+      {id: 6, title: '随机'},
+    ]
   }),
 
   getters: {

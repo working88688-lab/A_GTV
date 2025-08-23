@@ -23,6 +23,11 @@ export interface ExternalApp {
   title: string
 }
 
+export interface labelItem {
+  id: number
+  title: string
+}
+
 export interface GlobalState {
   config: {
     apps: ExternalApp[]
@@ -113,4 +118,6 @@ export interface GlobalState {
   navbarTitle?: string
 
   rootFontSize: number
+
+  labelList: labelItem[]
 }

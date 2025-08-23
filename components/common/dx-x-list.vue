@@ -95,8 +95,8 @@ defineExpose({
       }"
       class="custom-horizontal-scrollbar"
     >
-      <span class="custom-horizontal-point left"></span>
       <div class="custom-horizontal-indicator" />
+      <span class="custom-horizontal-point left"></span>
       <span class="custom-horizontal-point right"></span>
     </div>
   </div>
@@ -127,6 +127,7 @@ defineExpose({
     height: 3px;
     border-radius: 4px;
     background-color: rgba(204, 204, 204, 0.7);
+    z-index: -1;
     &.left {
       left: 1px;
     }
