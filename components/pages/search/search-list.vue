@@ -224,7 +224,7 @@ onBeforeMount(() => {
     height: 0.64rem;
     margin-bottom: 0.32rem;
     padding: 0 0.22rem;
-    background: #242430;
+    background: var(--dx-base10-color);
     border-radius: 0.08rem;
     font-size: 0.35rem;
     margin-right: 0.32rem;

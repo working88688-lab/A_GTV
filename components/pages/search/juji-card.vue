@@ -60,7 +60,7 @@ const props = defineProps<{
       font-size: 0.2933rem;
       color: var(--dx-base8-color);
       width: max-content;
-      background: #242430;
+      background: var(--dx-base10-color);
       border-radius: 0.0533rem;
 
       &:last-child {

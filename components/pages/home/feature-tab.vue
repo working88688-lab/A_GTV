@@ -16,6 +16,8 @@
         <tab-item v-if="tab.type === 'follow' && activeTab === 0" :item="tab" />
         <!-- 推荐 -->
         <tab-recommend-item v-else-if="tab.type === 'recommend'" :item="tab"/>
+        <!-- 正太 shota -->
+        <tab-shota-item v-else-if="tab.type === 'theme'" :item="tab"/>
         <!-- 其他 -->
         <tab-common-item v-else :item="tab" :type="tab.type"/>
       </template>

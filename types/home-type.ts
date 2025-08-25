@@ -22,3 +22,13 @@ export interface FanClub {
   }
   name: string
 }
+
+export interface CategoryItem {
+  label: string
+  value: string
+}
+
+export interface Category {
+  name: string
+  items: CategoryItem[]
+}

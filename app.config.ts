@@ -41,6 +41,33 @@ export default defineAppConfig({
         title: ''
       },
     },
+    // 每日推荐 daily-recommend
+    {
+      name: 'dailyRecommend',
+      path: '/daily-recommend',
+      meta: {
+        keepalive: true,
+        title: '每日推荐'
+      },
+    },
+    // 查询页面
+    {
+      name: 'filterPage',
+      path: '/filter-page',
+      meta: {
+        keepalive: true,
+        title: '每日推荐'
+      },
+    },
+    // 正太详情页 shota-detail
+    {
+      name: 'shotaDetail',
+      path: '/shota-detail',
+      meta: {
+        keepalive: true,
+        title: ''
+      },
+    },
     // 黑料
     {
       name: 'scandalous',

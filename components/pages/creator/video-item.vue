@@ -28,7 +28,6 @@ const props = withDefaults(
     class="mb-1 flex w-full flex-col items-center last:mb-0"
   >
     <dx-cover class="card_item_thumb mr-1" :poster="item.thumb_cover">
-      
       <div v-if="item.is_top && showTop" class="video_top">
         <img src="~/assets/images/icon_video_top.png">
       </div>

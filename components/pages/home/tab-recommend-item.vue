@@ -100,7 +100,7 @@ onMounted(() => {
       <recommend-type :items="restData?.widget" class="mb-2.2"/>
 
       <!-- 精选推荐 -->
-      <dx-more-link more-text="查看更多">
+      <dx-more-link more-text="查看更多" to="/daily-recommend">
         <template #title>
           <b class="text-white mr-1.5 text-normal">精选推荐</b>
           <span class="text-base6 text-sm">09-14 日已更新</span>
@@ -110,7 +110,7 @@ onMounted(() => {
       <video-list-cover class="mt-1.5" :list="listData.slice(0,8)"/>
 
       <!-- 热门剧集 -->
-      <dx-more-link more-text="查看更多">
+      <dx-more-link more-text="查看更多" to="/filter-page?type=0">
         <template #title>
           <b class="text-white mr-1.5 text-normal">热门剧集</b>
         </template>
@@ -128,20 +128,7 @@ onMounted(() => {
       </dx-x-list>
 
       <!-- 榜单 -->
-      <dx-x-list :scrollbar="false" class="mt-2.5">
-        <div class="remen-list">
-          <div class="king-item" v-for="item in rankList">
-            <dx-more-link more-text="查看更多">
-              <template #title>
-                <b class="text-white mr-1.5 text-normal">{{ item.name }}</b>
-              </template>
-            </dx-more-link>
-            <div class="king-list-box">
-              
-            </div>
-          </div>
-        </div>
-      </dx-x-list>
+      <rankings :data="rankList" class="mt-2.5"/>
 
     </dx-list>
   </div>
@@ -183,12 +170,5 @@ onMounted(() => {
   }
 }
 
-.remen-list {
-  display: flex;
-  gap: 10px;
 
-  .king-item {
-    width: 274px;
-  }
-}
 </style>
