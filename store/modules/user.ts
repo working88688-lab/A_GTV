@@ -58,7 +58,7 @@ const userStore = defineStore('user', {
     info(): Promise<MyInfo> {
       const __ = useNuxtApp()
       return new Promise((resolve, reject) => {
-        __.$Api.User.info()
+        __.$Api.gvtUser.info()
           .then(({ data }) => {
             const globalStore = useGlobalStore()
             Reflect.deleteProperty(this.u, 'vip_level')

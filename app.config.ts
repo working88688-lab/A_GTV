@@ -2,14 +2,16 @@
  * 环境配置
  */
 export default defineAppConfig({
-  title: '汤头条',
+  title: 'GVT',
   version: '9.3.0',
   // 接口配置
   api: {
     baseURL: 'https://api3.vzabrvru.xyz/pwa.php',
     // baseURL: 'https://pwa.gwayapi100.com/pwa.php',
+    gvtBaseURL: 'https://pwa.gwayapi100.com/pwa.php',
     withCredentials: false,
     version: '9.3.2',
+    gvtVersion: '3.0.0',
     timeout: 30000,
     contentType: 'application/x-www-form-urlencoded',
     lines: ['https://api3.vzabrvru.xyz/pwa.php'],

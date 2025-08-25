@@ -13,8 +13,8 @@ export default defineNuxtConfig({
   pwa: {
     registerType: 'autoUpdate',
     manifest: {
-      name: '汤头条轻量版',
-      short_name: '汤头条轻量版',
+      name: 'GTV',
+      short_name: 'GTV',
       theme_color: '#000000',
       background_color: '#000000',
       display: 'standalone',
@@ -117,7 +117,7 @@ export default defineNuxtConfig({
   app: {
 
     head: {
-      title: '汤头条',
+      title: 'GVT',
       htmlAttrs: {
         lang: 'zh-CN',
         style: 'font-size: 37.5px;',

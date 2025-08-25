@@ -10,7 +10,7 @@ import { reqConfig, reqError } from './requestInterceptors'
 import { resConfig, resError } from './responseInterceptors'
 
 export default defineNuxtPlugin(() => {
-  const { baseURL, withCredentials, timeout, contentType } = useAppConfig().api
+  const { baseURL, gvtBaseURL, withCredentials, timeout, contentType } = useAppConfig().api
 
   const nuxtApp = useNuxtApp()
 
@@ -25,17 +25,35 @@ export default defineNuxtPlugin(() => {
     }
   })
   // @ts-ignore
-  http.interceptors.request.use(e => reqConfig(e, nuxtApp), reqError)
+  http.interceptors.request.use(e => reqConfig(e, false, nuxtApp), reqError)
   // 响应拦截器
   // @ts-ignore
   http.interceptors.response.use(
-    e => resConfig(e, nuxtApp),
-    e => resError(e, nuxtApp)
+    e => resConfig(e,false, nuxtApp),
+    e => resError(e)
   )
-
+  //创建gvtHttp
+  const gvtHttp = axios.create({
+    baseURL: gvtBaseURL,
+    timeout,
+    withCredentials,
+    method: 'POST',
+    headers: {
+      'Content-Type': contentType
+    }
+  })
+  // @ts-ignore
+  gvtHttp.interceptors.request.use(e => reqConfig(e, true, nuxtApp), reqError)
+  // 响应拦截器
+  // @ts-ignore
+  gvtHttp.interceptors.response.use(
+    e => resConfig(e, true, nuxtApp),
+    e => resError(e)
+  )
   return {
     provide: {
-      Http: http
+      Http: http,
+      GVTHttp: gvtHttp
     }
   }
 })

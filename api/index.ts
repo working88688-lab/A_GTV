@@ -12,12 +12,21 @@ import UploadVideo from './uploadVideo/index'
 type IApiMap = typeof Api
 
 type IApi = PromisifyApi<IApiMap> & {
-  createApi: (args: UnionAxiosRequestConfig) => ApiLike
+  createApi: (args: UnionAxiosRequestConfig) => ApiLike,
+  createGvtApi: (args: UnionAxiosRequestConfig) => ApiLike
 }
 
 // api不应该全局注册，而是按需加载，添加动态生成api也是无奈之举
 const API_INSTANCE_CACHE = new Map()
-
+//toFixme 临时让两边的接口都存在，暂时加一套兼容逻辑，后续去除。相关的都去除
+// __.$Api.createGvtApi({
+//   url: 'api/system/adsclick',
+//   axiosConfig: {
+//     showError: false,
+//     throwError: false,
+//   },
+// })
+const API_INSTANCE_CACHE_GVT = new Map()
 class HttpApi {
   public api: IApi
   private app: any
@@ -30,8 +39,45 @@ class HttpApi {
 
     // 动态路径api
     this.api.createApi = this.createDynamicApi.bind(this)
+    this.api.createGvtApi = this.createGvtDynamicApi.bind(this)
   }
+  //方便调试看模板数据临时使用
+  createGvtDynamicApi(config: UnionAxiosRequestConfig) {
+    const { method = 'post', url = '', data = {}, axiosConfig = {} } = config
 
+    const cache = API_INSTANCE_CACHE_GVT.get(url)
+
+    if (cache) {
+      return cache
+    }
+
+    let instance
+    // 接口创建
+    switch (method.toLocaleUpperCase()) {
+      case 'GET':
+        instance = this.createGet(url, data, axiosConfig, true)
+        break
+      case 'POST':
+        instance = this.createPost(url, data, axiosConfig, true)
+        break
+      case 'FETCH':
+        instance = this.createFetchPost(url, data, axiosConfig, true)
+        break
+      case 'UPLOADIMAGE':
+        instance = this.createUploadImage(url)
+        break
+      case 'UPLOADVIDEO':
+        instance = this.createUploadVideo()
+        break
+      default:
+        console.warn('指定的接口请求类型不存在, 请注意检查!')
+        break
+    }
+
+    API_INSTANCE_CACHE_GVT.set(url, instance?.bind(this))
+
+    return instance
+  }
   // 构建动态url api
   createDynamicApi(config: UnionAxiosRequestConfig) {
     const { method = 'post', url = '', data = {}, axiosConfig = {} } = config
@@ -71,29 +117,28 @@ class HttpApi {
   }
 
   // 构建API
-  crateApis(apisConfig: RequestItem | RequestConfig) {
+  crateApis(apisConfig: RequestItem | RequestConfig, isGvt = false) {
     const methods: any = {}
-
     // 初始接口
     Object.keys(apisConfig).forEach((key) => {
       // @ts-ignore
       const func = apisConfig[key]
       // 递归模块
       if (!(func.method && func.url)) {
-        return (methods[key] = this.crateApis(func))
+        console.log(key.includes('gvt'))
+        return (methods[key] = this.crateApis(func, key.includes('gvt')))
       }
       const { url, mapping, method, ...restConfig } = func
-
       // 接口创建
       switch (method.toLocaleUpperCase()) {
         case 'GET':
-          methods[key] = this.createGet(url, mapping, restConfig)
+          methods[key] = this.createGet(url, mapping, restConfig,isGvt)
           break
         case 'POST':
-          methods[key] = this.createPost(url, mapping, restConfig)
+          methods[key] = this.createPost(url, mapping, restConfig, isGvt)
           break
         case 'FETCH':
-          methods[key] = this.createFetchPost(url, mapping, restConfig)
+          methods[key] = this.createFetchPost(url, mapping, restConfig, isGvt)
           break
         case 'UPLOADIMAGE':
           methods[key] = this.createUploadImage(url)
@@ -112,14 +157,15 @@ class HttpApi {
   }
 
   // get请求, 新增是否接口出错默认弹出接口报错信息
-  createGet(url: string, params = {}, config = {}) {
+  createGet(url: string, params = {}, config = {}, isGvt=false) {
     return (
       _args = {
         _config: {},
       },
     ) => {
       const { _config = {}, ...args } = _args
-      return this.app.$Http({
+      const http = isGvt ? this.app.$GVTHttp : this.app.$Http
+      return http({
         method: 'GET',
         url,
         ...{ data: params, ...args },
@@ -130,14 +176,15 @@ class HttpApi {
   }
 
   // post请求
-  createPost(url: string, params = {}, config = {}) {
+  createPost(url: string, params = {}, config = {},isGvt=false) {
     return async (
       _args = {
         _config: {},
       },
     ) => {
       const { _config = {}, ...args } = _args
-      return await this.app.$Http({
+      const http = isGvt ? this.app.$GVTHttp : this.app.$Http
+      return await http({
         method: 'POST',
         url,
         data: {
@@ -151,9 +198,10 @@ class HttpApi {
   }
 
   // 直接请求, 新增是否接口出错默认弹出接口报错信息
-  createFetchPost(url: string, params = {}, config = {}) {
+  createFetchPost(url: string, params = {}, config = {},isGvt=false) {
     return async (path = '', args = {}) => {
-      return await this.app.$Http({
+      const http = isGvt ? this.app.$GVTHttp : this.app.$Http
+      return await http({
         method: 'POST',
         url: `${path}`,
         data: {
