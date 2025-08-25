@@ -75,7 +75,7 @@ onMounted(() => {
         <van-tab v-for="item in globalStore.labelList" :title="item.title"/>
       </dx-tabs>
       <!-- 列表 -->
-      <video-list-cover :list="listData"/>
+      <video-list-cover class="mt-2" :list="listData"/>
     </dx-list>
   </div>
 </template>

@@ -7,10 +7,12 @@ const props = withDefaults(
   defineProps<{
     data: any
     type: string
+    showInfo?: boolean
   }>(),
   {
     data: () => ({}),
     showFollow: false,
+    showInfo: true,
   },
 )
 
@@ -20,21 +22,18 @@ const showFollow = computed(() => {
 </script>
 
 <template>
-  <dx-link class="featured-avItem bg-base1 rounded overflow-hidden" :to="`/player?id=${data.id}`">
+  <dx-link class="featured-avItem rounded overflow-hidden" :to="`/player?id=${data.id}`">
     <div>
       <div key="cover" class="featured-avItem-cover">
         <div class="avItem-linear" />
         <div class="avItem-cover">
-          <dx-image :src="props.data.thumb_cover" />
+          <dx-image :src="props.data.cover_thumb_url" />
         </div>
         <div class="avItem-layer">
           <div>
-            <span>{{ $Utils.formatNumber(props.data.count_play) }}播放</span>
+            <span>{{ $Utils.formatNumber(props.data.rating) }}次播放</span>
             <span class="avItem-time">{{ props.data.duration_str }}</span>
           </div>
-        </div>
-        <div class="featured-avItem-title line-clamp-2">
-          <p>{{ props.data.title }}</p>
         </div>
       </div>
       <div v-if="props.data?.user_topic" class="avItem-heji-container">
@@ -49,7 +48,10 @@ const showFollow = computed(() => {
         </div>
       </div>
     </div>
-    <div class="featured-avItem-header recommendItem-header p-1">
+    <div class="featured-avItem-title line-clamp-2 text-base3">
+      <p>{{ props.data.title }}</p>
+    </div>
+    <div v-if="showInfo" class="featured-avItem-header recommendItem-header p-1">
       <div class="recommendItem-header-row">
         <dx-avatar-info :item="props.data.member">
           <template #desc>
@@ -123,6 +125,9 @@ const showFollow = computed(() => {
     position: relative;
     display: flex;
     flex-direction: column;
+    border-radius: 8px;
+    overflow: hidden;
+
     .avItem-linear {
       height: 2.5rem;
       top: 0;
@@ -251,16 +256,14 @@ const showFollow = computed(() => {
 }
 
 .featured-avItem-title {
-  position: absolute;
-  left: 0;
-  top: 0;
   font-size: 14px;
-  padding: 4px 12px;
   overflow: hidden;
   text-overflow: ellipsis;
   text-align: left;
   z-index: 2;
   color: #fff;
+  margin-top: 10px;
+  margin-bottom: 16.5px;
 }
 
 .avItem-heji-container {

@@ -23,7 +23,7 @@ const props = defineProps<{
       <div class="flex-center">
         <div className="flex-row">
           <div className="user-avatar">
-            <dx-image :src="data.user.avatar-url" />
+            <dx-image :src="data.user.avatar_url" />
           </div>
           <span className="user-name">{{data.user.nickname}}</span>
         </div>
@@ -62,7 +62,7 @@ const props = defineProps<{
       font-size: 0.2933rem;
       color: var(--dx-base8-color);
       width: max-content;
-      background: #242430;
+      background: var(--dx-base10-color);
       border-radius: 0.0533rem;
 
       &:last-child {
