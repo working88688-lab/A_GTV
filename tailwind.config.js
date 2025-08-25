@@ -32,7 +32,10 @@ export default {
         1.5: '0.32rem',
         2: '14px',
         2.2: '16px',
+        2.5: '20px',
+        3: '24px',
         4.5: '40px',
+        5: '47px'
       },
       borderRadius: {
         none: '0',

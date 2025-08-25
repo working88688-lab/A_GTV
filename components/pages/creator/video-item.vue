@@ -61,8 +61,8 @@ const props = withDefaults(
   line-height: 1.5;
 }
 .card_item_thumb {
-  width: 4.266rem;
-  height: 2.4rem;
+  width: 100%;
+  height: 94px;
 
   .video_top {
     position: absolute;

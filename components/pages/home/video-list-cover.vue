@@ -6,7 +6,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div class="video-list-wrapper px-2.2 mt-2 dx-grid-2">
+  <div class="video-list-wrapper dx-grid-2 px-0">
     <video-item
       v-for="(item, _index) in props.list"
       :key="item.id + _index"

@@ -12,8 +12,8 @@ const props = defineProps<{
         <div className="user-card-info">
           <p className="one-line user-name">{{data.nickname}}</p>
           <p className="one-line user-info">
-            {{data.person-signnatrue
-              ? data.person-signnatrue
+            {{data.person_signnatrue
+              ? data.person_signnatrue
               : "这个人很懒，没有留下任何东西～"}}
           </p>
         </div>

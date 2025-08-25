@@ -23,7 +23,7 @@ const props = defineProps<{
       <div class="flex-center">
         <div className="flex-row">
           <div className="user-avatar">
-            <dx-image :src="data.user.avatar-url" />
+            <dx-image :src="data.user.avatar_url" />
           </div>
           <span className="user-name">{{data.user.nickname}}</span>
         </div>
