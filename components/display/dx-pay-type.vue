@@ -11,7 +11,7 @@ export default defineComponent({
 
   setup(props, { slots }) {
     return () => (
-      <span class={`flex-center dx-pay-type rounded-sm text-mini text-white ${props.coins ? 'is-coin' : 'is-vip'}`}>
+      <span class={`flex-center dx-pay-type rounded-sm text-tiny text-white ${props.coins ? 'is-coin' : 'is-vip'}`}>
         { slots.default?.() }
         {props.coins ? <b class={'flex-center'}><img src={iconCoin} alt="" />{props.coins}</b> : 'VIP'}
       </span>
@@ -28,7 +28,6 @@ export default defineComponent({
   height: 16px;
   padding: 3.5px 2.8px;
   border-radius: 10px;
-  font-size: 9px;
   line-height: 16px;
   color: var(--dx-coin-color);
 }

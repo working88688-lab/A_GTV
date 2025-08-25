@@ -25,18 +25,16 @@ const props = withDefaults(
     :item="item"
     :replace="replace"
     :is-link="isLink"
-    class="mb-1 flex w-full flex-row items-center last:mb-0"
+    class="mb-1 flex w-full flex-col items-center last:mb-0"
   >
     <dx-cover class="card_item_thumb mr-1" :poster="item.thumb_cover">
-      <div class="dx-duration">
-        {{ item.duration_str }}
-      </div>
+      
       <div v-if="item.is_top && showTop" class="video_top">
         <img src="~/assets/images/icon_video_top.png">
       </div>
       <dx-pay-type
         :coins="item.coins"
-        class="absolute left-0.5 top-0.5"
+        class="absolute"
       />
     </dx-cover>
     <div class="card_right_info flex h-10 flex-1 flex-col justify-around text-base text-base3">
@@ -44,12 +42,12 @@ const props = withDefaults(
         {{ item.title }}
       </div>
       <div class="flex items-center text-sm text-base3">
-        <div v-if="type === 1" class="mr-0.5">
-          {{ item.member?.nickname }}
+        <div class="flex items-center">
+          <img class="size-[18px] mr-0.5" src="~/assets/images/home/video-views.png">
+          {{ $Utils.formatNumber(item.count_play) }}
         </div>
-        <div>{{ item.count_play_str }}</div>
-        <div v-if="type === 0" class="ml-0.5">
-          {{ $Utils.formatNumber(item.count_like_str) }}次点赞
+        <div class="ml-auto flex items-center">
+          {{ item.duration_str }}
         </div>
       </div>
     </div>
@@ -59,6 +57,8 @@ const props = withDefaults(
 <style lang="postcss" scoped>
 .video-title {
   color: var(--dx-video-title-color);
+  margin: 4px 0 7.5px;
+  line-height: 1.5;
 }
 .card_item_thumb {
   width: 4.266rem;
