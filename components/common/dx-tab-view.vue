@@ -30,6 +30,8 @@ const { data, loading, isError } = useMyFetch<TabItem[]>({
   immediate: true,
   params: props.params,
   success() {
+    console.log(data.value);
+    
     updateActiveTab(data.value ?? [])
   },
 })

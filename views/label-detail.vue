@@ -15,7 +15,6 @@ const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetch
   api: 'api/test',
   params: {},
   success() {
-    
   },
 })
 
@@ -68,7 +67,7 @@ onMounted(function() {
     </template>
     <template #list>
       <!-- 列表 -->
-      <video-list-cover :list="[]"/>
+      <video-list-cover :list="listData"/>
     </template>
   </dx-list-view>
 </template>

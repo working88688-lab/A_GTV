@@ -22,6 +22,10 @@ const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetch
     restData.value = {
       ...rest,
     }
+    console.log(result.value);
+    console.log(listData);
+    
+    
   },
 })
 
@@ -71,7 +75,7 @@ onMounted(() => {
         <van-tab v-for="item in globalStore.labelList" :title="item.title"/>
       </dx-tabs>
       <!-- 列表 -->
-      <video-list-cover :list="[]"/>
+      <video-list-cover :list="listData"/>
     </dx-list>
   </div>
 </template>

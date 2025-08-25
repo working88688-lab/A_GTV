@@ -1,4 +1,6 @@
 <script lang="tsx">
+import iconCoin from '@assets/images/home/icon-gold.png'
+
 export default defineComponent({
   props: {
     coins: {
@@ -9,9 +11,9 @@ export default defineComponent({
 
   setup(props, { slots }) {
     return () => (
-      <span class={`dx-pay-type rounded-sm px-0.5 text-mini text-white ${props.coins ? 'is-coin' : 'is-vip'}`}>
+      <span class={`flex-center dx-pay-type rounded-sm text-mini text-white ${props.coins ? 'is-coin' : 'is-vip'}`}>
         { slots.default?.() }
-        {props.coins ? '金币' : 'VIP'}
+        {props.coins ? <b class={'flex-center'}><img src={iconCoin} alt="" />{props.coins}</b> : 'VIP'}
       </span>
     )
   },
@@ -20,16 +22,29 @@ export default defineComponent({
 
 <style lang="postcss" scoped>
 .dx-pay-type {
-  min-width: 30px;
-  text-align: center;
+  right: 4px;
+  top: 4px;
+  min-width: 27px;
+  height: 16px;
+  padding: 3.5px 2.8px;
+  border-radius: 10px;
+  font-size: 9px;
+  line-height: 16px;
+  color: var(--dx-coin-color);
 }
 .is-vip {
-  background: linear-gradient(to right, #bae8ff, #fac3ff);
-  color: #300c68;
+  background-image: linear-gradient(to right, #8dbdff, #33fff8);
 }
 
 .is-coin {
-  background: linear-gradient(to right, #fffffe, #e5b87c);
-  color: var(--dx-coin-color);
+  background-image: linear-gradient(to right, #fff 0%, #ffb47b 100%);
+  b {
+    font-weight: normal;
+  }
+  img {
+    width: 9px;
+    height: 9px;
+    margin-right: 2px;
+  }
 }
 </style>
