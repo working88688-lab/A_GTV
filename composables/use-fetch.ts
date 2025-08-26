@@ -8,7 +8,7 @@
 import type { FetchOption, Result } from '~/types'
 
 export function useGvtFetch<T>(options: FetchOption) {
-  return useFetchList<T>(options, true)
+  return useMyFetch<T>(options, true)
 }
 export function useMyFetch<T>({
   api: _api,
