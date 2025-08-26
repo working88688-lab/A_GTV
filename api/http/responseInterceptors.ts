@@ -9,7 +9,6 @@ import type { AxiosResponse } from 'axios'
 // 响应结果处理
 export function resConfig(res: AxiosResponse, isGvt=false, { $CryptoData, $Toast }: NuxtApp) {
   const { data, status, config } = res
-
   const { showError = true, showSuccess = false, throwError = true, successCode = 200 } = config
   if (status === 200 && data.data && data.errcode === 0) {
     const decryptData = $CryptoData.Decrypt(data.data, isGvt)
@@ -25,16 +24,15 @@ export function resConfig(res: AxiosResponse, isGvt=false, { $CryptoData, $Toast
       console.log(`%cresponse：[${config.url}]`, `color: ${successCode === decryptData.status ? '#07c160' : '#ee0a24'};font-size: 15px;`)
       console.log(decryptData)
     }
-
     // 正常处理
-    if ((successCode === decryptData.status && !isGvt) || (isGvt && 1 === decryptData.status) ) {
+    if (successCode === decryptData.status) {
       if (showSuccess) {
         const msg = decryptData?.data?.msg ?? decryptData?.msg ?? decryptData?.data
         if (msg && typeof msg === 'string') {
           $Toast(msg)
         }
       }
-
+      console.log(decryptData ,`---[${config.url}]---`)
       return Promise.resolve(decryptData)
     }
 
