@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import type { VideoItem } from '~/types';
+
 const props = defineProps<{
-  list: any[]
+  list: VideoItem[]
 }>()
+console.log(props.list);
 
 </script>
 
 <template>
-  <div class="video-list-wrapper dx-grid-2 px-0">
+  <div class="video-list-wrapper dx-grid-2 px-0" v-if="props.list.length">
     <video-item
       v-for="(item, _index) in props.list"
       :key="item.id + _index"

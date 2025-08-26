@@ -2,6 +2,7 @@
 import itemIcon1 from '~/assets/images/home/rankings/icon1.png'
 import itemIcon2 from '~/assets/images/home/rankings/icon2.png'
 import itemIcon3 from '~/assets/images/home/rankings/icon3.png'
+import { Rankings } from '~/types';
 
 const props = defineProps<{
   data: any[]
@@ -9,11 +10,6 @@ const props = defineProps<{
 
 const icons = [itemIcon1, itemIcon2, itemIcon3]
 const titleColor = ['#ff852c', '#8dbdff']
-const list = [
-      {cover_thumb_url: "https://new.gvcmom.cn/upload_01/xiao/20250730/2025073010250386977.png",id: 202102,like: 720,rating: 3535,title: "【真实勾引】酒吧勾引奶狗弟弟亲着亲着就床上了直男干的时候居然"},
-      {cover_thumb_url: "https://new.gvcmom.cn/upload_01/xiao/20250730/2025073010250386977.png",id: 202102,like: 720,rating: 3535,title: "【真实勾引】酒吧勾引奶狗弟弟亲着亲着就床上了直男干的时候居然"},
-      {cover_thumb_url: "https://new.gvcmom.cn/upload_01/xiao/20250730/2025073010250386977.png",id: 202102,like: 720,rating: 3535,title: "【真实勾引】酒吧勾引奶狗弟弟亲着亲着就床上了直男干的时候居然"},
-    ]
 </script>
 
 <template>
@@ -25,20 +21,25 @@ const list = [
             <b class="mr-1.5 text-2xl" :style="{color: titleColor[index % 2]}">{{ item.name }}</b>
           </template>
         </dx-more-link>
-        <dx-stack-link
-          v-for="(el, j) in list"
-          :id="el.id"
-          :item="el"
-          class="list-item mb-1.5 w-full items-center last:mb-0"
-        >
-          <dx-cover class="card-item-thumb mr-1" :poster="el.cover_thumb_url">
-            <img :src="icons[j]">
-          </dx-cover>
-          <div class="card-info">
-            <p class="line-clamp-2 text-base">{{ el.title }}</p>
-            <p>{{ $Utils.formatNumber(el.rating) }}次播放</p>
-          </div>
-        </dx-stack-link>
+        <template v-if="item.type == Rankings.USER"></template>
+        <template v-else>
+          <dx-stack-link
+            v-for="(el, j) in item.list"
+            :id="el.id"
+            :item="el"
+            class="list-item mb-1.5 w-full items-center last:mb-0"
+          >
+            <dx-cover class="card-item-thumb mr-1" :poster="el[item.type == Rankings.GV ? 'cover_thumb_url' : 'image_url']">
+              <img :src="icons[j]">
+            </dx-cover>
+            <div :class="`card-info text-sm type-${item.type}`">
+              <h3 class="line-clamp-2">{{ el.title }}</h3>
+              <!-- play_count -->
+              <p v-if="item.type == Rankings.TV">{{ `${el.tip} | ${$Utils.formatNumber(el.play_count)}次播放` }}</p>
+              <p v-else class="text-base6">{{ $Utils.formatNumber(el.rating) }}次播放</p>
+            </div>
+          </dx-stack-link>
+        </template>
       </div>
     </div>
   </dx-x-list>
@@ -68,8 +69,8 @@ const list = [
     display: flex;
     .card-item-thumb {
       position: relative;
-      width: 150px;
-      height: 84.5px;
+      flex: 1;
+      height: 73px;
 
       img {
         position: absolute;
@@ -87,9 +88,14 @@ const list = [
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
+      &.type-tv {
+        width: 172px;
+        align-items: flex-start;
+      }
 
-      p {
-        width: 100%;
+      h3 {
+        white-space: break-spaces;
+        color: rgba(238, 238, 238, 0.93);
       }
     }
   }

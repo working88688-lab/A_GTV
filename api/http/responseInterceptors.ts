@@ -27,7 +27,7 @@ export function resConfig(res: AxiosResponse, isGvt=false, { $CryptoData, $Toast
     }
 
     // 正常处理
-    if (successCode === decryptData.status) {
+    if ((successCode === decryptData.status && !isGvt) || (isGvt && 1 === decryptData.status) ) {
       if (showSuccess) {
         const msg = decryptData?.data?.msg ?? decryptData?.msg ?? decryptData?.data
         if (msg && typeof msg === 'string') {

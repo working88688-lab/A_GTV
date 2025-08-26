@@ -94,7 +94,7 @@ export function useFetchList<T>({
   const __ = useNuxtApp()
   const api
   = typeof _api === 'string'
-    ? __.$Api.createApi({ url: _api, method: 'post', axiosConfig })
+    ? __.$Api.createGvtApi({ url: _api, method: 'post', axiosConfig })
     : _api
 
   const result = useShallowRef

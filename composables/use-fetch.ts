@@ -24,7 +24,7 @@ export function useMyFetch<T>({
   const isError = ref(false)
   const api
   = typeof _api === 'string'
-    ? __.$Api.createApi({ url: _api, method: 'post', axiosConfig })
+    ? __.$Api.createGvtApi({ url: _api, method: 'post', axiosConfig })
     : _api
   const execute = async (_params: any = {}) => {
     isError.value = false

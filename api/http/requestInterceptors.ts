@@ -24,8 +24,24 @@ export function reqConfig(config: AxiosRequestConfig, isGvt=false, { $CryptoData
           delete data[key];
         }
       });
-      data.version = useAppConfig().api.gvtVersion
     }
+    
+    ['/tab', '/mvnew'].forEach(url => {
+      // @ts-ignore
+      if (config.url.indexOf(url) !== -1) {
+        data.version = useAppConfig().api.gvtVersion
+        data['channel'] = ''
+        data['bundle_id'] = ''
+        data['oauth_id'] = 'Rq2vJKnREPhwDOaV_1755664011689'
+        delete data['app_type']
+        delete data['build']
+        // config.data = JSON.stringify({"oauth_type":"pwa","oauth_id":"Rq2vJKnREPhwDOaV_1755664011689","oauth_new_id":"","version":"3.0.0","token":"","channel":"","build_id":"","bundle_id":"","theme":""})
+
+        // {"oauth_type":"pwa","oauth_id":"Rq2vJKnREPhwDOaV_1755664011689","oauth_new_id":"","version":"3.0.0","token":"","channel":"","build_id":"","bundle_id":"","theme":"","page":1,"tabId":-1}
+        // vue 
+        // {"oauth_type":"pwa","oauth_id":"uHCS0pc3B0qloLV5jHe_1755705020162","oauth_new_id":"","version":"3.0.0","token":null, "build_id":"", "page":1,"tabId":0,"app_type":"","build":""} 
+      }
+    })
   }
   config.data = JSON.stringify(data)
   const isDebug = import.meta.env.VITE_MODE === 'debug'

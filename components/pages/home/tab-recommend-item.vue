@@ -9,7 +9,6 @@ const props = defineProps<{
 
 const __ = useNuxtApp()
 const globalStore = useGlobalStore()
-const restData = ref()
 
 // 模拟数据
 const hotList = [
@@ -22,33 +21,20 @@ const hotList = [
 ]
 const rankList = [
   {
-    list: [
-      {cover_thumb_url: "https://new.gvcmom.cn/upload_01/xiao/20250730/2025073010250386977.png",id: 202102,like: 720,rating: 3535,title: "【真实勾引】酒吧勾引奶狗弟弟亲着亲着就床上了直男干的时候居然"},
-      {cover_thumb_url: "https://new.gvcmom.cn/upload_01/xiao/20250730/2025073010250386977.png",id: 202102,like: 720,rating: 3535,title: "【真实勾引】酒吧勾引奶狗弟弟亲着亲着就床上了直男干的时候居然"},
-      {cover_thumb_url: "https://new.gvcmom.cn/upload_01/xiao/20250730/2025073010250386977.png",id: 202102,like: 720,rating: 3535,title: "【真实勾引】酒吧勾引奶狗弟弟亲着亲着就床上了直男干的时候居然"},
-    ],
     name: "热门榜",
     type: "gv"
   },
   {
-    list: [
-      {cover_thumb_url: "https://new.gvcmom.cn/upload_01/xiao/20250730/2025073010250386977.png",id: 202102,like: 720,rating: 3535,title: "【真实勾引】酒吧勾引奶狗弟弟亲着亲着就床上了直男干的时候居然"},
-      {cover_thumb_url: "https://new.gvcmom.cn/upload_01/xiao/20250730/2025073010250386977.png",id: 202102,like: 720,rating: 3535,title: "【真实勾引】酒吧勾引奶狗弟弟亲着亲着就床上了直男干的时候居然"},
-      {cover_thumb_url: "https://new.gvcmom.cn/upload_01/xiao/20250730/2025073010250386977.png",id: 202102,like: 720,rating: 3535,title: "【真实勾引】酒吧勾引奶狗弟弟亲着亲着就床上了直男干的时候居然"},
-    ],
     name: "剧集榜",
     type: "tv"
   },
   {
-    list: [
-      {cover_thumb_url: "https://new.gvcmom.cn/upload_01/xiao/20250730/2025073010250386977.png",id: 202102,like: 720,rating: 3535,title: "【真实勾引】酒吧勾引奶狗弟弟亲着亲着就床上了直男干的时候居然"},
-      {cover_thumb_url: "https://new.gvcmom.cn/upload_01/xiao/20250730/2025073010250386977.png",id: 202102,like: 720,rating: 3535,title: "【真实勾引】酒吧勾引奶狗弟弟亲着亲着就床上了直男干的时候居然"},
-      {cover_thumb_url: "https://new.gvcmom.cn/upload_01/xiao/20250730/2025073010250386977.png",id: 202102,like: 720,rating: 3535,title: "【真实勾引】酒吧勾引奶狗弟弟亲着亲着就床上了直男干的时候居然"},
-    ],
     name: "达人榜",
     type: "user"
   },
 ]
+
+const restData = computed(() => result.value.data)
 
 const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetchList<any>({
   api: getCurrentTabData(props.item.api) as unknown as ApiLike,
@@ -56,20 +42,14 @@ const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetch
     ...(props.item?.params ?? {}),
   },
   success() {
-    const { tags_list, ...rest } = result.value.data
-    restData.value = {
-      ...rest,
-    }
-    console.log(result.value);
-    console.log(listData);
-    
-    
+    // restData.value = result.value.data
+    console.log(result.value, 999);
   },
 })
 
 // 获取数据
 function getCurrentTabData(url: string) {
-  return __.$Api.createApi({ url, method: 'post' })
+  return __.$Api.createGvtApi({ url, method: 'post' })
 }
 
 function fetchData() {
@@ -93,21 +73,22 @@ onMounted(() => {
       :is-empty="isEmpty"
       :pull-down-refresh="refresh"
     >
-      <focus-list v-if="restData?.idol?.length" :items="restData.idol" />
       <!-- 广告 -->
-      <dx-ads v-if="restData?.banner?.length" :list="restData?.banner" />
+      <dx-ads v-if="restData?.ads?.length" :list="restData?.ads" />
       <!-- 金刚区 -->
       <recommend-type :items="restData?.widget" class="mb-2.2"/>
 
       <!-- 精选推荐 -->
-      <dx-more-link more-text="查看更多" to="/daily-recommend">
-        <template #title>
-          <b class="text-white mr-1.5 text-normal">精选推荐</b>
-          <span class="text-base6 text-sm">09-14 日已更新</span>
-        </template>
-      </dx-more-link>
-      <!-- 精选推荐列表 -->
-      <video-list-cover class="mt-1.5" :list="listData.slice(0,8)"/>
+      <template v-if="restData">
+        <dx-more-link more-text="查看更多" to="/daily-recommend">
+          <template #title>
+            <b class="text-white mr-1.5 text-normal">{{ restData.mei_ri?.name || '' }}</b>
+            <span class="text-base6 text-sm">{{ restData.mei_ri?.subName || '' }}</span>
+          </template>
+        </dx-more-link>
+        <!-- 精选推荐列表 -->
+        <video-list-cover v-if="restData?.mei_ri?.item?.length" class="mt-1.5" :list="restData?.mei_ri.item"/>
+      </template>
 
       <!-- 热门剧集 -->
       <dx-more-link more-text="查看更多" to="/filter-page?type=0">
@@ -118,7 +99,7 @@ onMounted(() => {
       <!-- 热门剧集list -->
       <dx-x-list :scrollbar="false" class="mt-1.5">
         <div class="hot-series flex">
-          <dx-stack-link :id="item.id" class="hot-item" v-for="item in hotList">
+          <dx-stack-link :id="item.id" class="hot-item" v-for="item in restData.hot_topic.item">
             <dx-cover class="card_item_thumb mr-1" :poster="item.image_url">
               <div class="hot-info text-sm flex text-base3">{{ item.tip }}</div>
             </dx-cover>
@@ -128,8 +109,21 @@ onMounted(() => {
       </dx-x-list>
 
       <!-- 榜单 -->
-      <rankings :data="rankList" class="mt-2.5"/>
+      <rankings :data="restData.rank" class="mt-2.5"/>
 
+      <!-- 广告 -->
+      <dx-ads v-if="restData?.banner?.length" :list="restData?.banner" class="mt-2.5"/>
+
+      <!-- 遍历list -->
+      <div class="recommend-wrapper mt-2.5">
+        <dx-more-link to="/daily-recommend">
+          <template #title>
+            <b class="text-white mr-1.5 text-normal">全网热搜</b>
+          </template>
+        </dx-more-link>
+        <video-list-cover class="mt-2" :list="listData.slice(0,4)"/>
+        <div class="btn-box"></div>
+      </div>
     </dx-list>
   </div>
 </template>
@@ -170,5 +164,13 @@ onMounted(() => {
   }
 }
 
+.recommend-wrapper {
+  :deep(.dx-more-link--title) {
+    padding-left: 0;
 
+    &::before {
+      display: none;
+    }
+  }
+}
 </style>

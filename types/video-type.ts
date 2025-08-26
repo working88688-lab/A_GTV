@@ -80,7 +80,7 @@ export interface VideoItem {
   discount: number
   origin_coins: number
   id: number
-  thumb_cover: string
+  cover_thumb_url: string
   is_club: boolean
   is_pay: 0 | 1 | boolean
   isfree: 0 | 1

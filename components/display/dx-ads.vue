@@ -100,7 +100,7 @@ export default defineComponent({
       )
     }
     return () => {
-      return props.list?.length > 0 ? config.value.ad_version === '1' ? renderIconSwiper() : renderMySwiper() : null
+      return props.list?.length > 0 ? renderIconSwiper() : null
     }
   },
 })

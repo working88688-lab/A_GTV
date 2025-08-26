@@ -22,16 +22,12 @@ const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetch
     restData.value = {
       ...rest,
     }
-    console.log(result.value);
-    console.log(listData);
-    
-    
   },
 })
 
 // 获取数据
 function getCurrentTabData(url: string) {
-  return __.$Api.createApi({ url, method: 'post' })
+  return __.$Api.createGvtApi({ url, method: 'post' })
 }
 
 function fetchData() {
@@ -75,7 +71,7 @@ onMounted(() => {
         <van-tab v-for="item in globalStore.labelList" :title="item.title"/>
       </dx-tabs>
       <!-- 列表 -->
-      <video-list-cover class="mt-2" :list="listData"/>
+      <video-list-cover class="mt-2 px-2.2" :list="listData"/>
     </dx-list>
   </div>
 </template>

@@ -32,3 +32,10 @@ export interface Category {
   name: string
   items: CategoryItem[]
 }
+
+// 推荐榜单枚举
+export enum Rankings {
+  GV = 'gv',
+  TV = 'tv',
+  USER = 'user'
+}

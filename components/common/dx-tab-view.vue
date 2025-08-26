@@ -18,6 +18,7 @@ const props = withDefaults(
     labelKey: 'title',
     defaultKey: 'current',
     recKey: 'recommend',
+    params: {}
   },
 )
 
@@ -25,12 +26,13 @@ const { activeTab, duration, updateActiveTab } = useActiveTab({
   key: props.defaultKey,
 })
 
+
 const { data, loading, isError } = useMyFetch<TabItem[]>({
   api: props.api,
   immediate: true,
   params: props.params,
   success() {
-    console.log(data.value);
+    console.log(data.value, 'tab');
     
     updateActiveTab(data.value ?? [])
   },

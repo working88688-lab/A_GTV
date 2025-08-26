@@ -4,9 +4,9 @@
       label-key="name"
       gap="0px"
       default-key="isDefault"
-      api="api/tab/listv1"
+      api="api/tab/index"
     >
-    <!--  api="api/tab/index" -->
+    <!--  api="api/tab/listv1" -->
       <template #tab="{ tab, activeTab }">
         <!-- <recommend-tab-item v-if="tab.type === 'theme'" :item="tab" />
         <tab-item v-else-if="tab.type === 'follow' && activeTab === 0" :item="tab" />
@@ -15,7 +15,7 @@
         <!-- <tab-follow-item v-if="tab.type === 'follow'" :item="tab"/> -->
         <tab-item v-if="tab.type === 'follow' && activeTab === 0" :item="tab" />
         <!-- 推荐 -->
-        <tab-recommend-item v-else-if="tab.type === 'recommend'" :item="tab"/>
+        <tab-recommend-item v-else-if="tab.type === 'home'" :item="tab"/>
         <!-- 正太 shota -->
         <tab-shota-item v-else-if="tab.type === 'theme'" :item="tab"/>
         <!-- 其他 -->

@@ -7,7 +7,6 @@ export default defineAppConfig({
   // 接口配置
   api: {
     baseURL: 'https://api3.vzabrvru.xyz/pwa.php',
-    // baseURL: 'https://pwa.gwayapi100.com/pwa.php',
     gvtBaseURL: 'https://pwa.gwayapi100.com/pwa.php',
     withCredentials: false,
     version: '9.3.2',
