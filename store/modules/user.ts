@@ -57,8 +57,10 @@ const userStore = defineStore('user', {
     // 获取用户信息
     info(): Promise<MyInfo> {
       const __ = useNuxtApp()
-      return new Promise((resolve, reject) => {
-        __.$Api.gvtUser.info()
+      return new Promise(async (resolve, reject) => {
+        // todo 临时放这里，还需要处理配置项的使用
+        await __.$Api.gvtConfig.getConfig()
+        __.$Api.User.info()
           .then(({ data }) => {
             const globalStore = useGlobalStore()
             Reflect.deleteProperty(this.u, 'vip_level')

@@ -133,7 +133,7 @@ const { key } = useKeepAlive({
     >
       <template #nav-left>
         <dx-link class="!absolute left-1.5 top-1.5" to="/video/publish?type=small">
-          <img class="!h-auto !w-[45px] " src="~/assets/images/home/header/publishIcon.png">
+          <!-- <img class="!h-auto !w-[45px] " src="~/assets/images/home/header/publishIcon.png"> -->
         </dx-link>
       </template>
       <template #nav-right>
