@@ -27,13 +27,12 @@ const { activeTab, duration, updateActiveTab } = useActiveTab({
 })
 
 
-const { data, loading, isError } = useMyFetch<TabItem[]>({
+const { data, loading, isError } = useGvtFetch<TabItem[]>({
   api: props.api,
   immediate: true,
   params: props.params,
   success() {
-    console.log(data.value, 'tab');
-    
+    // console.log(data.value, 'tab');
     updateActiveTab(data.value ?? [])
   },
 })

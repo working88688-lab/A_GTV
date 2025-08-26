@@ -12,7 +12,7 @@ const __ = useNuxtApp()
 const globalStore = useGlobalStore()
 const restData = ref()
 
-const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetchList<any>({
+const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetchGvtList<any>({
   api: getCurrentTabData(props.item.api) as unknown as ApiLike,
   params: {
     ...(props.item?.params ?? {}),

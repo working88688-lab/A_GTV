@@ -33,6 +33,33 @@ export interface Category {
   items: CategoryItem[]
 }
 
+// 推荐列表
+export interface RecommendList {
+  desc: string
+  icon: string
+  item: VideoItem[]
+  name: string
+  subName: string
+  tabId: number
+  type: string
+}
+
+// 每日推荐类型
+export interface DailyList {
+  info: DailyInfo
+  list: VideoItem[]
+}
+
+export interface DailyInfo {
+  day: string
+  id: number
+  number: number
+  status: number
+  title: string
+  vids: string
+}
+
+
 // 推荐榜单枚举
 export enum Rankings {
   GV = 'gv',

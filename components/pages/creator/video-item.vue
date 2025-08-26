@@ -25,7 +25,7 @@ const props = withDefaults(
     :item="item"
     :replace="replace"
     :is-link="isLink"
-    class="mb-1 flex w-full flex-col items-center last:mb-0"
+    class="flex w-full flex-col items-center"
   >
     <dx-cover class="card-item-thumb mr-1" :poster="item.cover_thumb_url">
       <div v-if="item.is_top && showTop" class="video_top">
@@ -36,7 +36,7 @@ const props = withDefaults(
         class="absolute"
       />
     </dx-cover>
-    <div class="card-right-info flex h-10 flex-1 flex-col justify-around text-base text-base3">
+    <div class="card-right-info flex flex-col justify-around text-base text-base3">
       <div class="video-title line-clamp-2 text-base">
         {{ item.title }}
       </div>
@@ -71,12 +71,12 @@ const props = withDefaults(
 }
 .card-right-info {
   width: 100%;
-  
+
   .video-title {
     color: var(--dx-video-title-color);
     margin: 4px 0 7.5px;
     line-height: 1.5;
-    height: 39px;
+    /* height: 39px; */
   }
 }
 </style>

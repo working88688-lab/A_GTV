@@ -1,49 +1,23 @@
 <script setup lang="ts">
-import type { ApiLike, TabItem, VideoItem } from '~/types';
+import type { ApiLike, RecommendList, TabItem } from '~/types';
 
 const props = defineProps<{
   item: TabItem
   active?: boolean
   type?: string
 }>()
-
 const __ = useNuxtApp()
-const globalStore = useGlobalStore()
 
-// 模拟数据
-const hotList = [
-  {id: 123, image_url: 'https://new.gvcmom.cn/new/xiao/20210925/2021092503065774965.jpeg', title: '色0约炮系列', tip: "共30集"},
-  {id: 124, image_url: 'https://new.gvcmom.cn/new/xiao/20210925/2021092503065774965.jpeg', title: '色0约炮系列', tip: "共40集"},
-  {id: 125, image_url: 'https://new.gvcmom.cn/new/xiao/20210925/2021092503065774965.jpeg', title: '色0约炮系列', tip: "共5集"},
-  {id: 126, image_url: 'https://new.gvcmom.cn/new/xiao/20210925/2021092503065774965.jpeg', title: '色0约炮系列', tip: "共8集"},
-  {id: 127, image_url: 'https://new.gvcmom.cn/new/xiao/20210925/2021092503065774965.jpeg', title: '色0约炮系列', tip: "共8集"},
-  {id: 128, image_url: 'https://new.gvcmom.cn/new/xiao/20210925/2021092503065774965.jpeg', title: '色0约炮系列', tip: "共8集"},
-]
-const rankList = [
-  {
-    name: "热门榜",
-    type: "gv"
-  },
-  {
-    name: "剧集榜",
-    type: "tv"
-  },
-  {
-    name: "达人榜",
-    type: "user"
-  },
-]
-
+const videoList = ref<RecommendList[]>([])
 const restData = computed(() => result.value.data)
-
-const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetchList<any>({
+const { execute, loading, refresh, result, isEnd, page } = useFetchGvtList<any>({
   api: getCurrentTabData(props.item.api) as unknown as ApiLike,
   params: {
     ...(props.item?.params ?? {}),
   },
   success() {
-    // restData.value = result.value.data
-    console.log(result.value, 999);
+    // console.log(result.value, 999);
+    videoList.value = result.value.data.items
   },
 })
 
@@ -51,10 +25,25 @@ const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetch
 function getCurrentTabData(url: string) {
   return __.$Api.createGvtApi({ url, method: 'post' })
 }
-
 function fetchData() {
   return execute({
     ...(props.item?.params ?? {}),
+  })
+}
+// huan
+function handlePage(item: RecommendList) {
+  page.page = Number(page.page) + 1
+  
+  const params = {
+    tabId: item.tabId,
+    page: page.page
+  }
+  __.$Api.gvtHome.getHomeByCat(params).then(res => {
+    // console.log(res);
+    const {list} = res.data
+    if (list.length) {
+      item.item = list
+    }
   })
 }
 
@@ -70,7 +59,6 @@ onMounted(() => {
       v-model:loading="loading"
       :pullup="execute"
       :is-end="isEnd"
-      :is-empty="isEmpty"
       :pull-down-refresh="refresh"
     >
       <!-- 广告 -->
@@ -79,19 +67,17 @@ onMounted(() => {
       <recommend-type :items="restData?.widget" class="mb-2.2"/>
 
       <!-- 精选推荐 -->
-      <template v-if="restData">
-        <dx-more-link more-text="查看更多" to="/daily-recommend">
-          <template #title>
-            <b class="text-white mr-1.5 text-normal">{{ restData.mei_ri?.name || '' }}</b>
-            <span class="text-base6 text-sm">{{ restData.mei_ri?.subName || '' }}</span>
-          </template>
-        </dx-more-link>
-        <!-- 精选推荐列表 -->
-        <video-list-cover v-if="restData?.mei_ri?.item?.length" class="mt-1.5" :list="restData?.mei_ri.item"/>
-      </template>
+      <dx-more-link more-text="查看更多" to="/home/daily-recommend">
+        <template #title>
+          <b class="text-white mr-1.5 text-normal">{{ restData?.mei_ri?.name || '' }}</b>
+          <span class="text-base6 text-sm">{{ restData?.mei_ri?.subName || '' }}</span>
+        </template>
+      </dx-more-link>
+      <!-- 精选推荐列表 -->
+      <video-list-cover v-if="restData?.mei_ri?.item?.length" class="mt-1.5" :list="restData?.mei_ri.item"/>
 
       <!-- 热门剧集 -->
-      <dx-more-link more-text="查看更多" to="/filter-page?type=0">
+      <dx-more-link more-text="查看更多" to="/home/filter-page?type=0">
         <template #title>
           <b class="text-white mr-1.5 text-normal">热门剧集</b>
         </template>
@@ -99,7 +85,7 @@ onMounted(() => {
       <!-- 热门剧集list -->
       <dx-x-list :scrollbar="false" class="mt-1.5">
         <div class="hot-series flex">
-          <dx-stack-link :id="item.id" class="hot-item" v-for="item in restData.hot_topic.item">
+          <dx-stack-link :id="item.id" class="hot-item" v-for="item in restData?.hot_topic.item">
             <dx-cover class="card_item_thumb mr-1" :poster="item.image_url">
               <div class="hot-info text-sm flex text-base3">{{ item.tip }}</div>
             </dx-cover>
@@ -109,20 +95,29 @@ onMounted(() => {
       </dx-x-list>
 
       <!-- 榜单 -->
-      <rankings :data="restData.rank" class="mt-2.5"/>
+      <rankings :data="restData?.rank" class="mt-2.5"/>
 
       <!-- 广告 -->
-      <dx-ads v-if="restData?.banner?.length" :list="restData?.banner" class="mt-2.5"/>
+      <dx-ads v-if="restData?.ads?.length" :list="restData?.ads" class="mt-2.5"/>
 
       <!-- 遍历list -->
-      <div class="recommend-wrapper mt-2.5">
-        <dx-more-link to="/daily-recommend">
+      <div v-for="item in videoList" :key="`${item.type}-${item.tabId}`" class="recommend-wrapper mt-2.5">
+        <dx-more-link to="/home/daily-recommend">
           <template #title>
-            <b class="text-white mr-1.5 text-normal">全网热搜</b>
+            <b class="text-white mr-1.5 text-normal">{{item.name}}</b>
           </template>
         </dx-more-link>
-        <video-list-cover class="mt-2" :list="listData.slice(0,4)"/>
-        <div class="btn-box"></div>
+        <video-list-cover class="mt-2" :list="item.item"/>
+        <div class="btn-box mt-2.5 flex justify-between text-xl">
+          <dx-link to="/" class="flex-1 flex-center recommend-btn vip">
+            <img src="~/assets/images/home/recommend/btn-vip.png" alt="">
+            <span>开通VIP免费看</span>
+          </dx-link>
+          <div @click="handlePage(item)" class="flex-1 flex-center recommend-btn change">
+            <img src="~/assets/images/home/recommend/btn-change.png" alt="">
+            <span>换一换</span>
+          </div>
+        </div>
       </div>
     </dx-list>
   </div>
@@ -170,6 +165,38 @@ onMounted(() => {
 
     &::before {
       display: none;
+    }
+  }
+
+  .btn-box {
+    gap: 13px;
+
+    .recommend-btn {
+      height: 40px;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 0;
+      object-fit: contain;
+      border-radius: 20px;
+      border: solid 0.5px rgba(141, 189, 255, 0.17);
+
+      img {
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    .vip {
+      color: #ffb800;
+      background-image: linear-gradient(to left, rgba(255, 218, 51, 0.1), rgba(255, 184, 0, 0.3) 0%);
+    }
+
+    .change {
+      color: var(--dx-base6-color);
+      background-color: #2e2e2e;
     }
   }
 }

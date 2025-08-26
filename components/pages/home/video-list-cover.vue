@@ -4,7 +4,6 @@ import type { VideoItem } from '~/types';
 const props = defineProps<{
   list: VideoItem[]
 }>()
-console.log(props.list);
 
 </script>
 

@@ -13,15 +13,30 @@ const titleColor = ['#ff852c', '#8dbdff']
 </script>
 
 <template>
-  <dx-x-list :scrollbar="false">
+  <dx-x-list :scrollbar="false" v-if="props.data.length">
     <div class="king-list-wrapper">
       <div class="king-item" v-for="(item, index) in props.data">
-        <dx-more-link :class="`w-full king-title-${index}`">
+        <dx-more-link :class="`w-full king-title-${index}`" :to="`/home/rankings?type=${item.type}`">
           <template #title>
             <b class="mr-1.5 text-2xl" :style="{color: titleColor[index % 2]}">{{ item.name }}</b>
           </template>
         </dx-more-link>
-        <template v-if="item.type == Rankings.USER"></template>
+        <!-- 达人榜 -->
+        <template v-if="item.type == Rankings.USER">
+          <div class="user-item flex justify-between w-full" v-for="(el, j) in item.list" >
+            <dx-avatar :item="el" avatar-key="avatar_url" :size="1.44">
+              <img class="rank-icon" :src="icons[j]">
+            </dx-avatar>
+            <div class="card-info flex flex-col justify-between">
+              <div class="title">{{ el.nickname }}</div>
+              <div class="text-sm text-base6">
+                {{ `${el.videos_count}部作品 ` }}
+                <span class="text-myellow">{{ el.coins_total }}G币</span>
+              </div>
+            </div>
+          </div>
+        </template>
+        <!-- 剧集榜、热门榜 -->
         <template v-else>
           <dx-stack-link
             v-for="(el, j) in item.list"
@@ -30,12 +45,12 @@ const titleColor = ['#ff852c', '#8dbdff']
             class="list-item mb-1.5 w-full items-center last:mb-0"
           >
             <dx-cover class="card-item-thumb mr-1" :poster="el[item.type == Rankings.GV ? 'cover_thumb_url' : 'image_url']">
-              <img :src="icons[j]">
+              <img class="rank-icon" :src="icons[j]">
             </dx-cover>
             <div :class="`card-info text-sm type-${item.type}`">
-              <h3 class="line-clamp-2">{{ el.title }}</h3>
+              <h3 class="line-clamp-2 title">{{ el.title }}</h3>
               <!-- play_count -->
-              <p v-if="item.type == Rankings.TV">{{ `${el.tip} | ${$Utils.formatNumber(el.play_count)}次播放` }}</p>
+              <p v-if="item.type == Rankings.TV" class="text-base6">{{ `${el.tip} | ${$Utils.formatNumber(el.play_count)}次播放` }}</p>
               <p v-else class="text-base6">{{ $Utils.formatNumber(el.rating) }}次播放</p>
             </div>
           </dx-stack-link>
@@ -64,6 +79,29 @@ const titleColor = ['#ff852c', '#8dbdff']
     :deep(.dx-more-link--title::before) {
       display: none;
     }
+    .rank-icon {
+      position: absolute;
+      left: 5px;
+      top: 0;
+      width: 18px;
+      height: 24px;
+    }
+
+    .title {
+      white-space: break-spaces;
+      color: rgba(238, 238, 238, 0.93);
+    }
+  }
+  .user-item {
+    gap: 10px;
+
+    &:last-child {
+      margin-bottom: 75px;
+    }
+
+    .card-info {
+      flex: 1;
+    }
   }
   .list-item {
     display: flex;
@@ -71,14 +109,6 @@ const titleColor = ['#ff852c', '#8dbdff']
       position: relative;
       flex: 1;
       height: 73px;
-
-      img {
-        position: absolute;
-        left: 5px;
-        top: 0;
-        width: 18px;
-        height: 24px;
-      }
     }
 
     .card-info {
@@ -91,11 +121,6 @@ const titleColor = ['#ff852c', '#8dbdff']
       &.type-tv {
         width: 172px;
         align-items: flex-start;
-      }
-
-      h3 {
-        white-space: break-spaces;
-        color: rgba(238, 238, 238, 0.93);
       }
     }
   }

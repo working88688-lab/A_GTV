@@ -42,24 +42,6 @@ export default defineAppConfig({
         title: ''
       },
     },
-    // 每日推荐 daily-recommend
-    {
-      name: 'dailyRecommend',
-      path: '/daily-recommend',
-      meta: {
-        keepalive: true,
-        title: '每日推荐'
-      },
-    },
-    // 查询页面
-    {
-      name: 'filterPage',
-      path: '/filter-page',
-      meta: {
-        keepalive: true,
-        title: '每日推荐'
-      },
-    },
     // 正太详情页 shota-detail
     {
       name: 'shotaDetail',
@@ -92,6 +74,33 @@ export default defineAppConfig({
       meta: {
         title: '黑料详情',
         keepalive: true,
+      },
+    },
+    // 每日推荐 daily-recommend
+    {
+      name: 'daily-recommend',
+      path: '/home/daily-recommend',
+      meta: {
+        keepalive: true,
+        title: '每日推荐'
+      },
+    },
+    // 查询页面
+    {
+      name: 'filter-page',
+      path: '/home/filter-page',
+      meta: {
+        keepalive: true,
+        title: '每日推荐'
+      },
+    },
+    // 排行榜
+    {
+      name: 'rankings',
+      path: '/home/rankings',
+      meta: {
+        keepalive: true,
+        title: '排行榜'
       },
     },
     {

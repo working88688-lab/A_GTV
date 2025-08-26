@@ -112,3 +112,10 @@ export interface VideoItem {
 export interface TwoColumnItem extends UserInfo {
   items: VideoItem[]
 }
+
+
+export interface FilterPageItem extends VideoItem {
+  image_url: string
+  play_count: number
+  video_count: number
+}
