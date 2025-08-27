@@ -47,7 +47,6 @@ function handlePage(item: RecommendList) {
   })
 }
 
-
 onMounted(() => {
   fetchData()
 })
@@ -77,7 +76,7 @@ onMounted(() => {
       <video-list-cover v-if="restData?.mei_ri?.item?.length" class="mt-1.5" :list="restData?.mei_ri.item"/>
 
       <!-- 热门剧集 -->
-      <dx-more-link more-text="查看更多" to="/home/filter-page?type=0">
+      <dx-more-link class="mt-1.5" more-text="查看更多" to="/home/filter-page?type=0">
         <template #title>
           <b class="text-white mr-1.5 text-normal">热门剧集</b>
         </template>
@@ -102,7 +101,7 @@ onMounted(() => {
 
       <!-- 遍历list -->
       <div v-for="item in videoList" :key="`${item.type}-${item.tabId}`" class="recommend-wrapper mt-2.5">
-        <dx-more-link to="/home/daily-recommend">
+        <dx-more-link :to="`/home/recommend?tabId=${item.tabId}&${format_url_params({name: item.name})}`">
           <template #title>
             <b class="text-white mr-1.5 text-normal">{{item.name}}</b>
           </template>

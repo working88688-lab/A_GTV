@@ -67,7 +67,7 @@ onMounted(() => {
     background-size: contain;
     background-position: center;
     margin: 0 auto;
-    color: #2070ff;
+    color: var(--dx-primary-color);
     font-size: 0.48rem;
     font-weight: bold;
     margin-bottom: 0.4rem;

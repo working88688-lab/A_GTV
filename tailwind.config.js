@@ -29,6 +29,8 @@ export default {
       },
       spacing: {
         0.5: '4px',
+        0.75: '7.5px',
+        1: '10px',
         1.5: '0.32rem',
         2: '14px',
         2.2: '16px',

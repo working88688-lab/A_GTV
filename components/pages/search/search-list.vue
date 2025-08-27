@@ -3,7 +3,7 @@
     date: 2024.03.28
 -->
 <script setup lang="ts">
-import { PageTabId, type ApiLike, type CategoryItem, type RecommendItem, type SearchListState } from '~/types';
+import { PageTabId, type ApiLike, type SearchCategoryItem, type RecommendItem, type SearchListState } from '~/types';
 
 const props = defineProps<{
   list?: string[]
@@ -71,7 +71,7 @@ function onSearch(val: string) {
 }
 
 // 标签点击事件
-function handleTagClick(tag: CategoryItem) {
+function handleTagClick(tag: SearchCategoryItem) {
   console.log(tag)
 }
 
