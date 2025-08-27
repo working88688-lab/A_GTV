@@ -10,7 +10,7 @@ const __ = useNuxtApp()
 
 const videoList = ref<RecommendList[]>([])
 const restData = computed(() => result.value.data)
-const { execute, loading, refresh, result, isEnd, page } = useFetchGvtList<any>({
+const { execute, loading, refresh, result, isEnd, page } = useFetchGtvList<any>({
   api: getCurrentTabData(props.item.api) as unknown as ApiLike,
   params: {
     ...(props.item?.params ?? {}),
@@ -23,7 +23,7 @@ const { execute, loading, refresh, result, isEnd, page } = useFetchGvtList<any>(
 
 // 获取数据
 function getCurrentTabData(url: string) {
-  return __.$Api.createGvtApi({ url, method: 'post' })
+  return __.$Api.createGtvApi({ url, method: 'post' })
 }
 function fetchData() {
   return execute({
@@ -38,7 +38,7 @@ function handlePage(item: RecommendList) {
     tabId: item.tabId,
     page: page.page
   }
-  __.$Api.gvtHome.getHomeByCat(params).then(res => {
+  __.$Api.gtvHome.getHomeByCat(params).then(res => {
     // console.log(res);
     const {list} = res.data
     if (list.length) {

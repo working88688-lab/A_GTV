@@ -27,7 +27,7 @@ const { activeTab, duration, updateActiveTab } = useActiveTab({
 })
 
 
-const { data, loading, isError } = useGvtFetch<TabItem[]>({
+const { data, loading, isError } = useGtvFetch<TabItem[]>({
   api: props.api,
   immediate: true,
   params: props.params,

@@ -117,7 +117,7 @@ export default defineNuxtConfig({
   app: {
 
     head: {
-      title: 'GVT',
+      title: 'GTV',
       htmlAttrs: {
         lang: 'zh-CN',
         style: 'font-size: 37.5px;',
@@ -133,14 +133,14 @@ export default defineNuxtConfig({
         {
           name: 'keywords',
           content:
-            '汤头条(汤头条app)是一款拥有AI算法的精品视频分享观看平台，各大明星绯闻实锤视频，经典港台明星过往三级，知名网红不雅视频泄露分享以及海量网黄妹纸为您服务。下载汤头条app安卓及IOS版本，请认准汤头条官网',
+            'GTV',
         },
-        { name: 'og:title', content: 'GVT' },
+        { name: 'og:title', content: 'GTV' },
         { name: 'format-detection', content: 'telephone=no' },
         { name: 'robots', content: 'index' },
         { name: 'referrer', content: 'same-origin' },
         { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
-        { name: 'apple-mobile-web-app-title', content: 'GVT' },
+        { name: 'apple-mobile-web-app-title', content: 'GTV' },
 
       ],
       link: [

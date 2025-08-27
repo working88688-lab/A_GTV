@@ -65,7 +65,7 @@ function get_rest_data(res: any, field: string) {
 
   return result
 }
-export function useFetchGvtList<T>(options: FetchListOption) {
+export function useFetchGtvList<T>(options: FetchListOption) {
   return useFetchList<T>(options, true)
 }
 export function useFetchList<T>({
@@ -81,7 +81,7 @@ export function useFetchList<T>({
   useShallowRef = true,
   useRestData = false,
   axiosConfig = {},
-}: FetchListOption, gvtApi = false) {
+}: FetchListOption, gtvApi = false) {
   const route = useRoute()
   let latestRequest = 0
   const MAX_PAGE_SIZE = params?.size ?? 1
@@ -94,7 +94,7 @@ export function useFetchList<T>({
   const listData = useShallowRef ? shallowRef<T[]>([]) : ref<T[]>([]) // 所有请求结果
   const restData = shallowRef<any[]>([])
   const __ = useNuxtApp()
-  const http = gvtApi ? __.$Api.createGvtApi : __.$Api.createApi
+  const http = gtvApi ? __.$Api.createGtvApi : __.$Api.createApi
   const api
   = typeof _api === 'string'
     ? http({ url: _api, method: 'post', axiosConfig })

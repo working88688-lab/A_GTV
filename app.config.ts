@@ -2,15 +2,15 @@
  * 环境配置
  */
 export default defineAppConfig({
-  title: 'GVT',
+  title: 'GTV',
   version: '9.3.0',
   // 接口配置
   api: {
     baseURL: 'https://api3.vzabrvru.xyz/pwa.php',
-    gvtBaseURL: 'https://pwa.gwayapi100.com/pwa.php',
+    gtvBaseURL: 'https://pwa.gwayapi100.com/pwa.php',
     withCredentials: false,
     version: '9.3.2',
-    gvtVersion: '3.0.0',
+    gtvVersion: '3.0.0',
     timeout: 30000,
     contentType: 'application/x-www-form-urlencoded',
     lines: ['https://api3.vzabrvru.xyz/pwa.php'],
@@ -531,13 +531,16 @@ export default defineAppConfig({
       path: '/dating/nude-buy',
       meta: { title: '裸聊预约' },
     },
-
     {
       name: 'tiktok',
       path: '/tiktok',
       meta: { keepalive: true, bottom: true },
     },
-
+    {
+      name: 'danmei',
+      path: '/danmei',
+      meta: { keepalive: true, bottom: true },
+    },
     {
       name: 'short-player',
       path: '/short-player',
@@ -627,7 +630,7 @@ export default defineAppConfig({
       title: '耽美',
       icon: '/images/tabbar/tab-02.png',
       iconselect: '/images/tabbar/tab-02-active.png',
-      router: '/tiktok',
+      router: '/danmei',
     },
     {
       title: '二次元',

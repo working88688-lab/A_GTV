@@ -87,7 +87,7 @@ async function onReplacemore(_data: RecommendItem) {
     <dx-list
       v-model:loading="loading"
       :pullup="execute"
-      :is-end
+      :is-end="isEnd"
       :is-empty="isEmpty"
       :is-ready="!loading"
       :pull-down-refresh="refresh"

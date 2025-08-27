@@ -12,7 +12,7 @@ const __ = useNuxtApp()
 const globalStore = useGlobalStore()
 const restData = ref()
 
-const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetchGvtList<any>({
+const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetchGtvList<any>({
   api: getCurrentTabData(props.item.api) as unknown as ApiLike,
   params: {
     ...(props.item?.params ?? {}),
@@ -27,7 +27,7 @@ const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetch
 
 // 获取数据
 function getCurrentTabData(url: string) {
-  return __.$Api.createGvtApi({ url, method: 'post' })
+  return __.$Api.createGtvApi({ url, method: 'post' })
 }
 
 function fetchData() {

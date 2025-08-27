@@ -23,7 +23,7 @@ useHead({
   meta: [
     {
       name: 'keywords',
-      content: config.keywords || 'GVT',
+      content: config.keywords || 'GTV',
     },
   ],
   link: [

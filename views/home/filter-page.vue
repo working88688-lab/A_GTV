@@ -13,7 +13,7 @@ const filterData = ref<Record<string, string>>({})
 const pageType = computed(() => Number(route.query.type))
 
 
-const { execute, loading, refresh, result, isEnd, isEmpty } = useFetchGvtList<any>({
+const { execute, loading, refresh, result, isEnd, isEmpty } = useFetchGtvList<any>({
   api: ['api/drama/filtertopic', 'api/mvnew/filtermv'][pageType.value],
   params: {},
   success() {

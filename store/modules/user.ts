@@ -59,7 +59,7 @@ const userStore = defineStore('user', {
       const __ = useNuxtApp()
       return new Promise(async (resolve, reject) => {
         // todo 临时放这里，还需要处理配置项的使用
-        await __.$Api.gvtConfig.getConfig()
+        await __.$Api.gtvConfig.getConfig()
         __.$Api.User.info()
           .then(({ data }) => {
             const globalStore = useGlobalStore()

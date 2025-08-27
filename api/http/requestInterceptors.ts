@@ -6,7 +6,7 @@ import type { NuxtApp } from '#app'
 import type { AxiosRequestConfig } from 'axios'
 
 // 请求准备处理
-export function reqConfig(config: AxiosRequestConfig, isGvt=false, { $CryptoData, $Oauth }: NuxtApp) {
+export function reqConfig(config: AxiosRequestConfig, isGtv=false, { $CryptoData, $Oauth }: NuxtApp) {
   let data = config.data
 
   // 參數加密
@@ -16,7 +16,7 @@ export function reqConfig(config: AxiosRequestConfig, isGvt=false, { $CryptoData
       ...config.data,
       system_token: useUserStore().token,
     }
-    if(isGvt) {
+    if(isGtv) {
       Object.keys(data).forEach(key => {
         if (key.startsWith('system_')) {
           const newKey = key.replace(/^system_/, '');
@@ -24,7 +24,7 @@ export function reqConfig(config: AxiosRequestConfig, isGvt=false, { $CryptoData
           delete data[key];
         }
       });
-      data.version = useAppConfig().api.gvtVersion,
+      data.version = useAppConfig().api.gtvVersion,
       config.successCode = config.successCode ||1
     }
   }
@@ -34,7 +34,7 @@ export function reqConfig(config: AxiosRequestConfig, isGvt=false, { $CryptoData
     // @ts-ignore
     config.__dev__log__data__ = config.data
   }
-  config.data = $CryptoData.Encrypt(config.data, isGvt)
+  config.data = $CryptoData.Encrypt(config.data, isGtv)
 
   config.baseURL = `${config.baseURL || ''}`
 
