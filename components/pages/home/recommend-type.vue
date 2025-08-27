@@ -15,30 +15,35 @@ const router = useRouter()
 const ICONS = {
   day: {
     icon: itemIcon1,
+    name: '热门榜',
     tap: () => {
       router.push('/discovery/daily-pick')
     },
   },
   compilation: {
     icon: itemIcon2,
+    name: '直播',
     tap: () => {
       router.push('/home/collect')
     },
   },
   girl: {
     icon: itemIcon3,
+    name: 'AI',
     tap: () => {
       router.push('/dating')
     },
   },
   club: {
     icon: itemIcon4,
+    name: '资源',
     tap: () => {
       router.push('/user/fan-rank')
     },
   },
   hot: {
     icon: itemIcon5,
+    name: '热门分类',
     tap: () => {
       router.push('/user/fan-rank')
     },
@@ -49,14 +54,14 @@ const ICONS = {
 <template>
   <div class="flex justify-around gap-3">
     <div
-      v-for="(item, index) in items"
+      v-for="(item, index) in Object.keys(ICONS)"
       :key="index"
       class="relative py-0.5 icon-item"
-      @click.stop="ICONS[item.type].tap"
+      @click.stop="ICONS[item].tap"
     >
-      <img class="size-5 mx-auto" :src="ICONS[item.type].icon">
+      <img class="size-5 mx-auto" :src="ICONS[item].icon">
       <div class="text-sm text-center text-base12">
-        {{ item.name }}
+        {{ ICONS[item].name }}
       </div>
     </div>
   </div>

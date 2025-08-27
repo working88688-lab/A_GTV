@@ -103,6 +103,15 @@ export default defineAppConfig({
         title: '排行榜'
       },
     },
+    // 推荐列表详情页
+    {
+      name: 'recommend-detail',
+      path: '/home/recommend',
+      meta: {
+        keepalive: true,
+        title: ''
+      },
+    },
     {
       name: 'collect',
       path: '/home/collect',

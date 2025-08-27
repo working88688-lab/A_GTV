@@ -19,7 +19,7 @@ export interface PageTabItem {
   id: PageTabId
 }
 
-export interface CategoryItem {
+export interface SearchCategoryItem {
   name: string
   data: string[]
 }
@@ -29,7 +29,7 @@ export interface SearchListState {
   recommend: Array<any>
   rankingList: Array<any>
   pageTab: PageTabItem[]
-  category: CategoryItem[]
+  category: SearchCategoryItem[]
   pageStatus: 1 | 2 
   pageTabActive: number
 }

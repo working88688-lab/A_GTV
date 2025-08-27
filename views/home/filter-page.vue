@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { Category, FilterPageItem } from '~/types'
-import type { CategoryItem } from '~/types/search-type'
 
 
 const route = useRoute()

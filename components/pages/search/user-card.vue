@@ -75,7 +75,7 @@ const props = defineProps<{
   width: 1.8667rem;
   height: 0.853rem;
   border-radius: 0.1rem;
-  background: #2070ff;
+  background: var(--dx-primary-color);
   font-size: 0.4rem;
   color: #ffffff;
 

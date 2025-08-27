@@ -23,14 +23,14 @@ export interface FanClub {
   name: string
 }
 
-export interface CategoryItem {
+export interface HomeCategoryItem {
   label: string
   value: string
 }
 
 export interface Category {
   name: string
-  items: CategoryItem[]
+  items: HomeCategoryItem[]
 }
 
 // 推荐列表

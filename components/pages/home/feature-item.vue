@@ -17,7 +17,7 @@ const props = withDefaults(
 )
 
 const showFollow = computed(() => {
-  return props.type !== 'follow' && props.type !== 'theme'
+  return props.type !== 'theme'
 })
 </script>
 
@@ -51,20 +51,13 @@ const showFollow = computed(() => {
     <div class="featured-avItem-title line-clamp-2 text-base3">
       <p>{{ props.data.title }}</p>
     </div>
-    <div v-if="showInfo" class="featured-avItem-header recommendItem-header p-1">
+    <div v-if="showInfo" class="featured-avItem-header recommendItem-header px-1">
       <div class="recommendItem-header-row">
-        <dx-avatar-info :item="props.data.member">
-          <template #desc>
-            <div class="item-center mt-0.5">
-              <span>{{ $Utils.formatNumber(data.member?.followed_count) }}粉丝</span>
-            </div>
-          </template>
-        </dx-avatar-info>
+        <dx-avatar-info :item="props.data.user" :avatar-props="{avatarKey: 'avatar_url'}" />
         <dx-btn-follow
-          v-if="showFollow"
           class="ml-1.5"
-          :attention="props.data.member.is_attention"
-          :uid="props.data.member.uuid"
+          :attention="props.data.user.is_attention"
+          :uid="props.data.user.uid"
           symbol="+"
         >
           <template #default="{ text, follow }">
@@ -81,12 +74,13 @@ const showFollow = computed(() => {
       </div>
       <div class="featured-avItem-bottom">
         <div class="avItem-bottom-item mr-2">
-          <nuxt-icon name="chat" class="text-4xl" />
-          <span class="ml-0.5 whitespace-nowrap">{{ $Utils.formatNumber(props.data.count_comment) }}</span>
+          <nuxt-icon name="chat" class="text-4xl text-base8" />
+          <span class="ml-0.5 whitespace-nowrap text-base8">{{ $Utils.formatNumber(props.data.count_comment) }}</span>
         </div>
 
-        <dx-link to="/share/index" class="avItem-bottom-item size-2.5 ml-0.5" @click.stop.prevent>
-          <img src="~/assets/image-icons/share-link.png" alt="icon">
+        <dx-link to="/share/index" class="avItem-bottom-item">
+          <nuxt-icon name="heart-line" class="text-4xl text-base8" />
+          <span class="ml-0.5 whitespace-nowrap text-base8">{{ props.data.like }}</span>
         </dx-link>
       </div>
     </div>
