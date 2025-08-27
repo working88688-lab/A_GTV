@@ -12,7 +12,7 @@ export function resConfig(res: AxiosResponse, isGtv=false, { $CryptoData, $Toast
   const { showError = true, showSuccess = false, throwError = true, successCode = 200 } = config
   if (status === 200 && data.data && data.errcode === 0) {
     const decryptData = $CryptoData.Decrypt(data.data, isGtv)
-    if (import.meta.env.VITE_MODE === 'debug') {
+    if (import.meta.env.VITE_MODE === 'debug' || import.meta.env.DEV) {
       // @ts-ignore
       console.log(
         // @ts-ignore
@@ -32,7 +32,6 @@ export function resConfig(res: AxiosResponse, isGtv=false, { $CryptoData, $Toast
           $Toast(msg)
         }
       }
-      console.log(decryptData ,`---[${config.url}]---`)
       return Promise.resolve(decryptData)
     }
 

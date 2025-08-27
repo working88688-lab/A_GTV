@@ -30,7 +30,7 @@ export function reqConfig(config: AxiosRequestConfig, isGtv=false, { $CryptoData
   }
   config.data = JSON.stringify(data)
   const isDebug = import.meta.env.VITE_MODE === 'debug'
-  if (isDebug) {
+  if (isDebug || import.meta.env.DEV) {
     // @ts-ignore
     config.__dev__log__data__ = config.data
   }
