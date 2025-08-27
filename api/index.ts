@@ -26,7 +26,7 @@ const API_INSTANCE_CACHE = new Map()
 //     throwError: false,
 //   },
 // })
-const API_INSTANCE_CACHE_GVT = new Map()
+const API_INSTANCE_CACHE_GTV = new Map()
 class HttpApi {
   public api: IApi
   private app: any
@@ -45,7 +45,7 @@ class HttpApi {
   createGtvDynamicApi(config: UnionAxiosRequestConfig) {
     const { method = 'post', url = '', data = {}, axiosConfig = {} } = config
 
-    const cache = API_INSTANCE_CACHE_GVT.get(url)
+    const cache = API_INSTANCE_CACHE_GTV.get(url)
 
     if (cache) {
       return cache
@@ -74,7 +74,7 @@ class HttpApi {
         break
     }
 
-    API_INSTANCE_CACHE_GVT.set(url, instance?.bind(this))
+    API_INSTANCE_CACHE_GTV.set(url, instance?.bind(this))
 
     return instance
   }
@@ -125,7 +125,6 @@ class HttpApi {
       const func = apisConfig[key]
       // 递归模块
       if (!(func.method && func.url)) {
-        console.log(key.includes('gtv'))
         return (methods[key] = this.crateApis(func, key.includes('gtv')))
       }
       const { url, mapping, method, ...restConfig } = func
