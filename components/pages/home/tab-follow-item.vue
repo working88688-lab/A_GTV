@@ -55,7 +55,7 @@ onMounted(() => {
         </div>
         <div class="py-3.5 text-base3 text-default text-center"> - 为您推荐部分优质用户 -</div>
       </template>
-      <feature-item v-for="item in videoList" :data="item" :type="props.type || ''" class="block mb-3.5"/>
+      <feature-item v-for="item in videoList" :data="item" :type="props.type || ''" class="block mb-3.5 px-[11px]"/>
     </dx-list>
   </div>
 </template>

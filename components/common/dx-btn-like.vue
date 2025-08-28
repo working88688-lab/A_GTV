@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { AxiosCustomRequestConfig } from '@types'
+import type { ApiLike, AxiosCustomRequestConfig } from '@types'
 
 const props = withDefaults(
   defineProps<{
@@ -30,8 +30,8 @@ const props = withDefaults(
     size: 0.5,
     align: 'column',
     useToast: false,
-    icon: 'good-job-o',
-    activeIcon: 'good-job',
+    icon: 'heart-line',
+    activeIcon: 'heart',
     idKey: 'id',
     showCount: true,
     activeColor: 'var(--dx-primary-color)',
@@ -56,7 +56,7 @@ const localLikes = ref(props.likes || 0)
 
 const _api
   = typeof props.api === 'string'
-    ? (__.$Api.createApi({ url: props.api, method: 'post', axiosConfig: props.axiosConfig }) as unknown as ApiLike)
+    ? (__.$Api.createGtvApi({ url: props.api, method: 'post', axiosConfig: props.axiosConfig }) as unknown as ApiLike)
     : props.api
 
 const fontSize = computed(() => {
@@ -107,16 +107,11 @@ defineExpose({
 <template>
   <div :class="[name, bem(align)]" @click.stop.prevent="onLike">
     <slot name="icon" :is-like="isLike">
-      <van-icon
-        class="dx-like--icon"
-        :size="fontSize"
-        :color="isLike ? props.activeColor : props.color"
-        :class="[bem({ icon: true })]"
-        :name="isLike ? props.activeIcon : props.icon"
-      />
+      <nuxt-icon v-if="isLike" class="text-3xl mb-[2px] text-mred" :name="activeIcon" />
+      <nuxt-icon v-else class="text-3xl mb-[2px]" :name="icon" />
     </slot>
     <slot :likes="localLikes" :is-like="isLike">
-      <span v-if="showCount">{{ $Utils.formatNumber(localLikes) }}</span>
+      <span v-if="showCount" :class="isLike ? 'text-mred' : ''">{{ $Utils.formatNumber(localLikes) }}</span>
     </slot>
   </div>
 </template>

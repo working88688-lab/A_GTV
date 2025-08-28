@@ -11,14 +11,14 @@
   >
     <div class="container">
       <div class="video-detail-buyLayer1-title">
-        <span></span>
-        <span class="tag-list-title ml-4 truncate text-white">{{ title }}</span>
+        <p>选集<span class="text-sm text-base8 ml-1">共{{ list?.length }}集</span></p>
+        <span class="tag-list-title ml-4 truncate text-white"></span>
         <span class="btn-close" @click="onClose">关闭</span>
       </div>
       <div class="scroll-container">
         <dx-list>
-          <div class="dx-list">
-            <video-item v-for="(item, index) in list" :key="index" replace :item="item"></video-item>
+          <div class="dx-list flex">
+            <collect-item v-for="item in list" :item="item" :id="id" :key="item.id"/>
           </div>
         </dx-list>
       </div>
@@ -27,10 +27,11 @@
 </template>
 
 <script setup lang="ts">
-import type { VideoItem } from '~/types'
+import type { CollectionItem } from '~/types'
 const props = defineProps<{
   title?: string
-  list?: VideoItem[]
+  list?: CollectionItem[]
+  id: string
 }>()
 
 const emit = defineEmits<{
@@ -64,5 +65,10 @@ useDeactivated(onClose)
 }
 .tag-list-title {
   max-width: 260px;
+}
+
+.dx-list {
+  flex-wrap: wrap;
+  gap: 12px 0;
 }
 </style>

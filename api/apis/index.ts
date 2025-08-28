@@ -3,6 +3,7 @@ import Video from './modules/Video'
 import gtvConfig from './modules/gtvConfig'
 import gtvUser from './modules/gtvUser'
 import gtvHome from './modules/gtvHome'
+import gtvVideo from './modules/gtvVideo'
 
 export default {
   User,
@@ -13,4 +14,5 @@ export default {
   uploadImage: { method: 'uploadImage', url: `/imgUpload.php` },
   uploadVideo: { method: 'uploadvideo', url: '/' },
   gtvHome,
+  gtvVideo,
 }

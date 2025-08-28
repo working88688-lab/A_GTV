@@ -43,12 +43,14 @@ export default defineComponent({
 <style lang="postcss">
 .tag-item {
   display: flex;
-  color: var(--dx-base3-color);
+  height: 25px;
+  line-height: 25px;
+  color: var(--dx-base8-color);
   font-size: 12px;
-  background-color: var(--dx-base2-color);
-  padding: 2px 5px;
+  background-color: var(--dx-base10-color);
+  padding: 0 18px;
   margin-right: 10px;
-  margin-bottom: 8px;
-  border-radius: 4px;
+  margin-bottom: 10px;
+  border-radius: 3px;
 }
 </style>

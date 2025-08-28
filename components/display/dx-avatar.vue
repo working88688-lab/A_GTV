@@ -22,7 +22,7 @@ const props = withDefaults(
     isLink: true,
     item: () => ({}) as unknown as MyInfo,
     creator: true,
-    avatarKey: 'thumb',
+    avatarKey: 'avatar_url',
   },
 )
 
