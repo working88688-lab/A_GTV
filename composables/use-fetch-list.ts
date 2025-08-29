@@ -8,8 +8,19 @@ import type { FetchListOption, PageConfig, Result } from '~/types'
 
 import { get } from 'lodash-es'
 
-function _getData<T>(data: Array<T> | Record<string, any>, field: string): T[] {
-  return Array.isArray(data) ? data : (get(data, field, []) as unknown as T[])
+function _getData<T>(
+  data: Array<T> | Record<string, any>,
+  field: string,
+  subFields = ''
+): T[] {
+  if (Array.isArray(data)) return data
+  const fieldData = get(data, field, undefined)
+  if (fieldData === undefined || fieldData === null) return []
+  if (subFields) {
+    const subData = get(fieldData, subFields, [])
+    return Array.isArray(subData) ? subData : []
+  }
+  return Array.isArray(fieldData) ? fieldData : []
 }
 
 function getRawParams(_params?: Record<string, unknown>) {
@@ -76,6 +87,7 @@ export function useFetchList<T>({
   immediate,
   routeQueries,
   fields = 'list',
+  subFields = '',
   startRefreshEmptyData = false,
   usePageSize = false,
   useShallowRef = true,
@@ -132,7 +144,7 @@ export function useFetchList<T>({
 
       const res = await api!<T>(combineParams)
       if (latestRequest === currentRequest) {
-        const _data = _getData(res.data, fields)
+        const _data = _getData(res.data, fields, subFields)
         // @ts-ignore
         data.value = [..._data]
         // @ts-ignore
@@ -142,7 +154,7 @@ export function useFetchList<T>({
           restData.value.push(get_rest_data(res.data, fields))
         }
         const maxSize = page.size || MAX_PAGE_SIZE
-        isEnd.value = _data.length < maxSize
+        isEnd.value = _data.length < maxSize || !_data.length
 
         // @ts-ignore
         page.page += 1

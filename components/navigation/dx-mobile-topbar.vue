@@ -1,10 +1,11 @@
 <script lang="tsx">
 export default defineComponent({
   setup() {
+    // todo 添加吸顶的配置逻辑
     const _route = useRoute()
     const router = useRouter()
     const globalStore = useGlobalStore()
-
+  
     const title = computed(() => {
       return globalStore.navbarTitle ? globalStore.navbarTitle : ((_route.meta.title as unknown as string) ?? '')
     })

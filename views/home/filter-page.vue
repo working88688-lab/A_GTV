@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Category, FilterPageItem } from '~/types'
+import type {Category, HomeCategoryItem, FilterPageItem} from '~/types'
 
 
 const route = useRoute()
@@ -11,6 +11,10 @@ const filterData = ref<Record<string, string>>({})
 
 const pageType = computed(() => Number(route.query.type))
 
+const defaultCategory = ref<HomeCategoryItem>({
+  label: route.query.label as string || '',
+  value: route.query.value as string || ''
+})
 
 const { execute, loading, refresh, result, isEnd, isEmpty } = useFetchGtvList<any>({
   api: ['api/drama/filtertopic', 'api/mvnew/filtermv'][pageType.value],
@@ -25,11 +29,12 @@ const { execute, loading, refresh, result, isEnd, isEmpty } = useFetchGtvList<an
 
 function fetchData(data: {val: string, name: string}) {
   filterData.value[data.name] = data.val
+  console.log(filterData.value)
   refresh(filterData.value)
 }
 
 onMounted(function() {
-  execute()
+   execute(defaultCategory.value.label ? {[defaultCategory.value.label]: defaultCategory.value.value} : {})
   // 设置标题
   globalStore.setNavbarTitle(pageType.value == 1 ? '视频' : '剧集')
   
@@ -39,7 +44,7 @@ onMounted(function() {
 
 <template>
   <div class="filter-wrapper px-1.5">
-    <dx-check v-for="item in checkData" :data="item" @change="fetchData"/>
+    <dx-check v-for="item in checkData" :defaultSelect="defaultCategory" :data="item" @change="fetchData"/>
 
     <!-- list -->
     <dx-list :pull-down-refresh="refresh" :loading="loading" :is-empty="isEmpty" :is-end="isEnd">

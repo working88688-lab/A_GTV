@@ -22,8 +22,8 @@ export * from './search-type'
 export * from './short-type'
 export * from './user-type'
 export * from './validator-type'
-
 export * from './video-type'
+export * from './danmei-type'
 
 export interface TabItem {
   id: number

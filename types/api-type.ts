@@ -60,6 +60,7 @@ export interface BaseFetchOption {
   params?: Record<any, any>
   immediate?: boolean
   fields?: string
+  subFields?: string
   success?: (...args: any[]) => void
   refreshed?: (...args: any[]) => void
   before_refresh?: (...args: any[]) => void

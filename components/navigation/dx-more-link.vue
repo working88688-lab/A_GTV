@@ -33,7 +33,7 @@ const props = withDefaults(
 
     <slot name="more">
       <div class="flex items-center text-base6">
-        {{ moreText }}
+        <div>{{ moreText }}</div>
         <div class="flex items-center rounded-full">
           <nuxt-icon class="mr-[-8px] text-4xl" :name="icon" />
         </div>

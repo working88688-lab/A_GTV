@@ -90,7 +90,6 @@ export default defineAppConfig({
       name: 'filter-page',
       path: '/home/filter-page',
       meta: {
-        keepalive: true,
         title: '每日推荐'
       },
     },
@@ -548,7 +547,12 @@ export default defineAppConfig({
     {
       name: 'danmei',
       path: '/danmei',
-      meta: { keepalive: true, bottom: true },
+      meta: { keepalive: true, bottom: true }
+    },
+    {
+      name: 'danmei-tab-list',
+      path: '/danmei/danmei-tab-list',
+      meta: { title: '耽美' }
     },
     {
       name: 'short-player',
