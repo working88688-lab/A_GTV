@@ -1,4 +1,4 @@
-import type { AdItem, UserInfo } from '~/types'
+import type { AdItem, BannerItem, UserInfo } from '~/types'
 
 export interface MvData {
   detail: VideoItem
@@ -13,6 +13,10 @@ export interface MvData {
   }
 
   comment: VideoCommentItem[]
+
+  row: VideoItem
+  ads: BannerItem[]
+  topic_mv: CollectionItem[]
 }
 
 export interface CollectItem {
@@ -119,4 +123,12 @@ export interface FilterPageItem extends VideoItem {
   image_url: string
   play_count: number
   video_count: number
+}
+
+export interface CollectionItem {
+  coins: number
+  id: number
+  show_name: string
+  std_name: string
+  title: string
 }

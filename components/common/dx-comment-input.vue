@@ -48,14 +48,14 @@ const isFocus = ref(false)
 
 const api
   = typeof props.api === 'string'
-    ? __.$Api.createApi({ url: props.api, method: 'post', axiosConfig: {
+    ? __.$Api.createGtvApi({ url: props.api, method: 'post', axiosConfig: {
         showSuccess: true,
         ...(props.axiosConfig || {}),
       } })
     : props.api
 
 const replyApi = typeof props.replyApi === 'string'
-  ? __.$Api.createApi({ url: props.replyApi, method: 'post', axiosConfig: {
+  ? __.$Api.createGtvApi({ url: props.replyApi, method: 'post', axiosConfig: {
       showSuccess: true,
       ...(props.axiosConfig || {}),
     } })

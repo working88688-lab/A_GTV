@@ -175,7 +175,7 @@ function _destroy() {
 watchEffect(async () => {
   if (props.poster && !_poster.value) {
     cryptoImage(props.poster).then((poster) => {
-      _poster.value = poster
+      _poster.value = poster as string
       if (xg_player) {
         xg_player.poster = poster
       }

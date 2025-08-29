@@ -16,7 +16,8 @@ const { execute, loading, refresh, result, isEnd, page } = useFetchGtvList<any>(
     ...(props.item?.params ?? {}),
   },
   success() {
-    // console.log(result.value, 999);
+    console.log(result.value.data, 999);
+    
     videoList.value = result.value.data.items
   },
 })
@@ -61,9 +62,9 @@ onMounted(() => {
       :pull-down-refresh="refresh"
     >
       <!-- 广告 -->
-      <dx-ads v-if="restData?.ads?.length" :list="restData?.ads" />
+      <dx-ads class="mt-2.5" v-if="restData?.ads?.length" :list="restData?.ads" />
       <!-- 金刚区 -->
-      <recommend-type :items="restData?.widget" class="mb-2.2"/>
+      <recommend-type :items="restData?.widget" class="mb-2.2 mt-2.5"/>
 
       <!-- 精选推荐 -->
       <dx-more-link more-text="查看更多" to="/home/daily-recommend">
@@ -84,7 +85,7 @@ onMounted(() => {
       <!-- 热门剧集list -->
       <dx-x-list :scrollbar="false" class="mt-1.5">
         <div class="hot-series flex">
-          <dx-stack-link :id="item.id" class="hot-item" v-for="item in restData?.hot_topic.item">
+          <dx-stack-link :id="item.mv_id_ary[0]" class="hot-item" v-for="item in restData?.hot_topic.item">
             <dx-cover class="card_item_thumb mr-1" :poster="item.image_url">
               <div class="hot-info text-sm flex text-base3">{{ item.tip }}</div>
             </dx-cover>

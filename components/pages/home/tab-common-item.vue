@@ -58,9 +58,9 @@ onMounted(() => {
     >
       <focus-list v-if="restData?.idol?.length" :items="restData.idol" />
       <!-- 广告 -->
-      <dx-ads v-if="restData?.banner?.length" class="px-2.2" :list="restData?.banner" />
+      <dx-ads v-if="restData?.banner?.length" class="px-2.2 mt-2.5" :list="restData?.banner" />
       <!-- 标签 -->
-      <dx-labels class="px-2.2" :items="[]"/>
+      <dx-labels class="px-2.2 mt-2.5" :items="[]"/>
 
       <!-- tab -->
       <dx-tabs 

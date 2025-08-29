@@ -21,7 +21,7 @@ const props = withDefaults(
   <dx-stack-link :id="item.id" class="text-[#c5c5c5]" :is-link="isLink">
     <div class="relative overflow-hidden rounded-sm">
       <dx-cover class="aspect-h-9 aspect-w-16" :poster="item.thumb_cover">
-        <dx-pay-type class="absolute left-0 top-0 text-tiny" :coins="item.coins" />
+        <dx-pay-type class="absolute text-tiny" :coins="item.coins" />
       </dx-cover>
       <img
         v-if="showBtn"
