@@ -13,7 +13,7 @@
         <!-- 推荐 -->
         <tab-recommend-item v-else-if="tab.type === 'home'" :item="tab"/>
         <!-- 正太 shota -->
-        <tab-shota-item v-else-if="tab.type === 'theme'" :item="tab"/>
+        <tab-shota-item v-else-if="tab.type === 'shota'" :item="tab"/>
         <!-- 其他 -->
         <tab-common-item v-else :item="tab" :type="tab.type"/>
       </template>

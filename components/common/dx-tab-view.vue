@@ -32,8 +32,18 @@ const { data, loading, isError } = useGtvFetch<TabItem[]>({
   immediate: true,
   params: props.params,
   success() {
-    // console.log(data.value, 'tab');
+    console.log(data.value, 'tab');
+    // @ts-ignore
+    data.value.unshift({
+      api: 'api/mvnew/listOfTab',
+      current: false,
+      id: 26,
+      name: '正太',
+      params: {tabId: 26},
+      type: 'shota'
+    })
     updateActiveTab(data.value ?? [])
+    activeTab.value = data.value.findIndex(it => it.type === 'home')
   },
 })
 </script>

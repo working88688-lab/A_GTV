@@ -60,7 +60,7 @@ onMounted(() => {
       <!-- 广告 -->
       <dx-ads v-if="restData?.banner?.length" class="px-2.2 mt-2.5" :list="restData?.banner" />
       <!-- 标签 -->
-      <dx-labels class="px-2.2 mt-2.5" :items="[]"/>
+      <dx-labels class="px-2.2 !mt-0" :items="[]"/>
 
       <!-- tab -->
       <dx-tabs 

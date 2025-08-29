@@ -8,6 +8,7 @@ const props = withDefaults(
     showTop?: boolean
     isLink?: boolean
     type?: 0 | 1
+    hideInfo?: boolean
   }>(),
   {
     item: () => ({}) as unknown as VideoItem,
@@ -15,6 +16,7 @@ const props = withDefaults(
     showTop: true,
     isLink: true,
     type: 1,
+    hideInfo: false
   },
 )
 </script>
@@ -40,7 +42,7 @@ const props = withDefaults(
       <div class="video-title line-clamp-2 text-base">
         {{ item.title }}
       </div>
-      <div class="flex items-center text-sm text-base3">
+      <div v-if="!hideInfo" class="flex items-center text-sm text-base3">
         <div class="flex items-center">
           <img class="size-[18px] mr-0.5" src="~/assets/images/home/video-views.png">
           {{ $Utils.formatNumber(item.rating) }}

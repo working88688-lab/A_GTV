@@ -12,7 +12,7 @@ const __ = useNuxtApp()
 const globalStore = useGlobalStore()
 const restData = ref()
 
-const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetchList<any>({
+const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetchGtvList<any>({
   api: getCurrentTabData(props.item.api) as unknown as ApiLike,
   params: {
     ...(props.item?.params ?? {}),
@@ -31,7 +31,7 @@ const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetch
 
 // 获取数据
 function getCurrentTabData(url: string) {
-  return __.$Api.createApi({ url, method: 'post' })
+  return __.$Api.createGtvApi({ url, method: 'post' })
 }
 
 function fetchData() {
@@ -62,21 +62,20 @@ onMounted(() => {
     >
       <focus-list v-if="restData?.idol?.length" :items="restData.idol" />
       <!-- 广告 -->
-      <dx-ads v-if="restData?.banner?.length" class="px-2.2" :list="restData?.banner" />
+      <dx-ads v-if="restData?.banner?.length" class="px-2.2 mt-2.5" :list="restData?.banner" />
       <!-- 正太标签 -->
-      <shota-type class="mt-2.5"/>
+      <shota-type/>
 
       <!-- tab -->
       <dx-tabs 
         shrink 
         theme="line"
-        class="mt-2.2"
         @click-tab="onClickTab"
       >
         <van-tab v-for="item in globalStore.labelList" :title="item.title"/>
       </dx-tabs>
       <!-- 列表 -->
-      <video-list-cover class="mt-2" :list="listData"/>
+      <video-list-cover class="mt-2 px-2.2" :list="listData"/>
     </dx-list>
   </div>
 </template>

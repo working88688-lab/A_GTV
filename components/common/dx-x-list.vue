@@ -128,6 +128,7 @@ defineExpose({
     border-radius: 4px;
     background-color: rgba(204, 204, 204, 0.7);
     z-index: -1;
+    margin-bottom: 20px;
     &.left {
       left: 1px;
     }

@@ -42,15 +42,6 @@ export default defineAppConfig({
         title: ''
       },
     },
-    // 正太详情页 shota-detail
-    {
-      name: 'shotaDetail',
-      path: '/shota-detail',
-      meta: {
-        keepalive: true,
-        title: ''
-      },
-    },
     // 黑料
     {
       name: 'scandalous',
@@ -106,6 +97,15 @@ export default defineAppConfig({
     {
       name: 'recommend-detail',
       path: '/home/recommend',
+      meta: {
+        keepalive: true,
+        title: ''
+      },
+    },
+    // 正太详情页
+    {
+      name: 'shota-detail',
+      path: '/home/shota',
       meta: {
         keepalive: true,
         title: ''

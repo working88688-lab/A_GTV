@@ -16,28 +16,28 @@ const ICONS = {
     icon: itemIcon1,
     title: '呦呦',
     tap: () => {
-      router.push('/shota-detail?type=0')
+      router.push('/home/shota?type=0')
     },
   },
   primary: {
     icon: itemIcon2,
     title: '小学',
     tap: () => {
-      router.push('/shota-detail?type=1')
+      router.push('/home/shota?type=1')
     },
   },
   juniorHigh : {
     icon: itemIcon3,
     title: '初中',
     tap: () => {
-      router.push('/shota-detail?type=2')
+      router.push('/home/shota?type=2')
     },
   },
   high: {
     icon: itemIcon4,
     title: '高中',
     tap: () => {
-      router.push('/shota-detail?type=3')
+      router.push('/home/shota?type=3')
     },
   }
 } as any

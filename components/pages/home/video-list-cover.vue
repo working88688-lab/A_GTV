@@ -2,7 +2,8 @@
 import type { VideoItem } from '~/types';
 
 const props = defineProps<{
-  list: VideoItem[]
+  list: VideoItem[],
+  hideInfo?: boolean
 }>()
 
 </script>
@@ -13,6 +14,7 @@ const props = defineProps<{
       v-for="(item, _index) in props.list"
       :key="item.id + _index"
       :item="item"
+      :hide-info="hideInfo"
     />
   </div>
 </template>
