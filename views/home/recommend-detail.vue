@@ -43,7 +43,7 @@ onMounted(() => {
     :is-empty="isEmpty"
     :is-end="isEnd"
     :loading="affect"
-    class="p-[11px]"
+    class="px-[11px]"
   >
     <template #list>
       <feature-item v-for="item in videoList" :data="item" type="home" class="block mb-3.5"/>

@@ -31,10 +31,14 @@ const showFollow = computed(() => {
         </div>
         <div class="avItem-layer">
           <div>
-            <span>{{ $Utils.formatNumber(props.data.rating) }}次播放</span>
-            <span class="avItem-time">{{ props.data.duration_str }}</span>
+            <span class="text-base3 text-sm">{{ $Utils.formatNumber(props.data.rating) }}次播放</span>
+            <span class="avItem-time text-base3 text-sm">{{ props.data.duration_str }}</span>
           </div>
         </div>
+        <dx-pay-type
+          :coins="props.data.coins"
+          class="absolute"
+        />
       </div>
       <div v-if="props.data?.user_topic" class="avItem-heji-container">
         <div class="avItem-heji-image">
@@ -235,6 +239,9 @@ const showFollow = computed(() => {
       p {
         max-width: 4rem;
       }
+    }
+    :deep(.truncate) {
+      color: var(--dx-base4-color);
     }
   }
 

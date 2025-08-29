@@ -57,7 +57,7 @@ onMounted(() => {
 
 <style lang="less" scoped>
 .daily-wrapper {
-  padding: 11px;
+  padding: 0 11px 11px;
 
   .daily-title {
     text-align: center;

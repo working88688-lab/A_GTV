@@ -30,6 +30,7 @@ export default defineComponent({
   border-radius: 10px;
   line-height: 16px;
   color: var(--dx-coin-color);
+  z-index: 9;
 }
 .is-vip {
   background-image: linear-gradient(to right, #8dbdff, #33fff8);

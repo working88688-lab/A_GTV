@@ -64,7 +64,7 @@ onMounted(() => {
       <!-- 广告 -->
       <dx-ads class="mt-2.5" v-if="restData?.ads?.length" :list="restData?.ads" />
       <!-- 金刚区 -->
-      <recommend-type :items="restData?.widget" class="mb-2.2 mt-2.5"/>
+      <recommend-type :items="restData?.widget" class="mb-2.2"/>
 
       <!-- 精选推荐 -->
       <dx-more-link more-text="查看更多" to="/home/daily-recommend">
@@ -101,7 +101,7 @@ onMounted(() => {
       <dx-ads v-if="restData?.ads?.length" :list="restData?.ads" class="mt-2.5"/>
 
       <!-- 遍历list -->
-      <div v-for="item in videoList" :key="`${item.type}-${item.tabId}`" class="recommend-wrapper mt-2.5">
+      <div v-for="item in videoList" :key="`${item.type}-${item.tabId}`" class="recommend-wrapper">
         <dx-more-link :to="`/home/recommend?tabId=${item.tabId}&${format_url_params({name: item.name})}`">
           <template #title>
             <b class="text-white mr-1.5 text-normal">{{item.name}}</b>

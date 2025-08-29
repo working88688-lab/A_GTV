@@ -32,10 +32,10 @@ const props = withDefaults(
     </div>
 
     <slot name="more">
-      <div class="flex items-center text-base6">
-        <div>{{ moreText }}</div>
+      <div class="flex items-center text-base6 text-sm">
+        {{ moreText }}
         <div class="flex items-center rounded-full">
-          <nuxt-icon class="mr-[-8px] text-4xl" :name="icon" />
+          <nuxt-icon class="mr-[-8px] text-3xl" :name="icon" />
         </div>
       </div>
     </slot>
@@ -52,14 +52,14 @@ const props = withDefaults(
       &::before {
         position: absolute;
         left: 0;
-        height: 70%;
+        height: 14px;
         content: '';
         display: block;
-        width: 4px;
+        width: 4.5px;
         border-radius: 2px;
         background-color: var(--dx-primary-color);
         top: 50%;
-        transform: translateY(-50%);
+        transform: translateY(-35%);
       }
     }
 

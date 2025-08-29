@@ -47,7 +47,7 @@ function getCurrentTabData(url: string) {
           </div>
           <dx-avatar :item="item" :size="1.33" avatar-key="avatar_url" />
           <div class="card-info ml-[15px]">
-            <h3 class="line-clamp-2">{{ item.nickname }}</h3>
+            <h3 class="line-clamp-2 text-base3 text-default">{{ item.nickname }}</h3>
             <p class="text-sm text-base8">{{ item.videos_count }}部作品</p>
           </div>
           <div class="text-sm text-base8">
@@ -80,7 +80,7 @@ function getCurrentTabData(url: string) {
 
             <template v-if="props.tabType == Rankings.GV">
               <div class="flex items-center gap-0.75">
-                <dx-avatar :item="item.user" avatar-key="avatar_url" />
+                <dx-avatar :item="item.user" avatar-key="avatar_url" :size="0.88"/>
                 <span>{{ item.user.nickname }}</span>
               </div>
               <p class="text-base8">{{ item.like }}点赞</p>
