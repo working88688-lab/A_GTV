@@ -25,7 +25,7 @@ const __ = useNuxtApp()
     </div>
 
     <!-- filter -->
-    <div class="filter_box">
+    <div class="filter_box" @click="__.$NavigateTo(`/home/filter-page?type=1`)">
       <img src="~/assets/images/home/header/filter.png" class="icon_filter">
       <span>筛选</span>
     </div>

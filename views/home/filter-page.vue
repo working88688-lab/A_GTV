@@ -10,6 +10,7 @@ const videoList = ref<FilterPageItem[]>([])
 const filterData = ref<Record<string, string>>({})
 
 const pageType = computed(() => Number(route.query.type))
+const isVideo = computed(() => Number(route.query.type) === 1)
 
 const defaultCategory = ref<HomeCategoryItem>({
   label: route.query.label as string || '',
@@ -20,7 +21,6 @@ const { execute, loading, refresh, result, isEnd, isEmpty } = useFetchGtvList<an
   api: ['api/drama/filtertopic', 'api/mvnew/filtermv'][pageType.value],
   params: {},
   success() {
-    // console.log(result.value, 999);
     const {data} = result.value
     checkData.value = data.category
     videoList.value = data.list
@@ -34,10 +34,9 @@ function fetchData(data: {val: string, name: string}) {
 }
 
 onMounted(function() {
-   execute(defaultCategory.value.label ? {[defaultCategory.value.label]: defaultCategory.value.value} : {})
+  execute(defaultCategory.value.label ? {[defaultCategory.value.label]: defaultCategory.value.value} : {})
   // 设置标题
-  globalStore.setNavbarTitle(pageType.value == 1 ? '视频' : '剧集')
-  
+  globalStore.setNavbarTitle(isVideo.value ? '视频' : '剧集')
 })
 
 </script>
@@ -53,19 +52,21 @@ onMounted(function() {
           v-for="item in videoList"
           :id="item.id"
           :item="item"
-          class="mb-1 flex w-full flex-col items-center last:mb-0"
+          class="mb-2.1 flex w-full flex-col items-center last:mb-0"
         >
-          <dx-cover class="card-item-thumb mr-1" :poster="item.image_url">
+          <dx-cover :class="`card-item-thumb mr-1 ${isVideo ? 'video' : ''}`" :poster="item[isVideo ? 'cover_thumb_url' : 'image_url']">
             <div class="card-info text-sm text-base3">
-              <span>{{ $Utils.formatNumber(pageType == 1 ? item.rating : item.play_count) }}次播放</span>
-              <span>{{ pageType == 1 ? item.duration_str : `更新至第${item.video_count}集` }}</span>
+              <span>{{ $Utils.formatNumber(isVideo ? item.rating : item.play_count) }}次播放</span>
+              <span>{{ isVideo ? item.duration_str : `更新至第${item.video_count}集` }}</span>
             </div>
           </dx-cover>
           <div class="filter-title text-base3 text-base w-full py-[8px]">{{ item.title }}</div>
+          <div v-if="isVideo" class="flex w-full">
+            <dx-avatar-info :item="item.user" :avatar-props="{size: 0.64}"/>
+          </div>
         </dx-stack-link>
       </div>
     </dx-list>
-    
   </div>
 </template>
 
@@ -79,6 +80,10 @@ onMounted(function() {
   position: relative;
   width: 171px;
   height: 218px;
+
+  &.video {
+    height: 96px;
+  }
 
   .card-info {
     position: absolute;
@@ -98,5 +103,12 @@ onMounted(function() {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+:deep(.van-nav-bar__right) {
+  .cursor-pointer {
+    display: flex;
+    color: var(--dx-base8-color);
+  }
 }
 </style>

@@ -81,7 +81,12 @@ export default defineAppConfig({
       name: 'filter-page',
       path: '/home/filter-page',
       meta: {
-        title: '每日推荐'
+        title: '',
+        nav: {
+          icon: 'search',
+          iconText: '搜索',
+          to: '/search?_index=0',
+        }
       },
     },
     // 排行榜

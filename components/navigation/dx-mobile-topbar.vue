@@ -14,10 +14,15 @@ export default defineComponent({
     const slots = {
       right: () => {
         if (_route.meta.nav) {
-          const { to, icon, rightTitle } = _route.meta.nav
-
+          const { to, icon, rightTitle, iconText } = _route.meta.nav
           return (
-            <dx-link to={to}>{icon ? <nuxt-icon class='text-4xl' name={icon}></nuxt-icon> : rightTitle}</dx-link>
+            icon ? 
+              <dx-link to={to} class='flex-center text-base8'>
+                <nuxt-icon class='text-3xl' name={icon}></nuxt-icon>
+                {iconText}
+              </dx-link> 
+              : 
+              <dx-link to={to}>{rightTitle}</dx-link>
           )
         }
       }

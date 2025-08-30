@@ -59,11 +59,6 @@ const props = withDefaults(
   .card-info {
     width: 174px;
     height: 100%;
-
-    :deep(.truncate) {
-      color: var(--dx-base3-color);
-      font-size: 12px;
-    }
   }
 }
 .image-cover {

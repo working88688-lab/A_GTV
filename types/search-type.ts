@@ -25,17 +25,16 @@ export interface SearchCategoryItem {
 }
 
 export interface SearchListState {
-  hotSearch: Array<any>
-  recommend: Array<any>
-  rankingList: Array<any>
-  pageTab: PageTabItem[]
   category: SearchCategoryItem[]
-  pageStatus: 1 | 2 
-  pageTabActive: number
 }
 
 export enum PageTabId {
   Video,
   Juji,
   User
+}
+
+export interface SearchHotRes {
+  ads: any[]
+  list: SearchCategoryItem[]
 }

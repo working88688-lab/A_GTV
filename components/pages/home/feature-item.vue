@@ -242,6 +242,7 @@ const showFollow = computed(() => {
     }
     :deep(.truncate) {
       color: var(--dx-base4-color);
+      font-size: 15px;
     }
   }
 

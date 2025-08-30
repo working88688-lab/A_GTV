@@ -26,17 +26,15 @@ function onFollow(e: any) {
 <template>
   <div class="user-item-default py-1">
     <div class="flex flex-1 items-center">
-      <dx-avatar :item="props.item" :size="1.1" box-class="icon" />
+      <dx-avatar :item="props.item" :size="1.33" box-class="icon" />
       <router-link :to="`/user?uuid=${props.item?.uuid}`" class="info">
-        <div class="title">
+        <div class="title text-base3">
           {{ props.item?.nickname }}
         </div>
 
         <slot name="desc" :item="item">
-          <div class="subtitle">
-            <span>{{ $Utils.formatNumber(item.followed_count) }}粉丝</span>
-            <span class="mx-1">-</span>
-            <span>{{ $Utils.formatNumber(item.videos_count) }}视频</span>
+          <div class="subtitle text-sm text-base8">
+            {{ props.item?.person_signnatrue || '这个人很懒，没有留下任何东西～' }}
           </div>
         </slot>
       </router-link>
@@ -83,8 +81,6 @@ function onFollow(e: any) {
     .subtitle {
       display: flex;
       margin-top: 0.1rem;
-      font-size: 0.3rem;
-      color: var(--dx-font-color);
     }
   }
 

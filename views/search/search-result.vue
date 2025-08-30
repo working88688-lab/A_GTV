@@ -3,10 +3,13 @@
     date: 2024.03.28
 -->
 <script setup lang="ts">
+
 const search_ref = ref()
 
 const searchValue = ref()
 const route = useRoute()
+
+const params = computed(() => ({ kwy: searchValue.value, limit: 15 }))
 
 function onSearch(value: string) {
   if (!value) {
@@ -60,10 +63,10 @@ onMounted(() => {
         shrink
         theme="line"
       >
-        <van-tab title="长视频">
-          <dx-hoc-list class="dx-grid-1" api="api/MvSearch/search" :params="{ keyword: searchValue, type: 'long' }">
+        <van-tab title="视频">
+          <dx-hoc-list class="dx-grid-1 mt-[7.5px]" api="api/search/mv" :params="params">
             <template #item="{ item, index, items }">
-              <video-item
+              <video-card-h
                 :key="item.id"
                 :list="items"
                 :item="item"
@@ -72,46 +75,10 @@ onMounted(() => {
             </template>
           </dx-hoc-list>
         </van-tab>
-        <van-tab title="短视频">
-          <dx-hoc-list class="dx-grid-2" api="api/MvSearch/search" :params="{ keyword: searchValue, type: 'small' }">
+        <van-tab title="剧集">
+          <dx-hoc-list class="dx-grid-1" api="api/search/topic" :params="params">
             <template #item="{ item, index, items, page }">
-              <video-tiktok-item
-                :key="item.id"
-                :list="items"
-                :item="item"
-                :index="index"
-                show-title
-                api="api/MvSearch/search"
-                :params="{
-                  keyword: searchValue, type: 'small', page,
-                }"
-                field-path="data.list"
-              />
-            </template>
-          </dx-hoc-list>
-        </van-tab>
-        <van-tab title="黑料">
-          <dx-hoc-list
-            v-if="searchValue"
-            class="dx-grid-1"
-            api="api/contents/search"
-            :params="{ word: searchValue }"
-          >
-            <template #item="{ item }">
-              <scandalous-list-item :key="item.id" :item="item" />
-            </template>
-          </dx-hoc-list>
-        </van-tab>
-
-        <van-tab title="圈子">
-          <dx-hoc-list
-            v-if="searchValue"
-            class="dx-grid-1"
-            api="api/community/search"
-            :params="{ word: searchValue, p_type: 0 }"
-          >
-            <template #item="{ item }">
-              <post-item :key="item.id" :item="item" />
+              <episodes-item :item="item" :key="item.id" :id="item.id"/>
             </template>
           </dx-hoc-list>
         </van-tab>
@@ -119,8 +86,8 @@ onMounted(() => {
           <dx-hoc-list
             v-if="searchValue"
             class="dx-grid-1"
-            api="api/MvSearch/searchCreator"
-            :params="{ keyword: searchValue }"
+            api="api/search/user"
+            :params="{ kwy: searchValue }"
           >
             <template #item="{ item, index }">
               <user-item
@@ -129,80 +96,6 @@ onMounted(() => {
                 :is-follow="item.is_follow"
                 :item="item"
               />
-            </template>
-          </dx-hoc-list>
-        </van-tab>
-        <van-tab title="黄游">
-          <dx-hoc-list
-            v-if="searchValue"
-            class="dx-grid-2"
-            api="/api/porngame/search"
-            :params="{ word: searchValue }"
-          >
-            <template #item="{ item }">
-              <game-item :key="item.id" :item="item" />
-            </template>
-          </dx-hoc-list>
-        </van-tab>
-        <van-tab title="小说">
-          <dx-hoc-list
-            v-if="searchValue"
-            class="dx-grid-1"
-            api="/api/novel/search"
-            :params="{ word: searchValue }"
-          >
-            <template #item="{ item }">
-              <novel-item :key="item.id" :item="item" />
-            </template>
-          </dx-hoc-list>
-        </van-tab>
-        <van-tab title="漫画">
-          <dx-hoc-list
-            v-if="searchValue"
-            class="dx-grid-3"
-            api="api/book/search"
-            :params="{ kwy: searchValue, size: 18 }"
-          >
-            <template #item="{ item }">
-              <cartoon-item :key="item.id" :size="4.1" :item="item" />
-            </template>
-          </dx-hoc-list>
-        </van-tab>
-        <van-tab title="色图">
-          <dx-hoc-list
-            v-if="searchValue"
-            class="dx-grid-2"
-            api="/api/picture/search"
-            :params="{ word: searchValue }"
-          >
-            <template #item="{ item }">
-              <sexy-photo-item :key="item.id" :item="item" />
-            </template>
-          </dx-hoc-list>
-        </van-tab>
-
-        <van-tab title="有声">
-          <dx-hoc-list
-            v-if="searchValue"
-            class="dx-grid-2"
-            api="api/audio/search"
-            :params="{ word: searchValue }"
-          >
-            <template #item="{ item }">
-              <audio-item :key="item.id" :item="item" />
-            </template>
-          </dx-hoc-list>
-        </van-tab>
-
-        <van-tab title="精选合集">
-          <dx-hoc-list
-            v-if="searchValue"
-            class="dx-grid-1"
-            api="api/compilation/search"
-            :params="{ word: searchValue }"
-          >
-            <template #item="{ item }">
-              <collect-cover :key="item.id" :item="item" />
             </template>
           </dx-hoc-list>
         </van-tab>

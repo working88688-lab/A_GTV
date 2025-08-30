@@ -80,7 +80,7 @@ function getCurrentTabData(url: string) {
 
             <template v-if="props.tabType == Rankings.GV">
               <div class="flex items-center gap-0.75">
-                <dx-avatar :item="item.user" avatar-key="avatar_url" :size="0.88"/>
+                <dx-avatar :item="item.user" avatar-key="avatar_url" :avatar-props="{size: 0.88}" />
                 <span>{{ item.user.nickname }}</span>
               </div>
               <p class="text-base8">{{ item.like }}点赞</p>

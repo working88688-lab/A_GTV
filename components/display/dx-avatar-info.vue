@@ -29,7 +29,7 @@ export default defineComponent({
             {slots.nickname ? (
               slots.nickname({ nickname: props.item?.nickname })
             ) : (
-              <p class='max-w-12 truncate text-default text-white'>{props.item?.nickname}</p>
+              <p class='max-w-12 truncate text-sm text-base3'>{props.item?.nickname}</p>
             )}
 
             <span class='text-sm text-base3'>{slots.desc ? slots.desc() : props.desc}</span>

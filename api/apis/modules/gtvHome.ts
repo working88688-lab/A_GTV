@@ -10,4 +10,8 @@ export default {
 
   // 收益达人
   getRankUser: { method: 'post', url: '/api/ranking/profit' },
+
+  // 热门搜索
+  getSearchHot: { method: 'post', url: '/api/search/conf' },
+
 }

@@ -67,7 +67,7 @@ const {
   page,
   effect,
   refreshing,
-} = useFetchList<any>({
+} = useFetchGtvList<any>({
   api: props.api,
   fields: props.fields,
   params: props.params,

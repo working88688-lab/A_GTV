@@ -23,6 +23,7 @@ declare module 'vue-router' {
       to: string
       icon?: string
       backgroundColor?: string
+      iconText?: string
     }
   }
 }

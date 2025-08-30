@@ -94,7 +94,7 @@ onMounted(function() {
     </dx-list-view>
 
     <!-- 悬浮窗 -->
-    <div class="vip-wrapper">
+    <div class="vip-wrapper" v-if="listData.length">
       <img src="~/assets/images/home/shota/vip.png" class="w-full" alt="">
       <dx-link class="btn-box" to="/my/recharge?type=0">
         <dx-button block round class="w-full btn">立即开通会员 解锁正太资源</dx-button>
