@@ -16,8 +16,6 @@ const { execute, loading, refresh, result, isEnd, page } = useFetchGtvList<any>(
     ...(props.item?.params ?? {}),
   },
   success() {
-    console.log(result.value.data, 999);
-    
     videoList.value = result.value.data.items
   },
 })

@@ -19,38 +19,26 @@ function to() {
 
 <template>
   <div v-if="key" :key="key" class="container">
-    <dx-tabs v-model:active="activeTab" class="main-tabs" center theme="line" gap="8px">
-      <template #nav-left>
-        <nuxt-icon
-          class="!absolute left-0 top-0 p-1.5 text-4xl"
-          name="arrow-left"
-          @click="$router.back"
-        />
-      </template>
-      <template #nav-right>
-        <dx-link :to="`/ai/record?_index=${activeTab}`" class="!absolute right-1.5 top-1  text-center text-tiny">
+    <van-nav-bar title="AI换脸" left-arrow :border="false" @click-left="router.back">
+      <template #right>
+        <dx-link :to="`/ai/record?_index=${activeTab}`" class="text-center text-tiny">
           <img class="!w-3 mx-auto" src="assets/image-icons/record.png" alt="icon">
           我的记录
         </dx-link>
       </template>
-      <van-tab title="AI脱衣">
-        <undressing />
-      </van-tab>
+    </van-nav-bar>
 
-      <van-tab title="AI换脸">
-        <ai-face />
-      </van-tab>
-    </dx-tabs>
+    <!-- AI换脸 -->
+    <ai-face />
 
     <van-floating-bubble
-      v-if="activeTab === 1"
       class="custom-face-bubble"
       style="--van-floating-bubble-border-radius: 0"
       magnetic="x"
       icon="chat"
     >
-      <div class="flex-center h-[80px] w-full whitespace-nowrap text-sm" @click="to">
-        <nuxt-icon name="upload" class="mr-0.5 text-2xl" />
+      <div class="flex-center h-[80px] w-full whitespace-nowrap text-normal" @click="to">
+        <nuxt-icon name="upload" class="mr-0.5 text-4xl" />
         定制模版
       </div>
     </van-floating-bubble>
@@ -60,7 +48,21 @@ function to() {
 <style lang="postcss" scoped>
 .main-tabs {
   & > :deep(.van-tabs__wrap) {
-    height: 60px;
+    height: 44px;
+  }
+
+  :deep(& > .van-tabs__wrap) {
+
+     .van-tab--active {
+      transform: scale(1);
+      color: #fff;
+
+      .van-tab__text {
+        font-size: 17px;
+        font-weight: normal;
+      }
+
+     }
   }
 }
 </style>

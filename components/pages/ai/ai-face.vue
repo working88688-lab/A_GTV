@@ -6,7 +6,7 @@
   <div class="container">
     <dx-tab-view api="api/ai/list_face_cate" label-key="name">
       <template #tab="{ tab }">
-        <dx-hoc-list class="dx-grid-2" api="api/ai/list_face_material" :params="{ cate_id: tab.id }">
+        <dx-hoc-list class="dx-grid-2 px-2.2 gap-[9px]" api="api/ai/list_face_material" :params="{ cate_id: tab.id }">
           <template #item="{ item }">
             <face-item :item="item" />
           </template>
@@ -18,8 +18,11 @@
 
 <style lang="postcss">
 .van-floating-bubble.custom-face-bubble {
-  width: 84px;
-  height: 34px;
-  border-radius: 50px;
+  background-image: linear-gradient(to bottom, #36f, #4e3af9 200%);
+  width: 110.5px;
+  height: 44px;
+  border-radius: 32px;
+
+  right: 16px;
 }
 </style>

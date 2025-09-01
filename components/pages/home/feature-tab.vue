@@ -5,6 +5,7 @@
       gap="0px"
       default-key="isDefault"
       api="api/tab/index"
+      :is-gtv="true"
     >
     <!--  api="api/tab/listv1" -->
       <template #tab="{ tab, activeTab }">

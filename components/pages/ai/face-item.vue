@@ -17,15 +17,17 @@ function to() {
 
 <template>
   <div @click="to">
-    <dx-cover class="aspect-h-5 aspect-w-4" :poster="item.thumb">
-      <dx-pay-type :coins="true" class="absolute left-0 top-0 text-tiny">
-        {{ item.coins }}
-      </dx-pay-type>
+    <dx-cover class="h-[220px] aspect-w-4" :poster="item.thumb">
+      <dx-pay-type :coins="item.coins" class="absolute right-0 top-0 text-tiny" />
     </dx-cover>
-    <div class="text-base13 my-0.5 truncate">
+    <div class="text-base13 truncate">
       {{ item.title }}
     </div>
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.truncate {
+  margin: 8px 0 11px;
+}
+</style>

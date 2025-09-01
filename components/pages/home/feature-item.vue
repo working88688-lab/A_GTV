@@ -57,7 +57,7 @@ const showFollow = computed(() => {
     </div>
     <div v-if="showInfo" class="featured-avItem-header recommendItem-header px-1">
       <div class="recommendItem-header-row">
-        <dx-avatar-info :item="props.data.user" :avatar-props="{avatarKey: 'avatar_url'}" />
+        <dx-avatar-info @click.stop :item="props.data.user" :avatar-props="{avatarKey: 'avatar_url'}" />
         <dx-btn-follow
           class="ml-1.5"
           :attention="props.data.user.is_attention"

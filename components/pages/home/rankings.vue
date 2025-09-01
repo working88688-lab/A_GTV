@@ -89,7 +89,7 @@ const titleColor = ['#ff852c', '#8dbdff']
 
     .title {
       white-space: break-spaces;
-      color: rgba(238, 238, 238, 0.93);
+      color: var(--dx-base13-color);
     }
   }
   .user-item {

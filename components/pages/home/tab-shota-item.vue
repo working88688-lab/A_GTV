@@ -22,10 +22,6 @@ const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetch
     restData.value = {
       ...rest,
     }
-    console.log(result.value);
-    console.log(listData);
-    
-    
   },
 })
 

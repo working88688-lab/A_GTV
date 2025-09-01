@@ -41,7 +41,7 @@ export default defineComponent({
     return () =>
       props.item ? (
         props.isLink ? (
-          <dx-link class='dx-avatar-info flex items-center' to={`/user?uuid=${props.item?.uuid}`}>
+          <dx-link class='dx-avatar-info flex items-center' to={`/user?uuid=${props.item?.uid}`}>
             {render_content()}
           </dx-link>
         ) : (

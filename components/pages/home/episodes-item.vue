@@ -16,8 +16,6 @@ const props = withDefaults(
   },
 )
 
-console.log(props.item, 77);
-
 </script>
 
 <template>

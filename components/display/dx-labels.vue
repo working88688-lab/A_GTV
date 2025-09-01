@@ -12,7 +12,6 @@ const data = [
 ]
 
 function labelClickTap(item: any) {
-  console.log(item);
   router.push('/label-detail')
 }
 </script>

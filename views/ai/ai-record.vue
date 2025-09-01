@@ -30,30 +30,6 @@ const TABS = [
   },
 ]
 
-const CLOSING_TABS = [
-  {
-    title: '排队中',
-    poster: 'thumb',
-    params: {
-      status: 1,
-    },
-  },
-  {
-    title: '生成成功',
-    poster: 'strip_thumb',
-    params: {
-      status: 2,
-    },
-  },
-  {
-    title: '生成失败',
-    poster: 'thumb',
-    params: {
-      status: 3,
-    },
-  },
-]
-
 function on_download(url: string) {
   onWinOpen(__.$GlobalObject._CACHE_IMAGES_MAPS?.[url]?.url)
 }
@@ -80,77 +56,35 @@ const { key, activeTab } = useKeepAlive({
 
 <template>
   <div :key="key" class="container">
-    <dx-tabs
-      v-if="key"
-      v-model:active="activeTab"
-      center
-      nav
-      theme="line"
-    >
-      <template #nav-left>
-        <dx-back class="absolute left-0 text-white" @click="$router.back" />
-      </template>
-      <van-tab title="AI脱衣">
-        <dx-tabs v-model:active="closingTab" theme="button">
-          <van-tab v-for="tab in CLOSING_TABS" :key="tab.title" :title="tab.title">
-            <dx-hoc-list class="dx-grid-2" api="api/ai/my_strip" :params="tab.params">
-              <template #item="{ item }">
-                <div>
-                  <dx-cover
-                    class="aspect-h-5 aspect-w-4"
-                    :poster="item[tab.poster]"
-                    @click="preview_image(item, tab.params.status, 1)"
+    <van-nav-bar title="AI换脸" left-arrow :border="false" @click-left="router.back"/>
+
+    <dx-tabs v-model:active="faceTab" theme="line">
+      <van-tab v-for="tab in TABS" :key="tab.title" :title="tab.title">
+        <dx-hoc-list class="dx-grid-2" api="api/ai/my_face" :params="tab.params">
+          <template #item="{ item }">
+            <div>
+              <dx-cover
+                class="aspect-h-5 aspect-w-4"
+                :poster="item[tab.poster]"
+                @click="preview_image(item, tab.params.status, 2)"
+              >
+                <div v-if="tab.params.status === 2" class="flex-center absolute bottom-0.5 left-0 right-0">
+                  <dx-button
+                    class="w-[60px]"
+                    size="mini"
+                    color="var(--dx-red-color)"
+                    @click.stop="on_download(item.face_thumb)"
                   >
-                    <div v-if="tab.params.status === 2" class="flex-center absolute bottom-0.5 left-0 right-0">
-                      <dx-button
-                        class="w-[60px]"
-                        size="mini"
-                        color="var(--dx-red-color)"
-                        @click.stop="on_download(item[tab.poster])"
-                      >
-                        保存
-                      </dx-button>
-                    </div>
-                  </dx-cover>
-                  <div class="my-0.5 truncate text-sm text-base13">
-                    提交时间：{{ item.created_at }}
-                  </div>
+                    保存
+                  </dx-button>
                 </div>
-              </template>
-            </dx-hoc-list>
-          </van-tab>
-        </dx-tabs>
-      </van-tab>
-      <van-tab title="AI换脸">
-        <dx-tabs v-model:active="faceTab" theme="button">
-          <van-tab v-for="tab in TABS" :key="tab.title" :title="tab.title">
-            <dx-hoc-list class="dx-grid-2" api="api/ai/my_face" :params="tab.params">
-              <template #item="{ item }">
-                <div>
-                  <dx-cover
-                    class="aspect-h-5 aspect-w-4"
-                    :poster="item[tab.poster]"
-                    @click="preview_image(item, tab.params.status, 2)"
-                  >
-                    <div v-if="tab.params.status === 2" class="flex-center absolute bottom-0.5 left-0 right-0">
-                      <dx-button
-                        class="w-[60px]"
-                        size="mini"
-                        color="var(--dx-red-color)"
-                        @click.stop="on_download(item.face_thumb)"
-                      >
-                        保存
-                      </dx-button>
-                    </div>
-                  </dx-cover>
-                  <div class="my-0.5 truncate text-sm text-base13">
-                    提交时间：{{ item.created_at }}
-                  </div>
-                </div>
-              </template>
-            </dx-hoc-list>
-          </van-tab>
-        </dx-tabs>
+              </dx-cover>
+              <div class="my-0.5 truncate text-sm text-base13">
+                提交时间：{{ item.created_at }}
+              </div>
+            </div>
+          </template>
+        </dx-hoc-list>
       </van-tab>
     </dx-tabs>
   </div>

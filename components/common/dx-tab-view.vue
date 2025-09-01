@@ -13,12 +13,14 @@ const props = withDefaults(
     defaultKey?: string
     tabProps?: TabsProps
     recKey?: string
+    isGtv?: boolean
   }>(),
   {
     labelKey: 'title',
     defaultKey: 'current',
     recKey: 'recommend',
-    params: {}
+    params: {},
+    isGtv: false
   },
 )
 
@@ -27,21 +29,11 @@ const { activeTab, duration, updateActiveTab } = useActiveTab({
 })
 
 
-const { data, loading, isError } = useGtvFetch<TabItem[]>({
+const { data, loading, isError } = (props.isGtv ? useGtvFetch : useMyFetch)<TabItem[]>({
   api: props.api,
   immediate: true,
   params: props.params,
   success() {
-    console.log(data.value, 'tab');
-    // @ts-ignore
-    data.value.unshift({
-      api: 'api/mvnew/listOfTab',
-      current: false,
-      id: 26,
-      name: '正太',
-      params: {tabId: 26},
-      type: 'shota'
-    })
     updateActiveTab(data.value ?? [])
     activeTab.value = data.value.findIndex(it => it.type === 'home')
   },

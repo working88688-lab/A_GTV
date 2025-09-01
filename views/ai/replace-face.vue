@@ -142,16 +142,11 @@ function submit(type: number) {
       message,
       confirmButtonText: '前往充值',
       showCancelButton: true,
-      cancelButtonText: '分享好友',
+      cancelButtonText: '取消',
       beforeClose(action) {
         if (action === 'confirm') {
           router.push('/my/recharge?type=1')
         }
-
-        if (action === 'cancel') {
-          router.push('/share/index')
-        }
-
         return true
       },
     })
@@ -163,6 +158,14 @@ function submit(type: number) {
     material_id: is_custom_tpl.value ? undefined : cache.value[CACHE_KEY.AI_FACE].id,
   }
   open_buy()
+}
+
+// 生成
+function produced() {
+  if (data.value.free_num) {
+    return submit(1)
+  } 
+  submit(0)
 }
 
 watch(is_custom_tpl, (val) => {
@@ -177,14 +180,8 @@ watch(is_custom_tpl, (val) => {
 
 <template>
   <div :key="key" class="container">
-    <div class="text-center text-normal mb-1 bg-base2 mx-1.5 py-0.5">
-      处理一张照片的费用是
-      <span class="text-myellow">{{ is_custom_tpl ? data.ai_ht_coins : (cache[CACHE_KEY.AI_FACE].coins ?? 0) }}汤币</span>
-      ， 您有免费次数
-      <span class="text-myellow">{{ data.free_num || 0 }}</span>
-    </div>
-    <div class="dx-grid-2 h-[230px]">
-      <div v-if="is_custom_tpl" class="h-[230px] rounded-sm border border-dashed border-white bg-base2">
+    <div class="dx-grid-2 p-2.2 pb-0">
+      <div v-if="is_custom_tpl" class="h-[220px] rounded-sm border border-[#444]">
         <van-field class="my-upload h-full w-full" name="uploader" label-align="top">
           <template #input>
             <van-uploader
@@ -198,12 +195,10 @@ watch(is_custom_tpl, (val) => {
               @delete="delete_custom_tpl"
             >
               <div v-if="tpl_images.length < 1" class="flex-col-center h-full w-full px-3">
-                <img class="w-[60px]" src="@assets/image-icons/upload.png" alt="icon">
-                <div class="mt-0.5 text-center text-sm text-base3 leading-[1.4]">
-                  <div>
-                    点击上传人物信息
-                  </div>
-                  图片大小不超过{{ data.max_size }}
+                <img class="w-[64px]" src="@assets/images/ai/folder.png" alt="icon">
+                <div class="mt-0.5 text-center leading-[1.4]">
+                  <p class="text-2xl mb-2.2">点击上传模板 </p>
+                  <p class="text-sm text-base8 h-2.5"></p>
                 </div>
               </div>
 
@@ -214,9 +209,9 @@ watch(is_custom_tpl, (val) => {
           </template>
         </van-field>
       </div>
-      <div v-else class="aspect-h-4  aspect-w-3 h-[230px] overflow-hidden rounded-sm">
-        <dx-image class="h-[230px]" :src="cache[CACHE_KEY.AI_FACE].thumb" />
-        <div class="h-[230px]">
+      <div v-else class="aspect-h-4  aspect-w-3 h-[220px] overflow-hidden rounded-sm">
+        <dx-image class="h-[220px]" :src="cache[CACHE_KEY.AI_FACE].thumb" />
+        <div class="h-[220px]">
           <div class="flex justify-end">
             <nuxt-icon
               class="rounded-full bg-white text-4xl text-primary"
@@ -227,7 +222,7 @@ watch(is_custom_tpl, (val) => {
         </div>
       </div>
 
-      <div class="h-[230px] rounded-sm border border-dashed border-white  bg-base2">
+      <div class="h-[220px] rounded-sm border border-[#444]">
         <van-field class="my-upload h-full w-full" name="uploader" label-align="top">
           <template #input>
             <van-uploader
@@ -240,12 +235,10 @@ watch(is_custom_tpl, (val) => {
               @delete="delete_target_image"
             >
               <div v-if="images.length < 1" class="flex-col-center h-full w-full px-3">
-                <img class="w-[60px]" src="@assets/image-icons/upload.png" alt="icon">
-                <div class="mt-0.5 text-center text-sm text-base3 leading-[1.4]">
-                  <div>
-                    点击上传人物信息
-                  </div>
-                  图片大小不超过{{ data.max_size }}
+                <img class="w-[64px]" src="@assets/images/ai/template.png" alt="icon">
+                <div class="mt-0.5 text-center leading-[1.4]">
+                  <p class="text-2xl mb-2.2">上传人脸照片 </p>
+                  <p class="text-sm text-base8">图片大小不超过{{ data.max_size }}</p>
                 </div>
               </div>
 
@@ -257,67 +250,62 @@ watch(is_custom_tpl, (val) => {
         </van-field>
       </div>
     </div>
-    <div>
-      <div class="mb-1 mt-3 px-1">
+    <div class="px-2.2">
+      <div class="tips-title text-xl">
         脸部注意事项：
       </div>
-      <div class="dx-grid-3">
-        <div class="flex-col-center">
-          <div class="mb-1 h-6 w-6">
+      <div class="dx-grid-3 px-0 gap-[36px]">
+        <div class="flex-col-center tips-item">
+          <div class="w-full h-full">
             <dx-image :src="data.exp_correct_img" />
           </div>
-          <span>正确无遮挡</span>
+          <span>正朝无遮挡</span>
         </div>
-        <div class="flex-col-center">
-          <div class="mb-1 h-6 w-6">
+        <div class="flex-col-center tips-item">
+          <div class="w-full h-full">
             <dx-image :src="data.exp_error1_img" />
           </div>
-          <span>遮挡脸部</span>
+          <span>不遮挡脸部</span>
         </div>
-        <div class="flex-col-center">
-          <div class="mb-1 h-6 w-6">
+        <div class="flex-col-center tips-item">
+          <div class="w-full h-full">
             <dx-image :src="data.exp_error2_img" />
           </div>
-          <span>遮挡眼睛</span>
+          <span>不遮挡眼睛</span>
         </div>
       </div>
-      <div class="my-1.5 px-1">
-        注意事项：
+      <div class="text-base3 whitespace-pre-line mt-[41px]" v-html="data.ai_ht_tips" />
+    </div>
+    <div class="btn-box flex items-center justify-between">
+      <div class="flex-center">
+        <div class="text-center mr-2.2">
+          <p class="text-base3 text-mini">消耗金币</p>
+          <p class="text-default text-[#ffe8a2]">{{ is_custom_tpl ? data.ai_ht_coins : (cache[CACHE_KEY.AI_FACE].coins ?? 0) }}</p>
+        </div>
+        <div class="text-center">
+          <p class="text-base3 text-mini">免费次数</p> 
+          <p class="text-default">{{ data.free_num || 0 }}</p>
+        </div>
       </div>
-      <div class="text-base3 whitespace-pre-line px-1" v-html="data.ai_ht_tips" />
+      <dx-button class="w-[200px]" round @click="produced">立即生成</dx-button>
     </div>
-
-    <div class="dx-grid-1 mt-3">
-      <dx-button
-        v-if="data.free_num"
-        style="color: rgb(155, 62, 20)"
-        color="linear-gradient(to right, #ffc501, #ffb250)"
-        block
-        @click="submit(1)"
-      >
-        免费解锁（剩余{{ data.free_num || 0 }}次）
-      </dx-button>
-      <dx-button class="text-white" @click="submit(0)">
-        提交订单（{{ is_custom_tpl ? data.ai_ht_coins : (cache[CACHE_KEY.AI_FACE].coins ?? 0) }}汤币/次）
-      </dx-button>
-    </div>
-
-    <!-- 购买提示弹框 -->
-    <dx-buy-popup
-      v-model:paying="paying"
-      v-model:show="show_buy"
-      :api="is_custom_tpl ? 'api/ai/customize_face' : 'api/ai/change_face'"
-      :params="options"
-      :show-success-alert="false"
-      :coins="is_custom_tpl ? data.ai_ht_coins : cache[CACHE_KEY.AI_FACE].coins"
-      :free-num="data.free_num"
-      :pay-type="options.type ? 0 : 1"
-      success-text="上传成功,等待处理"
-      :success-handler="res => res.status === 200"
-      type="face"
-      @pay:success="onPay"
-    />
   </div>
+
+  <!-- 购买提示弹框 -->
+  <dx-buy-popup
+    v-model:paying="paying"
+    v-model:show="show_buy"
+    :api="is_custom_tpl ? 'api/ai/customize_face' : 'api/ai/change_face'"
+    :params="options"
+    :show-success-alert="false"
+    :coins="is_custom_tpl ? data.ai_ht_coins : cache[CACHE_KEY.AI_FACE].coins"
+    :free-num="data.free_num"
+    :pay-type="options.type ? 0 : 1"
+    success-text="上传成功,等待处理"
+    :success-handler="res => res.status === 200"
+    type="face"
+    @pay:success="onPay"
+  />
 </template>
 
 <style lang="postcss" scoped>
@@ -339,5 +327,63 @@ watch(is_custom_tpl, (val) => {
 :deep(.van-uploader__preview-delete) {
   background-color: #fff;
   border-radius: 50%;
+}
+
+.container {
+  --bottom-height: 75.8px;
+
+  padding-bottom: var(--bottom-height);
+}
+
+.tips-title {
+  position: relative;
+  padding-left: 12px;
+  margin: 24.5px 0 13px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 4px;
+    height: 18px;
+    border-radius: 1px;
+    background-image: linear-gradient(174deg, #4577ff 0%, #4d3af9 99%);
+  }
+}
+
+.tips-item {
+  position: relative;
+  height: 133.5px;
+
+  & > span {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.btn-box  {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 0 16px;
+  height: var(--bottom-height);
+  background-color: #000000;
+
+  :deep(button) {
+    height: 44px;
+    border-radius: 32px;
+    background-image: linear-gradient(to bottom, #36f, #4e3af9 200%);
+
+    .van-button__text {
+      font-size: 16px;
+      font-weight: 500;
+    }
+  }
+
 }
 </style>

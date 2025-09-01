@@ -31,7 +31,7 @@ const ICONS = {
     icon: itemIcon3,
     name: 'AI',
     tap: () => {
-      router.push('/dating')
+      router.push('/ai/home')
     },
   },
   club: {
