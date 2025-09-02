@@ -326,7 +326,7 @@ export default defineAppConfig({
     {
       name: 'user',
       path: '/user',
-      meta: { title: '', keepalive: true },
+      meta: { title: '个人主页', keepalive: true },
     },
     {
       name: 'recharge-records',
