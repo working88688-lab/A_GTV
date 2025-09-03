@@ -316,7 +316,12 @@ export default defineAppConfig({
     {
       name: 'login',
       path: '/login',
-      meta: {},
+      meta: {title: '登录'},
+    },
+    {
+      name: 'register',
+      path: '/register',
+      meta: {title: '注册'},
     },
     {
       name: 'updatepwd',
@@ -327,6 +332,12 @@ export default defineAppConfig({
       name: 'user',
       path: '/user',
       meta: { title: '个人主页', keepalive: true },
+    },
+    // 会员中心
+    {
+      name: 'vip-center',
+      path: '/my/vip',
+      meta: {},
     },
     {
       name: 'recharge-records',

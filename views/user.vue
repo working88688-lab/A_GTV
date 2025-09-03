@@ -569,7 +569,7 @@ async function onTabchange() {
 
   .follow {
     :deep(.van-button) {
-      background-image: linear-gradient(to bottom, #36f, #4e3af9);
+      background-image: var(--btn-linear-gradient-bg);
       height: 34px;
     }
   }

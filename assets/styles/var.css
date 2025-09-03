@@ -50,7 +50,9 @@
 
   --dx-opacity-bg: rgba(0, 0, 0, 0.7);
 
-  --device-width: 100%
+  --device-width: 100%;
+
+  --btn-linear-gradient-bg: linear-gradient(to bottom, #36f, #4e3af9);
 }
 
 /* 字体 */

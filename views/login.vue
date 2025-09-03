@@ -9,13 +9,15 @@ const formState = reactive({
   phone: localStorage.getItem(USER_NAME),
   password: '',
 })
+const errorMsg = ref('')
+const showPassword = ref(true)
 
 const { validate } = useValidator({
   phone: [
     {
       type: 'string',
       required: true,
-      message: '账号/手机号不能为空',
+      message: '账号不能为空',
     },
     {
       min: 6,
@@ -27,7 +29,7 @@ const { validate } = useValidator({
     required: true,
     message: '密码不能为空',
   },
-})
+}, {useToastWhenError: false})
 
 const { execute: login, loading: loginLoading } = useMyFetch({
   api: userStore.login,
@@ -38,82 +40,87 @@ const { execute: register, loading: regLoadinng } = useMyFetch({
 })
 // 提交 {type: 类型{0/null: 登录, 1: 注册}}
 async function onSubmit(type) {
-  await validate(formState)
+  await validate(formState).then(async () => {
+    errorMsg.value = ''
+    try {
+      let res
 
-  try {
-    let res
-
-    switch (type) {
-      case 1:
-        res = await login({
-          data: formState,
-        })
-        break
-      default:
-        res = await register({
-          data: formState,
-        })
-        break
+      switch (type) {
+        case 1:
+          res = await login({
+            data: formState,
+          })
+          break
+        default:
+          res = await register({
+            data: formState,
+          })
+          break
+      }
+      // __.$Toast('登录成功')
+      localStorage.setItem(USER_NAME, formState.phone)
+      __.$Replace(route.query.redirect || '/home')
     }
-    // __.$Toast('登录成功')
-    localStorage.setItem(USER_NAME, formState.phone)
-    __.$Replace(route.query.redirect || '/home')
-  }
-  catch (error) {
-    console.log('error222: ', error)
-    // console.log('error: ', error)
-    // __.$Toast(error || error.msg || '请求失败')
-  }
+    catch (error) {
+      console.log('error222: ', error)
+      // console.log('error: ', error)
+      // __.$Toast(error || error.msg || '请求失败')
+    }
+  }).catch(err => {
+    errorMsg.value = err.message
+  })
+}
+
+function changeEyes() {
+  showPassword.value = !showPassword.value
 }
 </script>
 
 <template>
   <div class="positioned-container login">
-    <div class="login-swiper-box">
-      <div class="login-back" @click="__.$Back">
-        <van-icon name="arrow-left" />
-      </div>
-      <div class="login-head-title">
-        登录或注册
-      </div>
+    <div class="wrapper-box">
       <van-form>
         <van-field
           v-model="formState.phone"
           class="login-input-box"
           :border="false"
           name="phone"
-          placeholder="账号/手机号"
+          placeholder="请输入账号"
           clearable
           autocomplete="off"
         >
-          <template #label>
-            <span>账号/手机</span>
-          </template>
         </van-field>
         <van-field
           v-model="formState.password"
           class="login-input-box"
           :border="false"
-          name="phone"
-          type="password"
-          placeholder="请输入账号密码"
+          name="password"
+          :type="showPassword ? 'password' : 'text'"
+          placeholder="请输入密码"
           clearable
           autocomplete="off"
+          @click-right-icon="changeEyes"
         >
-          <template #label>
-            <span>账号密码</span>
+          <template #right-icon>
+            <nuxt-icon v-if="showPassword" name="eyes" class="text-3xl"/>
+            <nuxt-icon v-else name="eyes-close" class="text-3xl"/>
           </template>
         </van-field>
-
-        <div class="login-active-box">
-          <dx-button :disabled="loginLoading || regLoadinng" color="var(--dx-red-color)" class="flex-1" @click="onSubmit(0)">
-            注册
-          </dx-button>
-          <dx-button :disabled="loginLoading || regLoadinng" class="flex-1" @click="onSubmit(1)">
-            登录
-          </dx-button>
-        </div>
       </van-form>
+
+      <div class="login-info flex items-center justify-between text-sm">
+        <div class="error-text text-mini">{{ errorMsg }}</div>
+        <div class="flex-center">
+          <span class="account">还没有账号？</span>
+          <dx-link class="!text-primary" to="/register">去注册></dx-link>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-box">
+      <dx-button :disabled="loginLoading || regLoadinng" class="flex-1 w-full" round @click="onSubmit(1)">
+        登录
+      </dx-button>
     </div>
   </div>
 </template>

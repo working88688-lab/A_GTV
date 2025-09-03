@@ -79,7 +79,7 @@ const topcis = computed(() => {
 
     <div class="number-info flex items-center justify-between mt-1 text-base6 text-sm">
       <div class="number-item">
-        <nuxt-icon class="text-3xl" name="eyes" :filled="true"/>
+        <nuxt-icon class="text-3xl" name="views" :filled="true"/>
         <span>1.2k</span>
       </div>
       <div class="number-item">
