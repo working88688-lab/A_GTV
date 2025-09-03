@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DanMeiItem, VideoItem } from '~/types'
+import type { DanMeiItem } from '~/types'
 
 const props = withDefaults(
   defineProps<{
@@ -15,72 +15,51 @@ const props = withDefaults(
     showComment: true,
   },
 )
+console.log(props.item, 99);
 
 </script>
 
 <template>
-  <dx-stack-link
-    :id="item.uid"
-    :item="item as unknown as VideoItem"
-    :is-link="isLink"
-    :class="`rank-item flex w-full items-center mb-0.5 px-1`"
-  >
-    <dx-cover class="card-item-thumb mr-1" :poster="item.image_url">
-      <p class="card-rating flex items-center justify-end text-base3 text-sm pr-1.5">
-        {{ item.tip }}
-      </p>
+  <dx-stack-link :id="item.mv_id_ary[0]" class="hot-item">
+    <dx-cover class="card_item_thumb mr-1" :poster="item.image_url">
+      <div class="hot-info text-sm flex justify-between items-center text-base3">
+        <span>
+          <slot name="playCount"></slot>
+        </span>
+        <span>{{ item.tip }}</span>
+      </div>
     </dx-cover>
-
-    <div class="card-info flex flex-col justify-between h-full text-base3 text-sm">
-      <h3 class="line-clamp-2">{{ item.title }}</h3>
-      <!-- type -->
-      <div>
-        <p class="type-item">{{ item.type }}</p>
-      </div>
-      <div class="flex items-center gap-0.75">
-        <dx-avatar-info :item="item.user" avatar-key="avatar_url" :avatar-props="{size: 0.88}"/>
-      </div>
-    </div>
+    <div class="hot-title text-base3">{{ item.title }}</div>
   </dx-stack-link>
 </template>
 
 <style lang="less" scoped>
+.hot-item {
+  width: 91px;
 
-.rank-item {
-  height: 3.65rem;
-
-  .card-item-thumb {
+  .card_item_thumb {
     position: relative;
-    width: 2.96rem;
-    height: 100%;
-    
-    .card-rating {
+    width: 100%;
+    border-radius: 6px;
+
+    .hot-info {
       position: absolute;
       bottom: 0;
       left: 0;
-      width: 100%;
-      height: 50px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
+      right: 0;
+      height: 30px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+      padding: 0 10.5px;
+      text-align: right;
     }
   }
-  .card-info {
-    flex: 1;
-    max-width: calc(100% - 2.96rem);
 
-    .type-item {
-      margin: 0.32rem;
-      height: 0.533rem;
-      padding: 0 0.14rem;
-      line-height: 0.533rem;
-      text-align: center;
-      font-size: 0.2933rem;
-      color: var(--dx-base8-color);
-      width: -moz-max-content;
-      width: max-content;
-      background: var(--dx-base10-color);
-      border-radius: 0.0533rem;
-    }
+  .hot-title {
+    padding: 0.23rem 0;
+    font-size: 0.347rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
-
 </style>

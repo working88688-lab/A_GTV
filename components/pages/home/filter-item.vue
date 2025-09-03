@@ -13,7 +13,7 @@ const props = defineProps<{
     :item="item"
     class="mb-2.1 flex w-full flex-col items-center last:mb-0"
   >
-    <dx-cover :class="`card-item-thumb mr-1 ${isVideo ? 'video' : ''}`" :poster="item[isVideo ? 'cover_thumb_url' : 'image_url']">
+    <dx-cover :class="`card-item-thumb ${isVideo ? 'video' : ''}`" :poster="item[isVideo ? 'cover_thumb_url' : 'image_url']">
       <div class="card-info text-sm text-base3">
         <span>{{ $Utils.formatNumber(isVideo ? item.rating : item.play_count) }}次播放</span>
         <span>{{ isVideo ? item.duration_str : `更新至第${item.video_count}集` }}</span>

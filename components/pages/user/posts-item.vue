@@ -38,9 +38,6 @@ const topcis = computed(() => {
   return _topics
 })
 
-console.log(props.item, 99);
-
-
 </script>
 
 <template>

@@ -78,7 +78,7 @@ onMounted(() => {
         <van-tab title="剧集">
           <dx-hoc-list class="dx-grid-1" api="api/search/topic" :is-gtv="true" :params="params">
             <template #item="{ item, index, items, page }">
-              <episodes-item :item="item" :key="item.id" :id="item.id"/>
+              <episodes-item-h :item="item" :key="item.id" :id="item.id"/>
             </template>
           </dx-hoc-list>
         </van-tab>

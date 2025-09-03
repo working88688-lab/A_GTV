@@ -53,7 +53,7 @@ const showFollow = computed(() => {
       </div>
     </div>
     <div class="featured-avItem-title line-clamp-2 text-base3">
-      <p>{{ props.data.title }}</p>
+      {{ props.data.title }}
     </div>
     <div v-if="showInfo" class="featured-avItem-header recommendItem-header px-1">
       <div class="recommendItem-header-row">
@@ -263,7 +263,6 @@ const showFollow = computed(() => {
   text-overflow: ellipsis;
   text-align: left;
   z-index: 2;
-  color: #fff;
   margin-top: 10px;
   margin-bottom: 16.5px;
 }

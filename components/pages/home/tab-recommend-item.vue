@@ -75,22 +75,19 @@ onMounted(() => {
       <video-list-cover v-if="restData?.mei_ri?.item?.length" class="mt-1.5" :list="restData?.mei_ri.item"/>
 
       <!-- 热门剧集 -->
-      <dx-more-link class="mt-1.5" more-text="查看更多" to="/home/filter-page?type=0">
-        <template #title>
-          <b class="text-white mr-1.5 text-normal">热门剧集</b>
-        </template>
-      </dx-more-link>
-      <!-- 热门剧集list -->
-      <dx-x-list :scrollbar="false" class="mt-1.5">
-        <div class="hot-series flex">
-          <dx-stack-link :id="item.mv_id_ary[0]" class="hot-item" v-for="item in restData?.hot_topic.item">
-            <dx-cover class="card_item_thumb mr-1" :poster="item.image_url">
-              <div class="hot-info text-sm flex text-base3">{{ item.tip }}</div>
-            </dx-cover>
-            <div class="hot-title text-base3">{{ item.title }}</div>
-          </dx-stack-link>
-        </div>
-      </dx-x-list>
+      <template  v-if="restData?.hot_topic?.item?.length">
+        <dx-more-link class="mt-1.5" more-text="查看更多" to="/home/filter-page?type=0">
+          <template #title>
+            <b class="text-white mr-1.5 text-normal">热门剧集</b>
+          </template>
+        </dx-more-link>
+        <!-- 热门剧集list -->
+        <dx-x-list :scrollbar="false" class="mt-1.5">
+          <div class="hot-series flex">
+            <episodes-item v-for="item in restData.hot_topic.item" :item="item" />
+          </div>
+        </dx-x-list>
+      </template>
 
       <!-- 榜单 -->
       <rankings :data="restData?.rank" class="mt-2.5"/>
@@ -124,37 +121,6 @@ onMounted(() => {
 <style lang="less" scoped>
 .hot-series {
   gap: 9px;
-
-  .hot-item {
-    width: 91px;
-
-    .card_item_thumb {
-      position: relative;
-      width: 100%;
-      border-radius: 6px;
-
-      .hot-info {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 30px;
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
-        padding: 0 10.5px;
-        text-align: right;
-        align-items: center;
-        justify-content: flex-end;
-      }
-    }
-
-    .hot-title {
-      padding: 0.23rem 0;
-      font-size: 0.347rem;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-  }
 }
 
 .recommend-wrapper {

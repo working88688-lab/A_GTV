@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CollectItem, PostItem, UserInfo, VideoItem } from '~/types'
+import type { DanMeiItem, PostItem, UserInfo, VideoItem } from '~/types'
 // import { vSwipe } from '@utils/directives/v-swipe'
 
 const __ = useNuxtApp()
@@ -36,10 +36,6 @@ const {
   api: '/api/users/videos',
   params: {
     uid: uid.value
-  },
-  success() {
-    console.log(buyLoading, 99);
-    
   }
 })
 // 收藏
@@ -80,7 +76,7 @@ const {
   execute: episodesMore,
   reset: restEpisodes,
   refresh: refreshEpisodes,
-} = useFetchGtvList<CollectItem>({
+} = useFetchGtvList<DanMeiItem>({
   api: '/api/usertopic/list_topic',
   params: {
     uid: uid.value
@@ -311,7 +307,7 @@ async function onTabchange() {
         <div class="user_info_box mb-2.5">
           <div class="thumb">
             <div class="user_thumb">
-              <!-- <dx-vip-icon class="thum_border" :value="userInfo.vip_level" /> -->
+              <dx-vip-icon class="absolute bottom-[-2px] right-0" :value="userInfo.vip_level" />
               <dx-image :src="userInfo?.avatar_url" />
             </div>
           </div>
@@ -342,9 +338,9 @@ async function onTabchange() {
         </div>
 
         <!-- 关注 -->
-        <dx-btn-follow class="px-2.2" :key="userInfo?.uid" :attention="userInfo?.is_followed ? 1 : 0" :uid="userInfo?.uid">
+        <dx-btn-follow class="px-2.2 follow" :key="userInfo?.uid" :attention="userInfo?.is_followed ? 1 : 0" :uid="userInfo?.uid">
           <template #default="{ text, follow }">
-            <dx-button class="gz_btn !h-4 w-full" round>
+            <dx-button class="gz_btn w-full" round>
               {{ text }}
             </dx-button>
           </template>
@@ -381,13 +377,10 @@ async function onTabchange() {
           <img class="w-[10.6px]" src="~/assets/images/search.png">
         </template>
       </van-search>
-      <!-- <div class="searchHeader-input flex flex-1 items-center" >
-        <span>{{ placeholder }}</span>
-        
-      </div> -->
     </template>
 
     <template #list>
+      <!-- 购买 -->
       <div v-show="activeTab === 0" class="dx-grid-2">
         <video-item
           v-for="(item,) in buys"
@@ -397,6 +390,7 @@ async function onTabchange() {
           :item="item"
         />
       </div>
+      <!-- 收藏 -->
       <div v-show="activeTab === 1" class="dx-grid-2">
         <video-item
           v-for="(item,) in collects"
@@ -406,26 +400,30 @@ async function onTabchange() {
           :item="item"
         />
       </div>
-
-      <div v-show="activeTab === 2" class="dx-grid-1">
-        
-         <video-item
+      <!-- 视频 -->
+      <div v-show="activeTab === 2" class="dx-grid-2">
+        <feature-item 
           v-for="(item,) in videos"
-          :key="item.id"
-          :type="0"
-          show-top
-          :item="item"
+          :data="item" 
+          type="showFollow" 
+          :show-info="false" 
+          class="block mb-3.5"
         />
       </div>
 
-      <div v-show="activeTab === 3" class="dx-grid-1">
-        <collect-cover
+      <!-- 剧集 -->
+      <div v-show="activeTab === 3" class="dx-grid-2">
+        <episodes-item 
           v-for="(item, index) in episodes"
           :key="item.id"
-          :item
-        />
+          :item="item"
+          class="!w-[auto]"
+        >
+          <template #playCount>{{ $Utils.formatNumber(item.play_count) }}次播放 </template>
+        </episodes-item>
       </div>
 
+      <!-- 帖子 -->
       <div v-show="activeTab === 4" class="dx-grid-1">
          <posts-item
           v-for="(item, index) in posts"
@@ -460,28 +458,30 @@ async function onTabchange() {
     height: 60px;
     border-radius: 1.093rem;
     overflow: hidden;
-    border: 1.5px #fff solid;
+    border: 2px #fff solid;
   }
 
   .thum_border {
     position: absolute;
-    width: 92px;
-    height: 92px;
+    width: 100%;
+    height: 100%;
     left: 0px;
-    top: -10px;
+    top: 0;
   }
 
   .user_info_right {
     flex: 1;
-    margin-left: 0.533rem;
+    margin-left: 12px;
     display: flex;
     flex-direction: column;
 
     .user_info {
       margin-bottom: 7.3px;
+      height: 22px;
 
       .nickname {
         color: var(--dx-video-title-color);
+        line-height: 12px;
       }
 
       .vip_type {
@@ -499,6 +499,10 @@ async function onTabchange() {
         color: #ffb47b;
         font-size: 9px;
       }
+    }
+
+    .id_item {
+      line-height: 12px;
     }
 
     .number_info {
@@ -563,11 +567,18 @@ async function onTabchange() {
     }
   }
 
+  .follow {
+    :deep(.van-button) {
+      background-image: linear-gradient(to bottom, #36f, #4e3af9);
+      height: 34px;
+    }
+  }
+
   :deep(.list-content) {
     margin-top: 15px;
     padding: 0 16px;
     background: var(--bg-label);
-    border-radius: 25px 25px 0 0;
+    border-radius: 22px 22px 0 0;
     
     --van-tabs-line-height: 33px;
 
@@ -586,6 +597,18 @@ async function onTabchange() {
 
     .van-tabs__line {
       bottom: 0;
+    }
+  }
+  :deep(.featured-avItem) {
+    margin-bottom: 0;
+
+    .avItem-cover {
+      height: 96px !important;
+    }
+
+    .featured-avItem-title {
+      margin: 0.23rem 0 0;
+      -webkit-line-clamp: 1;
     }
   }
 }
