@@ -154,7 +154,7 @@ onMounted(() => {
     }
 
     .vip {
-      color: #ffb800;
+      color: var(--vip-active-color);
       background-image: linear-gradient(to left, rgba(255, 218, 51, 0.1), rgba(255, 184, 0, 0.3) 0%);
     }
 

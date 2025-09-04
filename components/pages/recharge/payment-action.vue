@@ -21,7 +21,7 @@ const selectItem = ref<any>({
   name: '',
   icon: '',
   way: '',
-  old_way: '',
+  type: '',
 })
 
 function close() {
@@ -37,11 +37,11 @@ function onClosed() {
 }
 function onSelect(item: PayWay) {
   selectItem.value = { ...item }
-  checked.value = item.old_way
+  checked.value = item.type
 }
 
-const createPaying = __.$Api.createApi({
-  url: 'api/order/createPaying',
+const createPaying = __.$Api.createGtvApi({
+  url: 'api/p/createP',
 })
 
 async function onSubmit() {
@@ -54,15 +54,15 @@ async function onSubmit() {
 
   try {
     const tempParam = {
-      pay_way: checked.value,
-      pay_type: 'online',
+      pw: checked.value,
+      pt: props.data.pt,
       product_id: props.data.id,
     }
     const res = await createPaying(tempParam) as any
     if (!res) {
       return __.$Toast('网络异常')
     }
-    if (res?.status === 200) {
+    if (res?.status === 1) {
       onClosed()
       close()
       __.$Alert({
@@ -87,8 +87,8 @@ async function onSubmit() {
       }).then(() => {
         __.$Store.user.info()
       })
-      if (res?.data?.pay_type === 'url' && res?.data?.payUrl && winRef) {
-        winRef.location = res?.data?.payUrl
+      if (res?.data?.pay_type === 'url' && res?.data?.pUrl && winRef) {
+        winRef.location = res?.data?.pUrl
         // await nextTick()
 
         // __.$Emitter.emit('rechage', props.type) // 同步充值。 再次进入应用后 轮训5次，不过多查询，因为实际用户可能并不会充值，只是打开充值页面而已
@@ -118,7 +118,7 @@ async function onSubmit() {
 }
 
 function onOpen() {
-  checked.value = props.data.ways[0].old_way
+  checked.value = props.data.ways[0].type
 }
 
 useDeactivated(close)
@@ -137,13 +137,13 @@ useDeactivated(close)
     <div class="text-title">
       <div class="flex items-end justify-center text-white">
         <span class="mb-1 mr-0.5 text-sm">¥</span>
-        <strong class="text-5xl">{{ props.data.promo_price }}</strong>
+        <strong class="text-5xl">{{ props.data.p }}</strong>
       </div>
       <van-radio-group v-model="checked">
         <van-cell-group :border="false" inset>
-          <van-cell v-for="(item, index) in props.data.ways" :key="index" :border="false" @click="onSelect(item)">
+          <van-cell v-for="(item, index) in props.data.pw_new" :key="index" :border="false" @click="onSelect(item)">
             <template #right-icon>
-              <van-radio :name="item.old_way" />
+              <van-radio :name="item.type" />
             </template>
             <template #title>
               <div class="flex items-center">

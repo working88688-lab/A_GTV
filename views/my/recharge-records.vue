@@ -4,9 +4,12 @@ import { useClipboard } from '@vueuse/core'
 
 const __ = useNuxtApp()
 
-const { listData, loading, execute, isEmpty, isEnd } = useFetchList<RechargeItem>({
-  api: 'api/order/orderList',
+const { listData, loading, execute, isEmpty, isEnd, page } = useFetchGtvList<RechargeItem>({
+  api: 'api/p/orderList',
   immediate: true,
+  params: {
+    type: 1
+  }
 })
 
 const { copy } = useClipboard({ source: '', legacy: true })
@@ -27,7 +30,7 @@ function onCopy(value: string) {
       @click-left="__.$Back"
     >
       <template #right>
-        <span class="font-bold text-primary">马上赚钱</span>
+        <!-- <span class="font-bold text-primary">马上赚钱</span> -->
       </template>
     </van-nav-bar>
     <div class="scroll-container">
@@ -36,23 +39,23 @@ function onCopy(value: string) {
           <div v-for="item in listData" :key="item.order_id" class="mb-2 rounded-sm bg-[#404040] p-2 last:mb-0">
             <div class="flex items-center justify-between text-2xl">
               <div class="left">
-                在线支付:{{ item?.payway_text }}
+                在线支付:{{ item?.pw_text }}
               </div>
               <div class="text-mred">
-                {{ item.status_text }}
+                {{ item.status }}
               </div>
             </div>
             <div class="my-1 flex items-center justify-between text-base">
               <div class="flex items-center text-mini text-gray-400">
-                订单编号：{{ item.order_id }}
+                订单编号：{{ item.id }}
               </div>
-              <div>{{ item?.pay_amount != '0.00' ? `¥${item?.pay_amount}` : `¥${item?.amount}` }}</div>
+              <div>{{ `¥${item?.amount}`  }}</div>
             </div>
             <div class="flex items-center justify-between text-2xl">
               <div class="text-sm">
-                {{ item?.created_at }} {{ item?.descp }}
+                {{ item?.updated_at }} {{ item?.description }}
               </div>
-              <dx-button color="#548ee5" plain class="!h-4" @click="onCopy(item.order_id)">
+              <dx-button color="#548ee5" plain class="!h-4" @click="onCopy(String(item.id))">
                 复制编号
               </dx-button>
             </div>

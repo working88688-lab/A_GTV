@@ -1,46 +1,115 @@
 <script setup lang="ts">
-const { activeTab } = useUrlTab({
-  name: 'type',
-})
+import type { VipItem } from '~/types'
 
+const activeIndex = ref(0)
 const scrollTop = ref(0)
+const { value: payLayer, open: showPay } = useBoolean()
 function onScroll(e: number) {
   scrollTop.value = e
 }
 
-const scrollTop2 = ref(0)
-function onScroll2(e: number) {
-  scrollTop2.value = e
-}
-
 const isFixed = computed(() => {
-  return activeTab.value === 0 ? scrollTop.value > 40 : scrollTop2.value > 40
+  return scrollTop.value > 40
 })
+const selectItem = computed(() => data.value.list.online[activeIndex.value])
+
+
+const { data, loading, execute } = useGtvFetch<{
+  list: {online: VipItem[]}
+  privilege: any[]
+  product_vip_text: string
+  run_light: string
+}>({
+  api: 'api/product/list',
+  params: {
+    type: 1
+  },
+  immediate: true,
+  success() {
+    console.log(data.value, 99);
+    
+  }
+})
+
+function swipeChange(index: number) {
+  activeIndex.value = index
+}
 </script>
 
 <template>
   <div class="container" :class="{ 'is-fixed': isFixed }">
-    <dx-tabs v-model:active="activeTab" theme="line" center>
-      <template #nav-left>
-        <nuxt-icon
-          class="!absolute z-10 text-white left-0 top-0 p-1.5 text-4xl"
-          name="arrow-left"
-          @click="$router.back"
-        />
-      </template>
-      <template #nav-right>
-        <dx-link class="!absolute z-10 text-base3 right-0 top-0.5 p-1.5 text-sm" to="/my/recharge-records">
+    <van-nav-bar title="会员中心" left-arrow :border="false" @click-left="$router.back">
+      <template #right>
+        <dx-link to="/my/recharge-records" class="text-center text-tiny">
           充值明细
         </dx-link>
       </template>
-      <van-tab title="会员中心">
-        <vip-tab @scroll="onScroll" />
-      </van-tab>
-      <van-tab title="金币钱包">
-        <exchange-tab @scroll="onScroll2" />
-      </van-tab>
-    </dx-tabs>
+    </van-nav-bar>
+
+    <dx-list
+      :pull-down-refresh="execute"
+      :loading="loading"
+      :is-ready="!loading"
+      @scroll="onScroll"
+    >
+      <!-- <dx-x-list v-if="data?.list?.online" :scrollbar="true">
+        <div class="card-box flex">
+          <div class="card-item">
+
+          </div>
+        </div>
+      </dx-x-list> -->
+
+      <div class="swipe-container" v-if="data?.list?.online" >
+        <van-swipe 
+          v-model:active="activeIndex"
+          :loop="false" 
+          :width="280" 
+          :height="155"
+          @change="swipeChange"
+        >
+          <van-swipe-item 
+            v-for="(item, index) in data.list.online"
+            :class="`card-item${activeIndex == index ? ' active' : ''}`" 
+            :key="item.id"
+          >
+            <!-- 限时特惠 -->
+            <img class="bargain" src="~/assets/images/user/bargain.png" alt="">
+            <!-- 图标 -->
+            <h3 class="title">{{ item.pname }}</h3>
+            <span class="tips">30 天全站金币视频免费看</span>
+            <div class="price flex items-end">
+              <span class="new">¥ {{ item.p }}</span>
+              <span class="old">¥ {{ item.op }}</span>
+            </div>
+          </van-swipe-item>
+        </van-swipe>
+      </div>
+
+      <!-- 会员权益 -->
+      <div class="benefits" v-if="data?.privilege?.length">
+        <img class="title" src="~/assets/images/user/vip-benefits.png" alt="">
+        <div class="benefit-item flex-center gap-2.1" v-for="item in data.privilege">
+          <div class="icon"></div>
+          <div class="info flex-1">
+            <h3>AI 科技</h3>
+            <p class="text-sm text-base6">所有会员视频随意看</p>
+          </div>
+        </div>
+      </div>
+    </dx-list>
+
+    <div class="btn-group flex items-center justify-between">
+      <div class="price text-normal">需支付：<span class="text-2xl">{{ selectItem?.p || 0 }}</span></div>
+      <dx-button round @click="showPay">确定购买</dx-button>
+    </div>
+
+    <!-- 会员中心 -->
+    <!-- <vip-tab @scroll="onScroll" /> -->
+    <!-- 金币钱包 -->
+    <!-- <exchange-tab @scroll="onScroll2" /> -->
   </div>
+  <payment-action v-model:show="payLayer" :type="0" :data="selectItem" />
 </template>
 
 <style lang="postcss" scoped>
@@ -51,13 +120,136 @@ const isFixed = computed(() => {
     }
   }
 }
-:deep(.van-tabs__wrap) {
-  position: fixed;
-  /* top: constant(safe-area-inset-bottom);
-  top: env(safe-area-inset-bottom); */
-  left: auto;
-  width: var(--device-width);
-  height: var(--van-nav-bar-height);
-  z-index: 1;
+
+.swipe-container {
+  padding: 0 47.5px;
+  margin-bottom: 20.5px;
+
+  .van-swipe {
+    overflow: inherit;
+    padding-bottom: 15px;
+
+    --van-swipe-indicator-size: 3px;
+
+    :deep(.van-swipe__indicators) {
+      bottom: 0;
+
+      .van-swipe__indicator--active{
+        width: 14px;
+        border-radius: 4px;
+      }
+    }
+  }
+
+  .van-swipe-item {
+    transition: transform 0.5s ease;
+    transform: scale(0.87);
+
+    &.active {
+      transform: scale(1);
+    }
+  }
+
+  .card-item {
+    position: relative;
+    padding: 23px 0 0 18px;
+    border-radius: 12px;
+    border: solid 0.5px var(--vip-active-color);
+    background-image: linear-gradient(120deg, #242424 -2%, #353535 44%, #3a3a3a 68%, #515151 100%);
+    overflow: hidden;
+
+    .bargain {
+      position: absolute;
+      width: 80px;
+      right: -13px;
+      top: -16px;
+    }
+
+    .title {
+      color: var(--vip-active-color);
+      font-family: SSHeiFengTi;
+      font-size: 21px;
+      line-height: 24px;
+      margin-bottom: 16px;
+    }
+
+    .tips {
+      border-radius: 12px;
+      border: solid 0.3px #ffb6bf;
+      background-color: rgba(255, 220, 224, 0.16);
+      line-height: 19.5px;
+      padding: 2px 6px;
+    }
+
+    .price {
+      margin-top: 10px;
+      height: 31px;
+      line-height: 1;
+
+      .new {
+        color: #33fff8;
+        font-size: 27px;
+        margin-right: 8px;
+      }
+      .old {
+        text-decoration: line-through;
+        padding-bottom: 2px;
+      }
+    }
+  }
+}
+
+.benefits {
+  background: var(--bg-label);
+  border-radius: 20px 20px 0 0;
+  padding: 15px 20px 26.5px;
+
+  .title {
+    width: 195px;
+    margin: 0 auto 20px;
+  }
+
+  .benefit-item {
+    margin-bottom: 15px;
+
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid;
+    }
+    
+    .info {
+      h3 {
+        color: #8dbdff;
+        line-height: 18px;
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+.btn-group {
+  height: 70px;
+  padding: 13px 16px 13px 25.5px;
+  background-color: #000;
+
+  .price {
+    color: var(--dx-video-title-color);
+
+    span {
+      color: var(--vip-active-color);
+    }
+  }
+
+  :deep(.van-button) {
+    width: 200px;
+    height: 44px;
+    border: none;
+    border-radius: 20px;
+    background-image: linear-gradient(102deg, #ffe391 0%, #ff9500 100%);
+    color: #333333;
+    font-weight: 500;
+  }
 }
 </style>
