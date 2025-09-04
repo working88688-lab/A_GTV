@@ -26,8 +26,7 @@ const { data, loading, execute } = useGtvFetch<{
   },
   immediate: true,
   success() {
-    console.log(data.value, 99);
-    
+    // console.log(data.value, 99);
   }
 })
 
@@ -73,15 +72,14 @@ function swipeChange(index: number) {
             :class="`card-item${activeIndex == index ? ' active' : ''}`" 
             :key="item.id"
           >
-            <!-- 限时特惠 -->
-            <img class="bargain" src="~/assets/images/user/bargain.png" alt="">
-            <!-- 图标 -->
+            <!-- <img class="bargain" src="~/assets/images/user/bargain.png" alt="">
             <h3 class="title">{{ item.pname }}</h3>
             <span class="tips">30 天全站金币视频免费看</span>
             <div class="price flex items-end">
               <span class="new">¥ {{ item.p }}</span>
               <span class="old">¥ {{ item.op }}</span>
-            </div>
+            </div> -->
+            <dx-image :src="item.img" class="w-full"/>
           </van-swipe-item>
         </van-swipe>
       </div>
@@ -152,10 +150,10 @@ function swipeChange(index: number) {
 
   .card-item {
     position: relative;
-    padding: 23px 0 0 18px;
-    border-radius: 12px;
-    border: solid 0.5px var(--vip-active-color);
+    /* padding: 23px 0 0 18px;
+    border: solid 0.5px var(--vip-active-color); */
     background-image: linear-gradient(120deg, #242424 -2%, #353535 44%, #3a3a3a 68%, #515151 100%);
+    border-radius: 12px;
     overflow: hidden;
 
     .bargain {
