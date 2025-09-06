@@ -74,6 +74,7 @@ function onSwipe(d: 'left' | 'right') {
           <dx-end-tip v-show="isEnd && !isEmpty" />
         </div>
       </dx-list>
+      <slot name="btn" />
     </template>
   </dx-container>
 </template>

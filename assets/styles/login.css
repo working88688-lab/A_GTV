@@ -62,3 +62,8 @@
     }
   }
 }
+
+.login-swiper-box {
+  padding: 18px;
+  overflow: hidden;
+}

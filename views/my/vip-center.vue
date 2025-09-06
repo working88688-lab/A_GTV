@@ -246,7 +246,7 @@ function swipeChange(index: number) {
     border: none;
     border-radius: 20px;
     background-image: linear-gradient(102deg, #ffe391 0%, #ff9500 100%);
-    color: #333333;
+    color: var(--dx-base12-color);
     font-weight: 500;
   }
 }

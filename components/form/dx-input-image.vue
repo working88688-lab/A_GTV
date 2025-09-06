@@ -7,12 +7,14 @@ const props = withDefaults(
     label?: string
     showTips?: boolean
     size?: boolean
+    customLabel?: boolean
   }>(),
   {
     limit: 9,
     label: '添加图片',
     showTips: true,
     size: false,
+    customLabel: false
   },
 )
 
@@ -47,8 +49,11 @@ async function onImageUpload(_file: any) {
 <template>
   <van-field class="dx-form-input my-uploader-field" name="uploader" label-align="top">
     <template #label>
-      <span>{{ props.label }}</span>
-      <span v-if="showTips" class="label-tips">(最多{{ limit }}张，每张不超过5M)</span>
+      <slot v-if="customLabel" name="label"></slot>
+      <template v-else>
+        <span>{{ props.label }}</span>
+        <span v-if="showTips" class="label-tips">(最多{{ limit }}张，每张不超过5M)</span>
+      </template>
     </template>
     <template #input>
       <van-uploader
@@ -58,11 +63,10 @@ async function onImageUpload(_file: any) {
         accept="image/*"
         :max-count="limit"
       >
-        <div v-if="images.length < limit" class="my-uploader">
-          <img class="!size-3.5" src="~/assets/image-icons/upload_image.png" alt="upload">
-          <div class="text-base3">
-            点击添加图片
-          </div>
+        <div v-if="images.length < limit" class="my-uploader text-base6">
+          <!-- <img class="!size-3.5" src="~/assets/image-icons/upload_image.png" alt="upload"> -->
+          <nuxt-icon name="plus" class="text-4xl"/>
+          <div> 上传图片 </div>
         </div>
       </van-uploader>
     </template>

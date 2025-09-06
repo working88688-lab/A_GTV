@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import type { ApiLike } from '~/types'
-import iconPosts from '~/assets/images/user/posts.png'
-import iconCollect from '~/assets/images/user/collect.png'
 import iconAi from '~/assets/images/user/ai.png'
+import iconCollect from '~/assets/images/user/collect.png'
+import iconPosts from '~/assets/images/user/posts.png'
 
 definePageMeta({
   pageTransition: {
@@ -21,41 +21,39 @@ const { value: inviteLayer, open: showInviteLayer } = useBoolean()
 const { value: showCredentials, open: openCredentials } = useBoolean()
 
 const menuList = [
-  {icon: iconPosts, title: '我的购买', link: '/my/purchase'},
-  {icon: iconPosts, title: '我的视频', link: ''},
-  {icon: iconPosts, title: '我的帖子', link: '/my/post'},
-  {icon: iconCollect, title: '我的收藏', link: ''},
-  {icon: iconPosts, title: '我的下载', link: ''},
-  {icon: iconAi, title: '我的 AI', link: ''},
-  {icon: iconPosts, title: '分享无限看', link: ''},
-  {icon: iconPosts, title: '分享邀请', link: ''},
+  { icon: iconPosts, title: '我的购买', link: '/my/purchase' },
+  { icon: iconPosts, title: '我的视频', link: '/my/video' },
+  { icon: iconPosts, title: '我的帖子', link: '/my/post' },
+  { icon: iconCollect, title: '我的收藏', link: '' },
+  { icon: iconPosts, title: '我的下载', link: '' },
+  { icon: iconAi, title: '我的 AI', link: '' },
+  { icon: iconPosts, title: '分享无限看', link: '' },
+  { icon: iconPosts, title: '分享邀请', link: '' },
 ]
 const moreList = [
-  {icon: 'user-history', title: '观看历史', link: '/my/purchase'},
-  {icon: 'user-notice', title: '消息中心', link: '/my/notice'},
-  {icon: 'user-creator', title: '加入创作者', link: '/my/creation'},
-  {icon: 'user-service', title: '在线客服', link: '/my/issues'},
-  {icon: 'user-group', title: '官方聊骚群', key: 'group',  link: ''},
-  {icon: 'user-app', title: '应用中心', link: '/my/app-center'},
-  {icon: 'user-idea', title: '意见反馈', link: ''},
-  {icon: 'user-update', title: '版本更新', link: ''},
+  { icon: 'user-history', title: '观看历史', link: '/my/purchase' },
+  { icon: 'user-notice', title: '消息中心', link: '/my/notice' },
+  { icon: 'user-creator', title: '加入创作者', link: '/my/creation' },
+  { icon: 'user-service', title: '在线客服', link: '/my/issues' },
+  { icon: 'user-group', title: '官方聊骚群', key: 'group', link: '' },
+  { icon: 'user-app', title: '应用中心', link: '/my/app-center' },
+  { icon: 'user-idea', title: '意见反馈', link: '' },
+  { icon: 'user-update', title: '版本更新', link: '' },
 ]
-
 
 const { loading, execute: refresh } = useMyFetch({
   api: __.$Store.user.info as unknown as ApiLike,
 })
 
 function handleClick(key?: string) {
-  if (!key) return
-
+  if (!key)
+    return ''
 }
 
 onMounted(() => {
   openCredentials()
 
-  console.log(user.value, 99);
-  
+  console.log(user.value, 99)
 })
 </script>
 
@@ -99,7 +97,7 @@ onMounted(() => {
           <div class="my-2.5 grid grid-cols-4 text-sm">
             <dx-link class="flex flex-col items-center justify-center border-item">
               <span class="text-2xl font-medium number">
-                {{ user.vip_level == 0 ? `${user.can_watch}/${user.watch_count}` : '无限观看' }}
+                {{ user.vip_level === 0 ? `${user.can_watch}/${user.watch_count}` : '无限观看' }}
               </span>
               <span class="text-base6">观看次数</span>
             </dx-link>
@@ -120,37 +118,41 @@ onMounted(() => {
 
           <div class="vip-banner flex">
             <dx-link class="vip-item" to="/my/vip?type=0">
-              <div v-if="user"></div>
+              <div v-if="user" />
             </dx-link>
-            <dx-link class="vip-item gold" to="/my/recharge?type=0"></dx-link>
+            <dx-link class="vip-item gold" to="/my/recharge?type=0" />
           </div>
 
           <!-- 常用功能 -->
           <div class="rounded menu-list">
             <div class="grid grid-cols-4 gap-x-1 gap-y-2 text-xl">
-              <dx-link v-for="(item, index) in menuList" :key="`${item.link}-${index}`" class="flex-col-center" :to="item.link">
+              <dx-link
+                v-for="(item, index) in menuList"
+                :key="`${item.link}-${index}`"
+                class="flex-col-center"
+                :to="item.link"
+              >
                 <img class="menu-link" :src="item.icon" alt="">
                 <h3 class="text-sm"> {{ item.title }} </h3>
               </dx-link>
             </div>
           </div>
-          
           <!-- 更多功能 -->
           <div class="rounded more-list text-normal text-base6">
             <template v-for="(item, index) in moreList" :key="`${item.link}-${index}`">
               <dx-link v-if="item.link" class="more-item flex items-center justify-between" :to="item.link">
                 <div class="flex-center">
-                  <nuxt-icon :name="item.icon" :filled="true" class="text-2xl"/>
-                  <h3 class="text-sm ml-[8px]"> {{ item.title }} </h3>
+                  <nuxt-icon :name="item.icon" :filled="true" class="text-2xl" />
+                  <h3 class="text-sm ml-[8px]">{{ item.title }}</h3>
                 </div>
-                <nuxt-icon name="arrow-right" class="text-2xl"/>
+                <nuxt-icon name="arrow-right" class="text-2xl" />
               </dx-link>
               <div v-else class="more-item flex items-center justify-between" @click="handleClick(item.key)">
                 <div class="flex-center">
-                  <nuxt-icon :name="item.icon" :filled="true" class="text-2xl"/>
-                  <h3 class="text-sm ml-[8px]"> {{ item.title }} </h3>
+                  <nuxt-icon :name="item.icon" :filled="true" class="text-2xl" />
+                  <h3 class="text-sm ml-[8px]">{{ item.title }}</h3>
                 </div>
-                <nuxt-icon name="arrow-right" class="text-2xl"/>
+                <nuxt-icon name="arrow-right" class="text-2xl" />
               </div>
             </template>
           </div>
@@ -195,7 +197,6 @@ onMounted(() => {
   }
 }
 
-
 .menu-list {
   background: var(--bg-label);
   padding: 15px 13px;
@@ -220,5 +221,4 @@ onMounted(() => {
     margin-bottom: 20px;
   }
 }
-
 </style>

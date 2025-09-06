@@ -29,7 +29,7 @@ const { validate } = useValidator({
     required: true,
     message: '密码不能为空',
   },
-}, {useToastWhenError: false})
+}, { useToastWhenError: false })
 
 const { execute: login, loading: loginLoading } = useMyFetch({
   api: userStore.login,
@@ -66,7 +66,7 @@ async function onSubmit(type) {
       // console.log('error: ', error)
       // __.$Toast(error || error.msg || '请求失败')
     }
-  }).catch(err => {
+  }).catch((err) => {
     errorMsg.value = err.message
   })
 }
@@ -88,8 +88,7 @@ function changeEyes() {
           placeholder="请输入账号"
           clearable
           autocomplete="off"
-        >
-        </van-field>
+        />
         <van-field
           v-model="formState.password"
           class="login-input-box"
@@ -118,7 +117,12 @@ function changeEyes() {
     </div>
 
     <div class="btn-box">
-      <dx-button :disabled="loginLoading || regLoadinng" class="flex-1 w-full" round @click="onSubmit(1)">
+      <dx-button
+        :disabled="loginLoading || regLoadinng"
+        class="flex-1 w-full"
+        round
+        @click="onSubmit(1)"
+      >
         登录
       </dx-button>
     </div>

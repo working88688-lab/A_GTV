@@ -39,7 +39,7 @@ export default defineAppConfig({
       path: '/label-detail',
       meta: {
         keepalive: true,
-        title: ''
+        title: '',
       },
     },
     // 黑料
@@ -73,7 +73,7 @@ export default defineAppConfig({
       path: '/home/daily-recommend',
       meta: {
         keepalive: true,
-        title: '每日推荐'
+        title: '每日推荐',
       },
     },
     // 查询页面
@@ -86,7 +86,7 @@ export default defineAppConfig({
           icon: 'search',
           iconText: '搜索',
           to: '/search?_index=0',
-        }
+        },
       },
     },
     // 排行榜
@@ -95,7 +95,7 @@ export default defineAppConfig({
       path: '/home/rankings',
       meta: {
         keepalive: true,
-        title: '排行榜'
+        title: '排行榜',
       },
     },
     // 推荐列表详情页
@@ -104,7 +104,7 @@ export default defineAppConfig({
       path: '/home/recommend',
       meta: {
         keepalive: true,
-        title: ''
+        title: '',
       },
     },
     // 正太详情页
@@ -113,7 +113,7 @@ export default defineAppConfig({
       path: '/home/shota',
       meta: {
         keepalive: true,
-        title: ''
+        title: '',
       },
     },
     {
@@ -211,7 +211,7 @@ export default defineAppConfig({
     {
       name: 'info',
       path: '/my/info',
-      meta: { title: '个人设置' },
+      meta: { title: '设置' },
     },
     {
       name: 'edit',
@@ -316,17 +316,29 @@ export default defineAppConfig({
     {
       name: 'login',
       path: '/login',
-      meta: {title: '登录'},
+      meta: { title: '登录' },
     },
     {
       name: 'register',
       path: '/register',
-      meta: {title: '注册'},
+      meta: { title: '注册' },
     },
     {
       name: 'updatepwd',
       path: '/my/updatepwd',
-      meta: {},
+      meta: { title: '修改密码' },
+    },
+    // 兑换码、邀请码
+    {
+      name: 'code',
+      path: '/my/code',
+      meta: { title: '' },
+    },
+    // 保存账号凭证
+    {
+      name: 'credentials',
+      path: '/my/credentials',
+      meta: { title: '账号凭证' },
     },
     {
       name: 'user',
@@ -338,6 +350,12 @@ export default defineAppConfig({
       name: 'vip-center',
       path: '/my/vip',
       meta: {},
+    },
+    // 我的视频
+    {
+      name: 'my-video',
+      path: '/my/video',
+      meta: { title: '我的视频', keepalive: true },
     },
     {
       name: 'recharge-records',
@@ -563,12 +581,12 @@ export default defineAppConfig({
     {
       name: 'danmei',
       path: '/danmei',
-      meta: { keepalive: true, bottom: true }
+      meta: { keepalive: true, bottom: true },
     },
     {
       name: 'danmei-tab-list',
       path: '/danmei/danmei-tab-list',
-      meta: { title: '耽美' }
+      meta: { title: '耽美' },
     },
     {
       name: 'short-player',
@@ -602,7 +620,7 @@ export default defineAppConfig({
     {
       name: 'publish-video',
       path: '/video/publish',
-      meta: { title: '发布视频', keepalive: true },
+      meta: { title: '视频发布', keepalive: true },
     },
     {
       name: 'edit-video',

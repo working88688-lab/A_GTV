@@ -130,8 +130,9 @@ function getVip(vip: number) {
   return ['', '月度会员', '季度会员', '年度会员', '永久会员'][vip || 0]
 }
 
-function search() {
-
+function search(val: string) {
+  console.log(val);
+  
 } 
 
 const { key, activeTab } = useKeepAlive({
@@ -365,18 +366,7 @@ async function onTabchange() {
     </template>
 
     <template #middle>
-      <van-search 
-        class="user-search" 
-        background="transparent" 
-        shape="round" 
-        placeholder="输入您想搜索的关键词"
-        @click="search"
-      >
-        <template #left-icon/>
-        <template #right-icon>
-          <img class="w-[10.6px]" src="~/assets/images/search.png">
-        </template>
-      </van-search>
+      <dx-search @search="search" />
     </template>
 
     <template #list>
@@ -485,7 +475,7 @@ async function onTabchange() {
       }
 
       .vip_type {
-        color: #333333;
+        color: var(--dx-base12-color);
         font-size: 9px;
         padding: 1px 6px;
         border-radius: 16px;
@@ -538,7 +528,7 @@ async function onTabchange() {
     }
 
     .ygz_btn {
-      color: #333333;
+      color: var(--dx-base12-color);
       background: #f2f2f2;
     }
   }
@@ -550,22 +540,6 @@ async function onTabchange() {
 
 
 .user-wrapper {
-  .user-search {
-    margin-bottom: 15px;
-    padding: 0;
-
-    :deep(.van-search__content--round) {
-      background-color: rgba(255, 255, 255, 0.1);
-
-      input {
-        font-size: 12.5px;
-
-        &::placeholder {
-          color: rgba(255, 255, 255, 0.5);
-        }
-      }
-    }
-  }
 
   .follow {
     :deep(.van-button) {
@@ -583,7 +557,7 @@ async function onTabchange() {
     --van-tabs-line-height: 33px;
 
     .tabs-stricky-bar {
-      padding: 7.5 0 15px;
+      padding: 7.5px 0 15px;
       background: var(--bg-label);
     }
 

@@ -18,7 +18,8 @@
     .my-uploader {
         width: 110px;
         height: 110px;
-        background-color: var(--van-field-value-bg-color);
+        background-color: transparent;
+        border: 1px dashed #989898;
         border-radius: 5px;
         display: flex;
         flex-direction: column;

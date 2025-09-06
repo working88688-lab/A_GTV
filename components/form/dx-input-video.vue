@@ -109,9 +109,10 @@ onBeforeUnmount(() => {
     </template>
     <template v-else #input>
       <div class="cursor-pointer" @click="onBeforeUpload">
-        <div class="my-uploader text-base3">
-          <img class="!size-3.5" src="~/assets/image-icons/upload_video.png" alt="upload">
-          点击添加视频
+        <div class="my-uploader text-base6">
+          <!-- <img class="!size-3.5" src="~/assets/image-icons/upload_video.png" alt="upload"> -->
+          <nuxt-icon name="plus" class="text-4xl"/>
+          上传视频
         </div>
 
         <input
