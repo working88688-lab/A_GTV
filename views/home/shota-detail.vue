@@ -1,13 +1,13 @@
 <script setup lang="ts">
-const props = defineProps<{}>()
+// const props = defineProps<{}>()
 const route = useRoute()
 const globalStore = useGlobalStore()
 
 const tabList = [
-  {id: 1, title: '呦呦'},
-  {id: 2, title: '小学'},
-  {id: 3, title: '初中'},
-  {id: 4, title: '高中'},
+  { id: 1, title: '呦呦' },
+  { id: 2, title: '小学' },
+  { id: 3, title: '初中' },
+  { id: 4, title: '高中' },
 ]
 
 const affect = ref(false)
@@ -25,19 +25,6 @@ const { listData, execute, loading, refresh, isEnd, isEmpty } = useFetchGtvList<
   },
 })
 
-function onScroll(e: number) {
-  // @ts-ignore
-  scrollPosition.value[activeTab.value] = e
-}
-function onTabchange() {
-  // console.log(activeTab.value);
-  fetchData()
-
-}
-function fetchData() {
-  return execute({})
-}
-
 const { key, activeTab } = useKeepAlive({
   reset() {
     activeTab.value = 0
@@ -48,9 +35,25 @@ const { key, activeTab } = useKeepAlive({
   },
 })
 
-onMounted(function() {
+function onScroll(e: number) {
+  // @ts-ignore
+  scrollPosition.value[activeTab.value] = e
+}
+function onTabchange() {
+  // console.log(activeTab.value);
+  fetchData()
+}
+function fetchData() {
+  return execute({})
+}
+
+onMounted(() => {
   // 设置标题
   globalStore.setNavbarTitle('正太')
+})
+
+onUnmounted(() => {
+  globalStore.setNavbarTitle('')
 })
 </script>
 
@@ -60,8 +63,8 @@ onMounted(function() {
       ref="list"
       :key="key"
       :list-props="{
-        loading: loading,
-        isEnd: isEnd,
+        loading,
+        isEnd,
         pullDownRefresh: refresh,
         pullup: execute,
         showEnd: false,
@@ -103,9 +106,7 @@ onMounted(function() {
   </div>
 </template>
 
-
 <style lang="less" scoped>
-  
 .container {
   --van-tabs-card-height: 32px;
 
@@ -152,7 +153,6 @@ onMounted(function() {
 }
 
 .vip-wrapper {
-  
   .btn-box {
     display: block;
     padding: 14px 12.5px 21px;

@@ -37,14 +37,13 @@ const topcis = computed(() => {
   }
   return _topics
 })
-
 </script>
 
 <template>
   <dx-link class="rounded-sm py-2.5 post-border" :to="props.isLink ? `/post/detail?id=${item.id}` : undefined">
     <div class="user-info flex items-center justify-between">
       <div class="flex-center">
-        <dx-avatar :item="item" :size="1.17" class="mr-0.5"/>
+        <dx-avatar :item="item" :size="1.17" class="mr-0.5" />
         <div class="info text-base6 text-sm ml-0.5">
           <div>
             <b class="text-xl text-base13 mr-[6.3px]">灵魂归宿</b>
@@ -55,12 +54,12 @@ const topcis = computed(() => {
       </div>
 
       <dx-btn-follow :key="item?.uid" :attention="item?.is_followed ? 1 : 0" :uid="item?.uid">
-          <template #default="{ text, follow }">
-            <dx-button class="gz_btn" round>
-              {{ text }}
-            </dx-button>
-          </template>
-        </dx-btn-follow>
+        <template #default="{ text, follow }">
+          <dx-button class="gz_btn" round>
+            {{ text }}
+          </dx-button>
+        </template>
+      </dx-btn-follow>
     </div>
 
     <div class="user_tips line-clamp-2 text-normal my-1">
@@ -74,16 +73,23 @@ const topcis = computed(() => {
     </div>
 
     <div class="tag-wrapper">
-      <van-tag plain round size="large" type="primary">#标签标签</van-tag>
+      <van-tag
+        plain
+        round
+        size="large"
+        type="primary"
+      >
+        #标签标签
+      </van-tag>
     </div>
 
     <div class="number-info flex items-center justify-between mt-1 text-base6 text-sm">
       <div class="number-item">
-        <nuxt-icon class="text-3xl" name="views" :filled="true"/>
+        <nuxt-icon class="text-3xl" name="views" :filled="true" />
         <span>1.2k</span>
       </div>
       <div class="number-item">
-        <nuxt-icon class="text-3xl" name="comment" :filled="true"/>
+        <nuxt-icon class="text-3xl" name="comment" :filled="true" />
         <span>1.2k</span>
       </div>
       <div class="number-item">
@@ -91,7 +97,6 @@ const topcis = computed(() => {
         <span>1.2k</span>
       </div>
     </div>
-    
   </dx-link>
 </template>
 

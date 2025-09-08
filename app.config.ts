@@ -351,6 +351,12 @@ export default defineAppConfig({
       path: '/my/vip',
       meta: {},
     },
+    // 我的下载
+    {
+      name: 'my-download',
+      path: '/my/download',
+      meta: { title: '我的下载', keepalive: true },
+    },
     // 我的视频
     {
       name: 'my-video',
@@ -416,7 +422,7 @@ export default defineAppConfig({
     {
       name: 'watched',
       path: '/my/watched',
-      meta: { keepalive: true, title: '浏览记录' },
+      meta: { keepalive: true, title: '观看历史' },
     },
     {
       name: 'my-post',
@@ -596,7 +602,7 @@ export default defineAppConfig({
     {
       name: 'ai-home',
       path: '/ai/home',
-      meta: { keepalive: true },
+      meta: { title: 'AI换脸', keepalive: true },
     },
 
     {

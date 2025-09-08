@@ -4,6 +4,7 @@ import type { DanMeiItem, PostItem, UserInfo, VideoItem } from '~/types'
 
 const __ = useNuxtApp()
 const route = useRoute()
+const listRef = useTemplateRef('list')
 const uid = computed(() => route.query.uuid)
 
 const {
@@ -13,7 +14,7 @@ const {
 } = useGtvFetch<UserInfo>({
   api: '/api/users/getUserHome',
   params: {
-    to_uid: uid.value
+    to_uid: uid.value,
   },
   success() {
     nextTick(() => {
@@ -35,8 +36,8 @@ const {
 } = useFetchGtvList<VideoItem>({
   api: '/api/users/videos',
   params: {
-    uid: uid.value
-  }
+    uid: uid.value,
+  },
 })
 // 收藏
 const {
@@ -49,7 +50,7 @@ const {
 } = useFetchGtvList<VideoItem>({
   api: '/api/users/videos',
   params: {
-    uid: uid.value
+    uid: uid.value,
   },
 })
 // 视频
@@ -65,7 +66,7 @@ const {
 } = useFetchGtvList<VideoItem>({
   api: '/api/users/videos',
   params: {
-    uid: uid.value
+    uid: uid.value,
   },
 })
 // 剧集
@@ -79,7 +80,7 @@ const {
 } = useFetchGtvList<DanMeiItem>({
   api: '/api/usertopic/list_topic',
   params: {
-    uid: uid.value
+    uid: uid.value,
   },
 })
 // 帖子
@@ -94,7 +95,7 @@ const {
 } = useFetchGtvList<PostItem>({
   api: '/api/users/videos',
   params: {
-    uid: uid.value
+    uid: uid.value,
   },
 })
 
@@ -131,9 +132,8 @@ function getVip(vip: number) {
 }
 
 function search(val: string) {
-  console.log(val);
-  
-} 
+  console.log(val)
+}
 
 const { key, activeTab } = useKeepAlive({
   getKey: () => uid.value,
@@ -169,7 +169,6 @@ function onSwipe(d: 'left' | 'right') {
     onTabchange()
   }
 }
-const listRef = useTemplateRef('list')
 
 const tabConfig = computed(() => {
   switch (activeTab.value) {
@@ -179,7 +178,7 @@ const tabConfig = computed(() => {
         isEmpty: buyEmpty.value,
         isEnd: buyEnd.value,
         execute: () => buyMore({
-          uid: uid.value
+          uid: uid.value,
         }),
         result: buysResult,
         reset: restBuys,
@@ -189,7 +188,7 @@ const tabConfig = computed(() => {
       }
     case 1:
       return {
-       loading: collectLoading.value,
+        loading: collectLoading.value,
         isEmpty: collectEmpty.value,
         isEnd: true,
         execute: () => collectMore({ uid: uid.value }),
@@ -203,7 +202,7 @@ const tabConfig = computed(() => {
         isEmpty: videoEmpty.value,
         isEnd: videoEnd.value,
         execute: () => videoMore({
-          uid: uid.value
+          uid: uid.value,
         }),
         result: videosResult,
         reset: restVideos,
@@ -240,7 +239,7 @@ const tabConfig = computed(() => {
     isEmpty: videoEmpty.value,
     isEnd: videoEnd.value,
     execute: () => videoMore({
-      uid: uid.value
+      uid: uid.value,
     }),
     result: videosResult,
     reset: restVideos,
@@ -286,8 +285,8 @@ async function onTabchange() {
   <dx-list-view
     v-if="key"
     ref="list"
-    class="user-wrapper"
     :key="key"
+    class="user-wrapper"
     :list-props="{
       loading: tabConfig.loading,
       isEnd: tabConfig.isEnd,
@@ -324,23 +323,32 @@ async function onTabchange() {
               <div class="number_item">
                 粉丝·{{ $Utils.formatNumber(userInfo?.fans_count) }}
               </div>
-              <div class="line"></div>
-              <div class="number_item">关注·{{ $Utils.formatNumber(userInfo?.followed_count) }}</div>
-              <div class="line"></div>
-              <div class="number_item">获赞·{{ $Utils.formatNumber(userInfo?.fabulous_count) }}</div>
+              <div class="line" />
+              <div class="number_item">
+                关注·{{ $Utils.formatNumber(userInfo?.followed_count) }}
+              </div>
+              <div class="line" />
+              <div class="number_item">
+                获赞·{{ $Utils.formatNumber(userInfo?.fabulous_count) }}
+              </div>
             </div>
           </div>
         </div>
 
         <!-- 简介 -->
         <div class="user_tips line-clamp-2 px-2.2 text-normal mb-2.1">
-          简介：{{ userInfo?.person_signnatrue || '他还没有自我介绍～' }} 
+          简介：{{ userInfo?.person_signnatrue || '他还没有自我介绍～' }}
           <span v-if="userInfo?.person_signnatrue.length > 33" class="text-sm text-primary">展开</span>
         </div>
 
         <!-- 关注 -->
-        <dx-btn-follow class="px-2.2 follow" :key="userInfo?.uid" :attention="userInfo?.is_followed ? 1 : 0" :uid="userInfo?.uid">
-          <template #default="{ text, follow }">
+        <dx-btn-follow
+          :key="userInfo?.uid"
+          class="px-2.2 follow"
+          :attention="userInfo?.is_followed ? 1 : 0"
+          :uid="userInfo?.uid"
+        >
+          <template #default="{ text }">
             <dx-button class="gz_btn w-full" round>
               {{ text }}
             </dx-button>
@@ -392,19 +400,19 @@ async function onTabchange() {
       </div>
       <!-- 视频 -->
       <div v-show="activeTab === 2" class="dx-grid-2">
-        <feature-item 
-          v-for="(item,) in videos"
-          :data="item" 
-          type="showFollow" 
-          :show-info="false" 
+        <feature-item
+          v-for="(item) in videos"
+          :data="item"
+          type="showFollow"
+          :show-info="false"
           class="block mb-3.5"
         />
       </div>
 
       <!-- 剧集 -->
       <div v-show="activeTab === 3" class="dx-grid-2">
-        <episodes-item 
-          v-for="(item, index) in episodes"
+        <episodes-item
+          v-for="(item) in episodes"
           :key="item.id"
           :item="item"
           class="!w-[auto]"
@@ -415,8 +423,8 @@ async function onTabchange() {
 
       <!-- 帖子 -->
       <div v-show="activeTab === 4" class="dx-grid-1">
-         <posts-item
-          v-for="(item, index) in posts"
+        <posts-item
+          v-for="(item) in posts"
           :key="item.id"
           :item
           show-title
@@ -538,7 +546,6 @@ async function onTabchange() {
   color: #eee;
 }
 
-
 .user-wrapper {
 
   .follow {
@@ -553,7 +560,6 @@ async function onTabchange() {
     padding: 0 16px;
     background: var(--bg-label);
     border-radius: 22px 22px 0 0;
-    
     --van-tabs-line-height: 33px;
 
     .tabs-stricky-bar {
@@ -591,5 +597,5 @@ async function onTabchange() {
 .dx-grid-1 {
   padding-left: 0;
   padding-right: 0;
-} 
+}
 </style>

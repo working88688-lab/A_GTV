@@ -1,5 +1,4 @@
 <script setup lang="ts">
-
 import itemIcon1 from '~/assets/images/home/recommend/icon1.png'
 import itemIcon2 from '~/assets/images/home/recommend/icon2.png'
 import itemIcon3 from '~/assets/images/home/recommend/icon3.png'
@@ -60,7 +59,7 @@ const ICONS = {
       @click.stop="ICONS[item].tap"
     >
       <img class="size-5 mx-auto" :src="ICONS[item].icon">
-      <div class="text-sm text-center text-base12">
+      <div class="text-sm text-center text-[#c8c9cd]">
         {{ ICONS[item].name }}
       </div>
     </div>

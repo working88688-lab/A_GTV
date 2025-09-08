@@ -4,32 +4,28 @@ import type { DanMeiItem } from '~/types'
 const props = withDefaults(
   defineProps<{
     item: DanMeiItem
-    showBtn?: boolean
-    isLink?: boolean
-    showComment?: boolean
+    showInfo?: boolean
   }>(),
   {
     item: () => ({}) as unknown as DanMeiItem,
-    isLink: true,
-    showBtn: false,
-    showComment: true,
+    showInfo: true,
   },
 )
-console.log(props.item, 99);
-
 </script>
 
 <template>
   <dx-stack-link :id="item.mv_id_ary[0]" class="hot-item">
     <dx-cover class="card_item_thumb mr-1" :poster="item.image_url">
-      <div class="hot-info text-sm flex justify-between items-center text-base3">
+      <div v-if="showInfo" class="hot-info text-sm flex justify-between items-center text-base3">
         <span>
-          <slot name="playCount"></slot>
+          <slot name="playCount" />
         </span>
         <span>{{ item.tip }}</span>
       </div>
     </dx-cover>
-    <div class="hot-title text-base3">{{ item.title }}</div>
+    <div class="hot-title text-base3">
+      {{ item.title }}
+    </div>
   </dx-stack-link>
 </template>
 

@@ -24,14 +24,14 @@ const menuList = [
   { icon: iconPosts, title: '我的购买', link: '/my/purchase' },
   { icon: iconPosts, title: '我的视频', link: '/my/video' },
   { icon: iconPosts, title: '我的帖子', link: '/my/post' },
-  { icon: iconCollect, title: '我的收藏', link: '' },
-  { icon: iconPosts, title: '我的下载', link: '' },
+  { icon: iconCollect, title: '我的收藏', link: '/my/like' },
+  { icon: iconPosts, title: '我的下载', link: '/my/download' },
   { icon: iconAi, title: '我的 AI', link: '' },
   { icon: iconPosts, title: '分享无限看', link: '' },
   { icon: iconPosts, title: '分享邀请', link: '' },
 ]
 const moreList = [
-  { icon: 'user-history', title: '观看历史', link: '/my/purchase' },
+  { icon: 'user-history', title: '观看历史', link: 'my/watched' },
   { icon: 'user-notice', title: '消息中心', link: '/my/notice' },
   { icon: 'user-creator', title: '加入创作者', link: '/my/creation' },
   { icon: 'user-service', title: '在线客服', link: '/my/issues' },

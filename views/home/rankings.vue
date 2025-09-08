@@ -1,45 +1,45 @@
 <script setup lang="ts">
-import { Rankings, type ApiLike } from '~/types';
+import { Rankings } from '~/types'
 
 const __ = useNuxtApp()
 const route = useRoute()
 const tabList = [
   {
-    title: "热门榜",
+    title: '热门榜',
     name: Rankings.GV,
     id: 1,
-    api: '/api/ranking/gv'
+    api: '/api/ranking/gv',
   },
   {
-    title: "剧集榜",
+    title: '剧集榜',
     name: Rankings.TV,
     id: 2,
-    api: '/api/ranking/topic'
+    api: '/api/ranking/topic',
   },
   {
-    title: "达人榜",
+    title: '达人榜',
     name: Rankings.USER,
     id: 3,
-    api: '/api/ranking/profit'
-  }
-];
+    api: '/api/ranking/profit',
+  },
+]
 const subTabList = [
   {
-    title: "日榜",
+    title: '日榜',
     id: 1,
-    type: "day"
+    type: 'day',
   },
   {
-    title: "周榜",
+    title: '周榜',
     id: 2,
-    type: "week"
+    type: 'week',
   },
   {
-    title: "月榜",
+    title: '月榜',
     id: 3,
-    type: "month"
-  }
-];
+    type: 'month',
+  },
+]
 const activeSubTab = ref<Record<string, string>>({
   [Rankings.GV]: subTabList[0].type,
   [Rankings.TV]: subTabList[0].type,
@@ -64,14 +64,27 @@ const { key, activeTab } = useKeepAlive({
 <template>
   <div :key="key" class="container relative">
     <dx-tabs v-if="key" v-model:active="activeTab" theme="line">
-      <van-tab v-for="tab in tabList" :key="tab.name + tab.id" :title="tab.title" :name="tab.name">
-
-        <dx-tabs class="rank-tab mt-2.2" v-model:active="activeSubTab[tab.name]" theme="button" shrink>
-          <van-tab v-for="sub in subTabList" :key="sub.type + sub.id" :title="sub.title" :name="sub.type">
-            <page-rankings :tab-type="tab.name" :sub-type="sub.type" :api="tab.api"/>
+      <van-tab
+        v-for="tab in tabList"
+        :key="tab.name + tab.id"
+        :title="tab.title"
+        :name="tab.name"
+      >
+        <dx-tabs
+          v-model:active="activeSubTab[tab.name]"
+          class="rank-tab mt-2.2"
+          theme="button"
+          shrink
+        >
+          <van-tab
+            v-for="sub in subTabList"
+            :key="sub.type + sub.id"
+            :title="sub.title"
+            :name="sub.type"
+          >
+            <page-rankings :tab-type="tab.name" :sub-type="sub.type" :api="tab.api" />
           </van-tab>
         </dx-tabs>
-
       </van-tab>
     </dx-tabs>
   </div>

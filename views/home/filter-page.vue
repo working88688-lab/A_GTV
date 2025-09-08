@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import type {Category, HomeCategoryItem, FilterPageItem} from '~/types'
-
+import type { Category, FilterPageItem, HomeCategoryItem } from '~/types'
 
 const route = useRoute()
 const globalStore = useGlobalStore()
@@ -14,39 +13,52 @@ const isVideo = computed(() => Number(route.query.type) === 1)
 
 const defaultCategory = ref<HomeCategoryItem>({
   label: route.query.label as string || '',
-  value: route.query.value as string || ''
+  value: route.query.value as string || '',
 })
 
 const { execute, loading, refresh, result, isEnd, isEmpty } = useFetchGtvList<any>({
   api: ['api/drama/filtertopic', 'api/mvnew/filtermv'][pageType.value],
   params: {},
   success() {
-    const {data} = result.value
+    const { data } = result.value
     checkData.value = data.category
     videoList.value = data.list
   },
 })
 
-function fetchData(data: {val: string, name: string}) {
+function fetchData(data: { val: string, name: string }) {
   filterData.value[data.name] = data.val
   console.log(filterData.value)
   refresh(filterData.value)
 }
 
-onMounted(function() {
-  execute(defaultCategory.value.label ? {[defaultCategory.value.label]: defaultCategory.value.value} : {})
+onMounted(() => {
+  execute(defaultCategory.value.label ? { [defaultCategory.value.label]: defaultCategory.value.value } : {})
   // 设置标题
   globalStore.setNavbarTitle(isVideo.value ? '视频' : '剧集')
 })
 
+onUnmounted(() => {
+  globalStore.setNavbarTitle('')
+})
 </script>
 
 <template>
   <div class="filter-wrapper px-1.5">
-    <dx-check v-for="item in checkData" :defaultSelect="defaultCategory" :data="item" @change="fetchData"/>
+    <dx-check
+      v-for="item in checkData"
+      :data="item"
+      :default-select="defaultCategory"
+      @change="fetchData"
+    />
 
     <!-- list -->
-    <dx-list :pull-down-refresh="refresh" :loading="loading" :is-empty="isEmpty" :is-end="isEnd">
+    <dx-list
+      :pull-down-refresh="refresh"
+      :loading="loading"
+      :is-empty="isEmpty"
+      :is-end="isEnd"
+    >
       <div class="filter-list dx-grid-2">
         <dx-stack-link
           v-for="item in videoList"
@@ -60,16 +72,17 @@ onMounted(function() {
               <span>{{ isVideo ? item.duration_str : `更新至第${item.video_count}集` }}</span>
             </div>
           </dx-cover>
-          <div class="filter-title text-base3 text-base w-full py-[8px]">{{ item.title }}</div>
+          <div class="filter-title text-base3 text-base w-full py-[8px]">
+            {{ item.title }}
+          </div>
           <div v-if="isVideo" class="flex w-full">
-            <dx-avatar-info :item="item.user" :avatar-props="{size: 0.64}"/>
+            <dx-avatar-info :item="item.user" :avatar-props="{ size: 0.64 }" />
           </div>
         </dx-stack-link>
       </div>
     </dx-list>
   </div>
 </template>
-
 
 <style lang="less" scoped>
 .filter-list {

@@ -43,6 +43,10 @@ async function onSubmit() {
 onMounted(() => {
   globalStore.setNavbarTitle(pageType.value === 1 ? '请填写兑换码' : '请填写邀请码')
 })
+
+onUnmounted(() => {
+  globalStore.setNavbarTitle('')
+})
 </script>
 
 <template>

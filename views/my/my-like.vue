@@ -1,153 +1,110 @@
 <script setup lang="ts">
-const __ = useNuxtApp()
+import CartoonItem from '@components/pages/search/cartoon-item.vue'
+import VideoItem from '~/components/pages/creator/video-item.vue'
+import EpisodesItem from '~/components/pages/home/episodes-item.vue'
+import GameItem from '~/components/pages/resource/game-item.vue'
+import NovelItem from '~/components/pages/resource/novel-item.vue'
+import SexyPhotoItem from '~/components/pages/resource/sexy-photo-item.vue'
+import PostsItem from '~/components/pages/user/posts-item.vue'
 
-const group_id = ref<string | number | undefined>('')
+const { u: user } = useUserStore()
 
-const groups = computed(() => {
-  return __.$Store.user.videoGroups
-})
+const tabs = [
+  {
+    api: 'api/users/likes',
+    title: '视频',
+    className: 'dx-grid-2',
+    params: {
+      uid: user.uid,
+    },
+    component: VideoItem,
+  },
+  {
+    api: 'api/usertopic/like_topic',
+    title: '剧集',
+    className: 'dx-grid-2',
+    params: {
+      uid: user.uid,
+    },
+    props: {
+      showInfo: false,
+    },
+    component: EpisodesItem,
+  },
+  {
+    api: 'api/book/list_my_buy',
+    title: '色图',
+    className: 'dx-grid-2',
+    props: {
+      size: 4.15,
+    },
+    component: SexyPhotoItem,
+  },
 
-function setGroup(_group_id?: string | number) {
-  if (_group_id === group_id.value) {
-    group_id.value = ''
-  }
-  else {
-    group_id.value = _group_id
-  }
-}
-
-const router = useRouter()
-function showGroup() {
-  router.push('/group/add')
-}
+  {
+    api: '/api/users/videos',
+    title: '帖子',
+    className: 'dx-grid-1',
+    params: {
+      uid: 2,
+    },
+    component: PostsItem,
+  },
+  {
+    api: '/api/picture/list_buy',
+    title: '黄油',
+    className: 'dx-grid-2',
+    component: GameItem,
+  },
+  {
+    api: '/api/users/videos',
+    title: '动漫',
+    className: 'dx-grid-2',
+    params: {
+      uid: 2,
+    },
+    component: VideoItem,
+  },
+  {
+    api: 'api/audio/list_buy',
+    title: '漫画',
+    className: 'dx-grid-2',
+    component: CartoonItem,
+  },
+  {
+    api: 'api/community/my_posts',
+    title: '小说',
+    className: 'dx-grid-1',
+    component: NovelItem,
+    params: {
+      is_praise: 2,
+    },
+  },
+]
 
 const { key, activeTab } = useKeepAlive({
-  reset: () => {
-    close()
-  },
-})
-
-onBeforeMount(() => {
-  __.$Store.user.getVideoGroups()
+  reset: () => {},
 })
 </script>
 
 <template>
   <div :key="key" class="container">
-    <dx-tabs v-if="key" v-model:active="activeTab" class="first-no-padding">
-      <template #nav-bottom>
-        <div v-show="activeTab === 0" class="mb-1 flex flex-wrap gap-1.5 px-1">
-          <van-tag
-            class="!px-1 !py-0.5"
-            plain
-            round
-            :type="group_id ? undefined : 'primary'"
-            @click="setGroup()"
-          >
-            全部
-          </van-tag>
-          <van-tag
-            v-for="(item, index) in groups"
-            :key="index"
-            class="!px-1 !py-0.5"
-            plain
-            round
-            :type="item.id === group_id ? 'primary' : undefined"
-            @click="setGroup(item.id)"
-          >
-            {{ item.name }}
-          </van-tag>
-          <van-tag
-            plain
-            round
-            class="!px-1 !py-0.5"
-            @click="showGroup"
-          >
-            <van-icon name="edit" />
-            自定义
-          </van-tag>
-        </div>
-      </template>
-      <van-tab title="长视频">
-        <dx-hoc-list class="dx-grid-2" api="api/mvList/userLike" :params="{ group_id, type: 'long' }">
+    <dx-tabs v-model:active="activeTab" theme="line" class="first-no-padding">
+      <van-tab v-for="tab in tabs" :title="tab.title">
+        <dx-hoc-list
+          v-if="key"
+          :class="tab.className"
+          :api="tab.api"
+          :is-gtv="true"
+          :params="tab.params"
+          class="mt-2.2"
+        >
           <template #item="{ item }">
-            <video-card :key="item.id" :item="item" />
-          </template>
-        </dx-hoc-list>
-      </van-tab>
-      <van-tab title="短视频">
-        <dx-hoc-list class="dx-grid-2" api="api/mvList/userLike" :params="{ type: 'small' }">
-          <template #item="{ item, items, index, page }">
-            <video-tiktok-item
-              :item
-              :index
-              :list="items"
-              :params="{ page }"
+            <component
+              :is="tab.component"
+              v-bind="tab.props"
+              :item="item"
             />
-          </template>
-        </dx-hoc-list>
-      </van-tab>
-      <van-tab title="黑料">
-        <dx-hoc-list class="dx-grid-1 gap-1" api="api/contents/list_my_favorite">
-          <template #item="{ item }">
-            <scandalous-list-item :key="item.id" :item="item" />
-          </template>
-        </dx-hoc-list>
-      </van-tab>
-      <van-tab title="漫画">
-        <dx-hoc-list class="dx-grid-3 gap-1" api="api/comic/list_favorite">
-          <template #item="{ item }">
-            <cartoon-item :key="item.id" :size="4.12" :item="item" />
-          </template>
-        </dx-hoc-list>
-      </van-tab>
-
-      <van-tab title="黄游">
-        <dx-hoc-list class="dx-grid-2" api="api/porngame/list_favorite">
-          <template #item="{ item }">
-            <game-item :key="item.id" :item="item" />
-          </template>
-        </dx-hoc-list>
-      </van-tab>
-      <van-tab title="色图">
-        <dx-hoc-list class="dx-grid-2" api="api/picture/list_favorite">
-          <template #item="{ item }">
-            <sexy-photo-item :key="item.id" :item="item" />
-          </template>
-        </dx-hoc-list>
-      </van-tab>
-      <van-tab title="小说">
-        <dx-hoc-list class="dx-grid-1" api="api/novel/list_favorite">
-          <template #item="{ item }">
-            <novel-item :key="item.id" :item="item" />
-          </template>
-        </dx-hoc-list>
-      </van-tab>
-      <van-tab title="有声">
-        <dx-hoc-list class="dx-grid-2" api="api/audio/list_favorite">
-          <template #item="{ item }">
-            <audio-item :key="item.id" :item="item" />
-          </template>
-        </dx-hoc-list>
-      </van-tab>
-      <van-tab title="圈子">
-        <dx-hoc-list class="dx-grid-1" api="api/community/list_favorite">
-          <template #item="{ item }">
-            <PostItem :key="item.id" :show-comment="false" :item="item" />
-          </template>
-        </dx-hoc-list>
-      </van-tab>
-      <!-- <van-tab title="约炮">
-        <dx-hoc-list class="dx-grid-1" api="api/girl/list_my_like">
-          <template #item="{ item }">
-            <yuepao-item :key="item.id" :item="item" />
-          </template>
-        </dx-hoc-list>
-      </van-tab> -->
-      <van-tab title="裸聊">
-        <dx-hoc-list class="dx-grid-2" api="api/chat/favorite_list">
-          <template #item="{ item }">
-            <nude-item :key="item.id" :item="item" />
           </template>
         </dx-hoc-list>
       </van-tab>
@@ -155,6 +112,22 @@ onBeforeMount(() => {
   </div>
 </template>
 
-<style lang="postcss" scoped>
+<style lang="less" scoped>
+.container {
 
+  .hot-item {
+    width: 100%;
+
+    :deep(.hot-title) {
+      color: var(--dx-base13-color);
+      font-size: 14px;
+    }
+  }
+
+  :deep(.dx-grid-1),
+  :deep(.dx-grid-2) {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
 </style>

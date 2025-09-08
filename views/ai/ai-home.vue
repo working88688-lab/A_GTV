@@ -19,15 +19,6 @@ function to() {
 
 <template>
   <div v-if="key" :key="key" class="container">
-    <van-nav-bar title="AI换脸" left-arrow :border="false" @click-left="router.back">
-      <template #right>
-        <dx-link :to="`/ai/record?_index=${activeTab}`" class="text-center text-tiny">
-          <img class="!w-3 mx-auto" src="assets/image-icons/record.png" alt="icon">
-          我的记录
-        </dx-link>
-      </template>
-    </van-nav-bar>
-
     <!-- AI换脸 -->
     <ai-face />
 
@@ -63,6 +54,19 @@ function to() {
       }
 
      }
+  }
+}
+
+.container {
+
+  :deep(.van-tabs__wrap) {
+    padding: 0 16px;
+    overflow: hidden;
+
+    .van-tabs__nav {
+      padding-left: 0;
+      padding-right: 0;
+    }
   }
 }
 </style>

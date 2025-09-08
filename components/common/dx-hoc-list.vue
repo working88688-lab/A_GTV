@@ -44,7 +44,7 @@ const props = withDefaults(
     fields: 'list',
     filter: undefined,
     fetchOptions: () => ({}),
-    isGtv: false
+    isGtv: false,
   },
 )
 
@@ -78,6 +78,8 @@ const {
   usePageSize: false,
   loadingWhenRefresh: props.loadingWhenRefresh,
   success() {
+    console.log(123)
+
     if (!init_data.value) {
       const { list, ...rest } = result.value.data
       init_data.value = {

@@ -35,6 +35,10 @@ onMounted(() => {
   globalStore.setNavbarTitle('乱伦')
   fetchData()
 })
+
+onUnmounted(() => {
+  globalStore.setNavbarTitle('')
+})
 </script>
 
 <template>
