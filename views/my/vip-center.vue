@@ -185,7 +185,7 @@ function swipeChange(index: number) {
       line-height: 1;
 
       .new {
-        color: #33fff8;
+        color: var(--dx-base14-color);
         font-size: 27px;
         margin-right: 8px;
       }

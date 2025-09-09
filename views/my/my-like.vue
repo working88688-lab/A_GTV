@@ -40,7 +40,6 @@ const tabs = [
     },
     component: SexyPhotoItem,
   },
-
   {
     api: '/api/users/videos',
     title: '帖子',

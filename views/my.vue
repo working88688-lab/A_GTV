@@ -1,8 +1,13 @@
 <script lang="ts" setup>
 import type { ApiLike } from '~/types'
-import iconAi from '~/assets/images/user/ai.png'
-import iconCollect from '~/assets/images/user/collect.png'
-import iconPosts from '~/assets/images/user/posts.png'
+import iconAi from '~/assets/images/my/ai.png'
+import iconCollect from '~/assets/images/my/collect.png'
+import iconPosts from '~/assets/images/my/posts.png'
+import iconBuy from '~/assets/images/my/buy.png'
+import iconVideo from '~/assets/images/my/video.png'
+import iconDownload from '~/assets/images/my/download.png'
+import iconShare from '~/assets/images/my/share.png'
+import iconShare2 from '~/assets/images/my/share2.png'
 
 definePageMeta({
   pageTransition: {
@@ -21,14 +26,14 @@ const { value: inviteLayer, open: showInviteLayer } = useBoolean()
 const { value: showCredentials, open: openCredentials } = useBoolean()
 
 const menuList = [
-  { icon: iconPosts, title: '我的购买', link: '/my/purchase' },
-  { icon: iconPosts, title: '我的视频', link: '/my/video' },
+  { icon: iconBuy, title: '我的购买', link: '/my/purchase' },
+  { icon: iconVideo, title: '我的视频', link: '/my/video' },
   { icon: iconPosts, title: '我的帖子', link: '/my/post' },
   { icon: iconCollect, title: '我的收藏', link: '/my/like' },
-  { icon: iconPosts, title: '我的下载', link: '/my/download' },
+  { icon: iconDownload, title: '我的下载', link: '/my/download' },
   { icon: iconAi, title: '我的 AI', link: '' },
-  { icon: iconPosts, title: '分享无限看', link: '' },
-  { icon: iconPosts, title: '分享邀请', link: '' },
+  { icon: iconShare, title: '分享无限看', link: '' },
+  { icon: iconShare2, title: '分享邀请', link: '' },
 ]
 const moreList = [
   { icon: 'user-history', title: '观看历史', link: 'my/watched' },
@@ -117,10 +122,17 @@ onMounted(() => {
           </div>
 
           <div class="vip-banner flex">
-            <dx-link class="vip-item" to="/my/vip?type=0">
-              <div v-if="user" />
+            <dx-link class="banner-item vip" to="/my/vip?type=0">
+              <div v-if="!user.is_vip">
+                <p class="text-base text-[var(--vip-active-color)] mb-0.5">请前往开通会员</p>
+                <p class="text-tiny text-[#dddddd]">享无限看片，购片折扣等权益</p>
+              </div>
             </dx-link>
-            <dx-link class="vip-item gold" to="/my/recharge?type=0" />
+            <dx-link class="banner-item coin relative" to="/my/recharge?type=0">
+              <div class="text-base text-[#f80] font-medium absolute bottom-[9px] left-[10px] w-[140px]">
+                当前余额：{{ user?.coins }}
+              </div>
+            </dx-link>
           </div>
 
           <!-- 常用功能 -->
@@ -181,19 +193,22 @@ onMounted(() => {
 .vip-banner {
   margin-bottom: 11.5px;
 
-  .vip-item {
+  .banner-item {
     flex: 1;
     height: 85px;
     border-radius: 8px;
-    border-image-source: linear-gradient(to left, rgba(255, 218, 51, 0.1) 100%, rgba(255, 236, 151, 0.8) 50%, rgba(255, 218, 51, 0.1) 0%);
-    border-image-slice: 1;
-    background-image: linear-gradient(to left, rgba(255, 218, 51, 0.1), rgba(255, 184, 0, 0.3) 0%), linear-gradient(to left, rgba(255, 218, 51, 0.1) 100%, rgba(255, 236, 151, 0.8) 50%, rgba(255, 218, 51, 0.1) 0%);
-    background-origin: border-box;
-    background-clip: content-box, border-box;
+    padding: 39.5px 10px 0 10px;
+    background-size: cover;
+    background-repeat: no-repeat;
   }
 
-  .gold {
+  .vip {
+    background-image: url("~/assets/images/my/vip-bg.png");
+  }
+
+  .coin {
     margin-left: 13px;
+    background-image: url("~/assets/images/my/coin-bg.png");
   }
 }
 

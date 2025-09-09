@@ -1,9 +1,12 @@
 <script setup lang="ts">
-import fans from '~/assets/images/creator/fans.png'
-import newIcon from '~/assets/images/creator/new.png'
-import popular from '~/assets/images/creator/popular.png'
-import profit from '~/assets/images/creator/profit.png'
-import rich from '~/assets/images/creator/rich.png'
+import iconGain from '~/assets/images/my/icon-gain.png'
+import iconStart from '~/assets/images/my/icon-start.png'
+import iconOfficial from '~/assets/images/my/icon-official.png'
+import iconMore from '~/assets/images/my/icon-more.png'
+import iconPhone from '~/assets/images/my/icon-phone.png'
+import iconVip from '~/assets/images/my/icon-vip.png'
+import iconFan from '~/assets/images/my/icon-fan.png'
+
 
 interface WorkItem {
   name: string
@@ -59,9 +62,26 @@ interface IConfig {
   article: Array<Article>
 }
 
+const { value: applyLayer, open: showApply, close: closeApply } = useBoolean()
+
+const menuList = [
+  { icon: iconGain, title: '收益丰厚', sub: '你传视频，出后平台与你共同赚钱', link: '' },
+  { icon: iconStart, title: '立即开始', sub: '立刻就能开始创作，创作课程培训，高速审核', link: '' },
+  { icon: iconOfficial, title: '官方支持', sub: '独有作者标志，海量官方流量支持，绝佳曝光机会', link: '' },
+  { icon: iconMore, title: '更多玩法', sub: '好作品高收益，优秀创作者可获得更优秀待遇', link: '' },
+]
+
+const conditionList = computed(() => {
+  return [
+    { icon: iconPhone, title: '注册绑定手机号', status: 0 },
+    { icon: iconVip, title: 'VIP等级月卡及以上', status: 0 },
+    { icon: iconFan, title: '累计粉丝达到 1000', status: 1 },
+  ]
+})
+
 const { data, loading, execute } = useMyFetch<IConfig>({
   api: 'api/Produce/center',
-  immediate: true,
+  // immediate: true,
 })
 
 const __ = useNuxtApp()
@@ -74,226 +94,166 @@ function createClub() {
   }
   router.push(`/user/create-club`)
 }
-
-// 榜单分类
-const ranks = [
-  {
-    title: '新人榜',
-    icon: newIcon,
-    type: 'new',
-    backgroundColor: 'rgba(243, 149, 93, 0.1)',
-  },
-  {
-    title: '最赚钱',
-    icon: profit,
-    type: 'profit',
-    backgroundColor: 'rgba(107, 89, 216, 0.1)',
-  },
-  {
-    title: '最土豪',
-    icon: rich,
-    type: 'rich',
-    backgroundColor: 'rgba(80, 162, 243, 0.1)',
-  },
-  {
-    title: '粉丝王',
-    icon: fans,
-    type: 'fans',
-    backgroundColor: 'rgba(253, 111, 154, 0.1)',
-  },
-  {
-    title: '人气王',
-    icon: popular,
-    type: 'popular',
-    backgroundColor: 'rgba(245, 41, 41, 0.1)',
-  },
-]
 </script>
 
 <template>
   <div class="container">
-    <dx-list :loading="loading" :pull-down-refresh="execute">
-      <div class="p-1.5">
-        <div class="text-xl font-semibold mb-2">
-          我的收益
+    <van-nav-bar
+      title="加入创作者"
+      left-arrow
+      @click-left="router.back"
+      @click-right="showApply"
+    >
+      <template #right>
+        <div class="text-base14 text-sm">
+          成为制片人
         </div>
-        <div class="grid grid-cols-2 mb-3 text-base">
-          <div class="flex-col-center">
-            <div class="text-base3 mb-1.5">
-              今日收益（金币）
-            </div>
-            <div class="text-2xl">
-              {{ data.creator?.income_today ?? 0 }}
-            </div>
-          </div>
-          <div class="flex-col-center">
-            <div class="text-base3 mb-1.5">
-              总收益（金币）
-            </div>
-            <div class="text-2xl">
-              {{ data.creator?.income_total ?? 0 }}
-            </div>
-          </div>
-        </div>
-        <!-- 作品管理 -->
-        <div class="work-item rounded p-1.5">
-          <div class="mb-2 flex items-center">
-            <dx-link to="/user/work" class="text-xl font-semibold">
-              作品管理 <van-icon name="arrow" />
-            </dx-link>
-            <dx-link to="/my/level" class="text-sm text-base3 ml-auto" :style="{ color: data.creator?.tip_color }">
-              {{ data.creator?.tip }} <van-icon name="arrow" />
-            </dx-link>
-          </div>
-          <div class="grid grid-cols-3">
-            <div class="flex-col-center">
-              <div class="text-base3 mb-1.5">
-                已发布
-              </div>
-              <div class="text-2xl">
-                {{ data.works?.item?.release?.num ?? 0 }}
-              </div>
-            </div>
-            <div class="flex-col-center">
-              <div class="text-base3 mb-1.5">
-                待审核
-              </div>
-              <div class="text-2xl">
-                {{ data.works?.item?.submit?.num ?? 0 }}
-              </div>
-            </div>
-            <div class="flex-col-center">
-              <div class="text-base3 mb-1.5">
-                未通过
-              </div>
-              <div class="text-2xl">
-                {{ data.works?.item?.reject?.num ?? 0 }}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 认证 -->
-        <div class="grid grid-cols-2 gap-1  text-center mt-2 text-sm mb-2">
-          <div class="creator-item py-1.5 rounded">
-            <div>已有{{ $Utils.formatNumber(data.creator?.num) }}人加入创作中心</div>
-            <div class="text-base3 my-1">
-              加入创作者认证联盟
-            </div>
-            <div class="flex justify-center ">
-              <div class="relative">
-                <div
-                  v-for="(item,) in data.creator?.avatar"
-                  :key="item"
-                  :style="{ marginLeft: `-0.3rem` }"
-                  class="relative z-auto size-3 float-left avatar-item"
-                >
-                  <dx-image class="rounded-full" :src="item" />
-                </div>
-              </div>
-            </div>
-          </div>
-          <div v-if="user.club_id" class="club-item py-1.5 rounded">
-            <div>已有{{ $Utils.formatNumber(data.club?.num) }}人</div>
-            <div class="text-base3 my-1">
-              {{ data.club?.desc }}
-            </div>
-            <span v-if="data.club?.status === 0" class="text-default">
-              粉丝团审核中
-            </span>
-            <dx-link v-else :to="`/user/edit-club?id=${user.club_id}`" class="text-default">
-              查看粉丝团 <van-icon name="arrow" />
-            </dx-link>
-          </div>
-          <div v-else class="club-item py-1.5 rounded">
-            <div>已有{{ $Utils.formatNumber(data.club?.num) }}人</div>
-            <div class="text-base3 my-1">
-              {{ data.club?.text }}
-            </div>
-            <div class="text-default" @click="createClub">
-              创建粉丝团 <van-icon name="arrow" />
-            </div>
-          </div>
-        </div>
-        <!-- 排行榜 -->
-        <rank-list />
-
-        <!-- 各种榜单 -->
-        <div class="grid grid-cols-5 mb-2">
-          <dx-link
-            v-for="item in ranks"
-            :key="item.title"
-            :to="`/user/rank?type=${item.type}&title=${item.title}`"
-            class="flex-col-center"
-          >
-            <div class="size-[36px] rounded-full p-[6px] mb-0.5" :style="{ backgroundColor: item.backgroundColor }">
-              <img :src="item.icon" alt="icon">
-            </div>
-            <span>{{ item.title }}</span>
-          </dx-link>
-        </div>
-        <div class="mb-1 flex items-center">
-          <div class="text-xl font-semibold">
-            创作攻略
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-1 text-normal mb-2">
-          <dx-link
-            v-for="(item, index) in data.raiders"
-            :key="index"
-            :to="item.url"
-            external
-            target="__blank"
-            :class="[index === 0 ? 'skill-item' : 'creator-item']"
-            class="flex-col-center py-2.5 rounded"
-          >
-            <div class="text-base3 ">
-              {{ item.title }}
-            </div>
-          </dx-link>
-        </div>
-
-        <div class="mb-1 flex items-center">
-          <div class="text-xl font-semibold">
-            汤精阁出品
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-1 text-normal">
-          <dx-link
-            v-for="(item, index) in data.article"
-            :key="index"
-            :to="`/webview?url=${item.url}&title=${item.title}`"
-            class="flex-col-center rounded-sm"
-          >
-            <div>
-              <dx-image :src="item.cover" />
-            </div>
-          </dx-link>
+      </template>
+    </van-nav-bar>
+    <dx-list :loading="loading" :pull-down-refresh="execute" class="px-2.2 pt-[32px] pb-[46.5px]">
+      <h3 class="title">创作者专享特权</h3>
+      <div class="menu dx-grid-2 gap-[13px]">
+        <div class="menu-item flex-col-center gap-2.1" v-for="item in menuList" :key="item.icon">
+          <img class="size-[60px]" :src="item.icon" alt="">
+          <h4 class="text-2xl text-base14">{{ item.title }}</h4>
+          <p class="text-sm text-base8 text-center font-medium">{{ item.sub }}</p>
         </div>
       </div>
+      <div class="apply flex-center">
+        <span>申请成为创作者</span>
+      </div>
+      <div class="tips text-normal text-base6">
+        满足以下条件即可申请创作者，申请通过后即可上传视频赚收益
+      </div>
+
+      <div class="condition">
+        <div class="condition-item flex items-center justify-between" v-for="item in conditionList" :key="item.icon">
+          <div class="flex-center gap-2.1">
+            <img class="size-[32px]" :src="item.icon" alt="">
+            <h3>{{ item.title }}</h3>
+          </div>
+          <div :class="`text-sm ${item.status === 0 ? 'text-[#666666]' : 'text-[#53ed94]'}`">
+            {{ item.status === 0 ? '未达标' : '已达标' }}
+          </div>
+        </div>
+      </div>
+
+      <dx-button class="w-full apply-now" round disabled>立即申请</dx-button>
     </dx-list>
   </div>
+  <apply-producer v-model:show="applyLayer"/>
 </template>
 
-<style lang="postcss" scoped>
-.work-item {
-  background: linear-gradient(to right, #47252a, #27262b, #27262b, #503852);
-}
+<style lang="less" scoped>
+.container {
+  background-image: url("~/assets/images/my/creation-bg.png");
+  background-size: cover;
+  background-repeat: no-repeat;
 
-.avatar-item {
-  top: 0;
-  border: 1px solid #fff;
-  border-radius: 50%;
-}
+  .title {
+    position: relative;
+    width: fit-content;
+    padding: 0 49px;
+    margin: 0 auto 28px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: normal;
+    text-align: center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-image: linear-gradient(to bottom, #fff, var(--dx-base14-color));
 
-.creator-item {
-  background: linear-gradient(-45deg, #433266, #27262b, #27262b,  #353665);
-}
-.club-item {
-  background: linear-gradient(-45deg, #71532f, #27262b, #27262b,  #594b19);
-}
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      width: 40.5px;
+      height: 14px;
+      background-image: url("~/assets/images/my/creation-title.png");
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
 
-.skill-item {
-  background: linear-gradient(-45deg, #782f15, #27262b, #27262b,  #782f15);
+    &::before {
+      left: 0;
+      transform: rotateY(-180deg);
+    }
+
+    &::after {
+      right: 0;
+    }
+  }
+
+  .menu {
+    padding: 0;
+    margin-bottom: 34px;
+
+    .menu-item {
+      padding: 24px 19px;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  .apply {
+    width: 259px;
+    height: 39px;
+    margin: 0 auto 17px;
+    background-image: url("~/assets/images/my/btn-apply.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+
+    span {
+      font-size: 18px;
+      font-weight: 600;
+      background-image: linear-gradient(to bottom, #fff, #33fff8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  .tips {
+    height: 39px;
+    width: 252.5px;
+    margin: 0 auto 13px;
+    text-align: center;
+  }
+
+  .condition {
+    margin-bottom: 40px;
+
+    .condition-item {
+      margin-bottom: 15px;
+      padding: 9.5px 15px;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.1);
+
+      h3 {
+        font-size: 15px;
+        font-weight: 500;
+        color: rgba(204, 204, 204, 0.8);
+      }
+    }
+  }
+
+  .apply-now {
+    --van-button-default-height: 44px;
+
+    :deep(.van-button__text) {
+      opacity: 0.5;
+      font-size: 16px;
+      font-weight: 500;
+    }
+  }
+
+  :deep(.van-button--disabled) {
+    opacity: 1;
+    background-color: #444444;
+    border-color: transparent;
+  }
 }
 </style>

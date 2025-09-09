@@ -620,7 +620,7 @@ export default defineAppConfig({
     {
       name: 'creation',
       path: '/my/creation',
-      meta: { title: '创作中心', keepalive: true },
+      meta: { keepalive: true },
     },
 
     {

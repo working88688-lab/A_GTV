@@ -33,7 +33,7 @@ export default defineComponent({
   z-index: 9;
 }
 .is-vip {
-  background-image: linear-gradient(to right, #8dbdff, #33fff8);
+  background-image: linear-gradient(to right, #8dbdff, var(--dx-base14-color));
 }
 
 .is-coin {
