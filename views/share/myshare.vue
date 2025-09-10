@@ -8,51 +8,43 @@ const { u: user } = storeToRefs(useUserStore())
   <div class="user-share container">
     <van-nav-bar
       class="my-nav-bar"
-      right-text="邀请记录"
+      title="分享"
+      right-text="推广记录"
       :border="false"
       left-arrow
       @click-left="__.$Back"
       @click-right="__.$NavigateTo('/share/records')"
     />
-    <div class="user-share-head" />
-    <div class="user-share-content">
-      <div class="user-share-content-left">
-        <img class="user-share-content-logo" src="~/assets/images/logo-text.png">
-        <div class="user-share-content-prompt" />
-        <dx-btn-share class="user-public-btn">
-          复制链接分享
-        </dx-btn-share>
-      </div>
-      <div class="user-share-content-right">
-        <div class="user-share-qrcode-box">
-          <div class="user-share-qrcode-inner">
-            <div class="user-share-qrcode">
-              <dx-qrcode
-                v-if="user.aff_url"
-                :options="{ margin: 0 }"
-                full
-                :value="user.aff_url"
-              />
-            </div>
-            <div class="user-share-qrcode-name">
-              推广码:{{ user.aff_code }}
-            </div>
-          </div>
+
+    <dx-list>
+      <div class="share-card">
+        <div class="qrcode-box">
+          <dx-qrcode :value="user.share_url" :full="true"/>
         </div>
-        <dx-btn-share tag="share" class="user-public-btn" type="warning">
-          保存图片分享
-        </dx-btn-share>
-      </div>
-    </div>
-    <dx-link to="/share/promotion" class="user-share-directions-btn">
-      推广说明
-    </dx-link>
+        
+        <div class="share-code">
+          邀请码：{{ user.aff_code }}
+        </div>
+        <div class="share-btn-list">
+          <dx-btn-share tag="share" class="share-btn">
+            保存图片
+          </dx-btn-share>
+          <dx-btn-share class="share-btn">
+            复制链接
+          </dx-btn-share>
+        </div>
+      </div>  
+    </dx-list>
+
+    <dx-link to="/share/promotion" class="footer-text text-base8 text-sm bg-base10">不会推广？点我</dx-link>
   </div>
 </template>
 
 <style lang="less" scoped>
 .my-nav-bar {
   background: transparent;
+  margin-bottom: 2.48rem;
+
   :deep(.van-nav-bar__text),
   :deep(.van-icon-arrow-left),
   :deep(.van-nav-bar__title) {
@@ -60,111 +52,68 @@ const { u: user } = storeToRefs(useUserStore())
   }
 }
 
-.user-public-btn {
-  margin: 0.45rem;
-}
 .user-share {
   width: 100%;
   height: 100%;
-  background: center/cover no-repeat url('~/assets/images/share/shareBg.jpg');
+  background: center/cover no-repeat url('~/assets/images/share/shareBg.png');
 
-  .user-share-head-btn {
-    font-size: 0.35rem;
-    color: #fff;
+  .qrcode-box {
+    background: #ffffff;
+    width: 3.866rem;
+    height: 3.866rem;
+    padding: 0.13rem;
+    border-radius: 0.13rem;
   }
 
-  .user-share-head {
-    width: 8rem;
-    height: 0.776rem;
-    margin: 0 auto 0.75rem;
-    background: center/cover no-repeat url('~/assets/images/short/shareHead.png');
-  }
-
-  .user-share-content {
-    width: 100%;
-    height: 50%;
-    padding: 0.45rem;
-    background: bottom/cover no-repeat url('~/assets/images/short/shareContentBg.png');
+  .share-card {
+    width: 7.333rem;
+    height: 10.2666rem;
+    background: url('~/assets/images/share/shareCardBg.png') no-repeat;
+    background-size: 100% 100%;
+    margin: 0 auto;
     display: flex;
-    align-items: flex-end;
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    z-index: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0.666rem;
+  }
 
-    .user-share-content-left,
-    .user-share-content-right {
-      flex: 1;
-      position: relative;
-    }
+  .share-code {
+    margin-top: 0.4rem;
+    color: var(--dx-yellow-color);
+    font-size: 0.4rem;
+    font-weight: 500;
+  }
 
-    .user-share-content-logo {
-      width: 3rem;
-      height: auto;
-      margin: 0 auto;
-      display: block;
-    }
+  .share-btn-list {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.32rem;
+    margin-top: 0.533rem;
 
-    .user-share-content-prompt {
-      width: 3rem;
-      height: 0.67rem;
-      background: center/contain no-repeat url('~/assets/images/short/sharePrompt.png');
-      position: relative;
-      top: 0.5rem;
-      left: 0.625rem;
-    }
-
-    .user-share-content-btn {
-      width: 3rem;
-      height: auto;
-      font-size: 0.5rem;
-      color: #fff;
-    }
-
-    .user-share-qrcode-box {
-      width: 100%;
-      height: auto;
+    .share-btn {
+      width: 2.666rem;
+      height: 0.906rem;
+      border-radius: 0.48rem;
+      color: #252334;
       display: flex;
-      justify-content: flex-end;
-
-      .user-share-qrcode-inner {
-        width: 4rem;
-        height: auto;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-
-        .user-share-qrcode {
-          width: 2.5rem;
-          height: 2.5rem;
-          padding: 0.25rem;
-          font-size: 0.4rem;
-          font-weight: bold;
-          color: var(--dx-gray-color);
-          background: center/cover no-repeat url('~/assets/images/short/qrcodeBg.jpg');
-        }
-
-        .user-share-qrcode-name {
-          margin: 0.125rem 0.25rem 0 0.25rem;
-          font-size: 0.4rem;
-          font-weight: bold;
-          color: #000;
-        }
-      }
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to right, #f4b66d, #fbd8a8);
+      border: none;
     }
   }
+}
 
-  .user-share-directions-btn {
-    padding: 0.25rem 0.45rem;
-    font-size: 0.35rem;
-    color: rgb(255, 0, 0);
-    background: rgba(255, 255, 255, 0.8);
-    border-radius: 0 1rem 1rem 0;
-    position: absolute;
-    bottom: 6rem;
-    left: 0;
-    z-index: 2;
-  }
+.footer-text {
+  height: 1.333rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
 }
 </style>

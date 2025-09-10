@@ -31,9 +31,9 @@ const menuList = [
   { icon: iconPosts, title: '我的帖子', link: '/my/post' },
   { icon: iconCollect, title: '我的收藏', link: '/my/like' },
   { icon: iconDownload, title: '我的下载', link: '/my/download' },
-  { icon: iconAi, title: '我的 AI', link: '' },
-  { icon: iconShare, title: '分享无限看', link: '' },
-  { icon: iconShare2, title: '分享邀请', link: '' },
+  { icon: iconAi, title: '我的 AI', link: '/ai/record' },
+  { icon: iconShare, title: '分享无限看', link: '/share/index' },
+  { icon: iconShare2, title: '分享邀请', link: '/my/proxy' },
 ]
 const moreList = [
   { icon: 'user-history', title: '观看历史', link: 'my/watched' },
@@ -42,7 +42,7 @@ const moreList = [
   { icon: 'user-service', title: '在线客服', link: '/my/issues' },
   { icon: 'user-group', title: '官方聊骚群', key: 'group', link: '' },
   { icon: 'user-app', title: '应用中心', link: '/my/app-center' },
-  { icon: 'user-idea', title: '意见反馈', link: '' },
+  { icon: 'user-idea', title: '意见反馈', link: '/my/feedback' },
   { icon: 'user-update', title: '版本更新', link: '' },
 ]
 

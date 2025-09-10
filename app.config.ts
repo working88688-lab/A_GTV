@@ -235,13 +235,13 @@ export default defineAppConfig({
     {
       name: 'promotion',
       path: '/share/promotion',
-      meta: { title: '推广说明' },
+      meta: { title: '推广方法' },
     },
 
     {
       name: 'records',
       path: '/share/records',
-      meta: { title: '推广记录' },
+      meta: { title: '邀请记录' },
     },
 
     {
@@ -408,6 +408,7 @@ export default defineAppConfig({
     {
       name: 'proxy',
       path: '/my/proxy',
+      meta: { title: '推广赚钱' },
     },
     {
       name: 'my-purchase',
@@ -616,13 +617,16 @@ export default defineAppConfig({
       path: '/my/blogger',
       meta: { title: '认证官方创作者' },
     },
-
     {
       name: 'creation',
       path: '/my/creation',
       meta: { keepalive: true },
     },
-
+    {
+      name: 'feedback',
+      path: '/my/feedback',
+      meta: { keepalive: true, title: '意见反馈' },
+    },
     {
       name: 'publish-video',
       path: '/video/publish',
