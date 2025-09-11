@@ -290,7 +290,12 @@ export default defineAppConfig({
     {
       name: 'notice',
       path: '/my/notice',
-      meta: { title: '我的消息', keepalive: true },
+      meta: { title: '消息中心', keepalive: true },
+    },
+    {
+      name: 'notice-detail',
+      path: '/my/notice-detail',
+      meta: { title: '' },
     },
     {
       name: 'announcement',
@@ -409,6 +414,10 @@ export default defineAppConfig({
       name: 'proxy',
       path: '/my/proxy',
       meta: { title: '推广赚钱' },
+    },
+    {
+      name: 'promotion-income',
+      path: '/my/promotion-income',
     },
     {
       name: 'my-purchase',

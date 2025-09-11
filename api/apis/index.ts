@@ -4,6 +4,7 @@ import gtvConfig from './modules/gtvConfig'
 import gtvUser from './modules/gtvUser'
 import gtvHome from './modules/gtvHome'
 import gtvVideo from './modules/gtvVideo'
+import gtvMy from './modules/gtvMy'
 
 export default {
   User,
@@ -15,4 +16,5 @@ export default {
   uploadVideo: { method: 'uploadvideo', url: '/' },
   gtvHome,
   gtvVideo,
+  gtvMy,
 }
