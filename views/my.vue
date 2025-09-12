@@ -42,6 +42,7 @@ const moreList = [
   { icon: 'user-service', title: '在线客服', link: '/my/issues' },
   { icon: 'user-group', title: '官方聊骚群', key: 'group', link: '' },
   { icon: 'user-app', title: '应用中心', link: '/my/app-center' },
+  { icon: 'user-app', title: '我的观影卷', link: '/my/ticket' },
   { icon: 'user-idea', title: '意见反馈', link: '/my/feedback' },
   { icon: 'user-update', title: '版本更新', link: '' },
 ]

@@ -277,6 +277,11 @@ export default defineAppConfig({
       meta: { title: '应用中心' },
     },
     {
+      name: 'my-ticket',
+      path: '/my/ticket',
+      meta: { title: '我的观影券' },
+    },
+    {
       name: 'club',
       path: '/my/club',
       meta: { title: '粉丝团', keepalive: true },
@@ -395,7 +400,7 @@ export default defineAppConfig({
     {
       name: 'customer',
       path: '/user/customer',
-      meta: { title: '汤头条' },
+      meta: { title: '在线客服' },
     },
 
     {
@@ -456,7 +461,7 @@ export default defineAppConfig({
     {
       name: 'issues',
       path: '/my/issues',
-      meta: { keepalive: true },
+      meta: { keepalive: true, title: '帮助中心' },
     },
     {
       name: 'cartoon-detail',

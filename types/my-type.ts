@@ -22,3 +22,10 @@ export interface NoticeItem {
   title: string
   type: number
 }
+
+export interface TicketItem {
+  name: string
+  expired_str: string
+  status: number
+  status_str: string
+}

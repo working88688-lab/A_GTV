@@ -152,8 +152,13 @@ export interface Tiket {
 }
 
 export interface Feedback {
-  createdAt: string
-  message: string
-  messageType: number
-  status: number
+  id: number
+  createdAt?: string
+  message?: string
+  messageType?: number
+  status?: number
+  content: string
+  thumb_full: string
+  reply_content: string
+  addtime_str: string
 }

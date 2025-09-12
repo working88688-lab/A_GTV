@@ -47,7 +47,6 @@
               <p class="text-base text-base8 mt-0.5">{{ item.created_at }}</p>
             </template>
           </dx-avatar-info>
-          <!-- 关注 -->
           <dx-btn-follow
             class="ml-1.5"
             :attention="item.user.is_attention"
