@@ -37,6 +37,7 @@ const props = withDefaults(
         :coins="item.coins"
         class="absolute"
       />
+      <slot name="icon" />
     </dx-cover>
     <div class="card-right-info flex flex-col justify-around text-base text-base3">
       <div class="video-title line-clamp-2 text-base">

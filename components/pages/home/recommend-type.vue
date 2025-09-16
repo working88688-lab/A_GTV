@@ -23,7 +23,7 @@ const ICONS = {
     icon: itemIcon2,
     name: '直播',
     tap: () => {
-      router.push('/home/collect')
+      router.push('/live/home')
     },
   },
   girl: {

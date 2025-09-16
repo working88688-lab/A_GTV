@@ -688,6 +688,18 @@ export default defineAppConfig({
       path: '/user/add-collect',
       meta: { title: '' },
     },
+    // 直播
+    {
+      name: 'live-home',
+      path: '/live/home',
+      meta: { title: '直播', keepalive: true },
+    },
+    // 直播详情
+    {
+      name: 'live-detail',
+      path: '/live/detail',
+      // meta: { keepalive: true },
+    },
   ],
   // 底部菜单
   tabBar: [
