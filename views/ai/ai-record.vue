@@ -56,11 +56,21 @@ const { key, activeTab } = useKeepAlive({
 
 <template>
   <div :key="key" class="container">
-    <van-nav-bar title="AI换脸" left-arrow :border="false" @click-left="router.back"/>
+    <van-nav-bar
+      title="AI换脸"
+      left-arrow
+      :border="false"
+      @click-left="router.back"
+    />
 
     <dx-tabs v-model:active="faceTab" theme="line">
       <van-tab v-for="tab in TABS" :key="tab.title" :title="tab.title">
-        <dx-hoc-list class="dx-grid-2" api="api/ai/my_face" :params="tab.params">
+        <dx-hoc-list
+          class="dx-grid-2"
+          api="api/ai/my_face"
+          :params="tab.params"
+          :is-gtv="true"
+        >
           <template #item="{ item }">
             <div>
               <dx-cover

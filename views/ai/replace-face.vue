@@ -13,7 +13,7 @@ const { setMetaTitle, setNavbarTitle } = useNavbarTitle()
 
 const { cache } = storeToRefs(useDynamicStore())
 
-const { data, execute } = useMyFetch<any>({
+const { data, execute } = useGtvFetch<any>({
   api: 'api/ai/pre_face',
 })
 
@@ -164,7 +164,7 @@ function submit(type: number) {
 function produced() {
   if (data.value.free_num) {
     return submit(1)
-  } 
+  }
   submit(0)
 }
 
@@ -197,8 +197,10 @@ watch(is_custom_tpl, (val) => {
               <div v-if="tpl_images.length < 1" class="flex-col-center h-full w-full px-3">
                 <img class="w-[64px]" src="@assets/images/ai/folder.png" alt="icon">
                 <div class="mt-0.5 text-center leading-[1.4]">
-                  <p class="text-2xl mb-2.2">点击上传模板 </p>
-                  <p class="text-sm text-base8 h-2.5"></p>
+                  <p class="text-2xl mb-2.2">
+                    点击上传模板
+                  </p>
+                  <p class="text-sm text-base8 h-2.5" />
                 </div>
               </div>
 
@@ -237,8 +239,12 @@ watch(is_custom_tpl, (val) => {
               <div v-if="images.length < 1" class="flex-col-center h-full w-full px-3">
                 <img class="w-[64px]" src="@assets/images/ai/template.png" alt="icon">
                 <div class="mt-0.5 text-center leading-[1.4]">
-                  <p class="text-2xl mb-2.2">上传人脸照片 </p>
-                  <p class="text-sm text-base8">图片大小不超过{{ data.max_size }}</p>
+                  <p class="text-2xl mb-2.2">
+                    上传人脸照片
+                  </p>
+                  <p class="text-sm text-base8">
+                    图片大小不超过{{ data.max_size }}
+                  </p>
                 </div>
               </div>
 
@@ -279,15 +285,25 @@ watch(is_custom_tpl, (val) => {
     <div class="btn-box flex items-center justify-between">
       <div class="flex-center">
         <div class="text-center mr-2.2">
-          <p class="text-base3 text-mini">消耗金币</p>
-          <p class="text-default text-[#ffe8a2]">{{ is_custom_tpl ? data.ai_ht_coins : (cache[CACHE_KEY.AI_FACE].coins ?? 0) }}</p>
+          <p class="text-base3 text-mini">
+            消耗金币
+          </p>
+          <p class="text-default text-[#ffe8a2]">
+            {{ is_custom_tpl ? data.ai_ht_coins : (cache[CACHE_KEY.AI_FACE].coins ?? 0) }}
+          </p>
         </div>
         <div class="text-center">
-          <p class="text-base3 text-mini">免费次数</p> 
-          <p class="text-default">{{ data.free_num || 0 }}</p>
+          <p class="text-base3 text-mini">
+            免费次数
+          </p>
+          <p class="text-default">
+            {{ data.free_num || 0 }}
+          </p>
         </div>
       </div>
-      <dx-button class="w-[200px]" round @click="produced">立即生成</dx-button>
+      <dx-button class="w-[200px]" round @click="produced">
+        立即生成
+      </dx-button>
     </div>
   </div>
 

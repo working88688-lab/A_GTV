@@ -4,19 +4,19 @@
       label-key="name"
       gap="0px"
       default-key="isDefault"
-      api="api/tab/index"
+      api="/api/tabnew/index"
       :is-gtv="true"
     >
-    <!--  api="api/tab/listv1" -->
-      <template #tab="{ tab, activeTab }">
+      <!--  api="api/tab/listv1" api/tab/index -->
+      <template #tab="{ tab }">
         <!-- 关注 -->
-        <tab-follow-item v-if="tab.type === 'follow'" :item="tab"/>
+        <tab-follow-item v-if="tab.type === 1" :item="tab" />
         <!-- 推荐 -->
-        <tab-recommend-item v-else-if="tab.type === 'home'" :item="tab"/>
+        <tab-recommend-item v-else-if="tab.type === 0" :item="tab" />
         <!-- 正太 shota -->
-        <tab-shota-item v-else-if="tab.type === 'shota'" :item="tab"/>
+        <tab-shota-item v-else-if="tab.type === 3" :item="tab" />
         <!-- 其他 -->
-        <tab-common-item v-else :item="tab" :type="tab.type"/>
+        <tab-common-item v-else :item="tab" :type="tab.type" />
       </template>
     </dx-tab-view>
   </div>

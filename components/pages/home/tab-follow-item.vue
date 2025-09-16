@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ApiLike, TabItem, VideoItem } from '~/types';
+import type { ApiLike, TabItem, VideoItem } from '~/types'
 
 const props = defineProps<{
   item: TabItem
@@ -42,18 +42,29 @@ onMounted(() => {
       v-model:loading="loading"
       :pullup="execute"
       :is-end="isEnd"
-      :is-empty="videoList.length == 0"
+      :is-empty="videoList.length === 0"
       :pull-down-refresh="refresh"
     >
       <!-- 没有关注人 -->
       <template v-if="noFocus">
         <div class="no-focus">
-          <h3 class="text-2xl">你还没有关注人哟</h3>
-          <p class="text-sm mt-2">已关注了?别着急,他们最近没有更新呢</p>
+          <h3 class="text-2xl">
+            你还没有关注人哟
+          </h3>
+          <p class="text-sm mt-2">
+            已关注了?别着急,他们最近没有更新呢
+          </p>
         </div>
-        <div class="py-3.5 text-base3 text-default text-center"> - 为您推荐部分优质用户 -</div>
+        <div class="py-3.5 text-base3 text-default text-center">
+          - 为您推荐部分优质用户 -
+        </div>
       </template>
-      <feature-item v-for="item in videoList" :data="item" :type="props.type || ''" class="block mb-3.5 px-[11px]"/>
+      <feature-item
+        v-for="el in videoList"
+        :data="el"
+        :type="props.type || ''"
+        class="block mb-3.5 px-[11px]"
+      />
     </dx-list>
   </div>
 </template>
@@ -77,5 +88,4 @@ onMounted(() => {
     color: rgba(0,0,0,0.5);
   }
 }
-
 </style>

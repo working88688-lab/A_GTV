@@ -11,17 +11,17 @@ export default function useStore() {
     global: globalStore(),
     history: historyStore(),
     stack: stackStore(),
-    player: playerStore()
+    player: playerStore(),
   }
 
   Object.defineProperty(store, '$reset', {
     get() {
       return () => {
-        Object.values(store).forEach(_store => {
+        Object.values(store).forEach((_store) => {
           _store.$reset()
         })
       }
-    }
+    },
   })
 
   return store
@@ -33,5 +33,5 @@ export {
   historyStore as useHistoryStore,
   playerStore as usePlayerStore,
   stackStore as useStackStore,
-  userStore as useUserStore
+  userStore as useUserStore,
 }

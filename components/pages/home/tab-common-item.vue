@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import type { ApiLike, TabItem } from '~/types';
+import type { ApiLike, TabItem } from '~/types'
 
 const props = defineProps<{
   item: TabItem
   active?: boolean
-  type?: string
+  type?: number
 }>()
-
 
 const __ = useNuxtApp()
 const globalStore = useGlobalStore()
@@ -38,8 +37,7 @@ function fetchData() {
 
 // 切换tab
 function onClickTab(data: any) {
-  console.log(data);
-  
+  console.log(data)
 }
 
 onMounted(() => {
@@ -60,18 +58,18 @@ onMounted(() => {
       <!-- 广告 -->
       <dx-ads v-if="restData?.banner?.length" class="px-2.2 mt-2.5" :list="restData?.banner" />
       <!-- 标签 -->
-      <dx-labels class="px-2.2 !mt-0" :items="[]"/>
+      <dx-labels class="px-2.2 !mt-0" :items="[]" />
 
       <!-- tab -->
-      <dx-tabs 
-        shrink 
+      <dx-tabs
+        shrink
         theme="line"
         @click-tab="onClickTab"
       >
-        <van-tab v-for="item in globalStore.labelList" :title="item.title"/>
+        <van-tab v-for="el in globalStore.labelList" :title="el.title" />
       </dx-tabs>
       <!-- 列表 -->
-      <video-list-cover class="mt-2 px-2.2" :list="listData"/>
+      <video-list-cover class="mt-2 px-2.2" :list="listData" />
     </dx-list>
   </div>
 </template>
