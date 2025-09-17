@@ -35,9 +35,6 @@ const get_search_type = computed(() => {
           </div>
         </dx-link>
       </template>
-<!--      <van-tab title="黄游">-->
-<!--        <game-tab />-->
-<!--      </van-tab>-->
       <van-tab>
         <template #title>
           <img class="resource-tab-image" alt="漫画" :src="activeTab === 0 ? mhIconActive : mhIcon"/>

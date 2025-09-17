@@ -20,12 +20,16 @@ const props = withDefaults(
     tabs?: SortTab[]
     sortKey?: string
     active?: boolean
+    isGtv?: boolean
+    usePage?: boolean
   }>(),
   {
     bannerKey: 'ads',
     showTopBanner: true,
     showTopRunner: true,
     sortKey: 'sort',
+    usePage: false,
+    isGtv: false
   },
 )
 
@@ -58,11 +62,11 @@ const {
   isEmpty,
   effect,
   isReady
-} = useFetchList<any>({
+} = (props?.isGtv ? useFetchGtvList : useFetchList)<any>({
   api: props.api,
   immediate: true,
-
   params: merge_params(),
+  fields: 'data',
   usePageSize: false,
   useShallowRef: !props.isRecommend,
   ...(props.fetchProps || {}),
@@ -120,7 +124,7 @@ onBeforeUnmount(() => {
   <dx-list-view
     ref="list"
     :list-props="{
-      isEnd,
+      isEnd: !usePage || isEnd,
       pullup,
       loading,
       pullDownRefresh,
@@ -129,7 +133,7 @@ onBeforeUnmount(() => {
     }"
     :loading="effect || !isReady"
     :is-empty="isEmpty"
-    :is-end="isEnd"
+    :is-end="!usePage || isEnd"
     :has-tabs="!!tabs?.length"
   >
     <template #header>
@@ -137,7 +141,7 @@ onBeforeUnmount(() => {
         <dx-ads v-if="showTopBanner" class="mt-0.5" :list="init_data?.[props.bannerKey]" />
         <dx-notice-bar v-if="showTopRunner" class="my-1" :text="init_data?.run_light" />
 
-        <slot name="config" :data="init_data?.mid_conf" />
+        <slot name="config" :data="init_data?.icon" />
       </div>
     </template>
     <template #tabs>

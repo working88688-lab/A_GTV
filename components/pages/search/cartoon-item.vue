@@ -30,13 +30,11 @@ function nav() {
 
 <template>
   <div class="graphic-information-common" @click="nav">
-    <dx-cover class="aspect-h-4 aspect-w-3" :poster="props.item?.thumb">
+    <dx-cover class="aspect-h-4 aspect-w-3" :poster="props.item?.thumb_full">
       <div class="absolute right-[4px] top-[4px] text-tiny">
-<!--        <span v-if="item.is_free === 2" class="dx-coin-tag">金币</span>-->
-<!--        <span v-if="item.is_free === 1" class="dx-vip-tag">VIP</span>-->
         <dx-pay-type
-          v-if="item.is_free === 1 || item.is_free === 2 && item?.view_money"
-          :coins="item?.view_money"
+          v-if="item.is_free === 1 || item.is_free === 2 && item?.coins"
+          :coins="item?.coins"
         />
       </div>
       <div class="absolute left-0 right-0 bottom-0 h-[30px] linear-bg">

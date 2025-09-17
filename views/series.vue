@@ -116,13 +116,16 @@ export default defineComponent({
       },
       comic: {
         config: (_params = {}) => ({
-          api: 'api/comic/list',
+          api: '/api/manhua/cat_list',
+          isGtv: true,
           params: {
             size: 18,
             ...get_common_sort_route_query(),
             ..._params,
           },
         }),
+        sortKey: 'order',
+        has_sort: '1',
         className: 'dx-grid-3',
         component: CartoonItem,
       },
@@ -135,7 +138,16 @@ export default defineComponent({
       audio: com_sort_tab,
       anime: com_sort_tab,
       game: porn_sort_tab,
-      comic: com_sort_tab,
+      comic: [
+        {
+          title: '最新',
+          name: 'new'
+        },
+        {
+          title: '最热',
+          name: 'hot'
+        }
+      ]
     }
 
     const module = computed(() => {
@@ -145,7 +157,7 @@ export default defineComponent({
     })
 
     const tabs = computed(() => {
-      const { has_sort } = route.query
+      const { has_sort } = module.value
       const type = route.query._type as keyof typeof TABS
 
       return has_sort === '1' ? TABS[type] : undefined
