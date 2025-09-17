@@ -6,6 +6,7 @@ import GameItem from '~/components/pages/resource/game-item.vue'
 import NovelItem from '~/components/pages/resource/novel-item.vue'
 import SexyPhotoItem from '~/components/pages/resource/sexy-photo-item.vue'
 import CartoonItem from '~/components/pages/search/cartoon-item.vue'
+import AnimeItem from '~/components/pages/resource/anime-item.vue'
 
 interface PageModule {
   [key: string]: PageModuleConfig
@@ -95,6 +96,24 @@ export default defineComponent({
           type: 'item',
         },
       },
+      anime: {
+        config: (_params = {}) => ({
+          api: '/api/audio/list',
+          params: {
+            size: 18,
+
+            sort: tab_state,
+            ...get_common_sort_route_query(),
+            ..._params,
+          },
+        }),
+        className: 'dx-grid-2',
+        component: AnimeItem,
+        follow_api: 'api/audio/follow_series',
+        props: {
+          type: 'item',
+        },
+      },
       comic: {
         config: (_params = {}) => ({
           api: 'api/comic/list',
@@ -114,6 +133,7 @@ export default defineComponent({
       picture: picture_sort_tab,
       novel: com_sort_tab,
       audio: com_sort_tab,
+      anime: com_sort_tab,
       game: porn_sort_tab,
       comic: com_sort_tab,
     }

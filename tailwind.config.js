@@ -26,6 +26,8 @@ export default {
         base11: 'var(--dx-base11-color)',
         base12: 'var(--dx-base12-color)',
         base13: 'var(--dx-base13-color)',
+        dxblue: 'var(--dx-blue-color)',
+        cbg: 'var(--dx-container-bg)',
       },
       spacing: {
         0.5: '4px',

@@ -3,7 +3,6 @@
     <dx-tab-view
       label-key="name"
       gap="0px"
-      default-key="isDefault"
       api="api/tab/index"
       :is-gtv="true"
     >

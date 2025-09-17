@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import sqIcon from '@assets/images/post/tab/ic-sq.png'
+import sqIconActive from '@assets/images/post/tab/ic-sq-a.png'
+import zyIcon from '@assets/images/post/tab/ic-zy.png'
+import zyIconActive from '@assets/images/post/tab/ic-zy-a.png'
+
 const activeTab = ref(0)
 
-const { config } = storeToRefs(useGlobalStore())
 </script>
 
 <template>
@@ -12,28 +16,27 @@ const { config } = storeToRefs(useGlobalStore())
       theme="line"
       center
     >
-      <template #nav-left>
-        <dx-link class="!absolute left-[3px] top-[3px] p-1" :to="`/post/publish?p_type=${activeTab}`">
-          <img class="!h-auto !w-[45px]" src="~/assets/images/home/header/publishIcon.png">
-        </dx-link>
-      </template>
       <template #nav-right>
         <dx-link
           class="search-btn absolute right-1.5 top-1 py-0.5 pl-1.5"
           to="/search?_index=3"
         >
           <div class="h-[15px] w-[15px]">
-            <img src="@assets/image-icons/search.png" alt="">
+            <img src="@assets/images/resource/tab/ic-ss.png" alt="">
           </div>
         </dx-link>
       </template>
-      <van-tab
-        v-for="item in config.plaza"
-        :key="item.type"
-        :title="item.name"
-        :name="item.p_type"
-      >
-        <post-tab :type="item.p_type" />
+      <van-tab>
+        <template #title>
+          <img class="w-[48px] h-[30px]" alt="社区" :src="activeTab === 0 ? sqIconActive : sqIcon"/>
+        </template>
+        <post-tab :active="activeTab === 0"/>
+      </van-tab>
+      <van-tab>
+        <template #title>
+          <img class="w-[48px] h-[30px]" alt="资源" :src="activeTab === 1 ? zyIconActive : zyIcon"/>
+        </template>
+        <post-resource />
       </van-tab>
     </dx-tabs>
   </div>

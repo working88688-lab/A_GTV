@@ -59,7 +59,7 @@ const props = withDefaults(
         border-radius: 2px;
         background-color: var(--dx-primary-color);
         top: 50%;
-        transform: translateY(-35%);
+        transform: translateY(-50%);
       }
     }
 

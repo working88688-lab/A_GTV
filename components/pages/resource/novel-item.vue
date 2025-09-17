@@ -19,9 +19,11 @@ const props = withDefaults(
     <template v-if="props.type === 'card'">
       <dx-cover class="aspect-h-4 aspect-w-3" :poster="item.thumbnail">
         <span v-if="showViewCount" class="dx-cover-bottom-left">{{ $Utils.formatNumber(item.view_count) }}观看</span>
-        <div class="absolute left-0 top-0 text-tiny">
-          <span v-if="item.type === 2" class="dx-coin-tag">金币</span>
-          <span v-if="item.type === 1" class="dx-vip-tag">VIP</span>
+        <div class="absolute right-[4px] top-[4px] text-tiny">
+          <dx-pay-type
+            v-if="item.type === 1 || item.type === 2 && item?.coins"
+            :coins="item?.coins"
+          />
         </div>
       </dx-cover>
       <div class="mt-0.5 truncate text-base13">
@@ -35,9 +37,11 @@ const props = withDefaults(
       <div class="flex items-end">
         <div class="w-[90px] max-w-full flex-shrink-0">
           <dx-cover class="aspect-h-4 aspect-w-3" :poster="item.thumbnail">
-            <div class="absolute left-0 top-0 text-tiny">
-              <span v-if="item.type === 2" class="dx-coin-tag">金币</span>
-              <span v-if="item.type === 1" class="dx-vip-tag">VIP</span>
+            <div class="absolute right-[4px] top-[4px] text-tiny">
+              <dx-pay-type
+                v-if="item.type === 1 || item.type === 2 && item?.coins"
+                :coins="item?.coins"
+              />
             </div>
           </dx-cover>
         </div>

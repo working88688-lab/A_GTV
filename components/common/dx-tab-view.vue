@@ -35,8 +35,7 @@ const { data, loading, isError } = (props.isGtv ? useGtvFetch : useMyFetch)<TabI
   params: props.params,
   success() {
     updateActiveTab(data.value ?? [])
-    activeTab.value = data.value.findIndex(it => it.type === 'home')
-  },
+  }
 })
 </script>
 

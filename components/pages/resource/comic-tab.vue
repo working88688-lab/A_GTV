@@ -68,7 +68,7 @@ const { com_sort_tab } = useGlobalStore()
                 <dx-x-list>
                   <div class="flex">
                     <div v-for="item in group.list.slice(0, group.show_max)" :key="item.id" class="mr-1 w-[100px]">
-                      <cartoon-item title-one-line :size="4.1" :item="item" />
+                      <cartoon-item title-one-line :size="4.1" :item="item"/>
                     </div>
                   </div>
                 </dx-x-list>

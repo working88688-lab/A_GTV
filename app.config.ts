@@ -7,10 +7,10 @@ export default defineAppConfig({
   // 接口配置
   api: {
     baseURL: 'https://api3.vzabrvru.xyz/pwa.php',
-    gtvBaseURL: 'https://pwa.gwayapi100.com/pwa.php',
+    gtvBaseURL: 'https://pwa.abriyezu.xyz/pwa.php',
     withCredentials: false,
     version: '9.3.2',
-    gtvVersion: '3.0.0',
+    gtvVersion: '4.0.0',
     timeout: 30000,
     contentType: 'application/x-www-form-urlencoded',
     lines: ['https://api3.vzabrvru.xyz/pwa.php'],
@@ -654,13 +654,13 @@ export default defineAppConfig({
       title: '二次元',
       icon: '/images/tabbar/tab-03.png',
       iconselect: '/images/tabbar/tab-03-active.png',
-      router: '/scandalous',
+      router: '/resource',
     },
     {
       title: '广场',
       icon: '/images/tabbar/tab-04.png',
       iconselect: '/images/tabbar/tab-04-active.png',
-      router: '/resource',
+      router: '/post',
     },
     {
       title: '我的',

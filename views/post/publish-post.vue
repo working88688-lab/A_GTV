@@ -22,7 +22,7 @@ const { validate } = useValidator(
     topic_id: {
       type: 'string',
       required: true,
-      message: '请选择话题',
+      message: '请选择标签',
     },
     title: [
       {
@@ -161,49 +161,42 @@ function submit() {
       title="发布帖子"
       left-arrow
       @click-left="$router.back"
-      @click-right="$router.push('/post/rule')"
     >
-      <template #right>
-        <div class="text-normal text-base3">
-          规则
-        </div>
-      </template>
     </dx-navbar>
     <div class="scroll-container">
       <dx-list>
         <van-form ref="form" @submit="onSubmit">
           <van-cell-group inset :border="false">
-            <van-field
-              class="dx-form-input"
-              label-align="top"
-              name="radio"
-              label="类型"
-              :border="false"
-            >
-              <template #input>
-                <van-radio-group v-model="formState.p_type" direction="horizontal" @change="onTypeChange">
-                  <van-radio
-                    v-for="item in config.plaza"
-                    :key="item.p_type"
-                    class="!mr-3"
-                    shape="dot"
-                    :name="item.p_type"
-                  >
-                    {{ item.name }}
-                  </van-radio>
-                </van-radio-group>
-              </template>
-            </van-field>
+<!--            <van-field-->
+<!--              class="dx-form-input"-->
+<!--              label-align="top"-->
+<!--              name="radio"-->
+<!--              label="类型"-->
+<!--              :border="false"-->
+<!--            >-->
+<!--              <template #input>-->
+<!--                <van-radio-group v-model="formState.p_type" direction="horizontal" @change="onTypeChange">-->
+<!--                  <van-radio-->
+<!--                    v-for="item in config.plaza"-->
+<!--                    :key="item.p_type"-->
+<!--                    class="!mr-3"-->
+<!--                    shape="dot"-->
+<!--                    :name="item.p_type"-->
+<!--                  >-->
+<!--                    {{ item.name }}-->
+<!--                  </van-radio>-->
+<!--                </van-radio-group>-->
+<!--              </template>-->
+<!--            </van-field>-->
             <van-field
               v-model="selectTopicTitles"
               class="dx-form-input topic-picker"
               is-link
               readonly
               name="picker"
-              label="话题"
               label-align="top"
               :border="false"
-              placeholder="请选择话题"
+              placeholder="请选择标签"
               :clickable="false"
               @click="openTagPicker"
             />
@@ -211,7 +204,7 @@ function submit() {
             <van-action-sheet
               v-model:show="showPicker"
               teleport="body"
-              title="选择话题"
+              title="选择标签"
               @open="onOpen"
             >
               <div v-if="loading" class="flex-center my-1">
@@ -235,34 +228,10 @@ function submit() {
             </van-action-sheet>
 
             <van-field
-              v-if="formState.p_type === 2"
-              v-model="formState.contact"
-              :border="false"
-              class="dx-form-input"
-              label-align="top"
-              placeholder="请填写联系方式"
-              label="联系方式"
-              autocomplete="off"
-              clearable
-            />
-            <van-field
-              v-else
-              v-model="formState.coins"
-              :border="false"
-              type="number"
-              class="dx-form-input"
-              label-align="top"
-              placeholder="设置解锁金币，不设置则为免费"
-              label="价格"
-              autocomplete="off"
-              clearable
-            />
-            <van-field
               v-model="formState.title"
               :border="false"
               label-align="top"
               class="dx-form-input"
-              label="标题"
               autocomplete="off"
               placeholder="填写标题"
               clearable
@@ -273,12 +242,20 @@ function submit() {
               :border="false"
               label-align="top"
               type="textarea"
-              label="内容"
               autocomplete="off"
               class="my-textarea dx-form-input"
               placeholder="请输入内容"
             />
-
+            <van-field
+              v-model="formState.coins"
+              :border="false"
+              type="number"
+              class="dx-form-input"
+              label-align="top"
+              placeholder="设置解锁金币，不设置则为免费"
+              autocomplete="off"
+              clearable
+            />
             <dx-input-image v-model="formState.images" :border="false" :limit="9" />
 
             <dx-input-video v-model="formState.videos" :border="false" />

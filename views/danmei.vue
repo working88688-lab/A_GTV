@@ -41,12 +41,10 @@ const toList = (item:DanMeiCatItem) => {
     >
       <dx-ads v-if="nowData?.ads?.length" class="mt-[17px]" :list="nowData?.ads" />
     <!-- 分类 start-->
-      <dx-x-list v-if="nowData?.cat?.items?.length" :scrollbar="false">
+      <dx-x-list class="mt-[17px]" v-if="nowData?.cat?.items?.length" :scrollbar="false">
         <ul class="flex justify-between items-center gap-x-[10px]">
             <li class="cat-li" v-for="(item, index) in nowData.cat.items" :key="index" @click="toList(item)">
-              <dx-link>
                 {{item.label}}
-              </dx-link>
             </li>
         </ul>
       </dx-x-list>

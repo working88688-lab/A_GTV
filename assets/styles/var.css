@@ -7,12 +7,12 @@
   --dx-blue-color: #009dff;
   --dx-base1-color: #1b1617;
   --dx-base2-color: rgba(255, 255, 255, 0.08);
-  --dx-base3-color: rgba(255, 255, 255, 0.7);
+  --dx-base3-color: rgba(255, 255, 255, 0.6);
   --dx-base4-color: rgba(255, 255, 255, 0.4);
   --dx-base5-color: rgba(0, 0, 0, 0.4);
   --dx-base6-color: #999999;
   --dx-base7-color: rgba(255, 255, 255, 0.1);
-
+  --dx-container-bg: #222433;
 
   --dx-base8-color: rgba(255, 255, 255, 0.3);
   --dx-base9-color: #404040;
@@ -20,7 +20,7 @@
   --dx-base11-color: #8a8b8c;
   --dx-base12-color: #c9c9ce;
   --dx-base13-color: rgba(238, 238, 238, 0.93);
-  --dx-yellow-color: #f3b610;
+  --dx-yellow-color: #ffb800;
   --dx-orange-color: #fd5c18;
   --dx-green-color: #1f9e36;
 

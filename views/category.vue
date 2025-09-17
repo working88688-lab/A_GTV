@@ -17,11 +17,11 @@ const MAP = {
       },
     },
     key: () => route.query.id as string,
-    className: 'dx-grid-1',
+    className: 'dx-grid-3',
     component: NovelItem,
     tab_api:'api/novel/find_conf',
     props: {
-      type: 'item',
+      type: 'card',
     },
   },
   comic: {

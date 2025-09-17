@@ -41,17 +41,34 @@ const topcis = computed(() => {
 
 <template>
   <dx-link class="rounded-sm bg-base1 p-1" :to="props.isLink ? `/post/detail?id=${item.id}` : undefined">
+    <user-item
+      :item="{
+            ...item.user,
+            thumb: item.user?.thumb_url,
+          }"
+    >
+      <template #desc>
+        <span class="text-sm text-[#acacac]">{{ item.created_at || item.updated_at }}</span>
+      </template>
+      <template #right>
+        <dx-btn-follow
+          :key="item.user?.uuid"
+          :attention="item.user?.is_follow ? 1 : 0"
+          :uid="item.user?.uuid"
+        >
+          <template #default="{ text }">
+            <dx-button class="!h-[28px] !w-[60px] !p-0 !text-sm">
+              {{ text }}
+            </dx-button>
+          </template>
+        </dx-btn-follow>
+      </template>
+    </user-item>
     <div class="mb-0.5 line-clamp-2 text-xl">
-      <span v-if="item.is_best" class="is-essence text-mini">精华</span>
-      <span v-if="item.set_top" class="is-top text-mini">置顶</span>
-      <span v-if="item.is_feature" class="is-good post-tag-item text-tiny">精品</span>
-      <span v-if="item.type === 1" class="is-vip post-tag-item text-tiny">VIP</span>
-      <span v-if="item.type === 2" class="is-coin post-tag-item text-tiny">金币</span>
-      <span v-if="item.is_original" class="is-original post-tag-item text-tiny">原创</span>
       {{ item.title }}
     </div>
     <div v-if="item.content" class="mb-0.5 line-clamp-2 text-[#acacac]">
-      {{ item.content }}
+      简介：{{ item.content }}
     </div>
     <div class="mb-1 flex">
       <dx-media-preview
@@ -66,7 +83,7 @@ const topcis = computed(() => {
         v-for="(item, index) in topcis"
         :key="index"
         :to="`/post/topic?id=${item.id}&title=${item.name}`"
-        class="mr-0.5 !bg-[#2d2d2d]"
+        class="post-tag-item mr-0.5 !bg-[#303345]"
         :text="item.name"
         @click.stop
       />
@@ -88,8 +105,6 @@ const topcis = computed(() => {
           :api="POST_LIKE"
           :use-toast="false"
           align="row"
-          icon="like-o"
-          active-icon="like"
           @success="onLike"
         />
       </template>
@@ -101,37 +116,7 @@ const topcis = computed(() => {
 @import '@styles/post.css';
 
 .post-tag-item {
-  padding: 2px 6px;
-  border-radius: 2px;
-  width: 32px;
-  text-align: center;
-  white-space: nowrap;
-  box-sizing: border-box;
-  margin-right: 4px;
-}
-
-.is-good {
-  color: #ff1086;
-  border: 1px  solid #ff1086;
-  background: rgba(255,16,134, 0.1);
-}
-
-.is-vip {
-  color: #577bec;
-  border: 1px  solid #577bec;
-  background: rgba(87,123,236, 0.1);
-}
-
-.is-coin {
-  background: rgba(245, 215, 20, 0.1);
-  color: #f5d714;
-  border: 1px  solid #f5d714;
-
-}
-.is-original {
-  background-color: rgba(58, 224, 25, 0.1);
-  color: #3ae019;
-  border: 1px  solid #3ae019;
-
+  color: #3366ff;
+  border-radius: 15px;
 }
 </style>

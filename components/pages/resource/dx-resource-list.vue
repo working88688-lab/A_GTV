@@ -144,10 +144,10 @@ onBeforeUnmount(() => {
       <dx-tabs
         v-if="tabs?.length"
         v-model:active="tab_state"
-        class="text-sm"
-        static
+        class="text-medium first-no-padding"
+        gap="8px"
         shrink
-        type="card"
+        theme="line"
         stop-propagation
       >
         <van-tab v-for="tab in tabs" :key="tab.name" v-bind="tab" />

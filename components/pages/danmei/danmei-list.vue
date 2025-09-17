@@ -42,8 +42,12 @@ const col3Type = ['near_topic', 'play_count', 'like_count']
   <!-- 最新更新 end -->
   <!-- 猜你喜欢 start-->
   <template v-else-if="data.type === 'guess_topic'">
-    <dx-more-link class="mt-1.5" more-text="查看更多"></dx-more-link>
-    <div class="recommend_box">
+    <dx-more-link class="mt-1.5" more-text="查看更多">
+      <template #title>
+        <b class="text-white mr-1.5 text-normal">{{data.name}}</b>
+      </template>
+    </dx-more-link>
+    <div class="recommend_box mt-1.5" >
       <dx-stack-link :id="item.id" class="recommend_item" v-for="item in data.item">
         <div class="recommend_thumb">
           <dx-image class="dx-cover-poster rounded-sm" :src="item.image_url" />

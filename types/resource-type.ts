@@ -1,4 +1,4 @@
-import type { AdItem, UserInfo } from '~/types'
+import type {AdItem, HotConf, UserInfo} from '~/types'
 
 export interface Game {
   name: string
@@ -127,6 +127,58 @@ export interface AudioItem {
   chapter_count: number
   favorite_count: number
   coins: number
+}
+
+export interface AnimeItem{
+  play_url: string
+  comment: number
+  user: UserInfo
+  is_like: 0 | 1 | boolean
+  is_aw: 0 | 1
+  like: number
+  is_top: number
+  duration_str: string
+  rating: number
+  title: string
+  uid: number
+  created_str: string
+  coins: number
+  tags_list: string[]
+  count_like_str: number
+  count_like: number
+  nickname: string
+  mv_type: number
+  discount: number
+  origin_coins: number
+  id: number
+  cover_thumb_url: string
+  thumb_cover?: string
+  is_club: boolean
+  is_pay: 0 | 1 | boolean
+  isfree: 0 | 1
+  is_original: 0 | 1
+  is_feature: 0 | 1
+  source_240: string
+  preview_video: string
+  preview_tip: string
+  count_comment: number
+  member: UserInfo
+  count_play_str: string
+  created_at: string
+  tags: string[]
+  count_play: number
+  cover: string
+  media_url: string
+  refresh_at: string
+  refresh_text: string
+  thumbnail?: string
+  hot_conf?: HotConf
+  short_date: string
+  reject_reason: string
+  status: number
+  self_tag: string
+  name?: string
+  view_count?: string
 }
 
 export interface AudioChapter {

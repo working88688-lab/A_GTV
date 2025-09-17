@@ -109,7 +109,7 @@ export default defineComponent({
 <style lang="postcss" scoped>
 .icon-container {
   --size: 54px;
-  --gap: 17px;
+  --gap: 18px;
 
   width: 100%;
   .icon-container-scrollbar {

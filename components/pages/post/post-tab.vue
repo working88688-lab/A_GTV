@@ -1,7 +1,8 @@
 <script setup lang="ts">
-const { api = 'api/community/home', type = 0 } = defineProps<{
+const { api = 'api/community/home', type = 0, active = false } = defineProps<{
   api?: string
   type?: number
+  active?: boolean
 }>()
 
 const { post_sort_tab } = useGlobalStore()
@@ -33,7 +34,7 @@ function refreshCallBack() {
         sort-key="tag"
         :show-top-banner="false"
         :show-top-runner="false"
-        :refresh-call-back
+        :refresh-call-back="refreshCallBack"
       >
         <template #config>
           <post-topic-items ref="topic" :api="tab.api_topic" :params="tab.params_topic" />
@@ -46,23 +47,12 @@ function refreshCallBack() {
       </dx-resource-list>
     </template>
   </dx-tab-view>
+  <van-floating-bubble 
+    v-if="active"
+    class="!top-[-40px]"
+    axis="xy">
+    <dx-link :to="`/post/publish?p_type=${type}`">
+      <img class="w-[48px] h-[48px]" src="@assets/images/post/ic_fb.png">
+    </dx-link>
+  </van-floating-bubble>
 </template>
-
-<style lang="postcss" scoped>
-.cover-item {
-  width: 110px;
-  height: 45px;
-  border-radius: 4px;
-  overflow: hidden;
-  &:after {
-    content: '';
-    display: block;
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(0, 0, 0, 0.4);
-  }
-}
-</style>

@@ -42,21 +42,21 @@ defineExpose({
     <dx-notice-bar :text="data?.notice" />
 
     <template v-if="data.list?.length">
-      <dx-more-link
-        :title="data.topics_title"
-        :to="`/tag?_type=post_topic&${format_url_params({
-          api: props.api,
-          title: data.topics_title,
-          ...props.params,
-        })}`"
-        class="my-1"
-        more-text=""
-        border
-      />
-      <div class="grid grid-cols-3 gap-1">
+<!--      <dx-more-link-->
+<!--        :title="data.topics_title"-->
+<!--        :to="`/tag?_type=post_topic&${format_url_params({-->
+<!--          api: props.api,-->
+<!--          title: data.topics_title,-->
+<!--          ...props.params,-->
+<!--        })}`"-->
+<!--        class="my-1"-->
+<!--        more-text=""-->
+<!--        border-->
+<!--      />-->
+      <div class="grid grid-cols-3 gap-1 mt-1">
         <dx-link
           v-for="item in data.list"
-          class="cover-item relative bg-base1 text-center text-base h-[44px]"
+          class="cover-item relative bg-base1 text-center text-base w-[109px] h-[75px]"
           :to="`/post/topic?${format_url_params({
             id: item.id.toString(),
             title: item.name,

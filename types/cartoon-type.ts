@@ -5,6 +5,12 @@ export interface BaseCard {
   thumb: string
   title: string
   is_free: number
+  finished? : number
+  finished_str? : string
+  tip1?: string
+  coins?: number
+  view_money?: number
+  views_count_str?: string
 }
 
 export interface SeryItem {

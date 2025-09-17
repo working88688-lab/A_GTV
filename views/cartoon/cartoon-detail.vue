@@ -233,66 +233,66 @@ useEmitterListener('cache', (e) => {
         <div class="poster relative">
           <dx-image :src="data.detail?.thumb" />
 
-          <div class="absolute left-0 bottom-0 w-full px-1 py-1 linear-bg">
+          <div class="absolute left-0 bottom-0 w-full p-1 linear-bg-b">
             <h2 class="text-2xl line-clamp-2">
               {{ data.detail?.title }}
             </h2>
-            <div v-show="data.detail?.finished_str" class="text-sm">
-              {{ data.detail?.tags }} | {{ data.detail?.series }}话 ({{ data.detail?.finished_str }})
+            <div class="flex items-center gap-x-[19px] text-sm text-base3 pb-2">
+              <span v-if="data.detail?.views_count_str">{{'热度·' + data.detail?.views_count_str}}</span>
+              <span v-if="data.detail?.likes_count_str">{{'收藏·'+ data.detail?.likes_count_str+'人'}}</span>
+              <span>评论·xxx人</span>
             </div>
+<!--            <div v-show="data.detail?.finished_str" class="text-sm">-->
+<!--              {{ data.detail?.tags }} | {{ data.detail?.series }}话 ({{ data.detail?.finished_str }})-->
+<!--            </div>-->
           </div>
         </div>
-        <div class="container-scroller">
-          <dx-tabs
-            v-model:active="activeTab"
-            center
-            class="cartoon-tabs"
-            theme="line"
-          >
-            <van-tab title="作品">
-              <div class="px-1 text-base3 text-sm">
-                <h3 class="my-1 ">
-                  {{ data.detail?.description }}
-                </h3>
-                <div class="van-hairline--bottom pb-1.5 mb-1.5">
-                  <span><span class="mr-0.5">浏览</span>{{ data.detail?.views_count_str }}</span>
-                  <span class="mx-0.5">|</span>
-                  <span><span class="mr-0.5">收藏</span>{{ $Utils.formatNumber(data.detail?.favorites) }}</span>
+        <div class="container-scroller p-1">
+          <div class="text-base3 text-sm">
+            <dx-x-list class="mt-1" v-if="data.detail?.tags" :scrollbar="false">
+              <ul class="flex justify-between items-center gap-x-[10px]">
+                <li class="cat-li" v-for="(item, index) in data.detail?.tags.split(',').map(s => `#${s}`)" :key="index">
+                  {{item}}
+                </li>
+              </ul>
+            </dx-x-list>
+            <h3 v-if="data.detail?.description" class="py-1 border-b-[1px] border-solid border-base9">
+              简介：{{ data.detail?.description }}
+            </h3>
+            <!-- 目录 start-->
+            <p class="mt-[15px] mb-1 text-2xl text-white font-semibold">
+              目录
+            </p>
+            <cartoon-directory
+              class="pb-1 border-b-[1px] border-solid border-base9"
+              ref="scroll"
+              collapse
+              :viewed-episodes="viewed_episodes"
+              :data="data.detail"
+              :episodes="listData"
+              @read="onBeginReading"
+            >
+              <template #header>
+                <div v-if="is_show_all_buy" class="flex-center ml-auto text-sm text-[#ec9331] mr-1 " @click="on_buy_all">
+                  <img class="!w-[21px] !h-[19px] mr-0.5" src="~/assets/image-icons/cart.png" alt="">
+                  整部购买
                 </div>
-                <p class="my-1 text-2xl text-white font-semibold">
-                  为你推荐
-                </p>
-                <div class="grid grid-cols-3 gap-x-1 gap-y-2">
-                  <cartoon-item
-                    v-for="cartoon in data.recommend_list"
-                    :key="cartoon.id"
-                    :size="5"
-                    :item="cartoon"
-                    replace
-                  />
-                </div>
-              </div>
-            </van-tab>
-            <van-tab title="目录">
-              <div class="container px-1 pb-1">
-                <dx-spin v-show="loadingDirs" />
-                <cartoon-directory
-                  ref="scroll"
-                  :viewed-episodes="viewed_episodes"
-                  :data="data.detail"
-                  :episodes="listData"
-                  @read="onBeginReading"
-                >
-                  <template #header>
-                    <div v-if="is_show_all_buy" class="flex-center ml-auto text-sm text-[#ec9331] mr-1 " @click="on_buy_all">
-                      <img class="!w-[21px] !h-[19px] mr-0.5" src="~/assets/image-icons/cart.png" alt="">
-                      整部购买
-                    </div>
-                  </template>
-                </cartoon-directory>
-              </div>
-            </van-tab>
-          </dx-tabs>
+              </template>
+            </cartoon-directory>
+            <!-- 目录 end-->
+            <p class="mt-[15px] mb-1 text-2xl text-white font-semibold">
+              为你推荐
+            </p>
+            <div class="grid grid-cols-3 gap-x-1 gap-y-2">
+              <cartoon-item
+                v-for="cartoon in data.recommend_list"
+                :key="cartoon.id"
+                :size="5"
+                :item="cartoon"
+                replace
+              />
+            </div>
+          </div>
         </div>
       </dx-list>
     </div>
@@ -340,31 +340,23 @@ useEmitterListener('cache', (e) => {
 
 <style lang="postcss" scoped>
 .poster {
-  height: 210px !important;
-}
-.card-content {
-  position: relative;
-}
-
-/* .container-scroller {
-  height: calc(110vh - 150px);
-} */
-.bg-myellow {
-  padding: 0 4px;
-  border-radius: 4px;
-}
-
-.cartoon-tabs {
-  :deep(.van-tabs__wrap) {
-    position: sticky;
-    top: var(--van-nav-bar-height);
-    left: 0;
-    z-index: 1;
-    background-color: var(--dx-container-color);
-  }
+  height: 225px !important;
 }
 
 .container-scroller {
-  height: calc(100vh - var(--van-nav-bar-height) - 46px);
+  position: relative;
+  top: -15px;
+  z-index: 10;
+  border-radius: 20px 20px 0 0;
+  background-color: var(--dx-container-bg);
+}
+.cat-li {
+  width: max-content;
+  height: 25px;
+  padding: 0 5px;
+  line-height: 25px;
+  color: var(--dx-base3-color);
+  background: var(--dx-base5-color);
+  border-radius: 12.5px;
 }
 </style>
