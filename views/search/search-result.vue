@@ -3,7 +3,6 @@
     date: 2024.03.28
 -->
 <script setup lang="ts">
-
 const search_ref = ref()
 
 const searchValue = ref()
@@ -45,7 +44,7 @@ onMounted(() => {
 
 <template>
   <div :key="key" class="container">
-    <div class="flex items-center py-1">
+    <div class="flex items-center py-1 pr-2.2">
       <van-icon
         class="py-1 px-1"
         name="arrow-left"
@@ -64,7 +63,12 @@ onMounted(() => {
         theme="line"
       >
         <van-tab title="视频">
-          <dx-hoc-list class="dx-grid-1 mt-[7.5px]" api="api/search/mv" :is-gtv="true" :params="params">
+          <dx-hoc-list
+            class="dx-grid-1 mt-[7.5px]"
+            api="api/search/mv"
+            :is-gtv="true"
+            :params="params"
+          >
             <template #item="{ item, index, items }">
               <video-card-h
                 :key="item.id"
@@ -76,9 +80,14 @@ onMounted(() => {
           </dx-hoc-list>
         </van-tab>
         <van-tab title="剧集">
-          <dx-hoc-list class="dx-grid-1" api="api/search/topic" :is-gtv="true" :params="params">
-            <template #item="{ item, index, items, page }">
-              <episodes-item :item="item" :key="item.id" :id="item.id"/>
+          <dx-hoc-list
+            class="dx-grid-1"
+            api="api/search/topic"
+            :is-gtv="true"
+            :params="params"
+          >
+            <template #item="{ item }">
+              <episodes-item-h :id="item.id" :key="item.id" :item="item" />
             </template>
           </dx-hoc-list>
         </van-tab>
@@ -86,7 +95,7 @@ onMounted(() => {
           <dx-hoc-list
             v-if="searchValue"
             class="dx-grid-1"
-            api="api/search/user" 
+            api="api/search/user"
             :is-gtv="true"
             :params="{ kwy: searchValue }"
           >

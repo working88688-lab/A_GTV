@@ -38,7 +38,13 @@ function onClick() {
 </script>
 
 <template>
-  <van-button :class="classs" v-bind="$attrs" round type="primary" @click="onClick">
+  <van-button
+    :class="classs"
+    v-bind="$attrs"
+    round
+    type="primary"
+    @click="onClick"
+  >
     <slot>{{ props.tag === 'copy' ? '复制链接分享' : '保存图片分享' }}</slot>
   </van-button>
 </template>

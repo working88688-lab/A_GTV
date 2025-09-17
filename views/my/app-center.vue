@@ -27,8 +27,8 @@ interface LocalState {
  */
 const __ = useNuxtApp()
 
-const { data: localState, loading } = useMyFetch<LocalState>({
-  api: 'api/home/appcenter',
+const { data: localState, loading } = useGtvFetch<LocalState>({
+  api: 'api/system/appcenter',
   immediate: true,
 })
 </script>
@@ -38,16 +38,17 @@ const { data: localState, loading } = useMyFetch<LocalState>({
     <dx-list :loading="loading" :is-empty="localState.apps?.length === 0">
       <!-- 轮播开始 start -->
 
-      <dx-swipe :list="localState.banner" :stop-propagation="false" />
+      <dx-swipe :autoplay="4000" :height="125" :num-indicator="false" :list="localState.banner" :stop-propagation="false" />
       <!-- 轮播开始 end -->
 
       <!-- list start -->
-      <div class="user-app-list" style="pointer-events: auto">
-        <div class="px-2 pt-1 text-2xl">
+      <div class="user-app-list text-base3" style="pointer-events: auto">
+        <div class="px-1.5 pt-[1rem] text-default flex items-center">
+          <div class="line" />
           大家都在玩
         </div>
-        <div v-for="item in localState.apps" :key="item.id" class="my-1.5 flex px-2">
-          <div class="h-6 w-6">
+        <div v-for="item in localState.apps" :key="item.id" class="my-1.5 flex-center px-2">
+          <div class="h-[60px] w-[60px]">
             <div
               style="
                 width: 100%;
@@ -63,20 +64,19 @@ const { data: localState, loading } = useMyFetch<LocalState>({
             </div>
           </div>
           <div class="flex-1 overflow-hidden px-1">
-            <p class="text-xl font-bold">
+            <p class="text-xl font-medium">
               {{ item.title }}
             </p>
-            <p class="text-sm text-gray-400">
+            <p class="text-sm app-click">
               {{ item.clicked }}次下载
             </p>
-
-            <p class="truncate text-sm text-gray-400">
+            <p class="truncate text-sm text-base8">
               {{ item.description }}
             </p>
           </div>
           <dx-button
-            class="!h-3.5 !w-8"
-            color="linear-gradient(to right, #5d3ef4, #7d2cf5, #3303b8)"
+            class="!h-[26px] !w-[60px]"
+            round
             @click="__.$Utils.onWinOpen(item.link_url)"
           >
             下载
@@ -87,3 +87,22 @@ const { data: localState, loading } = useMyFetch<LocalState>({
     </dx-list>
   </div>
 </template>
+
+<style lang="less" scoped>
+.container {
+  :deep(.van-swipe__indicator--active) {
+    width: var(--van-swipe-indicator-size);
+  }
+
+  .line {
+    height: 0.4rem;
+    width: 2px;
+    background: #0079ff;
+    margin-right: 0.133rem;
+  }
+
+  .app-click {
+    color: rgba(255, 255, 255, 0.5);
+  }
+}
+</style>

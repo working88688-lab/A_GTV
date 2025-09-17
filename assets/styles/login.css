@@ -1,25 +1,25 @@
-.login-head-title {
-  text-align: left;
-  font-size: 28px;
-  margin: 36px 0;
-}
+
 .login-input-box {
-  margin-bottom: 18px;
-  background: var(--dx-search-tag-bg-color);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 13px;
+  margin-bottom: 20px;
+  padding: 13.8px 12px;
+  border-radius: 8px;
+  border: 0.5px dashed rgba(255, 255, 255, 0.5);
+
   :deep(input::placeholder) {
-    color: #777;
+    color: var(--dx-base8-color);
+    font-size: 13px;
+  }
+
+  :deep(.nuxt-icon) {
+    color: rgba(255, 255, 255, 0.5);
   }
 }
 :deep(.van-field__control) {
-  text-align: center !important;
   font-size: 16px;
-}
-:deep(.van-cell) {
-  padding: 0 12px 0 0;
 }
 :deep(.van-field__label) {
   background-color: var(--dx-base1-color);
@@ -30,18 +30,35 @@
   color: var(--dx-font-color);
 }
 
-.login-head {
-  .login-head-avatar {
-    width: 2rem;
-    height: 2rem;
-    margin: 2rem auto 1.3rem;
-    border: 0.02rem solid #fff;
-    overflow: hidden;
+.wrapper-box {
+  padding: 60px 30px 0;
 
-    img {
-      width: 100%;
-      height: 100%;
-      display: block;
+  .login-info {
+    height: 18.5px;
+
+    .error-text {
+      color: #ff5454;
+    }
+
+    .account {
+      color: var(--dx-video-title-color);
+    }
+  }
+}
+
+.btn-box {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 50px 16px;
+
+  :deep(.van-button) {
+    height: 44px;
+    background-image: var(--btn-linear-gradient-bg);
+
+    .van-button__text {
+      font-size: 15px;
     }
   }
 }
@@ -49,11 +66,4 @@
 .login-swiper-box {
   padding: 18px;
   overflow: hidden;
-}
-
-.login-active-box {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 48px;
 }

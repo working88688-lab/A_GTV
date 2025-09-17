@@ -63,12 +63,6 @@ async function onSubmit(type) {
 <template>
   <div class="positioned-container login">
     <div class="login-swiper-box">
-      <div class="login-back" @click="__.$Back">
-        <van-icon name="arrow-left" />
-      </div>
-      <div class="login-head-title">
-        修改密码
-      </div>
       <van-form>
         <van-field
           v-model="formState.phone"

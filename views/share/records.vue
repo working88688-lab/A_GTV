@@ -1,8 +1,8 @@
 <script setup lang="ts">
 const __ = useNuxtApp()
 
-const { listData, loading, execute, isEmpty, isEnd } = useFetchList<any>({
-  api: 'api/user/inviteList',
+const { listData, loading, execute, isEmpty, isEnd } = useFetchGtvList<any>({
+  api: 'api/proxy/userInviteList',
   immediate: true,
 })
 </script>
@@ -11,13 +11,13 @@ const { listData, loading, execute, isEmpty, isEnd } = useFetchList<any>({
   <div class="container">
     <div class="user-common-list-header">
       <div class="user-common-list-item">
-        昵称
+        用户名
       </div>
       <div class="user-common-list-item">
-        推广级别
+        注册日期
       </div>
       <div class="user-common-list-item">
-        加入时间
+        状态
       </div>
     </div>
     <div class="scroll-container">
@@ -33,10 +33,10 @@ const { listData, loading, execute, isEmpty, isEnd } = useFetchList<any>({
               {{ item.nickname }}
             </div>
             <div class="user-common-list-item">
-              {{ item.proxy_level }}
+              {{ item.regdate_str.split(' ')[0] }}
             </div>
             <div class="user-common-list-item">
-              {{ item.created_at }}
+              {{ item.is_reg === 0 ? '未注册' : '已注册' }}
             </div>
           </div>
         </template>
@@ -51,7 +51,8 @@ const { listData, loading, execute, isEmpty, isEnd } = useFetchList<any>({
   width: 100%;
   height: 1.2rem;
   padding: 0 0.4rem;
-  font-size: 0.35rem;
+  color: #625f7b;
+  font-size: 0.4rem;
   display: flex;
   align-items: center;
 

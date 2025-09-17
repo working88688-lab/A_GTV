@@ -16,14 +16,18 @@ interface ProxyData {
     amount: number
     descp: string
   }>
+
+  total_invited_num: number
+  total_invited_reg_num: number
+  total_tui_coins: number
 }
 
 const __ = useNuxtApp()
 const { config } = storeToRefs(useGlobalStore())
 
 const { value: withdrawLayer, open: showWithdraw } = useBoolean()
-const { data } = useMyFetch<ProxyData>({
-  api: 'api/proxy/index',
+const { data } = useGtvFetch<ProxyData>({
+  api: 'api/users/yqzq',
   immediate: true,
 })
 
@@ -38,145 +42,88 @@ function _showWithdraw() {
 
 <template>
   <div class="container">
-    <van-nav-bar
-      title="代理赚钱"
-      :border="false"
-      left-arrow
-      @click-right="__.$NavigateTo('/share/index')"
-      @click-left="$router.back"
-    >
-      <template #right>
-        <span class="font-bold text-morange">开始代理</span>
-      </template>
-    </van-nav-bar>
-    <div class="scroll-container !overflow-auto">
-      <div class="header h-24 overflow-auto">
-        <div class="flex-col-center mx-2 mt-6 rounded-sm bg-[#404040] py-3 shadow-md">
-          <div class="mb-1 flex items-center justify-between gap-12">
-            <div class="text-center">
-              <div class="text-sm">
-                总业绩
-              </div>
-              <div class="mt-0.5 text-3xl text-primary">
-                {{ data.proxy_total || '0.00' }}
-              </div>
+    <dx-list>
+      <div class="invite-info">
+        <div class="text-xl font-bold">我的邀请</div>
+        <div class="text-sm text-[#666666] mt-[7.5px]">
+          好友开通VIP立即获得
+          <span class="text-[#e8640a]">30%充值收益</span>
+        </div>
+        <!-- info -->
+        <div class="flex items-center justify-between">
+          <div class="flex-1 py-2.5 flex-col-center">
+            <div class="text-4xl font-bold">
+              {{ data?.total_invited_num || 0 }}
             </div>
-            <div class="text-center">
-              <div class="text-sm">
-                总收益
-              </div>
-              <div class="mt-0.5 text-3xl text-primary">
-                {{ data.proxy_total_amount || '0.00' }}
-              </div>
+            <div class="text-sm text-base6">
+              成功邀请数量
             </div>
           </div>
-          <dx-button class="!h-3.5 !w-12" @click="_showWithdraw">
-            现金提现
-          </dx-button>
+          <div class="flex-1 py-2.5 flex-col-center">
+            <div class="text-4xl font-bold">
+              {{ data?.total_invited_reg_num || 0 }}
+            </div>
+            <div class="text-sm text-base6">
+              注册用户数
+            </div>
+          </div>
+          <div class="flex-1 py-2.5 flex-col-center">
+            <div class="text-4xl font-bold">
+              {{ data?.total_tui_coins || 0 }}
+            </div>
+            <div class="text-sm text-base6">
+              累计收入
+            </div>
+          </div>
+        </div>
+        
+        <!-- btn -->
+        <div class="flex-center gap-1">
+          <dx-link class="flex1" to="/my/promotion-income">
+            <img class="w-full" src="~/assets/images/recharge/tuiguang_shouyi.png" alt="">
+          </dx-link>
+          <dx-link class="flex1" to="/share/records">
+            <img class="w-full" src="~/assets/images/recharge/tuiguang_jilu.png" alt="">
+          </dx-link>
+          <dx-link class="flex1" to="/share/index">
+            <img class="w-full" src="~/assets/images/recharge/tuiguang_to.png" alt="">
+          </dx-link>
         </div>
       </div>
-      <div class="mx-2 mt-3">
-        <dx-link :to="`/webview?url=${config.config.agent_url}&title=代理规则`">
-          <img
-            class="!h-auto !max-w-full rounded-sm"
-            src="~/assets/images/recharge/makeMoneyAd.jpg"
-            alt=""
-          >
-        </dx-link>
 
-        <div class="mt-2 grid grid-cols-3 rounded-md bg-[#404040] p-2">
-          <div class="text-center">
-            <div class="text-sm text-base4">
-              当月收益(元)
-            </div>
-            <div class="my-1 text-2xl font-bold">
-              {{ data.month_total_amount }}
-            </div>
-          </div>
-          <div class="text-center">
-            <div class="text-sm text-base4">
-              当月业绩(元)
-            </div>
-            <div class="my-1 text-2xl font-bold">
-              {{ data.month_proxy_total }}
-            </div>
-          </div>
-          <div class="text-center">
-            <div class="text-sm text-base4">
-              当月推广人数
-            </div>
-            <div class="my-1 text-2xl font-bold">
-              {{ data.invite_num }}
-            </div>
+        <!-- 为什么选我们 -->
+        <div class="mt-5">
+          <img class="h-3 mx-auto mb-5" src="~/assets/images/recharge/tuiguang_title_icon.png" alt="">
+          <div class="flex flex-wrap px-2.5 justify-between">
+            <img class="w-[160px] mb-2.5" src="~/assets/images/recharge/tuiguang_1.png" alt="">
+            <img class="w-[160px] mb-2.5" src="~/assets/images/recharge/tuiguang_2.png" alt="">
+            <img class="w-[160px] mb-2.5" src="~/assets/images/recharge/tuiguang_3.png" alt="">
+            <img class="w-[160px] mb-2.5" src="~/assets/images/recharge/tuiguang_4.png" alt="">
           </div>
         </div>
-
-        <h2 class="mt-1 text-center text-2xl">
-          推广人数统计
-        </h2>
-
-        <div class="mt-1 grid grid-cols-4 rounded-md bg-[#404040] p-2">
-          <div class="text-center">
-            <div class="text-2xl font-bold">
-              {{ data.proxy_data?.level_1 ?? 0 }}
-            </div>
-            <div class="my-1 text-sm text-base4">
-              一级推广
-            </div>
-          </div>
-          <div class="text-center">
-            <div class="text-2xl font-bold">
-              {{ data.proxy_data?.level_2 ?? 0 }}
-            </div>
-            <div class="my-1 text-sm text-base4">
-              二级推广
-            </div>
-          </div>
-          <div class="text-center">
-            <div class="text-2xl font-bold">
-              {{ data.proxy_data?.level_3 ?? 0 }}
-            </div>
-            <div class="my-1 text-sm text-base4">
-              三级推广
-            </div>
-          </div>
-          <div class="text-center">
-            <div class="text-2xl font-bold">
-              {{ data.proxy_data?.level_4 ?? 0 }}
-            </div>
-            <div class="my-1 text-sm text-base4">
-              四级推广
-            </div>
-          </div>
-        </div>
-        <h2 class="mt-1 text-center text-2xl">
-          业绩明细
-        </h2>
-
-        <div class="mb-2 mt-1 rounded-md bg-[#404040] p-2">
-          <div v-for="(item, index) in data.lists" :key="index" class="flex items-center justify-between">
-            <div class="flex-1 text-left">
-              {{ item.from_name }}
-            </div>
-            <div class="flex-1 text-center">
-              {{ item.amount }}
-            </div>
-            <div class="flex-1 text-right">
-              {{ item.descp }}
-            </div>
-          </div>
-          <div v-if="data.lists?.length === 0" class="text-center">
-            暂无代理数据
-          </div>
-        </div>
-      </div>
-    </div>
+    </dx-list>
     <withdraw-popup v-model:show="withdrawLayer" :type="2" />
   </div>
 </template>
 
-<style lang="postcss" scoped>
-.header {
-  background: top / contain no-repeat url(~/assets/images/recharge/makeMoneyBg.png);
+<style lang="less" scoped>
+.container {
+  width: 100%;
+  color: #1a1a1a;
+
+  :deep(.van-pull-refresh) {
+    padding-top: 7.7rem;
+    background: url('~/assets/images/recharge/tuiguang-bg.png') no-repeat;
+    background-position: top;
+    background-size: 100%;
+  }
+}
+
+.invite-info {
+  width: 9.36rem;
+  border-radius: 0.266rem;
+  background: #ffffff;
+  margin: 0 auto;
+  padding: 0.32rem;
 }
 </style>

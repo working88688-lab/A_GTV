@@ -6,6 +6,7 @@ export * from './banner-type'
 export * from './cartoon-type'
 export * from './category-type'
 export * from './config'
+export * from './danmei-type'
 export * from './dating-type'
 export * from './discovery-type'
 export * from './emitter-type'
@@ -23,13 +24,12 @@ export * from './short-type'
 export * from './user-type'
 export * from './validator-type'
 export * from './video-type'
-export * from './danmei-type'
 
 export interface TabItem {
   id: number
   name: string
   title: string
-  type: string
+  type: number
   api: string
   api_list: string
   isDefault: boolean

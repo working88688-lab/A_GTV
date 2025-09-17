@@ -14,13 +14,14 @@ const props = withDefaults(
     tabProps?: TabsProps
     recKey?: string
     isGtv?: boolean
+    dataKey?: string
   }>(),
   {
     labelKey: 'title',
     defaultKey: 'current',
     recKey: 'recommend',
     params: {},
-    isGtv: false
+    isGtv: false,
   },
 )
 
@@ -28,12 +29,19 @@ const { activeTab, duration, updateActiveTab } = useActiveTab({
   key: props.defaultKey,
 })
 
-
-const { data, loading, isError } = (props.isGtv ? useGtvFetch : useMyFetch)<TabItem[]>({
+const { data, loading, isError, result } = (props.isGtv ? useGtvFetch : useMyFetch)<TabItem[]>({
   api: props.api,
   immediate: true,
   params: props.params,
   success() {
+    // activeTab.value = data.value.findIndex(it => it.type === 'home')
+    if (props.dataKey) {
+      const list = (result.value?.data as unknown as TabItem)[props.dataKey]
+      updateActiveTab(list ?? [])
+      data.value = list
+
+      return
+    }
     updateActiveTab(data.value ?? [])
   }
 })
@@ -57,12 +65,11 @@ const { data, loading, isError } = (props.isGtv ? useGtvFetch : useMyFetch)<TabI
     </template>
     <van-tab v-for="(tab, index) in data" :key="index" :title="tab[props.labelKey]">
       <slot
+        v-if="Math.abs(activeTab - index) <= 3"
         name="tab"
         :active-tab
         :tab
         :index
-        v-if="Math.abs(activeTab - index) <= 3"
-        :is-rec="tab.type === props.recKey"
       />
     </van-tab>
   </dx-tabs>

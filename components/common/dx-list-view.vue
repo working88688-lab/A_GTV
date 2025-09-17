@@ -58,7 +58,7 @@ function onSwipe(d: 'left' | 'right') {
         <slot name="header" />
         <!-- 站位计算滚动高度用 -->
         <div ref="placeholder" />
-        <div v-swipe="onSwipe" :style="{ minHeight: `${height}px` }">
+        <div class="list-content" v-swipe="onSwipe" :style="{ minHeight: `${height}px` }">
           <div
             v-if="hasTabs"
             ref="sticky"
@@ -66,6 +66,7 @@ function onSwipe(d: 'left' | 'right') {
           >
             <slot name="tabs" />
           </div>
+          <slot name="middle" />
           <dx-spin v-show="props.loading" />
           <dx-empty v-show="props.isEmpty && isReady && !props.loading" class="mt-3" />
           <slot name="list" />
@@ -73,6 +74,7 @@ function onSwipe(d: 'left' | 'right') {
           <dx-end-tip v-show="isEnd && !isEmpty" />
         </div>
       </dx-list>
+      <slot name="btn" />
     </template>
   </dx-container>
 </template>

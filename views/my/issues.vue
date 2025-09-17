@@ -3,8 +3,8 @@ const __ = useNuxtApp()
 const selectItem = ref<any>({})
 const { config } = storeToRefs(useGlobalStore())
 const { value: layer, open: showLayer, close: closeLayer } = useBoolean()
-const { data } = useMyFetch<any>({
-  api: '/api/system/helpFeedbackList',
+const { data } = useGtvFetch<any>({
+  api: '/api/helper/list',
   immediate: true,
 })
 
@@ -25,36 +25,20 @@ const { key } = useKeepAlive({
 </script>
 
 <template>
-  <div v-if="key" :key="key" class="container">
-    <dx-navbar
-      title="在线客服"
-      :border="false"
-      left-arrow
-      @click-right="() => __.$Utils.onWinOpen(config.config.official_group[0].url)"
-    >
-      <template #right>
-        <span class="text-primary">加入官方群</span>
-      </template>
-    </dx-navbar>
-    <div class="scroll-container overflow-auto">
-      <div v-for="(item, index) in data" :key="index">
-        <p class="bg-[#404040] px-2 py-1 text-2xl text-white">
-          {{ item.name }}
-        </p>
-        <div
-          v-for="(rule, _index) in item.items"
-          :key="_index"
-          class="mb-0.5 px-2 py-1.5"
-          @click="onSelect(rule)"
-        >
-          {{ rule.question }} >>
+  <div v-if="key" :key="key" class="container p-1.5">
+    <dx-list>
+      <div class="help-item flex" v-for="(item, index) in data" :key="index">
+        <div class="help-num">Q{{ index + 1 }}</div>
+        <div class="flex-1">
+          <h3 class="help-question">{{ item.question }}</h3>
+          <p class="text-normal text-base8 mt-2.1">{{ item.answer }}</p>
         </div>
       </div>
-    </div>
+    </dx-list>
 
     <div class="px-2  my-1">
-      <dx-button block @click="onNavigate">
-        在线客服
+      <dx-button block round size="large" @click="onNavigate">
+        无法解决？联系客服
       </dx-button>
     </div>
     <van-popup
@@ -82,4 +66,27 @@ const { key } = useKeepAlive({
   </div>
 </template>
 
-<style lang="postcss" scoped></style>
+<style lang="postcss" scoped>
+.help-item {
+  padding: 0.56rem 0;
+  border-bottom: 1px solid rgba(235, 235, 235, 0.2);
+
+  .help-num {
+    width: 27px;
+    height: 23px;
+    background: url("~/assets/images/my/num_bg.png") no-repeat;
+    background-size: 100% 100%;
+    color: #ffffff;
+    text-align: center;
+    padding-top: 4px;
+    font-size: 12px;
+    margin-right: 15px;
+    line-height: 1;
+  }
+
+  .help-question {
+    font-size: 17px;
+    line-height: 23px;
+  }
+}
+</style>

@@ -6,7 +6,6 @@
 
   :deep(.van-icon-arrow) {
     position: absolute;
-    top: 50%;
     right: 20px;
   }
 }
@@ -56,4 +55,17 @@
     &_item-active {
       background-color: var(--dx-primary-color);
     }
+}
+
+.amount {
+  :deep(.van-field__left-icon) {
+    padding: 11.5px 0 11.5px 16px;
+    margin-right: 0;
+    background-color: var(--dx-base2-color);
+    border-radius: 8px 0 0 8px;
+  }
+
+  :deep(.van-cell__value) {
+    border-radius: 0 8px 8px 0;
+  }
 }

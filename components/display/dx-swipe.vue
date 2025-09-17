@@ -6,11 +6,15 @@ const props = withDefaults(
     list?: (AdItem | any)[]
     height?: number
     isLink?: boolean
+    autoplay?: number
+    numIndicator?: boolean
   }>(),
   {
     list: () => [],
     height: 140,
     isLink: true,
+    autoplay: 0,
+    numIndicator: true
   },
 )
 </script>
@@ -19,13 +23,14 @@ const props = withDefaults(
   <van-swipe
     v-if="list?.length"
     style="--van-swipe-indicator-inactive-background: #fff; --van-swipe-indicator-inactive-opacity: 1"
-    :autoplay="0"
+    :autoplay="autoplay"
+    :height="height"
     class="my-swipe flex-shrink-0 rounded-sm"
   >
     <van-swipe-item v-for="item in props.list" :key="item.id">
       <dx-ad-link v-if="isLink" class="my-swipe-item" :data="item">
         <slot name="item" :item="item">
-          <div class="aspect-h-3 aspect-w-7">
+          <div class="h-full aspect-w-7">
             <dx-image fit="fill" :src="item.img_url" :alt="item.title" />
           </div>
         </slot>
@@ -38,7 +43,7 @@ const props = withDefaults(
       />
     </van-swipe-item>
 
-    <template #indicator="{ active, total }">
+    <template v-if="numIndicator" #indicator="{ active, total }">
       <div v-if="total > 1" class="swipe-custom-indicator">
         {{ active + 1 }}/{{ total }}
       </div>

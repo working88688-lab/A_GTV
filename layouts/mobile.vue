@@ -45,7 +45,7 @@ useEmitterListener('pay', (_config) => {
       <div class="main-container">
         <slot />
       </div>
-      <dx-open-app v-show="bottom" />
+      <!-- <dx-open-app v-show="bottom" /> -->
     </div>
     <!-- 缓存页面 end -->
 

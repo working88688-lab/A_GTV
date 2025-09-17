@@ -1,38 +1,59 @@
 <script setup lang="ts">
-import type { CollectItem, PostItem, UserInfo, VideoItem } from '~/types'
+import type { DanMeiItem, PostItem, UserInfo, VideoItem } from '~/types'
 // import { vSwipe } from '@utils/directives/v-swipe'
 
 const __ = useNuxtApp()
 const route = useRoute()
+const listRef = useTemplateRef('list')
+const uid = computed(() => route.query.uuid)
 
-const { setNavbarTitle } = useNavbarTitle()
-// useGtvFetch
 const {
   data: userInfo,
   loading,
   execute: getUserInfo,
-} = useMyFetch<UserInfo>({
-  api: '/api/user/getOtherCenterPage',
+} = useGtvFetch<UserInfo>({
+  api: '/api/users/getUserHome',
+  params: {
+    to_uid: uid.value,
+  },
   success() {
     nextTick(() => {
-      setNavbarTitle(userInfo.value?.nickname)
+      // setNavbarTitle(userInfo.value?.nickname)
     })
   },
 })
 
+// 购买
 const {
-  listData: shorts,
-  loading: shortsLoading,
-  isEmpty: shortsEmpty,
-  isEnd: shortsEnd,
-  execute: shortsMore,
-  result: shortsResult,
-  reset: restShorts,
-  refresh: refreshShorts,
-} = useFetchList<VideoItem>({
-  api: 'api/Creator/small',
+  listData: buys,
+  loading: buyLoading,
+  isEmpty: buyEmpty,
+  isEnd: buyEnd,
+  execute: buyMore,
+  result: buysResult,
+  reset: restBuys,
+  refresh: refreshBuys,
+} = useFetchGtvList<VideoItem>({
+  api: '/api/users/videos',
+  params: {
+    uid: uid.value,
+  },
 })
-
+// 收藏
+const {
+  listData: collects,
+  loading: collectLoading,
+  isEmpty: collectEmpty,
+  execute: collectMore,
+  reset: restCollects,
+  refresh: refreshCollects,
+} = useFetchGtvList<VideoItem>({
+  api: '/api/users/videos',
+  params: {
+    uid: uid.value,
+  },
+})
+// 视频
 const {
   listData: videos,
   loading: videoLoading,
@@ -42,12 +63,27 @@ const {
   result: videosResult,
   reset: restVideos,
   refresh: refreshVideos,
-} = useFetchList<VideoItem>({
-  api: 'api/Creator/featured',
+} = useFetchGtvList<VideoItem>({
+  api: '/api/users/videos',
   params: {
+    uid: uid.value,
   },
 })
-
+// 剧集
+const {
+  listData: episodes,
+  loading: episodesLoading,
+  isEmpty: episodesEmpty,
+  execute: episodesMore,
+  reset: restEpisodes,
+  refresh: refreshEpisodes,
+} = useFetchGtvList<DanMeiItem>({
+  api: '/api/usertopic/list_topic',
+  params: {
+    uid: uid.value,
+  },
+})
+// 帖子
 const {
   listData: posts,
   loading: postLoading,
@@ -56,36 +92,10 @@ const {
   execute: postMore,
   reset: restPosts,
   refresh: refreshPosts,
-} = useFetchList<PostItem>({
-  api: 'api/community/peer_center_post',
+} = useFetchGtvList<PostItem>({
+  api: '/api/users/videos',
   params: {
-  },
-})
-
-const {
-  listData: collects,
-  loading: collectLoading,
-  isEmpty: collectEmpty,
-  execute: collectMore,
-  reset: restCollects,
-  refresh: refreshCollects,
-} = useFetchList<CollectItem>({
-  api: 'api/compilation/her',
-  params: {
-  },
-})
-
-const {
-  listData: clubs,
-  loading: clubLoading,
-  isEmpty: clubEmpty,
-  isEnd: clubEnd,
-  execute: clubMore,
-  reset: restClubs,
-  refresh: refreshClubs,
-} = useFetchList<VideoItem>({
-  api: 'api/club/clubVideos',
-  params: {
+    uid: uid.value,
   },
 })
 
@@ -98,11 +108,11 @@ const scrollPosition = ref({
   4: 0,
 })
 function reset() {
-  restPosts()
-  restShorts()
+  restBuys()
   restCollects()
-  restClubs()
   restVideos()
+  restEpisodes()
+  restPosts()
   scrollPosition.value = {
     0: 0,
     1: 0,
@@ -116,26 +126,35 @@ function reset() {
   listRef.value?.resetScroll?.()
 }
 
+// get Vip
+function getVip(vip: number) {
+  return ['', '月度会员', '季度会员', '年度会员', '永久会员'][vip || 0]
+}
+
+function search(val: string) {
+  console.log(val)
+}
+
 const { key, activeTab } = useKeepAlive({
-  getKey: () => route.query.uuid,
+  getKey: () => uid.value,
 
   reset,
 
   deactivated: () => {
-    return key.value !== route.query.uuid
+    return key.value !== uid.value
   },
 
   active: () => {
     getUserInfo({
-      uuid: route.query.uuid,
+      uid: uid.value,
     })
-    refreshVideos({
-      uuid: route.query.uuid,
+    refreshBuys({
+      uid: uid.value,
     })
   },
 
   effect() {
-    setNavbarTitle(userInfo.value?.nickname)
+    // setNavbarTitle(userInfo.value?.nickname)
   },
 })
 
@@ -150,42 +169,59 @@ function onSwipe(d: 'left' | 'right') {
     onTabchange()
   }
 }
-const listRef = useTemplateRef('list')
 
 const tabConfig = computed(() => {
   switch (activeTab.value) {
     case 0:
       return {
-        loading: videoLoading.value,
-        isEmpty: videoEmpty.value,
-        isEnd: videoEnd.value,
-        execute: () => videoMore({
-          uuid: route.query.uuid,
-          lastId: videosResult.value?.data?.lastId ?? 0,
+        loading: buyLoading.value,
+        isEmpty: buyEmpty.value,
+        isEnd: buyEnd.value,
+        execute: () => buyMore({
+          uid: uid.value,
         }),
-        result: videosResult,
-        reset: restVideos,
-        refresh: () => refreshVideos({
-          uuid: route.query.uuid,
+        result: buysResult,
+        reset: restBuys,
+        refresh: () => refreshBuys({
+          uid: uid.value,
         }),
       }
     case 1:
       return {
-        loading: shortsLoading.value,
-        isEmpty: shortsEmpty.value,
-        isEnd: shortsEnd.value,
-        execute: () => shortsMore({
-          uuid: route.query.uuid,
-          lastId: shortsResult.value?.data?.lastId ?? 0,
-        }),
-        result: shortsResult,
-        reset: restShorts,
-        refresh: () => refreshShorts({
-          uuid: route.query.uuid,
-        }),
+        loading: collectLoading.value,
+        isEmpty: collectEmpty.value,
+        isEnd: true,
+        execute: () => collectMore({ uid: uid.value }),
+        reset: restCollects,
+        refresh: () => refreshCollects({ uid: uid.value }),
       }
     case 2:
 
+      return {
+        loading: videoLoading.value,
+        isEmpty: videoEmpty.value,
+        isEnd: videoEnd.value,
+        execute: () => videoMore({
+          uid: uid.value,
+        }),
+        result: videosResult,
+        reset: restVideos,
+        refresh: () => refreshVideos({
+          uid: uid.value,
+        }),
+      }
+
+    case 3:
+      return {
+        loading: episodesLoading.value,
+        isEmpty: episodesEmpty.value,
+        isEnd: true,
+        execute: () => episodesMore({ uid: uid.value }),
+        reset: restEpisodes,
+        refresh: () => refreshEpisodes({ uid: uid.value }),
+      }
+
+    case 4:
       return {
         loading: postLoading.value,
         isEmpty: postEmpty.value,
@@ -193,26 +229,6 @@ const tabConfig = computed(() => {
         execute: () => postMore({ aff: userInfo.value.aff }),
         reset: restPosts,
         refresh: () => refreshPosts({ aff: userInfo.value.aff }),
-      }
-
-    case 3:
-      return {
-        loading: collectLoading.value,
-        isEmpty: collectEmpty.value,
-        isEnd: true,
-        execute: () => collectMore({ uuid: route.query.uuid }),
-        reset: restCollects,
-        refresh: () => refreshCollects({ uuid: route.query.uuid }),
-      }
-
-    case 4:
-      return {
-        loading: clubLoading.value,
-        isEmpty: clubEmpty.value,
-        isEnd: clubEnd.value,
-        execute: () => clubMore({ uuid: route.query.uuid }),
-        reset: restClubs,
-        refresh: () => refreshClubs({ uuid: route.query.uuid }),
       }
     default:
       break
@@ -223,13 +239,12 @@ const tabConfig = computed(() => {
     isEmpty: videoEmpty.value,
     isEnd: videoEnd.value,
     execute: () => videoMore({
-      uuid: route.query.uuid,
-      lastId: videosResult.value?.data?.lastId ?? 0,
+      uid: uid.value,
     }),
     result: videosResult,
     reset: restVideos,
     refresh: () => refreshVideos({
-      uuid: route.query.uuid,
+      uid: uid.value,
     }),
   }
 })
@@ -271,6 +286,7 @@ async function onTabchange() {
     v-if="key"
     ref="list"
     :key="key"
+    class="user-wrapper"
     :list-props="{
       loading: tabConfig.loading,
       isEnd: tabConfig.isEnd,
@@ -288,82 +304,56 @@ async function onTabchange() {
     <template #header>
       <dx-spin v-show="loading" />
       <div class="user-info-header">
-        <div class="user_info_box mb-1">
+        <div class="user_info_box mb-2.5">
           <div class="thumb">
             <div class="user_thumb">
-              <dx-vip-icon class="thum_border" :value="userInfo.vip_level" />
-              <dx-image :src="userInfo?.thumb" />
+              <dx-vip-icon class="absolute bottom-[-2px] right-0" :value="userInfo.vip_level" />
+              <dx-image :src="userInfo?.avatar_url" />
             </div>
           </div>
           <div class="user_info_right">
-            <div class="number_info">
-              <dx-link :to="`/user/fans?uuid=${userInfo?.uuid}`" class="number_item">
-                <div class="number">
-                  {{ $Utils.formatNumber(userInfo.followed_count) }}
-                </div>
-                <div class="title">
-                  粉丝
-                </div>
-              </dx-link>
-              <dx-link :to="`/user/follow?uuid=${userInfo?.uuid}`" class="number_item">
-                <div class="number">
-                  {{ $Utils.formatNumber(userInfo.fans_count) }}
-                </div>
-                <div class="title">
-                  关注
-                </div>
-              </dx-link>
+            <!-- 信息 -->
+            <div class="user_info flex items-center gap-0.5">
+              <b class="nickname text-xl">{{ userInfo?.nickname }}</b>
+              <span :class="`vip_type type_${userInfo?.vip_level}`">{{ getVip(userInfo?.vip_level) }}</span>
+              <span class="creator">创作者Lv{{ userInfo?.auth_level }}</span>
+            </div>
+            <div class="id_item mb-[5px] text-mini text-base6">ID:{{ userInfo?.uid }}</div>
+            <div class="number_info text-mini">
               <div class="number_item">
-                <div class="number">
-                  {{ $Utils.formatNumber(userInfo.videos_count) }}
-                </div>
-                <div class="title">
-                  视频
-                </div>
+                粉丝·{{ $Utils.formatNumber(userInfo?.fans_count) }}
+              </div>
+              <div class="line" />
+              <div class="number_item">
+                关注·{{ $Utils.formatNumber(userInfo?.followed_count) }}
+              </div>
+              <div class="line" />
+              <div class="number_item">
+                获赞·{{ $Utils.formatNumber(userInfo?.fabulous_count) }}
               </div>
             </div>
-
-            <dx-btn-follow :key="userInfo?.uuid" :attention="userInfo?.is_followed ? 1 : 0" :uid="userInfo?.uuid">
-              <template #default="{ text, follow }">
-                <dx-button class="gz_btn !h-4">
-                  {{ text }}
-                </dx-button>
-              </template>
-            </dx-btn-follow>
           </div>
         </div>
 
-        <div
-          v-if="userInfo.clubInfo && !Array.isArray(userInfo.clubInfo)"
-          class="fans_tuan_box mx-1 mb-1 overflow-hidden bg-[#404040] px-1 py-1"
+        <!-- 简介 -->
+        <div class="user_tips line-clamp-2 px-2.2 text-normal mb-2.1">
+          简介：{{ userInfo?.person_signnatrue || '他还没有自我介绍～' }}
+          <span v-if="userInfo?.person_signnatrue.length > 33" class="text-sm text-primary">展开</span>
+        </div>
+
+        <!-- 关注 -->
+        <dx-btn-follow
+          :key="userInfo?.uid"
+          class="px-2.2 follow"
+          :attention="userInfo?.is_followed ? 1 : 0"
+          :uid="userInfo?.uid"
         >
-          <div class="flex_row">
-            <div v-if="userInfo.clubInfo?.items.length > 0" class="avatar_box flex items-center">
-              <template v-for="(item, index) in userInfo.clubInfo.items" :key="index">
-                <div class="fans_avatar">
-                  <dx-image :src="item" />
-                </div>
-              </template>
-            </div>
-            <div class="fans_text">
-              {{ userInfo.clubInfo?.text }}
-            </div>
-          </div>
-          <div v-link="`/user/fan-group?id=${userInfo.clubInfo?.id}`" class="add_fans" o>
-            {{ userInfo.clubInfo?.hasJoin ? '立即续费' : '立即加入' }}
-          </div>
-        </div>
-        <div v-if="userInfo.taggroup_name" class="mx-1 mb-1.5 text-sm text-base4">
-          汤头条官方
-          <span class="text-xl">·</span>
-          优质{{ userInfo.taggroup_name }}创作者
-        </div>
-        <div v-if="userInfo.creator_desc" class="rz_text">
-          <div>
-            <img src="~/assets/images/user/creter_tag.png" class="!w-3 mr-1">
-          </div>
-          <div style="flex: 1; line-height: 1.5" v-html="userInfo.creator_desc?.replaceAll?.('\n', '<br/>')" />
-        </div>
+          <template #default="{ text }">
+            <dx-button class="gz_btn w-full" round>
+              {{ text }}
+            </dx-button>
+          </template>
+        </dx-btn-follow>
       </div>
     </template>
 
@@ -375,60 +365,69 @@ async function onTabchange() {
         static
         @change="onTabchange"
       >
+        <van-tab title="购买" />
+        <van-tab title="收藏" />
         <van-tab title="视频" />
-        <van-tab title="短视频" />
-        <van-tab title="圈子" />
-        <van-tab title="合集" />
-        <van-tab v-if="(userInfo.clubInfo && !Array.isArray(userInfo.clubInfo)) || false" title="粉丝团专属" />
+        <van-tab title="剧集" />
+        <van-tab title="帖子" />
       </dx-tabs>
     </template>
 
+    <template #middle>
+      <dx-search @search="search" />
+    </template>
+
     <template #list>
-      <div v-show="activeTab === 0" class="dx-grid-1">
+      <!-- 购买 -->
+      <div v-show="activeTab === 0" class="dx-grid-2">
         <video-item
-          v-for="(item,) in videos"
+          v-for="(item,) in buys"
           :key="item.id"
           :type="0"
           show-top
           :item="item"
         />
       </div>
+      <!-- 收藏 -->
       <div v-show="activeTab === 1" class="dx-grid-2">
-        <video-tiktok-item
-          v-for="(item, index) in shorts"
-          :key="item.id"
-          :index="index"
-          :list="shorts"
-          :item
-          show-title
-        />
-      </div>
-
-      <div v-show="activeTab === 2" class="dx-grid-1">
-        <post-item
-          v-for="(item, index) in posts"
-          :key="item.id"
-          :item
-          show-title
-        />
-      </div>
-
-      <div v-show="activeTab === 3" class="dx-grid-1">
-        <collect-cover
-          v-for="(item, index) in collects"
-          :key="item.id"
-          :item
-        />
-      </div>
-
-      <div v-show="activeTab === 4" class="dx-grid-1">
         <video-item
-          v-for="(item, index) in clubs"
+          v-for="(item,) in collects"
           :key="item.id"
           :type="0"
-          :mv-type="item.mv_type === 1 ? 4 : 1"
-          :list="clubs.filter(_item => _item.mv_type === 1)"
+          show-top
           :item="item"
+        />
+      </div>
+      <!-- 视频 -->
+      <div v-show="activeTab === 2" class="dx-grid-2">
+        <feature-item
+          v-for="(item) in videos"
+          :data="item"
+          type="showFollow"
+          :show-info="false"
+          class="block mb-3.5"
+        />
+      </div>
+
+      <!-- 剧集 -->
+      <div v-show="activeTab === 3" class="dx-grid-2">
+        <episodes-item
+          v-for="(item) in episodes"
+          :key="item.id"
+          :item="item"
+          class="!w-[auto]"
+        >
+          <template #playCount>{{ $Utils.formatNumber(item.play_count) }}次播放 </template>
+        </episodes-item>
+      </div>
+
+      <!-- 帖子 -->
+      <div v-show="activeTab === 4" class="dx-grid-1">
+        <posts-item
+          v-for="(item) in posts"
+          :key="item.id"
+          :item
+          show-title
         />
       </div>
     </template>
@@ -442,65 +441,8 @@ async function onTabchange() {
   }
 }
 
-.rz_text {
-  display: flex;
-  color: #333333;
-  flex-direction: row;
-  align-items: flex-start;
-  padding: 0 0.32rem;
-  font-size: 0.346rem;
-  margin-bottom: 0.48rem;
-}
-
-.fans_tuan_box {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  border-radius: 50px;
-  .avatar_box {
-    position: relative;
-    height: 0.453rem;
-    margin-right: 0.23rem;
-
-    .fans_avatar {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      border-radius: 0.2265rem;
-      overflow: hidden;
-      border: 1px solid red;
-      &:not(:first-child) {
-        margin-left: -10px;
-      }
-    }
-  }
-
-  .fans_text {
-    font-size: 14px;
-
-    span {
-      font-size: 0.426rem;
-      color: #fc5b17;
-    }
-  }
-
-  .add_fans {
-    height: 0.693rem;
-    width: 2.1rem;
-    border-radius: 0.3465rem;
-    display: flex;
-    color: var(--dx-primary-color);
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    font-size: 0.346rem;
-    background-color: #72422e;
-  }
-}
-
 .user_info_box {
-  padding: 8px 12px;
+  padding: 15px 16px 0;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -510,52 +452,73 @@ async function onTabchange() {
   }
 
   .user_thumb {
-    width: 2rem;
-    height: 2rem;
+    width: 60px;
+    height: 60px;
     border-radius: 1.093rem;
     overflow: hidden;
-    border: 0.133rem #404040 solid;
+    border: 2px #fff solid;
   }
 
   .thum_border {
     position: absolute;
-    width: 92px;
-    height: 92px;
+    width: 100%;
+    height: 100%;
     left: 0px;
-    top: -10px;
+    top: 0;
   }
 
   .user_info_right {
     flex: 1;
-    margin-left: 0.533rem;
+    margin-left: 12px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+
+    .user_info {
+      margin-bottom: 7.3px;
+      height: 22px;
+
+      .nickname {
+        color: var(--dx-video-title-color);
+        line-height: 12px;
+      }
+
+      .vip_type {
+        color: var(--dx-base12-color);
+        font-size: 9px;
+        padding: 1px 6px;
+        border-radius: 16px;
+        background-image: linear-gradient(to left, #41efff, #f48dff);
+      }
+
+      .creator {
+        padding: 1px 6px;
+        border-radius: 16px;
+        border: solid 0.5px rgba(255, 180, 123, 0.4);
+        color: #ffb47b;
+        font-size: 9px;
+      }
+    }
+
+    .id_item {
+      line-height: 12px;
+    }
 
     .number_info {
       width: 100%;
       display: flex;
       flex-direction: row;
       align-items: center;
-      justify-content: space-between;
+      color: var(--dx-video-title-color);
 
       .number_item {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
+        line-height: 12px;
+      }
 
-        .number {
-          font-size: 16px;
-          font-weight: bold;
-        }
-
-        .title {
-          color: var(--dx-base3-color);
-          font-size: 13px;
-          margin-top: 4px;
-        }
+      .line {
+        margin: 0 12px 0 17px;
+        padding-right: 5px;
+        height: 12px;
+        border-left: 1px solid rgba(102, 102, 102, 0.4);
       }
     }
 
@@ -573,28 +536,66 @@ async function onTabchange() {
     }
 
     .ygz_btn {
-      color: #333333;
+      color: var(--dx-base12-color);
       background: #f2f2f2;
     }
   }
 }
 
-.rz_text {
-  display: flex;
-  color: #fff;
-  flex-direction: row;
-  align-items: flex-start;
-  padding: 0 0.32rem;
-  font-size: 12px;
-  margin-bottom: 12px;
+.user_tips {
+  color: #eee;
 }
 
-.user-tabs {
-  :deep(.van-tabs__wrap) {
-    position: sticky;
-    top: 0;
-    background-color: var(--dx-container-color);
-    z-index: 111;
+.user-wrapper {
+
+  .follow {
+    :deep(.van-button) {
+      background-image: var(--btn-linear-gradient-bg);
+      height: 34px;
+    }
   }
+
+  :deep(.list-content) {
+    margin-top: 15px;
+    padding: 0 16px;
+    background: var(--bg-label);
+    border-radius: 22px 22px 0 0;
+    --van-tabs-line-height: 33px;
+
+    .tabs-stricky-bar {
+      padding: 7.5px 0 15px;
+      background: var(--bg-label);
+    }
+
+    .van-tabs__nav {
+      padding: 0;
+
+      .van-tab {
+        flex: 1;
+      }
+    }
+
+    .van-tabs__line {
+      bottom: 0;
+    }
+  }
+  :deep(.featured-avItem) {
+    margin-bottom: 0;
+
+    .avItem-cover {
+      height: 96px !important;
+    }
+
+    .featured-avItem-title {
+      margin: 0.23rem 0 0;
+      -webkit-line-clamp: 1;
+    }
+  }
+}
+
+.dx-grid-2,
+.dx-grid-1 {
+  padding-left: 0;
+  padding-right: 0;
 }
 </style>

@@ -44,7 +44,7 @@ const props = withDefaults(
     fields: 'list',
     filter: undefined,
     fetchOptions: () => ({}),
-    isGtv: false
+    isGtv: false,
   },
 )
 

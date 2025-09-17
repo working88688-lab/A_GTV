@@ -2,16 +2,17 @@
 import type { Feedback } from '~/types'
 
 const __ = useNuxtApp()
+const { u: user } = useUserStore()
 const content = ref('')
 const fileRef = ref()
 const scrollerRef = ref()
 
 const message = ref<Feedback[]>([])
-const { listData, refresh, loading, setPage, isEmpty } = useFetchList<Feedback>({
-  api: 'api/system/feedback',
+const { listData, refresh, loading, setPage, isEmpty } = useFetchGtvList<Feedback>({
+  api: 'api/helper/feedList',
   immediate: true,
   params: {
-    isAll: false,
+    limit: 200
   },
   success() {
     nextTick(() => {
@@ -52,10 +53,10 @@ async function onSetCover(event: Event) {
   }
 }
 
-const feeding = __.$Api.createApi({
-  url: 'api/system/feeding',
+const feeding = __.$Api.createGtvApi({
+  url: 'api/helper/feedSave',
   axiosConfig: {
-    successCode: 251,
+    successCode: 1,
     showSuccess: true,
   },
 })
@@ -67,9 +68,11 @@ async function sendMsg(data: any) {
   try {
     const tempPrama = {
       content: data?.content ?? '',
-      image: data?.image ?? '',
-      message_type: data.message_type,
+      thumb: data?.image ?? '',
+      // message_type: data.message_type,
     }
+    console.log(tempPrama);
+    
     const _reslut = await feeding(tempPrama)
     setPage({
       page: 1,
@@ -86,7 +89,7 @@ async function sendMsg(data: any) {
 </script>
 
 <template>
-  <div class="container">
+  <div class="container px-1.5">
     <div class="scroll-container">
       <dx-list
         ref="scrollerRef"
@@ -96,52 +99,43 @@ async function sendMsg(data: any) {
       >
         <div class="customer-service-list">
           <div v-for="(item,) in message" :key="item.id" class="customer-service-item">
-            <div class="title">
-              {{ item?.createdAt }}
-            </div>
-            <div v-if="item.status === 1" class="mine-box">
-              <div class="content">
-                <div class="inner-box">
-                  <template v-if="item.messageType === 1">
-                    {{ item.message }}
-                  </template>
 
-                  <div v-else class="img-box">
-                    <img
-                      v-lazyLoad="item?.message"
-                      src="@images/logoBg.png"
-                      data-image-preview="true"
-                      class="!object-contain"
-                    >
+            <div v-if="item.content || item.thumb_full" class="right-list">
+              <p class="text-sm text-base8 text-center mb-2.5">{{ item.addtime_str }}</p>
+              <div class="flex mb-2.1 justify-end">
+                <div class="right-content">
+                  <img class="right-icon" src="~/assets/images/user/serverce_right.png" alt="">
+                  <p v-if="item.content">{{ item.content }}</p>
+                  <div v-if="item.thumb_full" class="h-[2rem]">
+                    <dx-image :src="item.thumb_full" />
                   </div>
+                  
                 </div>
-              </div>
-              <div class="customer-service-avatar">
-                <img src="~/assets/images/user/icon_message_me.png" class="!object-contain">
+                <div class="use-thumb size-[36px] round">
+                  <dx-image :src="user.avatar_url" />
+                </div>
               </div>
             </div>
 
-            <div v-else class="system-box">
-              <div class="customer-service-avatar">
-                <img src="~/assets/images/logo.png" class="!object-contain rounded-full">
-              </div>
-              <div class="content">
-                <div class="inner-box">
-                  {{ item?.message }}
+            <div v-if="item.reply_content" class="left-list">
+              <p class="text-sm text-base8 text-center mb-2.5">{{ item.addtime_str }}</p>
+              <div class="flex mb-2.1">
+                <img class="size-[36px]" src="~/assets/images/logo.png" alt="">
+                <div class="left-content">
+                  <img class="left-icon" src="~/assets/images/user/serverce_left.png" alt="">
+                  <p>{{ item.reply_content }}</p>
                 </div>
               </div>
-              <div class="customer-service-avatar" />
             </div>
           </div>
         </div>
       </dx-list>
     </div>
 
-    <!-- <div class="van-safe-area-bottom"> -->
     <div class="customer-service-bottom">
       <div class="input-box">
         <div class="upload-img">
-          <van-icon name="photo-o" />
+          <van-icon name="photo-o" class="!text-2xl"/>
           <input
             ref="fileRef"
             type="file"
@@ -149,7 +143,7 @@ async function sendMsg(data: any) {
             @change="onSetCover"
           >
         </div>
-        <input v-model="content" class="upload-input" placeholder="请输入内容或想说的">
+        <input v-model="content" class="upload-input" placeholder="请详细描述您的问题">
       </div>
       <div
         class="btn-send"
@@ -159,11 +153,9 @@ async function sendMsg(data: any) {
           }
         "
       >
-        发送
+        <img class="size-[24px]" src="~/assets/images/user/send_icon.png" alt="">
       </div>
     </div>
-    <!-- <div class="van-safe-area-bottom" /> -->
-    <!-- </div> -->
   </div>
 </template>
 
@@ -173,22 +165,19 @@ async function sendMsg(data: any) {
 }
 .customer-service-bottom {
   width: 100%;
-  padding: 8px 12px;
-  background: var(--dx-search-tag-bg-color);
+  padding: 6px 12px;
   display: flex;
   align-items: center;
 
   .input-box {
     flex: 1;
     height: 1rem;
-    padding: 0 0.4rem;
-    background: var(--dx-base1-color);
     border-radius: 0.5rem;
     display: flex;
     align-items: center;
 
     .upload-img {
-      margin-right: 0.3rem;
+      margin-right: 0.32rem;
       position: relative;
 
       input {
@@ -204,12 +193,14 @@ async function sendMsg(data: any) {
 
     .upload-input {
       flex: 1;
-      height: 1rem;
+      height: 0.96rem;
       line-height: 1rem;
       font-size: 0.4rem;
       caret-color: #fff;
-      background: transparent;
+      background: var(--dx-base10-color);
       border: none;
+      padding: 0 0.32rem;
+      border-radius: 0.48rem;
     }
   }
 
@@ -230,82 +221,46 @@ async function sendMsg(data: any) {
   }
 }
 .customer-service-item {
-  .title {
-    font-size: 0.32;
-    color: #ccc;
-    text-align: center;
-  }
+  .left-content {
+    color: #ffffff;
+    font-size: 0.4rem;
+    margin-left: 0.32rem;
+    background: var(--dx-base10-color);
+    min-height: 1.24rem;
+    max-width: 7.08rem;
+    padding: 0.413rem 0.32rem;
+    border-radius: 0.133rem;
+    position: relative;
 
-  .mine-box,
-  .system-box {
-    padding: 0.2rem 0;
-    display: flex;
-    align-items: flex-start;
-
-    .content {
-      flex: 1;
-      display: flex;
-
-      .inner-box {
-        padding: 0.25rem;
-        font-size: 0.375rem;
-        background: var(--dx-search-tag-bg-color);
-        border-radius: 0.2rem;
-        position: relative;
-
-        &::after {
-          content: '';
-          position: absolute;
-          right: auto;
-          left: -0.4rem;
-          top: 0.2rem;
-          border-left: 0.2rem solid transparent;
-          border-right: 0.2rem solid var(--dx-search-tag-bg-color);
-          border-top: 0.2rem solid transparent;
-          border-bottom: 0.2rem solid transparent;
-        }
-
-        .img-box {
-          width: 150px;
-          height: auto;
-          overflow: hidden;
-        }
-      }
+    .left-icon {
+      position: absolute;
+      width: 0.174rem;
+      left: -0.174rem;
+      top: 0.4rem;
     }
   }
 
-  .mine-box {
-    .content {
-      justify-content: flex-end;
+  .right-content {
+    color: #ffffff;
+    font-size: 0.4rem;
+    margin-right: 0.32rem;
+    background: #0079ff;
+    min-height: 1.24rem;
+    max-width: 7.08rem;
+    padding: 0.413rem 0.32rem;
+    border-radius: 0.133rem;
+    position: relative;
 
-      .inner-box {
-        background: var(--dx-search-tag-bg-color);
-
-        &::after {
-          content: '';
-          position: absolute;
-          right: -0.4rem;
-          left: auto;
-          top: 0.2rem;
-          border-left: 0.2rem solid var(--dx-search-tag-bg-color);
-          border-right: 0.2rem solid transparent;
-          border-top: 0.2rem solid transparent;
-          border-bottom: 0.2rem solid transparent;
-        }
-      }
+    .right-icon {
+      position: absolute;
+      width: 0.174rem;
+      right: -0.174rem;
+      top: 0.4rem;
     }
   }
-}
-.customer-service-avatar {
-  width: 1rem;
-  height: 1rem;
-  overflow: hidden;
-  margin: 0 0.3rem;
-
-  img {
-    width: 100%;
-    height: 100%;
-    display: block;
+  .use-thumb {
+    border-radius: 50%;
+    overflow: hidden;
   }
 }
 </style>

@@ -1,11 +1,11 @@
 <script lang="tsx">
-import iconLinshi from '@assets/images/user/icon_linshi_head.png'
-import iconNianka from '@assets/images/user/icon_nianka_head.png'
-import iconJika from '@assets/images/user/icon_nianka_jika.png'
-import iconYueka from '@assets/images/user/icon_nianka_yueka.png'
-import iconNohead from '@assets/images/user/icon_normal_head.png'
+import iconLinshi from '@assets/images/user/icon_vip.png'
+import iconNianka from '@assets/images/user/icon_vip.png'
+import iconJika from '@assets/images/user/icon_vip.png'
+import iconYueka from '@assets/images/user/icon_vip.png'
+import iconNohead from '@assets/images/user/icon_vip.png'
 
-import iconYoingjiu from '@assets/images/user/icon_vip_yongjiu_head.png'
+import iconYoingjiu from '@assets/images/user/icon_vip.png'
 
 export default defineComponent({
   props: {
@@ -47,8 +47,7 @@ export default defineComponent({
 
 <style lang="less">
 .vip-level {
-  width: 68px;
+  width: 20px;
   height: auto;
-  object-fit: cover;
 }
 </style>

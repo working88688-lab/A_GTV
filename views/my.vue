@@ -1,5 +1,13 @@
 <script lang="ts" setup>
 import type { ApiLike } from '~/types'
+import iconAi from '~/assets/images/my/ai.png'
+import iconCollect from '~/assets/images/my/collect.png'
+import iconPosts from '~/assets/images/my/posts.png'
+import iconBuy from '~/assets/images/my/buy.png'
+import iconVideo from '~/assets/images/my/video.png'
+import iconDownload from '~/assets/images/my/download.png'
+import iconShare from '~/assets/images/my/share.png'
+import iconShare2 from '~/assets/images/my/share2.png'
 
 definePageMeta({
   pageTransition: {
@@ -17,313 +25,149 @@ const { value: inviteLayer, open: showInviteLayer } = useBoolean()
 
 const { value: showCredentials, open: openCredentials } = useBoolean()
 
+const menuList = [
+  { icon: iconBuy, title: '我的购买', link: '/my/purchase' },
+  { icon: iconVideo, title: '我的视频', link: '/my/video' },
+  { icon: iconPosts, title: '我的帖子', link: '/my/post' },
+  { icon: iconCollect, title: '我的收藏', link: '/my/like' },
+  { icon: iconDownload, title: '我的下载', link: '/my/download' },
+  { icon: iconAi, title: '我的 AI', link: '/ai/record' },
+  { icon: iconShare, title: '分享无限看', link: '/share/index' },
+  { icon: iconShare2, title: '分享邀请', link: '/my/proxy' },
+]
+const moreList = [
+  { icon: 'user-history', title: '观看历史', link: 'my/watched' },
+  { icon: 'user-notice', title: '消息中心', link: '/my/notice' },
+  { icon: 'user-creator', title: '加入创作者', link: '/my/creation' },
+  { icon: 'user-service', title: '在线客服', link: '/my/issues' },
+  { icon: 'user-group', title: '官方聊骚群', key: 'group', link: '' },
+  { icon: 'user-app', title: '应用中心', link: '/my/app-center' },
+  { icon: 'user-app', title: '我的观影卷', link: '/my/ticket' },
+  { icon: 'user-idea', title: '意见反馈', link: '/my/feedback' },
+  { icon: 'user-update', title: '版本更新', link: '' },
+]
+
 const { loading, execute: refresh } = useMyFetch({
   api: __.$Store.user.info as unknown as ApiLike,
 })
 
-function _inviteLayer() {
-  if (user.value.invited_by) {
-    return __.$Toast('已经填写过邀请码了～')
-  }
-  showInviteLayer()
-}
-
-const { onTip } = useAndroid()
-
-const apiReceive = __.$Api.createApi({
-  url: 'api/activity/receive',
-  // axiosConfig: {
-  //   throwError: false
-  // }
-})
-
-const router = useRouter()
-
-async function receive() {
-  try {
-    const res = await apiReceive({})
-    __.$Toast(res.msg)
-  }
-  catch (error) {
-    __.$Alert({
-      message: error?.msg ?? '请开通活动指定会员',
-      confirmButtonText: '前往开通',
-      showCancelButton: true,
-    }).then(() => {
-      router.push('/my/recharge?type=0')
-    }).catch(() => {})
-  }
+function handleClick(key?: string) {
+  if (!key)
+    return ''
 }
 
 onMounted(() => {
   openCredentials()
+
+  console.log(user.value, 99)
 })
 </script>
 
 <template>
   <div class="container">
-    <div class="flex items-center h-5 px-1">
-      <dx-link class="ml-auto text-white" to="/my/notice">
+    <div class="flex items-center justify-end pl-2.2 pb-[7.5px]">
+      <!-- <dx-link class="ml-auto text-white" to="/my/notice">
         <van-icon name="chat-o" size="0.6rem" />
-      </dx-link>
-      <dx-link class="ml-2.5 text-white" to="/my/info">
-        <van-icon name="setting-o" size="0.6rem" />
+      </dx-link> -->
+      <dx-link class="text-white" to="/my/info">
+        <img class="w-[26px]" src="~/assets/image-icons/setting.png" alt="">
       </dx-link>
     </div>
     <div class="scroll-container">
       <dx-list :loading="loading" :pull-down-refresh="refresh">
-        <div class="flex items-center justify-between">
-          <dx-link to="/my/info" class="flex-0 mx-auto text-center flex-col-center">
-            <div class="flex-center relative !size-[64px]">
-              <dx-vip-icon class="thum_border" :value="user.vip_level" />
-              <dx-image class="!size-[64px]" round :src="user.thumb" />
-            </div>
-            <div class="mt-1">
-              <div class="text-2xl font-bold text-white" @click.stop.prevent>
-                {{ user.nickname }}
-                <dx-link v-if="!user.phone" to="/login" class="text-sm ml-1">
-                  登录/注册
-                  <van-icon name="arrow" />
-                </dx-link>
-                <dx-link v-if="user.vip" to="/my/upgrade" class="text-sm ml-1">
-                  升级会员
-                  <van-icon name="arrow" />
-                </dx-link>
-              </div>
-              <div class="text-default">
-                ID: {{ user.aff }}
-              </div>
+        <div class="flex items-center justify-between pl-2.1">
+          <dx-link to="/my/info" class="flex-0 text-center flex-col-center">
+            <div class="flex-center relative !size-[60px]">
+              <!-- <dx-vip-icon class="thum_border" :value="user.vip_level" /> -->
+              <dx-image class="!size-[60px]" round :src="user.avatar_url" />
             </div>
           </dx-link>
+          <div class="flex-1 ml-1 btn-group">
+            <div class="text-2xl font-bold text-white" @click.stop.prevent>
+              {{ user.nickname }}
+              <dx-link v-if="!user.phone" to="/login" class="text-sm ml-1">
+                登录/注册
+                <van-icon name="arrow" />
+              </dx-link>
+              <dx-link v-if="user.vip" to="/my/upgrade" class="text-sm ml-1">
+                升级会员
+                <van-icon name="arrow" />
+              </dx-link>
+            </div>
+            <div class="text-normal text-base3 mt-0.5">
+              ID: {{ user.uid }}
+            </div>
+          </div>
         </div>
-        <div class="px-1 pb-2">
-          <div class="my-2 grid grid-cols-3 text-normal">
+        <div class="pb-2">
+          <div class="my-2.5 grid grid-cols-4 text-sm">
+            <dx-link class="flex flex-col items-center justify-center border-item">
+              <span class="text-2xl font-medium number">
+                {{ user.vip_level === 0 ? `${user.can_watch}/${user.watch_count}` : '无限观看' }}
+              </span>
+              <span class="text-base6">观看次数</span>
+            </dx-link>
+
             <dx-link :to="`/user/fans?uuid=${user.uuid}`" class="flex flex-col items-center justify-center border-item">
-              <span class="text-2xl font-medium">{{ user.followed }}</span>
-              <span class="text-base3">粉丝</span>
+              <span class="text-2xl font-medium number">{{ user.fans_count }}</span>
+              <span class="text-base6">粉丝</span>
             </dx-link>
             <dx-link :to="`/user/follow?uuid=${user.uuid}`" class="flex flex-col items-center justify-center border-item">
-              <span class="text-2xl font-medium">{{ user.fans_count }}</span>
-              <span class="text-base3">关注</span>
+              <span class="text-2xl font-medium number">{{ user.followed_count }}</span>
+              <span class="text-base6">关注</span>
             </dx-link>
             <div class="flex flex-col items-center justify-center">
-              <span class="text-2xl font-medium">{{ user.fabulous_count }}</span>
-              <span class="text-base3">获赞</span>
+              <span class="text-2xl font-medium number">{{ user.likes_count }}</span>
+              <span class="text-base6">获赞</span>
             </div>
           </div>
 
-          <div class="vip-banner">
-            <van-cell
-              v-if="user.vip"
-              class="mb-1.5 rounded"
-              to="/my/recharge?type=0"
-              is-link
-            >
-              <template #title>
-                <div class="flex items-center text-base">
-                  <img class="!w-[55px]" src="~/assets/images/user/vip.png" alt="">
-                </div>
-              </template>
-            </van-cell>
-            <dx-link
-              v-else
-              to="/my/recharge?type=0"
-              class="mb-1 flex h-7 items-center justify-between rounded p-1.5"
-            >
-              <div class="flex items-center text-base">
-                <img class="!w-[55px]" src="~/assets/images/user/vip.png" alt="">
+          <div class="vip-banner flex">
+            <dx-link class="banner-item vip" to="/my/vip?type=0">
+              <div v-if="!user.is_vip">
+                <p class="text-base text-[var(--vip-active-color)] mb-0.5">请前往开通会员</p>
+                <p class="text-tiny text-[#dddddd]">享无限看片，购片折扣等权益</p>
               </div>
-
-              <dx-button color="transparent" class="!h-[36px] w-[64px] flex-shrink-0 !p-0">
-                <img class="w-full" src="~/assets/images/user/btn-vip.png" alt="">
-              </dx-button>
+            </dx-link>
+            <dx-link class="banner-item coin relative" to="/my/recharge?type=0">
+              <div class="text-base text-[#f80] font-medium absolute bottom-[9px] left-[10px] w-[140px]">
+                当前余额：{{ user?.coins }}
+              </div>
             </dx-link>
           </div>
 
-          <div class="grid grid-cols-3 gap-1">
-            <div class="rounded bg-base1 pl-[6px] py-1 middle-item">
-              <dx-link class="flex" to="/my/purse">
-                <div>
-                  <div class="mb-0.5 text-normal font-medium">
-                    汤币充值
-                  </div>
-                  <div class="text-mini text-myellow">
-                    金额：{{ user.coins }}
-                  </div>
-                </div>
-                <img class="item-link" src="~/assets/images/user/wallet.png" alt="">
-              </dx-link>
-            </div>
-            <div class="rounded bg-base1 pl-[6px] py-1 middle-item">
-              <dx-link class="flex" to="/share/index">
-                <div>
-                  <div class="mb-0.5 text-normal font-medium">
-                    分享邀请
-                  </div>
-                  <div class="text-mini text-[#b3b3b3]">
-                    邀请领红包
-                  </div>
-                </div>
-                <img class="item-link" src="~/assets/images/user/share.png" alt="">
-              </dx-link>
-            </div>
-            <div class="rounded bg-base1 pl-[6px] py-1 middle-item">
-              <dx-link class="flex" to="/my/proxy">
-                <div>
-                  <div class="mb-0.5 text-normal font-medium">
-                    代理推广
-                  </div>
-                  <div class="text-mini text-[#b3b3b3]">
-                    全网最高分成
-                  </div>
-                </div>
-                <img class="item-link" src="~/assets/images/user/proxy.png" alt="">
-              </dx-link>
-            </div>
-          </div>
           <!-- 常用功能 -->
-          <div class="my-1 rounded bg-base1 p-1.5 linear-background1">
-            <div class="mb-2 text-default font-medium">
-              常用功能
-            </div>
+          <div class="rounded menu-list">
             <div class="grid grid-cols-4 gap-x-1 gap-y-2 text-xl">
-              <dx-link class="flex-col-center" to="/my/order">
-                <img class="item-link2 mb-1" src="~/assets/images/user/dating.png" alt="">
-                <div class="text-base">
-                  我的订单
-                </div>
-              </dx-link>
-              <dx-link class="flex-col-center" to="/my/purchase">
-                <img class="item-link2 mb-1" src="~/assets/images/user/buy.png" alt="">
-                <div class="text-base">
-                  我的购买
-                </div>
-              </dx-link>
-              <dx-link class="flex-col-center" to="/my/post">
-                <img class="item-link2 mb-1" src="~/assets/images/user/topic.png" alt="">
-                <div class="text-base">
-                  我的圈子
-                </div>
-              </dx-link>
-              <div class="flex-col-center" @click="onTip">
-                <img class="item-link2 mb-1" src="~/assets/images/user/download.png" alt="">
-                <div class="text-base">
-                  下载缓存
-                </div>
-              </div>
-              <dx-link class="flex-col-center" to="/my/like">
-                <img class="item-link2 mb-1" src="~/assets/images/user/like.png" alt="">
-                <div class="text-base">
-                  我的喜欢
-                </div>
-              </dx-link>
-              <dx-link class="flex-col-center" to="/my/club">
-                <img class="item-link2 mb-1" src="~/assets/images/user/fans.png" alt="">
-                <div class="text-base">
-                  粉丝团
-                </div>
-              </dx-link>
-              <dx-link class="flex-col-center" to="/my/blogger">
-                <img class="item-link2 mb-1" src="~/assets/images/user/blog.png" alt="">
-                <div class="text-base">
-                  认证管理
-                </div>
-              </dx-link>
-              <dx-link class="flex-col-center" to="/my/watched">
-                <img class="item-link2 mb-1" src="~/assets/images/user/record.png" alt="">
-                <div class="text-base">
-                  浏览记录
-                </div>
+              <dx-link
+                v-for="(item, index) in menuList"
+                :key="`${item.link}-${index}`"
+                class="flex-col-center"
+                :to="item.link"
+              >
+                <img class="menu-link" :src="item.icon" alt="">
+                <h3 class="text-sm"> {{ item.title }} </h3>
               </dx-link>
             </div>
           </div>
-          <!-- 入驻合作 -->
-          <div class="my-1 rounded bg-base1 p-1.5">
-            <div class="mb-2 text-default font-medium">
-              入驻合作
-            </div>
-            <div class="grid grid-cols-4 gap-x-1 gap-y-2 text-xl">
-              <dx-link class="flex-col-center" to="/my/creation">
-                <img class="item-link2 mb-1" src="~/assets/images/user/publish.png" alt="">
-                <div class="text-base">
-                  创作中心
+          <!-- 更多功能 -->
+          <div class="rounded more-list text-normal text-base6">
+            <template v-for="(item, index) in moreList" :key="`${item.link}-${index}`">
+              <dx-link v-if="item.link" class="more-item flex items-center justify-between" :to="item.link">
+                <div class="flex-center">
+                  <nuxt-icon :name="item.icon" :filled="true" class="text-2xl" />
+                  <h3 class="text-sm ml-[8px]">{{ item.title }}</h3>
                 </div>
+                <nuxt-icon name="arrow-right" class="text-2xl" />
               </dx-link>
-              <!-- <dx-link class="flex-col-center" to="/dating/certify">
-                <img class="item-link2 mb-1" src="~/assets/images/user/merchants.png" alt="">
-                <div class="text-base">
-                  商家管理
+              <div v-else class="more-item flex items-center justify-between" @click="handleClick(item.key)">
+                <div class="flex-center">
+                  <nuxt-icon :name="item.icon" :filled="true" class="text-2xl" />
+                  <h3 class="text-sm ml-[8px]">{{ item.title }}</h3>
                 </div>
-              </dx-link> -->
-              <dx-link class="flex-col-center" to="/dating/nude-certification">
-                <img class="item-link2 mb-1" src="~/assets/images/user/nude.png" alt="">
-                <div class="text-base">
-                  裸聊管理
-                </div>
-              </dx-link>
-              <dx-link class="flex-col-center" to="/my/issues">
-                <img class="item-link2 mb-1" src="~/assets/images/user/customer-service.png" alt="">
-                <div class="text-base">
-                  在线客服
-                </div>
-              </dx-link>
-            </div>
-          </div>
-          <!-- 更多 -->
-          <div class="my-1 rounded bg-base1 p-1.5 linear-background">
-            <div class="mb-2 text-default font-medium">
-              更多功能
-            </div>
-            <div class="grid grid-cols-4 gap-x-1 gap-y-2 text-xl">
-              <dx-link class="flex-col-center" to="/my/notice">
-                <img class="item-link2 mb-1" src="~/assets/images/user/message.png" alt="">
-                <div class="text-base">
-                  我的消息
-                </div>
-              </dx-link>
-              <dx-link class="flex-col-center" to="/my/announcement">
-                <img class="item-link2 mb-1" src="~/assets/images/user/announcement.png" alt="">
-                <div class="text-base">
-                  官方公告
-                </div>
-              </dx-link>
-              <div class="flex-col-center" @click="() => __.$Utils.onWinOpen(config.config.official_group[0].url)">
-                <img class="item-link2 mb-1" src="~/assets/images/user/official-group.png" alt="">
-                <div class="text-base">
-                  加入官方群
-                </div>
+                <nuxt-icon name="arrow-right" class="text-2xl" />
               </div>
-              <div class="flex-col-center" @click="_inviteLayer">
-                <img class="item-link2 mb-1" src="~/assets/images/user/invite.png" alt="">
-                <div class="text-base">
-                  输入邀请码
-                </div>
-              </div>
-              <div class="flex-col-center" @click="receive">
-                <img class="item-link2 mb-1" src="~/assets/images/user/coin.png" alt="">
-                <div class="text-base">
-                  领金币
-                </div>
-              </div>
-              <dx-link class="flex-col-center" to="/my/app-center">
-                <img class="item-link2 mb-1" src="~/assets/images/user/applications.png" alt="">
-                <div class="text-base">
-                  应用中心
-                </div>
-              </dx-link>
-              <div class="flex-col-center" @click="showCodeLayer">
-                <img class="item-link2 mb-1" src="~/assets/images/user/exchange.png" alt="">
-                <div class="text-base">
-                  输入兑换码
-                </div>
-              </div>
-              <div class="flex-col-center" @click="openCredentials">
-                <img class="item-link2 mb-1" src="~/assets/images/user/certificate.png" alt="">
-                <div class="text-base">
-                  账号凭证
-                </div>
-              </div>
-            </div>
+            </template>
           </div>
         </div>
       </dx-list>
@@ -331,78 +175,66 @@ onMounted(() => {
     <code-dialog v-model:show="codeLayer" />
     <code-dialog v-model:show="inviteLayer" :type="2" />
 
-    <user-credentials v-model:show="showCredentials" />
+    <!-- <user-credentials v-model:show="showCredentials" /> -->
   </div>
 </template>
 
 <style lang="postcss" scoped>
 .container {
-  background-image: url(~/assets/images/user/banner.png);
-  background-position: top;
-  background-size: 100% auto;
-  background-repeat: no-repeat;
+  background: #181920;
+  padding: 16px;
+
+  .scroll-container {
+
+    .btn-group {
+      line-height: 24px;
+    }
+  }
 }
 .vip-banner {
-  background-image: url(~/assets/images/user/vip-banner.png);
-  background-position: top;
-  background-size: 100% auto;
-  background-repeat: no-repeat;
-}
-.item-link {
-  width: 41px;
-  height: auto;
-  position: absolute;
-  right: 0;
-  bottom: 0;
+  margin-bottom: 11.5px;
 
-}
-.item-link2 {
-  width: 30px;
-  height: 30px;
-}
+  .banner-item {
+    flex: 1;
+    height: 85px;
+    border-radius: 8px;
+    padding: 39.5px 10px 0 10px;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
 
-.thum_border {
-  position: absolute;
-  width: 78px;
-  height: 78px;
-  left: 0px;
-  top: -7px;
-}
+  .vip {
+    background-image: url("~/assets/images/my/vip-bg.png");
+  }
 
-.border-item {
-  position: relative;
-
-  &:after {
-    position: absolute;
-    display: block;
-    content: '';
-    height: 30px;
-    width: 1px;
-    background-color: rgba(255, 255, 255, 0.2);
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
+  .coin {
+    margin-left: 13px;
+    background-image: url("~/assets/images/my/coin-bg.png");
   }
 }
 
-.middle-item {
-  position: relative;
+.menu-list {
+  background: var(--bg-label);
+  padding: 15px 13px;
+  margin-bottom: 11.5px;
 
-  &:nth-child(1) {
-    background-image: linear-gradient(135deg, #433266, #27262b, #27262b, #353665);
-  }
-  &:nth-child(2) {
-    background-image: linear-gradient(135deg, #782f15, #27262b, #27262b, #782f15);
-  }
-  &:nth-child(3) {
-    background-image: linear-gradient(135deg, #71532f, #27262b, #27262b, #594b19);
+  .menu-link {
+    width: 20px;
+    margin-bottom: 8.5px;
+
+    h3 {
+      line-height: 17px;
+    }
   }
 }
 
-.linear-background {
-  background: linear-gradient(135deg, #1b1617, #ff013600, #291519);
-}
-.linear-background1 {
-  background: linear-gradient(135deg, #291519, #ff013600, #1b1617);
+.more-list {
+  padding: 12px;
+  background: var(--bg-label);
+
+  .more-item {
+    height: 22px;
+    margin-bottom: 20px;
+  }
 }
 </style>

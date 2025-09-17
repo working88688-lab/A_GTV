@@ -29,14 +29,15 @@ const props = withDefaults(
     :is-link="isLink"
     class="flex w-full flex-col items-center"
   >
-    <dx-cover class="card-item-thumb mr-1" :poster="item.cover_thumb_url">
-      <div v-if="item.is_top && showTop" class="video_top">
+    <dx-cover class="card-item-thumb" :poster="item.cover_thumb_url">
+      <!-- <div v-if="item.is_top && showTop" class="video_top">
         <img src="~/assets/images/icon_video_top.png">
-      </div>
+      </div> -->
       <dx-pay-type
         :coins="item.coins"
         class="absolute"
       />
+      <slot name="icon" />
     </dx-cover>
     <div class="card-right-info flex flex-col justify-around text-base text-base3">
       <div class="video-title line-clamp-2 text-base">

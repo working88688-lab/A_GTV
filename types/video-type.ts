@@ -132,3 +132,7 @@ export interface CollectionItem {
   std_name: string
   title: string
 }
+
+export interface EpisodesItem {
+  
+}

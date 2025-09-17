@@ -18,7 +18,7 @@ export default defineComponent({
           return (
             icon ? 
               <dx-link to={to} class='flex-center text-base8'>
-                <nuxt-icon class='text-3xl' name={icon}></nuxt-icon>
+                <nuxt-icon class='text-3xl' name={icon} filled={true}></nuxt-icon>
                 {iconText}
               </dx-link> 
               : 

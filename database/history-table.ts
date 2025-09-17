@@ -17,6 +17,8 @@ export class HistoryDb extends Dexie {
   audios!: Table<DbData>
   posts!: Table<DbData>
   comics!: Table<DbData>
+  episodes!: Table<DbData>
+  cartoon!: Table<DbData>
   constructor() {
     super('HistoryDb')
 
@@ -30,9 +32,11 @@ export class HistoryDb extends Dexie {
       audios: 'id, _userID, _watch_at',
       posts: 'id, _userID, _watch_at',
       comics: 'id, _userID, _watch_at',
+      episodes: 'id, _userID, _watch_at',
+      cartoon: 'id, _userID, _watch_at',
     })
   }
 }
 
 export const historyDb = new HistoryDb()
-export type Tables = 'games' | 'longs' | 'tiktoks' | 'scandalous' | 'novels' | 'images' | 'audios' | 'posts' | 'comics'
+export type Tables = 'games' | 'longs' | 'tiktoks' | 'scandalous' | 'novels' | 'images' | 'audios' | 'posts' | 'comics' | 'episodes' | 'cartoon'

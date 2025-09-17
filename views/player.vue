@@ -28,7 +28,7 @@ const { value: payLayer, open: showPayLayer, close: closePayLayer } = useBoolean
 const { value: groupLayer, open: showGroupLayer, close: closeGroupLayer } = useBoolean()
 const { value: shareLayer, open: showShare, close: closeShare } = useBoolean()
 const { value: hejiLayer, open: showHejiLayer, close: closeHejiLayer } = useBoolean()
-// const { value: showLook, open: showLookLayer } = useBoolean() 
+// const { value: showLook, open: showLookLayer } = useBoolean()
 const { value: videoReport, open: showReport, close: closeReport } = useBoolean()
 const {
   data,
@@ -37,10 +37,8 @@ const {
 } = useGtvFetch<MvData>({
   api: 'api/mvnew/detail',
   useShallowRef: false,
-  params: {id: route.query.id},
+  params: { id: route.query.id },
   success() {
-    console.log(data.value, 888);
-    
     useDb('longs', toRaw(data.value.row))
   },
 })
@@ -63,7 +61,7 @@ const {
   refresh,
 } = useFetchGtvList<CommentItem>({
   api: 'api/comments/list',
-  params: {limit: 15, id: route.query.id},
+  params: { limit: 15, id: route.query.id },
 })
 
 // const {
@@ -128,7 +126,7 @@ function _showRewardLayer() {
 
   dynamic.update_cache('REWARD', {
     id: route.query.id,
-    user: data.value.row. user,
+    user: data.value.row.user,
   })
   pauseVideo()
 }
@@ -162,13 +160,15 @@ function onPay() {
 function _showGroupLayer() {
   __.$Api.gtvVideo.toggleLike({
     id: id.value,
-  }).then(res => {
-    if (!res.data) return
+  }).then((res) => {
+    if (!res.data)
+      return
     // 点赞
     if (!data.value.row.is_like) {
       data.value.row.is_like = 1
       data.value.row.like++
-    } else {
+    }
+    else {
       data.value.row.is_like = 0
       data.value.row.like--
     }
@@ -227,26 +227,25 @@ function onBack() {
 function getRecommendList(id: any) {
   __.$Api.gtvVideo.getVideoDetailRecommend({
     id,
-  }).then(res => {
+  }).then((res) => {
     recommendList.value = res.data.list
   })
 }
 // 获取投诉类型
 function getReportType() {
-  __.$Api.gtvVideo.getReportType().then(res => {
+  __.$Api.gtvVideo.getReportType().then((res) => {
     reportTypeList.value = res.data
   })
 }
-// 投诉 
+// 投诉
 function addReport(content: string) {
   __.$Api.gtvVideo.videoReportPush({
     content,
-    mv_id: id.value
-  }).then(res => {
+    mv_id: id.value,
+  }).then(() => {
     __.$Toast('举报信息已提交～')
   })
 }
-
 
 onActivated(() => {
   if (!id.value || (id.value && id.value !== route.query.id)) {
@@ -269,8 +268,8 @@ onBeforeRouteUpdate(async (to) => {
 
 useListener('cache', async (cacheData) => {
   if (cacheData.type === 'follow') {
-    if (data.value.row. user.uuid === cacheData.data.uuid) {
-      data.value.row. user.is_follow = cacheData.data.is_attention
+    if (data.value.row.user.uuid === cacheData.data.uuid) {
+      data.value.row.user.is_follow = cacheData.data.is_attention
     }
   }
 })
@@ -317,7 +316,12 @@ const { onBeforeComment, reply, commentValue } = useComment()
     </div>
 
     <div class="scroll-container relative">
-      <dx-tabs shrink theme="line" title-active-color="var(--dx-base3-color)" title-inactive-color="var(--dx-base8-color)">
+      <dx-tabs
+        shrink
+        theme="line"
+        title-active-color="var(--dx-base3-color)"
+        title-inactive-color="var(--dx-base8-color)"
+      >
         <template #nav-right>
           <div class="report flex-center absolute right-1.5" @click="showReport">
             <img class="w-[22px]" src="~/assets/images/video/report_icon.png" alt="">
@@ -331,11 +335,17 @@ const { onBeforeComment, reply, commentValue } = useComment()
             <div class="dx-list">
               <div class="info-top">
                 <div class="info-title flex items-center">
-                  <p class="text-base3 line-clamp-2 flex-1">{{ data.row?.title }}</p>
-                  <p class="flex-center ml-1.5 text-default">简介 <nuxt-icon class="text-3xl" name="arrow-right" /></p>
+                  <p class="text-base3 line-clamp-2 flex-1">
+                    {{ data.row?.title }}
+                  </p>
+                  <p class="flex-center ml-1.5 text-default">
+                    简介 <nuxt-icon class="text-3xl" name="arrow-right" />
+                  </p>
                 </div>
                 <div class="play-info flex items-center justify-between">
-                  <span>播放次数:{{data.row?.rating}}</span>
+                  <span>
+                    播放次数:{{ data.row?.rating }}
+                  </span>
                   <div class="btn-list flex-center">
                     <dx-link to="/share/index" class="info-btn-item flex-center gap-0.5 mr-2.1">
                       <nuxt-icon class="text-4xl mb-[2px]" name="share" />
@@ -351,8 +361,8 @@ const { onBeforeComment, reply, commentValue } = useComment()
                 <div class="info-tagList">
                   <dx-tag
                     v-for="(item, index) in data.row?.tags_list"
-                    symbol=""
                     :key="index"
+                    symbol=""
                     :to="`/tag?_type=video&title=${item}&name=${item}`"
                     :text="item"
                   />
@@ -397,18 +407,25 @@ const { onBeforeComment, reply, commentValue } = useComment()
                           <img class="size-2 mr-0.5" src="~/assets/images/video/detail_zj.png" alt="">
                           <span class="text-base3 text-base">追剧</span>
                         </p>
-                        <p class="text-base3 text-base">共{{ data.topic_mv?.length }}集</p>
+                        <p class="text-base3 text-base">
+                          共{{ data.topic_mv?.length }}集
+                        </p>
                       </div>
                     </div>
                   </template>
                 </van-cell>
                 <dx-x-list>
                   <div class="collect-list">
-                    <collect-item v-for="item in data.topic_mv" :item="item" :id="id" :key="item.id"/>
+                    <collect-item
+                      v-for="item in data.topic_mv"
+                      :id="id"
+                      :key="item.id"
+                      :item="item"
+                    />
                   </div>
                 </dx-x-list>
               </template>
-              
+
               <div class="flex items-center justify-between">
                 <dx-avatar-info :key="data.row?.user?.uuid" :item="data.row?.user" />
                 <dx-btn-follow
@@ -456,7 +473,7 @@ const { onBeforeComment, reply, commentValue } = useComment()
             </div>
           </dx-list>
         </van-tab>
-        <van-tab class="h-full" :title="`评论`">
+        <van-tab class="h-full" title="评论">
           <div class="h-full flex flex-col">
             <div class="thin-line" />
             <div class="flex-1 overflow-auto">
@@ -569,10 +586,20 @@ const { onBeforeComment, reply, commentValue } = useComment()
     <!-- 预览汤币购买提示框 -->
     <buy-popup v-model:show="buyLayer" :video-info="data.row" @submit="showPayLayer" />
     <!-- <tags-popup v-model:show="tagsLayer" :name="tag" /> -->
-    <collect-popup v-model:show="hejiLayer" :list="data.topic_mv" :id="id" :title="data.collect?.row?.title" />
+    <collect-popup
+      :id="id"
+      v-model:show="hejiLayer"
+      :list="data.topic_mv"
+      :title="data.collect?.row?.title"
+    />
     <!-- <look-mv-popup v-model:show="showLook" :data="data.row" /> -->
     <!-- 举报 -->
-    <video-report-popup v-model:show="videoReport" :list="reportTypeList" title="请选择投诉理由" @submit="addReport"/>
+    <video-report-popup
+      v-model:show="videoReport"
+      :list="reportTypeList"
+      title="请选择投诉理由"
+      @submit="addReport"
+    />
 
     <group-popup
       :id="id"

@@ -83,19 +83,8 @@ function openTagPicker() {
   showPicker.value = true
 }
 
-function onSelectTopic(tag: CategoryItem) {
-  const index = selectTopicIds.value.indexOf(tag.id)
-  if (index >= 0) {
-    selectTopic.value.splice(index, 1)
-  }
-  else {
-    if ((selectTopic.value.length + customTags.value.length) < 4) {
-      selectTopic.value.push(tag)
-    }
-    else {
-      __.$Toast('最多可添加4个标签')
-    }
-  }
+function onSelectTopic(tag: CategoryItem[]) {
+  selectTopic.value = tag
 }
 
 function addCustomTag() {
@@ -128,9 +117,9 @@ function submit() {
   formRef.value?.submit()
 }
 async function onSubmit() {
-  if (!hasRed.value) {
-    return __.$Toast('请确认已经阅读【汤头条视频上传规范】')
-  }
+  // if (!hasRed.value) {
+  //   return __.$Toast('请确认已经阅读【汤头条视频上传规范】')
+  // }
   const createSubmit = __.$Api.createApi({
     url: formState.type === 'long' ? 'api/Produce/createFeatured' : 'api/Produce/createSmall',
     axiosConfig: {
@@ -239,7 +228,7 @@ const { key } = useKeepAlive({
       <dx-list>
         <van-form ref="form" @submit="onSubmit">
           <van-cell-group inset :border="false">
-            <van-field
+            <!-- <van-field
               class="dx-form-input"
               label-align="top"
               name="radio"
@@ -256,27 +245,20 @@ const { key } = useKeepAlive({
                   </van-radio>
                 </van-radio-group>
               </template>
-            </van-field>
+            </van-field> -->
 
             <van-field
-              v-if="user.club_id"
-              class="dx-form-input"
+              v-model="selectTopicTitles"
+              class="dx-form-input topic-picker"
+              is-link
+              readonly
+              name="picker"
               label-align="top"
-              name="radio"
-              label="是否粉丝团免费"
               :border="false"
-            >
-              <template #input>
-                <van-radio-group v-model="formState.toClub" direction="horizontal">
-                  <van-radio shape="dot" :name="true">
-                    是
-                  </van-radio>
-                  <van-radio shape="dot" :name="false">
-                    否
-                  </van-radio>
-                </van-radio-group>
-              </template>
-            </van-field>
+              placeholder="请选择标签，最多选择3个"
+              :clickable="false"
+              @click="openTagPicker"
+            />
 
             <van-field
               v-model="formState.title"
@@ -291,120 +273,85 @@ const { key } = useKeepAlive({
               v-model.number="formState.coins"
               :border="false"
               type="number"
-              class="dx-form-input"
-              placeholder="单条视频最高20汤币"
+              class="dx-form-input amount"
+              placeholder="设置价格0-999 金币"
               autocomplete="off"
               clearable
-            />
-            <div class="px-2 text-sm text-base3 mb-0.5">
-              * 0或不填则免费（质量未达到要求则会下架）
-            </div>
-
-            <van-field
-              v-model="selectTopicTitles"
-              class="dx-form-input topic-picker"
-              is-link
-              readonly
-              name="picker"
-              label="视频标签"
-              label-align="top"
-              :border="false"
-              placeholder="请选择标签，最多选择4个"
-              :clickable="false"
-              @click="openTagPicker"
-            />
-
-            <van-action-sheet
-              v-model:show="showPicker"
-              teleport="body"
-              title="编辑标签"
             >
-              <template #description>
-                <div class="flex items-center whitespace-nowrap" style="--van-cell-vertical-padding: 0;--van-cell-horizontal-padding:0;">
-                  <van-field
-                    v-model="customTag"
-                    class="dx-form-input"
-                    maxlength="4"
-                    clearable
-                    placeholder="添加自定义标签（最多4个字）"
-                  /> <dx-button @click="addCustomTag">
-                    添加
-                  </dx-button>
-                </div>
-                <div class="flex mt-1">
-                  <van-tag
-                    v-for="(tag, index) in customTags"
-                    :key="index"
-                    closeable
-                    class="topic-list_item px-1 py-1"
-                    @close="onRemoveCustomTag(index)"
-                  >
-                    {{ tag }}
-                  </van-tag>
-                </div>
+              <template #left-icon>
+                <img class="w-[18px]" src="~/assets/images/video/icon-gold.png" alt="">
               </template>
-              <div v-if="loading" class="flex-center my-1">
-                <van-loading type="spinner" class="!text-primary" />
-              </div>
-              <div class="topic-list">
-                <dx-tabs theme="line" gap="4px">
-                  <van-tab v-for="tab in topics" :key="tab.id" :title="tab.name">
-                    <dx-list>
-                      <div class="grid grid-cols-4 gap-0.5 px-1">
-                        <div
-                          v-for="(topic, index) in tab.child"
-                          :key="index"
-                          class="topic-list_item"
-                          :class="{
-                            'topic-list_item-active': selectTopicIds.includes(topic.id),
-                          }"
-                          @click="onSelectTopic(topic)"
-                        >
-                          {{ topic.name }}
-                        </div>
-                      </div>
-                    </dx-list>
-                  </van-tab>
-                </dx-tabs>
-              </div>
-            </van-action-sheet>
-            <div class="grid grid-cols-2">
+              <template #right-icon>
+                <span class="text-sm text-base6">不设置则免费</span>
+              </template>
+            </van-field>
+
+            <div class="grid grid-cols-1">
               <dx-input-image
                 v-model="formState.images"
                 :border="false"
                 size
-                label="上传封面图"
                 :show-tips="false"
                 :limit="1"
-              />
-
-              <dx-input-video v-model="formState.videos" :border="false" tips="" />
+                :custom-label="true"
+              >
+                <template #label>
+                  <span class="text-normal text-white mr-0.5">最多上传 1 张，最大每张1M以内</span>
+                  <span class="text-sm text-base6">第一张默认为封面</span>
+                </template>
+              </dx-input-image>
             </div>
 
-            <div class="flex justify-center mt-3">
+            <dx-input-video
+              v-model="formState.videos"
+              :border="false"
+              label="上传视频 最大800M以内"
+              tips=""
+            />
+
+            <!-- <div class="flex justify-center mt-3">
               <van-checkbox v-model="hasRed" checked-color="#ee0a24">
                 请阅读并遵守 <dx-link :to="`/webview?url=${config.upload_protocol}&title=视频上传协议`" class="text-blue-200" @click.stop>
                   《汤头条视频上传规范》
                 </dx-link>
               </van-checkbox>
-            </div>
+            </div> -->
           </van-cell-group>
         </van-form>
       </dx-list>
     </div>
-    <div class="my-1 mx-1.5">
+    <div class="mx-2.2 mb-[50px] btn-group">
       <dx-button
         block
+        round
         :loading="submiting"
         loading-text="发布中"
         @click="submit"
       >
-        发布
+        确认发布
       </dx-button>
     </div>
   </div>
+
+  <tag-list
+    v-model:show="showPicker"
+    @sure="onSelectTopic"
+  />
 </template>
 
 <style lang="postcss" scoped>
 @import '@assets/styles/publish.css';
+
+.btn-group {
+
+  :deep(.van-button) {
+    border: none;
+    height: 44px;
+    background-image: var(--btn-linear-gradient-bg);
+
+    .van-button__text {
+      font-size: 16px;
+    }
+  }
+}
 </style>

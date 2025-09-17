@@ -1,13 +1,10 @@
 <script setup lang="ts">
 import VideoItem from '~/components/pages/creator/video-item.vue'
-import PostItem from '~/components/pages/post/post-item.vue'
-import AudioItem from '~/components/pages/resource/audio-item.vue'
+import EpisodesItem from '~/components/pages/home/episodes-item.vue'
 import GameItem from '~/components/pages/resource/game-item.vue'
 import NovelItem from '~/components/pages/resource/novel-item.vue'
 import SexyPhotoItem from '~/components/pages/resource/sexy-photo-item.vue'
-import ScandalousListItem from '~/components/pages/scandalous/scandalous-list-item.vue'
 import CartoonItem from '~/components/pages/search/cartoon-item.vue'
-import VideoTiktokItem from '~/components/pages/tiktok/video-tiktok-item.vue'
 
 const { key, activeTab } = useKeepAlive({
 
@@ -15,30 +12,30 @@ const { key, activeTab } = useKeepAlive({
 
 const tabs = [
   {
-    title: '长视频',
+    title: '视频',
     tableName: 'longs',
     component: VideoItem,
-    className: 'dx-grid-1',
+    className: 'dx-grid-2',
   },
   {
-    title: '短视频',
-    tableName: 'tiktoks',
-    component: VideoTiktokItem,
+    title: '剧集',
+    tableName: 'episodes',
+    component: EpisodesItem,
     className: 'dx-grid-2',
     props: {
-      showTitle: true,
-    },
-    extraProps: (props = {}) => {
-      return {
-        ...props,
-        list: props.items,
-      }
+      showInfo: false,
     },
   },
   {
-    title: '黑料',
-    tableName: 'scandalous',
-    component: ScandalousListItem,
+    title: '色图',
+    tableName: 'images',
+    component: SexyPhotoItem,
+    className: 'dx-grid-2',
+  },
+  {
+    title: '帖子',
+    tableName: 'posts',
+    component: SexyPhotoItem,
     className: 'dx-grid-1',
   },
   {
@@ -47,12 +44,11 @@ const tabs = [
     component: GameItem,
     className: 'dx-grid-2',
   },
-
   {
-    title: '小说',
-    tableName: 'novels',
-    component: NovelItem,
-    className: 'dx-grid-1',
+    title: '动漫',
+    tableName: 'cartoon',
+    component: VideoItem,
+    className: 'dx-grid-2',
   },
   {
     title: '漫画',
@@ -61,21 +57,9 @@ const tabs = [
     className: 'dx-grid-3',
   },
   {
-    title: '色图',
-    tableName: 'images',
-    component: SexyPhotoItem,
-    className: 'dx-grid-3',
-  },
-  {
-    title: '有声',
-    tableName: 'audios',
-    component: AudioItem,
-    className: 'dx-grid-3',
-  },
-  {
-    title: '圈子',
-    tableName: 'posts',
-    component: PostItem,
+    title: '小说',
+    tableName: 'novels',
+    component: NovelItem,
     className: 'dx-grid-1',
   },
 ] as const
@@ -90,7 +74,7 @@ const tabs = [
       shrink
     >
       <van-tab v-for="tab in tabs" :title="tab.title">
-        <dx-record-list :table-name="tab.tableName">
+        <dx-record-list :table-name="tab.tableName" class="mt-2.2">
           <template #list="{ items }">
             <div :class="tab.className">
               <component

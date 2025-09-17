@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{}>()
+// const props = defineProps<{}>()
 const globalStore = useGlobalStore()
 
 const affect = ref(false)
@@ -25,16 +25,19 @@ function onScroll(e: number) {
 async function onTabchange() {
   // console.log(activeTab.value);
   fetchData()
-
 }
 function fetchData() {
   return execute({})
 }
 
-onMounted(function() {
+onMounted(() => {
   // 设置标题
   globalStore.setNavbarTitle('乱伦')
   fetchData()
+})
+
+onUnmounted(() => {
+  globalStore.setNavbarTitle('')
 })
 </script>
 
@@ -42,8 +45,8 @@ onMounted(function() {
   <dx-list-view
     ref="list"
     :list-props="{
-      loading: loading,
-      isEnd: isEnd,
+      loading,
+      isEnd,
       pullDownRefresh: refresh,
       pullup: execute,
       showEnd: false,
@@ -67,10 +70,9 @@ onMounted(function() {
     </template>
     <template #list>
       <!-- 列表 -->
-      <video-list-cover :list="listData"/>
+      <video-list-cover :list="listData" />
     </template>
   </dx-list-view>
 </template>
-
 
 <style lang="less" scoped></style>

@@ -39,7 +39,7 @@ export default defineAppConfig({
       path: '/label-detail',
       meta: {
         keepalive: true,
-        title: ''
+        title: '',
       },
     },
     // 黑料
@@ -73,7 +73,7 @@ export default defineAppConfig({
       path: '/home/daily-recommend',
       meta: {
         keepalive: true,
-        title: '每日推荐'
+        title: '每日推荐',
       },
     },
     // 查询页面
@@ -86,7 +86,7 @@ export default defineAppConfig({
           icon: 'search',
           iconText: '搜索',
           to: '/search?_index=0',
-        }
+        },
       },
     },
     // 排行榜
@@ -95,7 +95,7 @@ export default defineAppConfig({
       path: '/home/rankings',
       meta: {
         keepalive: true,
-        title: '排行榜'
+        title: '排行榜',
       },
     },
     // 推荐列表详情页
@@ -104,7 +104,7 @@ export default defineAppConfig({
       path: '/home/recommend',
       meta: {
         keepalive: true,
-        title: ''
+        title: '',
       },
     },
     // 正太详情页
@@ -113,7 +113,7 @@ export default defineAppConfig({
       path: '/home/shota',
       meta: {
         keepalive: true,
-        title: ''
+        title: '',
       },
     },
     {
@@ -211,7 +211,7 @@ export default defineAppConfig({
     {
       name: 'info',
       path: '/my/info',
-      meta: { title: '个人设置' },
+      meta: { title: '设置' },
     },
     {
       name: 'edit',
@@ -235,13 +235,13 @@ export default defineAppConfig({
     {
       name: 'promotion',
       path: '/share/promotion',
-      meta: { title: '推广说明' },
+      meta: { title: '推广方法' },
     },
 
     {
       name: 'records',
       path: '/share/records',
-      meta: { title: '推广记录' },
+      meta: { title: '邀请记录' },
     },
 
     {
@@ -277,6 +277,11 @@ export default defineAppConfig({
       meta: { title: '应用中心' },
     },
     {
+      name: 'my-ticket',
+      path: '/my/ticket',
+      meta: { title: '我的观影券' },
+    },
+    {
       name: 'club',
       path: '/my/club',
       meta: { title: '粉丝团', keepalive: true },
@@ -290,7 +295,12 @@ export default defineAppConfig({
     {
       name: 'notice',
       path: '/my/notice',
-      meta: { title: '我的消息', keepalive: true },
+      meta: { title: '消息中心', keepalive: true },
+    },
+    {
+      name: 'notice-detail',
+      path: '/my/notice-detail',
+      meta: { title: '' },
     },
     {
       name: 'announcement',
@@ -316,17 +326,52 @@ export default defineAppConfig({
     {
       name: 'login',
       path: '/login',
-      meta: {},
+      meta: { title: '登录' },
+    },
+    {
+      name: 'register',
+      path: '/register',
+      meta: { title: '注册' },
     },
     {
       name: 'updatepwd',
       path: '/my/updatepwd',
-      meta: {},
+      meta: { title: '修改密码' },
+    },
+    // 兑换码、邀请码
+    {
+      name: 'code',
+      path: '/my/code',
+      meta: { title: '' },
+    },
+    // 保存账号凭证
+    {
+      name: 'credentials',
+      path: '/my/credentials',
+      meta: { title: '账号凭证' },
     },
     {
       name: 'user',
       path: '/user',
-      meta: { title: '', keepalive: true },
+      meta: { title: '个人主页', keepalive: true },
+    },
+    // 会员中心
+    {
+      name: 'vip-center',
+      path: '/my/vip',
+      meta: {},
+    },
+    // 我的下载
+    {
+      name: 'my-download',
+      path: '/my/download',
+      meta: { title: '我的下载', keepalive: true },
+    },
+    // 我的视频
+    {
+      name: 'my-video',
+      path: '/my/video',
+      meta: { title: '我的视频', keepalive: true },
     },
     {
       name: 'recharge-records',
@@ -355,7 +400,7 @@ export default defineAppConfig({
     {
       name: 'customer',
       path: '/user/customer',
-      meta: { title: '汤头条' },
+      meta: { title: '在线客服' },
     },
 
     {
@@ -373,6 +418,11 @@ export default defineAppConfig({
     {
       name: 'proxy',
       path: '/my/proxy',
+      meta: { title: '推广赚钱' },
+    },
+    {
+      name: 'promotion-income',
+      path: '/my/promotion-income',
     },
     {
       name: 'my-purchase',
@@ -387,7 +437,7 @@ export default defineAppConfig({
     {
       name: 'watched',
       path: '/my/watched',
-      meta: { keepalive: true, title: '浏览记录' },
+      meta: { keepalive: true, title: '观看历史' },
     },
     {
       name: 'my-post',
@@ -411,7 +461,7 @@ export default defineAppConfig({
     {
       name: 'issues',
       path: '/my/issues',
-      meta: { keepalive: true },
+      meta: { keepalive: true, title: '帮助中心' },
     },
     {
       name: 'cartoon-detail',
@@ -552,12 +602,12 @@ export default defineAppConfig({
     {
       name: 'danmei',
       path: '/danmei',
-      meta: { keepalive: true, bottom: true }
+      meta: { keepalive: true, bottom: true },
     },
     {
       name: 'danmei-tab-list',
       path: '/danmei/danmei-tab-list',
-      meta: { title: '耽美' }
+      meta: { title: '耽美' },
     },
     {
       name: 'short-player',
@@ -567,7 +617,7 @@ export default defineAppConfig({
     {
       name: 'ai-home',
       path: '/ai/home',
-      meta: { keepalive: true },
+      meta: { title: 'AI换脸', keepalive: true },
     },
 
     {
@@ -581,17 +631,20 @@ export default defineAppConfig({
       path: '/my/blogger',
       meta: { title: '认证官方创作者' },
     },
-
     {
       name: 'creation',
       path: '/my/creation',
-      meta: { title: '创作中心', keepalive: true },
+      meta: { keepalive: true },
     },
-
+    {
+      name: 'feedback',
+      path: '/my/feedback',
+      meta: { keepalive: true, title: '意见反馈' },
+    },
     {
       name: 'publish-video',
       path: '/video/publish',
-      meta: { title: '发布视频', keepalive: true },
+      meta: { title: '视频发布', keepalive: true },
     },
     {
       name: 'edit-video',
@@ -634,6 +687,18 @@ export default defineAppConfig({
       name: 'add-collect',
       path: '/user/add-collect',
       meta: { title: '' },
+    },
+    // 直播
+    {
+      name: 'live-home',
+      path: '/live/home',
+      meta: { title: '直播', keepalive: true },
+    },
+    // 直播详情
+    {
+      name: 'live-detail',
+      path: '/live/detail',
+      // meta: { keepalive: true },
     },
   ],
   // 底部菜单
