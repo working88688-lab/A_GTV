@@ -3,13 +3,6 @@ const props = defineProps<{
   items?: any[]
 }>()
 const router = useRouter()
-const data = [
-  {name: '标签1', id: 1},
-  {name: '标签2', id: 1},
-  {name: '标签3', id: 1},
-  {name: '标签4', id: 1},
-  {name: '标签5', id: 1},
-]
 
 function labelClickTap(item: any) {
   router.push('/label-detail')
@@ -19,7 +12,7 @@ function labelClickTap(item: any) {
 
 <template>
   <div class="label-wrapper flex">
-    <div class="label text-normal" v-for="item in data" @click="labelClickTap(item)">{{ item.name }}</div>
+    <div class="label text-normal" v-for="item in items" @click="labelClickTap(item)">{{ item.title }}</div>
   </div>
 </template>
 

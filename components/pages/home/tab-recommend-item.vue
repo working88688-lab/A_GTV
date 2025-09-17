@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ApiLike, RecommendList, TabItem } from '~/types'
+import type { ApiLike, BannerItem, RecommendList, TabItem } from '~/types'
 
 const props = defineProps<{
   item: TabItem
@@ -7,16 +7,39 @@ const props = defineProps<{
   type?: string
 }>()
 const __ = useNuxtApp()
+const globalStore = useGlobalStore()
+const { mv_nag_tab } = globalStore.homeConfig
+const sort = ref(mv_nag_tab?.[0].name)
+const banners = ref<BannerItem[]>([])
+const mid_style_category = ref<any[]>([])
+const mid_style_recommend = ref<any[]>([])
+
+const is_recommend = props.item.name === '推荐'
 
 const videoList = ref<RecommendList[]>([])
-const { execute, loading, refresh, result, isEnd, page } = useFetchGtvList<any>({
+const { listData, execute, loading, refresh, result, isEnd, page } = useFetchGtvList<any>({
   api: getCurrentTabData(props.item.api) as unknown as ApiLike,
   params: {
     ...(props.item?.params ?? {}),
   },
   success() {
+    if (result.value.data?.banner?.length) {
+      banners.value = result.value.data.banner
+    }
+
+    if (!mid_style_category.value.length && result.value.data?.mid_style_category?.length) {
+      mid_style_category.value = result.value.data.mid_style_category
+    }
+
+    if (!mid_style_recommend.value.length && result.value.data?.mid_style_recommend?.length) {
+      mid_style_recommend.value = result.value.data.mid_style_recommend
+    }
     videoList.value = result.value.data.items
   },
+  immediate: true,
+  startRefreshEmptyData: false,
+  fields: is_recommend ? 'bot_style_one' : 'bot_style_two',
+  usePageSize: false,
 })
 
 const restData = computed(() => result.value.data)
@@ -61,18 +84,20 @@ onMounted(() => {
     >
       <!-- 广告 -->
       <dx-ads v-if="restData?.ads?.length" class="mt-2.5" :list="restData?.ads" />
-      <!-- 金刚区 -->
-      <recommend-type :items="restData?.widget" class="mb-2.2" />
+      <!-- 金刚区 mid_style_recommend -->
+      <recommend-type v-if="mid_style_recommend.length" :items="mid_style_recommend" class="mb-2.2" />
 
       <!-- 精选推荐 -->
-      <dx-more-link more-text="查看更多" to="/home/daily-recommend">
-        <template #title>
-          <b class="text-white mr-1.5 text-normal">{{ restData?.mei_ri?.name || '' }}</b>
-          <span class="text-base6 text-sm">{{ restData?.mei_ri?.subName || '' }}</span>
-        </template>
-      </dx-more-link>
-      <!-- 精选推荐列表 -->
-      <video-list-cover v-if="restData?.mei_ri?.item?.length" class="mt-1.5" :list="restData?.mei_ri.item" />
+      <template v-if="restData?.mei_ri?.item?.length">
+        <dx-more-link more-text="查看更多" to="/home/daily-recommend">
+          <template #title>
+            <b class="text-white mr-1.5 text-normal">{{ restData?.mei_ri?.name || '' }}</b>
+            <span class="text-base6 text-sm">{{ restData?.mei_ri?.subName || '' }}</span>
+          </template>
+        </dx-more-link>
+        <!-- 精选推荐列表 -->
+        <video-list-cover class="mt-1.5" :list="restData?.mei_ri.item" />
+      </template>
 
       <!-- 热门剧集 -->
       <template v-if="restData?.hot_topic?.item?.length">
@@ -95,27 +120,41 @@ onMounted(() => {
       <!-- 广告 -->
       <dx-ads v-if="restData?.ads?.length" :list="restData?.ads" class="mt-2.5"/>
 
-      <!-- 遍历list -->
-      <div v-for="el in videoList" :key="`${el.type}-${el.tabId}`" class="recommend-wrapper">
-        <dx-more-link :to="`/home/recommend?tabId=${el.tabId}&${format_url_params({ name: el.name })}`">
-          <template #title>
-            <b class="text-white mr-1.5 text-normal">
-              {{ el.name }}
-            </b>
-          </template>
-        </dx-more-link>
-        <video-list-cover class="mt-2" :list="el.item" />
-        <div class="btn-box mt-2.5 flex justify-between text-xl">
-          <dx-link to="/" class="flex-1 flex-center recommend-btn vip">
-            <img src="~/assets/images/home/recommend/btn-vip.png" alt="">
-            <span>开通VIP免费看</span>
-          </dx-link>
-          <div class="flex-1 flex-center recommend-btn change" @click="handlePage(el)">
-            <img src="~/assets/images/home/recommend/btn-change.png" alt="">
-            <span>换一换</span>
+      <template v-if="is_recommend">
+        <!-- 遍历list -->
+        <div v-for="el in listData" :key="`${el.type}-${el.tabId}`" class="recommend-wrapper">
+          <dx-more-link :to="`/home/recommend?tabId=${el.id}&${format_url_params({ name: el.title })}`">
+            <template #title>
+              <b class="text-white mr-1.5 text-normal">
+                {{ el.title }}
+              </b>
+            </template>
+          </dx-more-link>
+          <video-list-cover class="mt-2" :list="el.list" />
+          <div class="btn-box my-2.5 flex justify-between text-xl">
+            <dx-link to="/my/vip" class="flex-1 flex-center recommend-btn vip">
+              <img src="~/assets/images/home/recommend/btn-vip.png" alt="">
+              <span>开通VIP免费看</span>
+            </dx-link>
+            <div class="flex-1 flex-center recommend-btn change" @click="handlePage(el)">
+              <img src="~/assets/images/home/recommend/btn-change.png" alt="">
+              <span>换一换</span>
+            </div>
           </div>
         </div>
-      </div>
+      </template>
+      <template v-else>
+        <dx-tabs
+          v-model:active="sort"
+          shrink
+          theme="line"
+          class="common-tab"
+        >
+          <van-tab v-for="el in mv_nag_tab" :title="el.name" />
+        </dx-tabs>
+        <!-- 列表 -->
+        <video-list-cover class="mt-2" :list="listData" />
+      </template>
     </dx-list>
   </div>
 </template>
@@ -164,6 +203,14 @@ onMounted(() => {
       color: var(--dx-base6-color);
       background-color: #2e2e2e;
     }
+  }
+}
+
+.common-tab {
+  margin-left: -0.32rem;
+
+  :deep(.van-tabs__nav) {
+    padding-left: 0;
   }
 }
 </style>

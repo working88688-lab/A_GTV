@@ -20,6 +20,7 @@ const props = withDefaults(
     color?: string
     activeColor?: string
     withType?: boolean
+    filled?: boolean
   }>(),
   {
     id: undefined,
@@ -35,6 +36,7 @@ const props = withDefaults(
     idKey: 'id',
     showCount: true,
     activeColor: 'var(--dx-primary-color)',
+    filled: false
   },
 )
 
@@ -107,8 +109,8 @@ defineExpose({
 <template>
   <div :class="[name, bem(align)]" @click.stop.prevent="onLike">
     <slot name="icon" :is-like="isLike">
-      <nuxt-icon v-if="isLike" class="text-3xl mb-[2px] text-mred" :name="activeIcon" />
-      <nuxt-icon v-else class="text-3xl mb-[2px]" :name="icon" />
+      <nuxt-icon v-if="isLike" class="text-3xl mb-[2px] text-mred" :name="activeIcon" :filled="filled" />
+      <nuxt-icon v-else class="text-3xl mb-[2px]" :name="icon" :filled="filled" />
     </slot>
     <slot :likes="localLikes" :is-like="isLike">
       <span v-if="showCount" :class="isLike ? 'text-mred' : ''">{{ $Utils.formatNumber(localLikes) }}</span>

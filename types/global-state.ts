@@ -120,4 +120,8 @@ export interface GlobalState {
   rootFontSize: number
 
   labelList: labelItem[]
+
+  homeConfig: {
+    mv_nag_tab: SortType[]
+  }
 }

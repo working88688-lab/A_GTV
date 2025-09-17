@@ -45,6 +45,14 @@ const { data, loading, isError, result } = (props.isGtv ? useGtvFetch : useMyFet
     updateActiveTab(data.value ?? [])
   }
 })
+
+function scrollTo(name: number) {
+  activeTab.value = name
+}
+
+defineExpose({
+  scrollTo,
+})
 </script>
 
 <template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ApiLike, TabItem } from '~/types'
+import type { ApiLike, BannerItem, TabItem } from '~/types'
 
 const props = defineProps<{
   item: TabItem
@@ -9,19 +9,38 @@ const props = defineProps<{
 
 const __ = useNuxtApp()
 const globalStore = useGlobalStore()
+const { mv_nag_tab } = globalStore.homeConfig
+const sort = ref(mv_nag_tab?.[0].name)
 const restData = ref()
+const banners = ref<BannerItem[]>([])
+const mid_style_category = ref<any[]>([])
+const mid_style_recommend = ref<any[]>([])
+
+const is_recommend = props.item.name === '推荐'
 
 const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetchGtvList<any>({
   api: getCurrentTabData(props.item.api) as unknown as ApiLike,
   params: {
+    sort,
     ...(props.item?.params ?? {}),
   },
   success() {
-    const { tags_list, ...rest } = result.value.data
-    restData.value = {
-      ...rest,
+    if (result.value.data?.banner?.length) {
+      banners.value = result.value.data.banner
+    }
+
+    if (!mid_style_category.value.length && result.value.data?.mid_style_category?.length) {
+      mid_style_category.value = result.value.data.mid_style_category
+    }
+
+    if (!mid_style_recommend.value.length && result.value.data?.mid_style_recommend?.length) {
+      mid_style_recommend.value = result.value.data.mid_style_recommend
     }
   },
+  immediate: true,
+  startRefreshEmptyData: false,
+  fields: is_recommend ? 'bot_style_one' : 'bot_style_two',
+  usePageSize: false,
 })
 
 // 获取数据
@@ -40,9 +59,6 @@ function onClickTab(data: any) {
   console.log(data)
 }
 
-onMounted(() => {
-  fetchData()
-})
 </script>
 
 <template>
@@ -56,17 +72,18 @@ onMounted(() => {
     >
       <focus-list v-if="restData?.idol?.length" :items="restData.idol" />
       <!-- 广告 -->
-      <dx-ads v-if="restData?.banner?.length" class="px-2.2 mt-2.5" :list="restData?.banner" />
+      <dx-ads v-if="banners.length" class="px-2.2 mt-2.5" :list="banners" />
       <!-- 标签 -->
-      <dx-labels class="px-2.2 !mt-0" :items="[]" />
+      <dx-labels v-if="mid_style_category.length" class="px-2.2 !mt-0" :items="mid_style_category.slice(0, 12)" />
 
       <!-- tab -->
       <dx-tabs
+        v-model:active="sort"
         shrink
         theme="line"
         @click-tab="onClickTab"
       >
-        <van-tab v-for="el in globalStore.labelList" :title="el.title" />
+        <van-tab v-for="el in mv_nag_tab" :title="el.name" />
       </dx-tabs>
       <!-- 列表 -->
       <video-list-cover class="mt-2 px-2.2" :list="listData" />

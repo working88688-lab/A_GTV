@@ -8,12 +8,16 @@
 const playerStore = defineStore('player', {
   // 初始状态
   state: () => ({
-    autoplayMuted: true
+    autoplayMuted: true,
+    danmuOpen: false
   }),
 
   actions: {
     update_autoplay_muted(status: boolean) {
       this.autoplayMuted = status
+    },
+    toggleDanmu() {
+      this.danmuOpen = !this.danmuOpen
     }
   },
 

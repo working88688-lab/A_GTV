@@ -21,6 +21,7 @@ const globalStore = defineStore('global', {
       { id: 5, title: '畅销' },
       { id: 6, title: '随机' },
     ],
+    homeConfig: {} as GlobalState['homeConfig'],
   }),
 
   getters: {
@@ -81,15 +82,19 @@ const globalStore = defineStore('global', {
         const __ = useNuxtApp()
 
         if (parallel) {
-          const [{ data }] = await Promise.all([__.$Api.globalConfig(), __.$Store.user.info()])
+          const [{ data }, user, { data: homeData }] = await Promise.all([__.$Api.globalConfig(), __.$Store.user.info(), __.$Api.gtvConfig.getConfig()])
           this.setConfigByKeys(data)
-
+          // 
+          this.homeConfig = homeData
           return data
         }
         else {
           const { data } = await __.$Api.globalConfig()
           await __.$Store.user.info()
           this.setConfigByKeys(data)
+
+          const { data: homeData } = await __.$Api.gtvConfig.getConfig()
+          this.homeConfig = homeData
 
           return data
         }

@@ -10,12 +10,12 @@
       <template #tab="{ tab }">
         <!-- 关注 -->
         <tab-follow-item v-if="tab.type === 1" :item="tab" />
-        <!-- 推荐 -->
-        <tab-recommend-item v-else-if="tab.type === 0" :item="tab" />
         <!-- 正太 shota -->
         <tab-shota-item v-else-if="tab.type === 3" :item="tab" />
+        <!-- 推荐 和 其他 -->
+        <tab-recommend-item v-else :item="tab" />
         <!-- 其他 -->
-        <tab-common-item v-else :item="tab" :type="tab.type" />
+        <!-- <tab-common-item v-else :item="tab" :type="tab.type" /> -->
       </template>
     </dx-tab-view>
   </div>

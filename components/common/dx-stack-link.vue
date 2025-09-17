@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { VideoItem } from '~/types'
+import type { LiveItem } from '~/types/live-type';
 
 const props = withDefaults(
   defineProps<{
     id: number
     replace?: boolean
-    item?: VideoItem
+    item?: VideoItem | LiveItem
     list?: VideoItem[]
     api?: string
     isLink?: boolean
@@ -25,7 +26,7 @@ const props = withDefaults(
   },
 )
 const emit = defineEmits<{
-  click: [e: VideoItem]
+  click: [e: VideoItem | LiveItem]
 }>()
 
 const stackStore = useStackStore()
