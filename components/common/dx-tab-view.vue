@@ -43,7 +43,7 @@ const { data, loading, isError, result } = (props.isGtv ? useGtvFetch : useMyFet
       return
     }
     updateActiveTab(data.value ?? [])
-  }
+  },
 })
 
 function scrollTo(name: number) {
@@ -58,7 +58,7 @@ defineExpose({
 <template>
   <dx-tabs
     v-model:active="activeTab"
-    class="text-medium first-no-padding"
+    class="first-no-padding"
     gap="8px"
     shrink
     :duration="duration"

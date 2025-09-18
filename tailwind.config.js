@@ -42,7 +42,7 @@ export default {
         3: '24px',
         3.5: '30px',
         4.5: '40px',
-        5: '47px'
+        5: '47px',
       },
       borderRadius: {
         none: '0',

@@ -34,7 +34,7 @@ const {
   reset: restBuys,
   refresh: refreshBuys,
 } = useFetchGtvList<VideoItem>({
-  api: '/api/users/videos',
+  api: 'api/users/buys',
   params: {
     uid: uid.value,
   },
@@ -48,7 +48,7 @@ const {
   reset: restCollects,
   refresh: refreshCollects,
 } = useFetchGtvList<VideoItem>({
-  api: '/api/users/videos',
+  api: 'api/users/likes',
   params: {
     uid: uid.value,
   },
@@ -67,6 +67,7 @@ const {
   api: '/api/users/videos',
   params: {
     uid: uid.value,
+    show_type: 0,
   },
 })
 // 剧集
@@ -93,7 +94,7 @@ const {
   reset: restPosts,
   refresh: refreshPosts,
 } = useFetchGtvList<PostItem>({
-  api: '/api/users/videos',
+  api: '/api/community/listPost',
   params: {
     uid: uid.value,
   },
@@ -129,10 +130,6 @@ function reset() {
 // get Vip
 function getVip(vip: number) {
   return ['', '月度会员', '季度会员', '年度会员', '永久会员'][vip || 0]
-}
-
-function search(val: string) {
-  console.log(val)
 }
 
 const { key, activeTab } = useKeepAlive({
@@ -182,8 +179,9 @@ const tabConfig = computed(() => {
         }),
         result: buysResult,
         reset: restBuys,
-        refresh: () => refreshBuys({
+        refresh: (kwy?: string) => refreshBuys({
           uid: uid.value,
+          kwy,
         }),
       }
     case 1:
@@ -193,7 +191,7 @@ const tabConfig = computed(() => {
         isEnd: true,
         execute: () => collectMore({ uid: uid.value }),
         reset: restCollects,
-        refresh: () => refreshCollects({ uid: uid.value }),
+        refresh: (kwy?: string) => refreshCollects({ uid: uid.value, kwy }),
       }
     case 2:
 
@@ -206,8 +204,10 @@ const tabConfig = computed(() => {
         }),
         result: videosResult,
         reset: restVideos,
-        refresh: () => refreshVideos({
+        refresh: (kwy?: string) => refreshVideos({
           uid: uid.value,
+          show_type: 0,
+          kwy,
         }),
       }
 
@@ -218,7 +218,7 @@ const tabConfig = computed(() => {
         isEnd: true,
         execute: () => episodesMore({ uid: uid.value }),
         reset: restEpisodes,
-        refresh: () => refreshEpisodes({ uid: uid.value }),
+        refresh: (kwy?: string) => refreshEpisodes({ uid: uid.value, kwy }),
       }
 
     case 4:
@@ -228,7 +228,7 @@ const tabConfig = computed(() => {
         isEnd: postEnd.value,
         execute: () => postMore({ aff: userInfo.value.aff }),
         reset: restPosts,
-        refresh: () => refreshPosts({ aff: userInfo.value.aff }),
+        refresh: (kwy?: string) => refreshPosts({ aff: userInfo.value.aff, kwy }),
       }
     default:
       break
@@ -243,11 +243,16 @@ const tabConfig = computed(() => {
     }),
     result: videosResult,
     reset: restVideos,
-    refresh: () => refreshVideos({
+    refresh: (kwy?: string) => refreshVideos({
       uid: uid.value,
+      kwy,
     }),
   }
 })
+
+function search(val: string) {
+  tabConfig.value.refresh(val)
+}
 
 function onScroll(e: number) {
   // @ts-ignore
@@ -435,11 +440,11 @@ async function onTabchange() {
 </template>
 
 <style lang="postcss" scoped>
-.dx-tabs {
+/* .dx-tabs {
   :deep(.van-tab__text) {
     font-size: 14px;
   }
-}
+} */
 
 .user_info_box {
   padding: 15px 16px 0;
@@ -557,13 +562,12 @@ async function onTabchange() {
 
   :deep(.list-content) {
     margin-top: 15px;
-    padding: 0 16px;
     background: var(--bg-label);
-    border-radius: 22px 22px 0 0;
     --van-tabs-line-height: 33px;
 
     .tabs-stricky-bar {
       padding: 7.5px 0 15px;
+      border-radius: 22px 22px 0 0;
       background: var(--bg-label);
     }
 
@@ -595,7 +599,7 @@ async function onTabchange() {
 
 .dx-grid-2,
 .dx-grid-1 {
-  padding-left: 0;
-  padding-right: 0;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 </style>

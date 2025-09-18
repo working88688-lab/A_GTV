@@ -87,7 +87,7 @@ const userStore = defineStore('user', {
       const { data } = info
       const __ = useNuxtApp()
       return new Promise((resolve, reject) => {
-        __.$Api.User.login(data)
+        __.$Api.gtvUser.login(data)
 
           // 1. 设置TOKEN
           .then(({ data: { token, uuid } }) => {
@@ -123,7 +123,7 @@ const userStore = defineStore('user', {
     register({ data }: LoginInfn) {
       const __ = useNuxtApp()
       return new Promise((resolve, reject) => {
-        __.$Api.User.register(data)
+        __.$Api.gtvUser.register(data)
 
           // 1. 设置TOKEN
           .then(({ data: { token } }) => {

@@ -1,10 +1,27 @@
+<script setup lang="ts">
+const props = withDefaults(
+  defineProps<{
+    placeholder?: string
+  }>(),
+  {
+    placeholder: '输入您想搜索的关键词',
+  },
+)
+const emits = defineEmits(['search'])
+const searchValue = ref('')
+
+function search() {
+  emits('search', searchValue.value)
+}
+</script>
+
 <template>
-  <van-search 
+  <van-search
     v-model="searchValue"
-    class="user-search" 
-    background="transparent" 
-    shape="round" 
-    :placeholder=placeholder
+    class="user-search"
+    background="transparent"
+    shape="round"
+    :placeholder="placeholder"
     @search="search"
     @click-right-icon="search"
   >
@@ -15,27 +32,10 @@
   </van-search>
 </template>
 
-<script setup lang="ts">
-const emits = defineEmits(['search'])
-const props = withDefaults(
-  defineProps<{
-    placeholder?: string
-  }>(),
-  {
-    placeholder: '输入您想搜索的关键词'
-  }
-)
-const searchValue = ref('')
-
-function search() {
-  emits('search', searchValue.value)
-}
-</script>
-
 <style lang="less" scoped>
 .user-search {
   margin-bottom: 15px;
-  padding: 0;
+  padding: 0 16px;
 
   :deep(.van-search__content--round) {
     background-color: rgba(255, 255, 255, 0.1);

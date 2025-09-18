@@ -31,11 +31,11 @@ const { validate } = useValidator({
   },
 }, { useToastWhenError: false })
 
-const { execute: login, loading: loginLoading } = useMyFetch({
+const { execute: login, loading: loginLoading } = useGtvFetch({
   api: userStore.login,
 })
 
-const { execute: register, loading: regLoadinng } = useMyFetch({
+const { execute: register, loading: regLoadinng } = useGtvFetch({
   api: userStore.register,
 })
 // 提交 {type: 类型{0/null: 登录, 1: 注册}}

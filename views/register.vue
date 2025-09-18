@@ -6,18 +6,23 @@ const __ = useNuxtApp()
 const route = useRoute()
 const userStore = useUserStore()
 const formState = reactive({
-  userName: '',
+  username: '',
   password: '',
-  confirmPassword: ''
+  confirmPassword: '',
 })
 const state = ref({
   errorMsg: '',
   passwordEyes: true,
-  confirmEyes: true
+  confirmEyes: true,
 })
 const tips = ['用户名不少于6个字符', '请务必记住自己的账号密码', '不提供密码修改功能', '不提供密码找回功能']
+
+// 确认密码验证器
+function confirmPasswordValidator(val) {
+  return formState.confirmPassword === formState.password
+}
 const { validate } = useValidator({
-  userName: [
+  username: [
     {
       type: 'string',
       required: true,
@@ -33,24 +38,30 @@ const { validate } = useValidator({
     required: true,
     message: '密码不能为空',
   },
-  confirmPassword: {
-    type: 'string',
-    required: true,
-    message: '确认密码不能为空',
-  },
-}, {useToastWhenError: false})
+  confirmPassword: [
+    {
+      type: 'string',
+      required: true,
+      message: '确认密码不能为空',
+    },
+    {
+      validator: confirmPasswordValidator,
+      message: '两次输入的密码不一致',
+    },
+  ],
+}, { useToastWhenError: false })
 
-const { execute: login, loading: loginLoading } = useMyFetch({
+const { execute: login, loading: loginLoading } = useGtvFetch({
   api: userStore.login,
 })
 
-const { execute: register, loading: regLoadinng } = useMyFetch({
+const { execute: register, loading: regLoadinng } = useGtvFetch({
   api: userStore.register,
 })
 // 提交 {type: 类型{0/null: 登录, 1: 注册}}
 async function onSubmit(type) {
   await validate(formState).then(async () => {
-    errorMsg.value = ''
+    state.value.errorMsg = ''
     try {
       let res
 
@@ -67,7 +78,7 @@ async function onSubmit(type) {
           break
       }
       // __.$Toast('登录成功')
-      localStorage.setItem(USER_NAME, formState.userName)
+      localStorage.setItem(USER_NAME, formState.username)
       __.$Replace(route.query.redirect || '/home')
     }
     catch (error) {
@@ -75,14 +86,18 @@ async function onSubmit(type) {
       // console.log('error: ', error)
       // __.$Toast(error || error.msg || '请求失败')
     }
-  }).catch(err => {
+  }).catch((err) => {
     state.value.errorMsg = err.message
   })
 }
 
 function changeEyes(type) {
-  if (type) state.value.passwordEyes = !state.value.passwordEyes
-  else state.value.confirmEyes = !state.value.confirmEyes
+  if (type) {
+    state.value.passwordEyes = !state.value.passwordEyes
+  }
+  else {
+    state.value.confirmEyes = !state.value.confirmEyes
+  }
 }
 </script>
 
@@ -91,15 +106,14 @@ function changeEyes(type) {
     <div class="wrapper-box">
       <van-form>
         <van-field
-          v-model="formState.userName"
+          v-model="formState.username"
           class="login-input-box"
           :border="false"
-          name="userName"
+          name="username"
           placeholder="请输入账号"
           clearable
           autocomplete="off"
-        >
-        </van-field>
+        />
         <van-field
           v-model="formState.password"
           class="login-input-box"
@@ -128,27 +142,38 @@ function changeEyes(type) {
           @click-right-icon="changeEyes(0)"
         >
           <template #right-icon>
-            <nuxt-icon v-if="state.confirmEyes" name="eyes" class="text-3xl"/>
-            <nuxt-icon v-else name="eyes-close" class="text-3xl"/>
+            <nuxt-icon v-if="state.confirmEyes" name="eyes" class="text-3xl" />
+            <nuxt-icon v-else name="eyes-close" class="text-3xl" />
           </template>
         </van-field>
       </van-form>
 
       <div class="login-info flex items-center justify-between text-sm">
-        <div class="error-text text-mini">{{ state.errorMsg }}</div>
+        <div class="error-text text-mini">
+          {{ state.errorMsg }}
+        </div>
         <div class="flex-center">
           <span class="account">有账号？</span>
-          <dx-link class="!text-primary" to="/login">去登录></dx-link>
+          <dx-link class="!text-primary" to="/login">
+            去登录>
+          </dx-link>
         </div>
       </div>
     </div>
 
     <div class="tips">
-      <p v-for="(item, index) in tips">{{ `${index + 1}、${item}` }}</p>
+      <p v-for="(item, index) in tips" :key="index">
+        {{ `${index + 1}、${item}` }}
+      </p>
     </div>
 
     <div class="btn-box">
-      <dx-button :disabled="loginLoading || regLoadinng" class="flex-1 w-full" round @click="onSubmit(0)">
+      <dx-button
+        :disabled="loginLoading || regLoadinng"
+        class="flex-1 w-full"
+        round
+        @click="onSubmit(0)"
+      >
         注册
       </dx-button>
     </div>

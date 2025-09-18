@@ -3,20 +3,37 @@
 
 const __ = useNuxtApp()
 const formState = reactive({
+  oldPassword: '',
   phone: '',
   password: '',
 })
 
 const { validate } = useValidator({
+  oldPassword: [
+    {
+      type: 'string',
+      required: true,
+      message: '旧密码不能为空',
+    },
+  ],
   phone: [
     {
       type: 'string',
       required: true,
-      message: '密码不能为空',
+      message: '新密码不能为空',
     },
     {
       min: 6,
-      message: '请输入至少六位数的密码',
+      asyncValidator: (rule, value) => {
+        return new Promise((resolve, reject) => {
+          if (value === formState.oldPassword) {
+            reject('新密码请勿与旧密码一致') // reject with error message
+          }
+          else {
+            resolve()
+          }
+        })
+      },
     },
   ],
   password: {
@@ -36,8 +53,8 @@ const { validate } = useValidator({
 })
 const { value: loading, open: showLoading, close: hideLoading } = useBoolean()
 
-const updatePwd = __.$Api.createApi({
-  url: 'api/User/updatePwd',
+const updatePwd = __.$Api.createGtvApi({
+  url: 'api/users/changePassword',
 })
 async function onSubmit(type) {
   await validate(formState)
@@ -45,6 +62,7 @@ async function onSubmit(type) {
   showLoading()
   try {
     await updatePwd({
+      oldPassword: formState.oldPassword,
       password: formState.password,
     })
     __.$Toast('密码修改成功"')
@@ -65,6 +83,18 @@ async function onSubmit(type) {
     <div class="login-swiper-box">
       <van-form>
         <van-field
+          v-model="formState.oldPassword"
+          class="login-input-box"
+          :border="false"
+          name="oldPassword"
+          type="password"
+          placeholder="请输入旧密码"
+        >
+          <template #label>
+            <span>旧密码</span>
+          </template>
+        </van-field>
+        <van-field
           v-model="formState.phone"
           class="login-input-box"
           :border="false"
@@ -73,7 +103,7 @@ async function onSubmit(type) {
           placeholder="请输入密码"
         >
           <template #label>
-            <span>设置密码</span>
+            <span>新密码</span>
           </template>
         </van-field>
         <van-field
@@ -90,7 +120,12 @@ async function onSubmit(type) {
         </van-field>
 
         <div class="login-active-box">
-          <dx-button :loading="loading" class="flex-1" @click="onSubmit(1)">
+          <dx-button
+            :loading="loading"
+            class="flex-1 w-full"
+            round
+            @click="onSubmit(1)"
+          >
             确定
           </dx-button>
         </div>

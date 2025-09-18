@@ -35,8 +35,8 @@ export default defineAppConfig({
     },
     // 标签详情页
     {
-      name: 'labelDetail',
-      path: '/label-detail',
+      name: 'label',
+      path: '/home/label',
       meta: {
         keepalive: true,
         title: '',

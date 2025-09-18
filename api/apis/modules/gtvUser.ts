@@ -2,7 +2,7 @@ export default {
   // 登录
   login: { method: 'post', url: '/api/users/login' },
   // 注册
-  register: { method: 'post', url: '/api/users/register' },
+  register: { method: 'post', url: '/api/users/register_new' },
   // 获取用户信息
   info: { method: 'post', url: '/api/users/getBaseInfo' },
   // 关注、取关操作

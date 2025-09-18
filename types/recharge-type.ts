@@ -23,6 +23,7 @@ export interface VipItem {
     desc: string
     img: string
     name: string
+    img_url: string
   }>
   ways: Array<PayWay>
   img: string
@@ -31,6 +32,7 @@ export interface VipItem {
   op: number
   pw_new: Array<PayWay>
   pt: string
+  valid_date: string
 }
 
 export interface RechargeItem {

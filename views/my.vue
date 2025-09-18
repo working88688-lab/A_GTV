@@ -1,13 +1,13 @@
 <script lang="ts" setup>
 import type { ApiLike } from '~/types'
 import iconAi from '~/assets/images/my/ai.png'
-import iconCollect from '~/assets/images/my/collect.png'
-import iconPosts from '~/assets/images/my/posts.png'
 import iconBuy from '~/assets/images/my/buy.png'
-import iconVideo from '~/assets/images/my/video.png'
+import iconCollect from '~/assets/images/my/collect.png'
 import iconDownload from '~/assets/images/my/download.png'
-import iconShare from '~/assets/images/my/share.png'
+import iconPosts from '~/assets/images/my/posts.png'
 import iconShare2 from '~/assets/images/my/share2.png'
+import iconShare from '~/assets/images/my/share.png'
+import iconVideo from '~/assets/images/my/video.png'
 
 definePageMeta({
   pageTransition: {
@@ -66,9 +66,6 @@ onMounted(() => {
 <template>
   <div class="container">
     <div class="flex items-center justify-end pl-2.2 pb-[7.5px]">
-      <!-- <dx-link class="ml-auto text-white" to="/my/notice">
-        <van-icon name="chat-o" size="0.6rem" />
-      </dx-link> -->
       <dx-link class="text-white" to="/my/info">
         <img class="w-[26px]" src="~/assets/image-icons/setting.png" alt="">
       </dx-link>
@@ -78,14 +75,13 @@ onMounted(() => {
         <div class="flex items-center justify-between pl-2.1">
           <dx-link to="/my/info" class="flex-0 text-center flex-col-center">
             <div class="flex-center relative !size-[60px]">
-              <!-- <dx-vip-icon class="thum_border" :value="user.vip_level" /> -->
               <dx-image class="!size-[60px]" round :src="user.avatar_url" />
             </div>
           </dx-link>
           <div class="flex-1 ml-1 btn-group">
             <div class="text-2xl font-bold text-white" @click.stop.prevent>
               {{ user.nickname }}
-              <dx-link v-if="!user.phone" to="/login" class="text-sm ml-1">
+              <dx-link v-if="!user.username" to="/login" class="text-sm ml-1">
                 登录/注册
                 <van-icon name="arrow" />
               </dx-link>

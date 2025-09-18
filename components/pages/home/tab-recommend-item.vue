@@ -47,11 +47,6 @@ const restData = computed(() => result.value.data)
 function getCurrentTabData(url: string) {
   return __.$Api.createGtvApi({ url, method: 'post' })
 }
-function fetchData() {
-  return execute({
-    ...(props.item?.params ?? {}),
-  })
-}
 // huan
 function handlePage(item: RecommendList) {
   page.page = Number(page.page) + 1
@@ -69,13 +64,46 @@ function handlePage(item: RecommendList) {
   })
 }
 
-onMounted(() => {
-  fetchData()
+// 切换tab
+function onClickTab(data: any) {
+  refresh({
+    sort: data.name,
+    ...(props.item?.params ?? {}),
+  })
+}
+
+useEmitterListener('cache', async (cacheData) => {
+  if (cacheData.module === 'user') {
+    const { data } = cacheData
+    listData.value = listData.value.map((item) => {
+      return item.user.uid === data.uid
+        ? {
+            ...item,
+            user: {
+              ...item.user,
+              ...data,
+            },
+          }
+        : item
+    })
+  }
+  if (cacheData.module === 'like') {
+    const { data: _data } = cacheData
+    listData.value = listData.value.map((item) => {
+      return item.id === _data.id
+        ? {
+            ...item,
+            is_like: _data.is_follow,
+            like: _data.like_num,
+          }
+        : item
+    })
+  }
 })
 </script>
 
 <template>
-  <div class="container px-2.2">
+  <div class="container">
     <dx-list
       v-model:loading="loading"
       :pullup="execute"
@@ -83,31 +111,35 @@ onMounted(() => {
       :pull-down-refresh="refresh"
     >
       <!-- 广告 -->
-      <dx-ads v-if="restData?.ads?.length" class="mt-2.5" :list="restData?.ads" />
+      <dx-ads v-if="restData?.ads?.length" class="mt-2.5 px-2.2" :list="restData?.ads" />
+
+      <!-- 标签 -->
+      <dx-labels v-if="mid_style_category.length" class="px-2.2" :items="mid_style_category.slice(0, 12)" />
+
       <!-- 金刚区 mid_style_recommend -->
-      <recommend-type v-if="mid_style_recommend.length" :items="mid_style_recommend" class="mb-2.2" />
+      <recommend-type v-if="mid_style_recommend.length" :items="mid_style_recommend" class="mb-2.2 px-2.2" />
 
       <!-- 精选推荐 -->
       <template v-if="restData?.mei_ri?.item?.length">
-        <dx-more-link more-text="查看更多" to="/home/daily-recommend">
+        <dx-more-link more-text="查看更多" to="/home/daily-recommend" class="px-2.2">
           <template #title>
             <b class="text-white mr-1.5 text-normal">{{ restData?.mei_ri?.name || '' }}</b>
             <span class="text-base6 text-sm">{{ restData?.mei_ri?.subName || '' }}</span>
           </template>
         </dx-more-link>
         <!-- 精选推荐列表 -->
-        <video-list-cover class="mt-1.5" :list="restData?.mei_ri.item" />
+        <video-list-cover class="mt-1.5 px-2.2" :list="restData?.mei_ri.item" />
       </template>
 
       <!-- 热门剧集 -->
       <template v-if="restData?.hot_topic?.item?.length">
-        <dx-more-link class="mt-1.5" more-text="查看更多" to="/home/filter-page?type=0">
+        <dx-more-link class="mt-1.5 px-2.2" more-text="查看更多" to="/home/filter-page?type=0">
           <template #title>
             <b class="text-white mr-1.5 text-normal">热门剧集</b>
           </template>
         </dx-more-link>
         <!-- 热门剧集list -->
-        <dx-x-list :scrollbar="false" class="mt-1.5">
+        <dx-x-list :scrollbar="false" class="mt-1.5 px-2.2">
           <div class="hot-series flex">
             <episodes-item v-for="el in restData.hot_topic.item" :item="el" />
           </div>
@@ -115,32 +147,34 @@ onMounted(() => {
       </template>
 
       <!-- 榜单 -->
-      <rankings :data="restData?.rank" class="mt-2.5" />
+      <rankings v-if="restData?.rank?.length" :data="restData?.rank" class="mt-2.5 px-2.2" />
 
       <!-- 广告 -->
-      <dx-ads v-if="restData?.ads?.length" :list="restData?.ads" class="mt-2.5"/>
+      <dx-ads v-if="restData?.ads?.length" :list="restData?.ads" class="mt-2.5 px-2.2" />
 
       <template v-if="is_recommend">
         <!-- 遍历list -->
         <div v-for="el in listData" :key="`${el.type}-${el.tabId}`" class="recommend-wrapper">
-          <dx-more-link :to="`/home/recommend?tabId=${el.id}&${format_url_params({ name: el.title })}`">
-            <template #title>
-              <b class="text-white mr-1.5 text-normal">
-                {{ el.title }}
-              </b>
-            </template>
-          </dx-more-link>
-          <video-list-cover class="mt-2" :list="el.list" />
-          <div class="btn-box my-2.5 flex justify-between text-xl">
-            <dx-link to="/my/vip" class="flex-1 flex-center recommend-btn vip">
-              <img src="~/assets/images/home/recommend/btn-vip.png" alt="">
-              <span>开通VIP免费看</span>
-            </dx-link>
-            <div class="flex-1 flex-center recommend-btn change" @click="handlePage(el)">
-              <img src="~/assets/images/home/recommend/btn-change.png" alt="">
-              <span>换一换</span>
+          <template v-if="el.list?.length">
+            <dx-more-link :to="`/home/recommend?tabId=${el.id}&${format_url_params({ name: el.title })}`" class="px-2.2 mt-2">
+              <template #title>
+                <b class="text-white mr-1.5 text-normal">
+                  {{ el.title }}
+                </b>
+              </template>
+            </dx-more-link>
+            <video-list-cover class="mt-2 px-2.2" :list="el.list" />
+            <div class="btn-box mt-2.5 flex justify-between text-xl px-2.2">
+              <dx-link to="/my/vip" class="flex-1 flex-center recommend-btn vip">
+                <img src="~/assets/images/home/recommend/btn-vip.png" alt="">
+                <span>开通VIP免费看</span>
+              </dx-link>
+              <div class="flex-1 flex-center recommend-btn change" @click="handlePage(el)">
+                <img src="~/assets/images/home/recommend/btn-change.png" alt="">
+                <span>换一换</span>
+              </div>
             </div>
-          </div>
+          </template>
         </div>
       </template>
       <template v-else>
@@ -149,11 +183,17 @@ onMounted(() => {
           shrink
           theme="line"
           class="common-tab"
+          @click-tab="onClickTab"
         >
-          <van-tab v-for="el in mv_nag_tab" :title="el.name" />
+          <van-tab
+            v-for="el in mv_nag_tab"
+            :key="el.sort"
+            :title="el.name"
+            :name="el.sort"
+          />
         </dx-tabs>
         <!-- 列表 -->
-        <video-list-cover class="mt-2" :list="listData" />
+        <video-list-cover class="mt-2 px-2.2" :list="listData" />
       </template>
     </dx-list>
   </div>
@@ -207,8 +247,6 @@ onMounted(() => {
 }
 
 .common-tab {
-  margin-left: -0.32rem;
-
   :deep(.van-tabs__nav) {
     padding-left: 0;
   }

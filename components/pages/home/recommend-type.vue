@@ -12,35 +12,35 @@ const props = defineProps<{
 const router = useRouter()
 
 const ICONS = {
-  day: {
+  1: {
     icon: itemIcon1,
     name: '热门榜',
     tap: () => {
-      router.push('/discovery/daily-pick')
+      router.push('home/rankings?type=gv')
     },
   },
-  compilation: {
+  2: {
     icon: itemIcon2,
     name: '直播',
     tap: () => {
       router.push('/live/home')
     },
   },
-  girl: {
+  3: {
     icon: itemIcon3,
     name: 'AI',
     tap: () => {
       router.push('/ai/home')
     },
   },
-  club: {
+  4: {
     icon: itemIcon4,
     name: '资源',
     tap: () => {
       router.push('/user/fan-rank')
     },
   },
-  hot: {
+  5: {
     icon: itemIcon5,
     name: '热门分类',
     tap: () => {
@@ -52,17 +52,18 @@ const ICONS = {
 
 <template>
   <div class="flex justify-around gap-3">
-    <div
-      v-for="(item, index) in Object.keys(ICONS)"
-      :key="index"
-      class="relative py-0.5 icon-item"
-      @click.stop="ICONS[item].tap"
-    >
-      <img class="size-5 mx-auto" :src="ICONS[item].icon">
-      <div class="text-sm text-center text-[#c8c9cd]">
-        {{ ICONS[item].name }}
+    <template v-for="item in items" :key="item.type">
+      <div
+        v-if="ICONS[item.type]"
+        class="relative py-0.5 icon-item"
+        @click.stop="ICONS[item.type].tap"
+      >
+        <img class="size-5 mx-auto" :src="ICONS[item.type].icon">
+        <div class="text-sm text-center text-[#c8c9cd]">
+          {{ item.title }}
+        </div>
       </div>
-    </div>
+    </template>
   </div>
 </template>
 

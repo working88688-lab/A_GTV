@@ -1,5 +1,4 @@
 <script setup lang="ts">
-
 import itemIcon1 from '~/assets/images/home/shota/icon1.png'
 import itemIcon2 from '~/assets/images/home/shota/icon2.png'
 import itemIcon3 from '~/assets/images/home/shota/icon3.png'
@@ -26,7 +25,7 @@ const ICONS = {
       router.push('/home/shota?type=1')
     },
   },
-  juniorHigh : {
+  juniorHigh: {
     icon: itemIcon3,
     title: '初中',
     tap: () => {
@@ -39,7 +38,7 @@ const ICONS = {
     tap: () => {
       router.push('/home/shota?type=3')
     },
-  }
+  },
 } as any
 </script>
 
@@ -52,7 +51,7 @@ const ICONS = {
       @click.stop="ICONS[item].tap"
     >
       <img class="w-[47] h-[59px] mx-auto" :src="ICONS[item].icon">
-      <div class="text-sm text-center text-base12">
+      <div class="text-sm text-center text-[#cfcfd3]">
         {{ ICONS[item].title }}
       </div>
     </div>

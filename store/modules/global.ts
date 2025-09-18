@@ -84,7 +84,6 @@ const globalStore = defineStore('global', {
         if (parallel) {
           const [{ data }, user, { data: homeData }] = await Promise.all([__.$Api.globalConfig(), __.$Store.user.info(), __.$Api.gtvConfig.getConfig()])
           this.setConfigByKeys(data)
-          // 
           this.homeConfig = homeData
           return data
         }

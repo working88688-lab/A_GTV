@@ -200,7 +200,6 @@ if (props.stopPropagation) {
   }
 }
 
-
 :deep(.van-tabs__line) {
   background-color: var(--van-tab-active-text-color) !important;
 }

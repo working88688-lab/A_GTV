@@ -11,24 +11,23 @@ function onScroll(e: number) {
 const isFixed = computed(() => {
   return scrollTop.value > 40
 })
-const selectItem = computed(() => data.value.list.online[activeIndex.value])
-
 
 const { data, loading, execute } = useGtvFetch<{
-  list: {online: VipItem[]}
+  list: { online: VipItem[] }
   privilege: any[]
   product_vip_text: string
   run_light: string
 }>({
   api: 'api/product/list',
   params: {
-    type: 1
+    type: 1,
   },
   immediate: true,
   success() {
-    // console.log(data.value, 99);
-  }
+  },
 })
+
+const selectItem = computed(() => data.value.list.online[activeIndex.value])
 
 function swipeChange(index: number) {
   activeIndex.value = index
@@ -37,7 +36,12 @@ function swipeChange(index: number) {
 
 <template>
   <div class="container" :class="{ 'is-fixed': isFixed }">
-    <van-nav-bar title="会员中心" left-arrow :border="false" @click-left="$router.back">
+    <van-nav-bar
+      title="会员中心"
+      left-arrow
+      :border="false"
+      @click-left="$router.back"
+    >
       <template #right>
         <dx-link to="/my/recharge-records" class="text-center text-tiny">
           充值明细
@@ -45,61 +49,64 @@ function swipeChange(index: number) {
       </template>
     </van-nav-bar>
 
+    <div v-if="data?.list?.online" class="swipe-container">
+      <van-swipe
+        v-model:active="activeIndex"
+        :loop="false"
+        :width="280"
+        :height="155"
+        @change="swipeChange"
+      >
+        <van-swipe-item
+          v-for="(item, index) in data.list.online"
+          :key="item.id"
+          :class="`card-item${activeIndex === index ? ' active' : ''}`"
+        >
+          <!-- <img class="bargain" src="~/assets/images/user/bargain.png" alt="">
+          <h3 class="title">
+            {{ item.pname }}
+          </h3>
+          <span class="tips">
+            {{ item.valid_date }}
+          </span>
+          <div class="price flex items-end">
+            <span class="new">¥ {{ item.p }}</span>
+            <span class="old">¥ {{ item.op }}</span>
+          </div> -->
+          <dx-image :src="item.img" fit="inherit" class="w-full" />
+        </van-swipe-item>
+      </van-swipe>
+    </div>
+
     <dx-list
-      :pull-down-refresh="execute"
       :loading="loading"
       :is-ready="!loading"
       @scroll="onScroll"
     >
-      <!-- <dx-x-list v-if="data?.list?.online" :scrollbar="true">
-        <div class="card-box flex">
-          <div class="card-item">
-
-          </div>
-        </div>
-      </dx-x-list> -->
-
-      <div class="swipe-container" v-if="data?.list?.online" >
-        <van-swipe 
-          v-model:active="activeIndex"
-          :loop="false" 
-          :width="280" 
-          :height="155"
-          @change="swipeChange"
-        >
-          <van-swipe-item 
-            v-for="(item, index) in data.list.online"
-            :class="`card-item${activeIndex == index ? ' active' : ''}`" 
-            :key="item.id"
-          >
-            <!-- <img class="bargain" src="~/assets/images/user/bargain.png" alt="">
-            <h3 class="title">{{ item.pname }}</h3>
-            <span class="tips">30 天全站金币视频免费看</span>
-            <div class="price flex items-end">
-              <span class="new">¥ {{ item.p }}</span>
-              <span class="old">¥ {{ item.op }}</span>
-            </div> -->
-            <dx-image :src="item.img" class="w-full"/>
-          </van-swipe-item>
-        </van-swipe>
-      </div>
-
       <!-- 会员权益 -->
-      <div class="benefits" v-if="data?.privilege?.length">
+      <div v-if="selectItem.right?.length" class="benefits">
         <img class="title" src="~/assets/images/user/vip-benefits.png" alt="">
-        <div class="benefit-item flex-center gap-2.1" v-for="item in data.privilege">
-          <div class="icon"></div>
+        <div v-for="item in selectItem.right" :key="item.id" class="benefit-item flex-center gap-2.1">
+          <div class="icon">
+            <dx-image :src="item.img_url" class="w-full" />
+          </div>
           <div class="info flex-1">
-            <h3>AI 科技</h3>
-            <p class="text-sm text-base6">所有会员视频随意看</p>
+            <h3>{{ item.name }}</h3>
+            <p class="text-sm text-base6">
+              {{ item.desc }}
+            </p>
           </div>
         </div>
       </div>
     </dx-list>
 
     <div class="btn-group flex items-center justify-between">
-      <div class="price text-normal">需支付：<span class="text-2xl">{{ selectItem?.p || 0 }}</span></div>
-      <dx-button round @click="showPay">确定购买</dx-button>
+      <div class="price text-normal">
+        需支付：<span class="text-2xl">{{ selectItem?.p || 0 }}</span>
+      </div>
+      <dx-button round @click="showPay">
+        确定购买
+      </dx-button>
     </div>
 
     <!-- 会员中心 -->
@@ -216,7 +223,7 @@ function swipeChange(index: number) {
       border-radius: 50%;
       border: 1px solid;
     }
-    
+
     .info {
       h3 {
         color: #8dbdff;

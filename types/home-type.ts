@@ -59,10 +59,19 @@ export interface DailyInfo {
   vids: string
 }
 
-
 // 推荐榜单枚举
 export enum Rankings {
   GV = 'gv',
   TV = 'tv',
-  USER = 'user'
+  USER = 'user',
+}
+
+// label
+export interface TagItem {
+  bg_thumb: string
+  favorites_num: number
+  icon: string
+  id: number
+  title: string
+  work_num: number
 }
