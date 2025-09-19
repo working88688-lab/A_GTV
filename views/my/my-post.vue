@@ -1,6 +1,4 @@
 <script setup lang="ts">
-const __ = useNuxtApp()
-
 const tabs = [
   {
     title: '待审核',

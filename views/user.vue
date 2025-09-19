@@ -562,11 +562,12 @@ async function onTabchange() {
 
   :deep(.list-content) {
     margin-top: 15px;
+    border-radius: 22px 22px 0 0;
     background: var(--bg-label);
     --van-tabs-line-height: 33px;
 
     .tabs-stricky-bar {
-      padding: 7.5px 0 15px;
+      padding: 11px 0 15px;
       border-radius: 22px 22px 0 0;
       background: var(--bg-label);
     }

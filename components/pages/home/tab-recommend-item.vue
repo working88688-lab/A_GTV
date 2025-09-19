@@ -180,9 +180,8 @@ useEmitterListener('cache', async (cacheData) => {
       <template v-else>
         <dx-tabs
           v-model:active="sort"
-          shrink
           theme="line"
-          class="common-tab"
+          class="common-tab mt-2.2"
           @click-tab="onClickTab"
         >
           <van-tab
@@ -249,6 +248,12 @@ useEmitterListener('cache', async (cacheData) => {
 .common-tab {
   :deep(.van-tabs__nav) {
     padding-left: 0;
+    padding-right: 0;
+
+    .van-tab {
+      padding-left: 16px;
+      padding-right: 12px;
+    }
   }
 }
 </style>

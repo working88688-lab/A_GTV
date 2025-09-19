@@ -1,19 +1,19 @@
-
 <script setup lang="ts">
-import type {Category, HomeCategoryItem} from '~/types';
-
-const emits = defineEmits(['change'])
+import type { Category, HomeCategoryItem } from '~/types'
 
 const props = defineProps<{
   data: Category
   defaultSelect?: HomeCategoryItem
 }>()
 
+const emits = defineEmits(['change'])
+
 const checked = ref('')
 
-onMounted(()=> {
+onMounted(() => {
   const items = props.data.items || []
-  if (!items.length) return ''
+  if (!items.length)
+    return ''
   const nowItem = props.defaultSelect?.label === props.data.name
     ? items.find(item => item.value === props.defaultSelect?.value)
     : undefined
@@ -21,7 +21,7 @@ onMounted(()=> {
 })
 
 function tagChange(val: string) {
-  emits('change', {val, name: props.data.name})
+  emits('change', { val, name: props.data.name })
 }
 </script>
 

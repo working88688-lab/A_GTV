@@ -1,3 +1,33 @@
+<script setup lang="ts">
+import type { CreatorPreCheckItem } from '~/types/my-type'
+
+const props = defineProps<{
+  conditionList: CreatorPreCheckItem[]
+  isCreator: boolean
+}>()
+const emit = defineEmits<{
+  'update:show': [e: boolean]
+  'submit': []
+}>()
+
+const __ = useNuxtApp()
+
+const btnDisabled = computed(() => {
+  return props.conditionList.filter(it => it.reached === 0).length > 0 || props.isCreator
+})
+
+function onClose() {
+  emit('update:show', false)
+}
+
+function onSubmit() {
+  onClose()
+  emit('submit')
+}
+
+useDeactivated(onClose)
+</script>
+
 <template>
   <van-action-sheet
     v-bind="$attrs"
@@ -41,46 +71,34 @@
             如何成为GTV制片人？
           </div>
           <div class="answer">
-            满足以下条件即可申请成为小蓝制片人
+            满足以下条件即可申请成为GTV制片人
           </div>
         </div>
       </div>
 
-      <div class="condition text-sm">
-        <div class="flex items-center no">
-          <nuxt-icon name="close-round" :filled="true" class="mr-1.5" />
-          <p>累计审核通过视频200部及以上</p>
-        </div>
-        <div class="flex items-center yes">
-          <nuxt-icon name="right" :filled="true" class="mr-1.5" />
-          <p>审核通过率超过60%</p>
+      <div v-if="conditionList.length" class="condition text-sm">
+        <div v-for="item in conditionList" :key="item.icon" :class="`flex items-center ${item.reached === 0 ? 'no' : 'yes'}`">
+          <nuxt-icon
+            v-if="item.reached === 0"
+            name="close-round"
+            :filled="true"
+            class="mr-1.5"
+          />
+          <nuxt-icon
+            v-else
+            name="right"
+            :filled="true"
+            class="mr-1.5"
+          />
+          <p>{{ item.title }}</p>
         </div>
       </div>
-      
-      <dx-button class="w-full" round disabled>申请成为制片人</dx-button>
+      <dx-button class="w-full" round :disabled="btnDisabled">
+        申请成为制片人
+      </dx-button>
     </div>
   </van-action-sheet>
 </template>
-
-<script setup lang="ts">
-const emit = defineEmits<{
-  'update:show': [e: boolean]
-  submit: []
-}>()
-
-const __ = useNuxtApp()
-
-const onClose = () => {
-  emit('update:show', false)
-}
-
-const onSubmit = () => {
-  onClose()
-  emit('submit')
-}
-
-useDeactivated(onClose)
-</script>
 
 <style lang="less" scoped>
 .producer {

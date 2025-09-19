@@ -1,8 +1,8 @@
 <template>
-  <div class="tab-container">
+  <div class="tab-container mt-2.2">
     <dx-tab-view
       label-key="name"
-      gap="0px"
+      gap="18px"
       api="/api/tabnew/index"
       :is-gtv="true"
     >

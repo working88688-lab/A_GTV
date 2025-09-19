@@ -11,7 +11,7 @@ const { u: user } = useUserStore()
 
 const tabs = [
   {
-    api: 'api/users/likes',
+    api: '/api/users/likes',
     title: '视频',
     className: 'dx-grid-2',
     params: {
@@ -20,7 +20,7 @@ const tabs = [
     component: VideoItem,
   },
   {
-    api: 'api/usertopic/like_topic',
+    api: '/api/usertopic/like_topic',
     title: '剧集',
     className: 'dx-grid-2',
     params: {
@@ -32,7 +32,7 @@ const tabs = [
     component: EpisodesItem,
   },
   {
-    api: 'api/book/list_my_buy',
+    api: '/api/image/my_liking',
     title: '色图',
     className: 'dx-grid-2',
     props: {
@@ -41,42 +41,39 @@ const tabs = [
     component: SexyPhotoItem,
   },
   {
-    api: '/api/users/videos',
+    api: '/api/community/favorit_post',
     title: '帖子',
     className: 'dx-grid-1',
     params: {
-      uid: 2,
     },
     component: PostsItem,
   },
   {
-    api: '/api/picture/list_buy',
+    api: '/api/porngame/list_like',
     title: '黄油',
     className: 'dx-grid-2',
     component: GameItem,
   },
   {
-    api: '/api/users/videos',
+    api: '/api/cartoon/like_list',
     title: '动漫',
     className: 'dx-grid-2',
     params: {
-      uid: 2,
     },
     component: VideoItem,
   },
   {
-    api: 'api/audio/list_buy',
+    api: 'api/manhua/my_liking',
     title: '漫画',
     className: 'dx-grid-2',
     component: CartoonItem,
   },
   {
-    api: 'api/community/my_posts',
+    api: 'api/story/my_liking',
     title: '小说',
     className: 'dx-grid-1',
     component: NovelItem,
     params: {
-      is_praise: 2,
     },
   },
 ]
@@ -121,6 +118,10 @@ const { key, activeTab } = useKeepAlive({
       color: var(--dx-base13-color);
       font-size: 14px;
     }
+  }
+
+  :deep(.van-tab) {
+    padding: 0 16px;
   }
 
   :deep(.dx-grid-1),

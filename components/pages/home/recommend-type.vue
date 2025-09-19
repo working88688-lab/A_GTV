@@ -55,7 +55,7 @@ const ICONS = {
     <template v-for="item in items" :key="item.type">
       <div
         v-if="ICONS[item.type]"
-        class="relative py-0.5 icon-item"
+        class="relative pb-0.5 icon-item"
         @click.stop="ICONS[item.type].tap"
       >
         <img class="size-5 mx-auto" :src="ICONS[item.type].icon">

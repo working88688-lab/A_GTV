@@ -1,40 +1,58 @@
 <script setup lang="ts">
 import type { UploaderFileListItem } from 'vant'
+import type { FeedbackType } from '~/types/my-type'
 
 interface MyUploaderFileListItem extends UploaderFileListItem {
   width: number
   height: number
 }
-
+const __ = useNuxtApp()
 const isValid = ref(false)
 const formState = reactive({
   type: '',
-  description: '',
-  images: [] as unknown as MyUploaderFileListItem[]
+  content: '',
+  images: [] as unknown as MyUploaderFileListItem[],
 })
 
-const typeList = [
-  { name: 1, label: '账号问题' },
-  { name: 2, label: '其他问题' },
-  { name: 3, label: 'app不好用' },
-  { name: 4, label: '视频无法播放' },
-  { name: 5, label: '视频播放卡顿' },
-  { name: 6, label: 'bug反馈' },
-]
+const typeList = ref<FeedbackType[]>([])
 const { validate } = useValidator(
   {
     type: { required: true },
-    description: { required: true },
+    content: { required: true },
     images: { required: true },
   },
   {
-    useToastWhenError: false
-  }
+    useToastWhenError: false,
+  },
 )
+const addFeeback = __.$Api.createGtvApi({
+  url: '/api/system/feedback_reward',
+})
+async function onSubmit() {
+  try {
+    const params = {
+      type: formState.type,
+      content: formState.content,
+      images: formState.images[0].url,
+    }
 
-function onSubmit() {
-  console.log(formState);
-  
+    const res = await addFeeback(params) as any
+
+    __.$Confirm({
+      message: res.data.msg,
+      showCancelButton: false,
+    })
+  }
+  catch (err) { }
+}
+
+// 获取类型
+function getType() {
+  __.$Api.gtvMy.getFeedbackTypes().then((res) => {
+    const { list } = res.data
+    typeList.value = list
+    // formState.type = list[0]?.id || ''
+  })
 }
 
 watch(
@@ -42,8 +60,12 @@ watch(
   () => {
     validate(formState).then(() => isValid.value = true).catch(() => isValid.value = false)
   },
-  { deep: true }
+  { deep: true },
 )
+
+onMounted(() => {
+  getType()
+})
 </script>
 
 <template>
@@ -62,19 +84,19 @@ watch(
               <van-radio-group v-model="formState.type" direction="horizontal" class="type-check">
                 <van-radio
                   v-for="item in typeList"
-                  :key="item.name"
-                  :name="item.name"
+                  :key="item.id"
+                  :name="item.id"
                   class="bg-base2"
                 >
-                  {{ item.label }}
-                  <template #icon></template>
+                  {{ item.name }}
+                  <template #icon />
                 </van-radio>
               </van-radio-group>
             </template>
           </van-field>
           <van-field
-            v-model="formState.description"
-            name="description"
+            v-model="formState.content"
+            name="content"
             label="问题描述"
             label-width="100%"
             placeholder="文字不超过2000个，图片不得大于5MB，数量不得超过9张"
@@ -98,7 +120,14 @@ watch(
       </van-form>
     </dx-list>
     <div class="btn-group">
-      <dx-button class="w-full" round @click="onSubmit" :disabled="!isValid">立即提交</dx-button>
+      <dx-button
+        class="w-full"
+        round
+        :disabled="!isValid"
+        @click="onSubmit"
+      >
+        立即提交
+      </dx-button>
     </div>
   </div>
 </template>
@@ -142,8 +171,6 @@ watch(
   }
 }
 
-
-
 .type-check {
 
   :deep(.van-radio) {
@@ -155,7 +182,7 @@ watch(
 
     &[aria-checked="true"] {
       background-color: var(--dx-primary-color);
-      
+
       .van-radio__label {
         color: #fff;
       }
@@ -174,7 +201,7 @@ watch(
 }
 
 .btn-group {
-  padding: 50px 16px;
+  padding: 20px 16px 50px;
 
   :deep(.van-button) {
     border: none;
