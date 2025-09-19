@@ -1,67 +1,15 @@
 <script setup lang="ts">
+import type { CreatorConfig, CreatorPreCheckItem } from '~/types/my-type'
 import iconGain from '~/assets/images/my/icon-gain.png'
-import iconStart from '~/assets/images/my/icon-start.png'
-import iconOfficial from '~/assets/images/my/icon-official.png'
 import iconMore from '~/assets/images/my/icon-more.png'
-import iconPhone from '~/assets/images/my/icon-phone.png'
-import iconVip from '~/assets/images/my/icon-vip.png'
-import iconFan from '~/assets/images/my/icon-fan.png'
+import iconOfficial from '~/assets/images/my/icon-official.png'
+import iconStart from '~/assets/images/my/icon-start.png'
 
+const __ = useNuxtApp()
+const { u: user } = storeToRefs(useUserStore())
 
-interface WorkItem {
-  name: string
-  num: number
-}
-
-interface Raider {
-  title: string
-  url: string
-  isHot: 0 | 1
-  cover: string
-}
-
-interface Article {
-  title: string
-  cover: string
-  url: string
-}
-
-interface IConfig {
-  creator: {
-    avatar: string[]
-    income_month: number
-    income_today: number
-    income_total: number
-    value: string
-    tip: string
-    tip_color: string
-    num: number
-  }
-  works: {
-    name: string
-    item: {
-      all: WorkItem
-      quit: WorkItem
-      reject: WorkItem
-      release: WorkItem
-      submit: WorkItem
-    }
-  }
-  club: {
-    count: string
-    has: boolean
-    id: number
-    num: string
-    text: string
-    desc: string
-    status: number
-  }
-
-  raiders: Array<Raider>
-
-  article: Array<Article>
-}
-
+const router = useRouter()
+const isCreator = ref(false)
 const { value: applyLayer, open: showApply, close: closeApply } = useBoolean()
 
 const menuList = [
@@ -70,30 +18,53 @@ const menuList = [
   { icon: iconOfficial, title: '官方支持', sub: '独有作者标志，海量官方流量支持，绝佳曝光机会', link: '' },
   { icon: iconMore, title: '更多玩法', sub: '好作品高收益，优秀创作者可获得更优秀待遇', link: '' },
 ]
+// 条件
+const conditionList = ref<CreatorPreCheckItem[]>([])
 
-const conditionList = computed(() => {
-  return [
-    { icon: iconPhone, title: '注册绑定手机号', status: 0 },
-    { icon: iconVip, title: 'VIP等级月卡及以上', status: 0 },
-    { icon: iconFan, title: '累计粉丝达到 1000', status: 1 },
-  ]
+const creatorBtnDisabled = computed(() => {
+  return conditionList.value.filter(it => it.reached === 0).length > 0 || isCreator.value
 })
 
-const { data, loading, execute } = useMyFetch<IConfig>({
-  api: 'api/Produce/center',
-  // immediate: true,
+const { loading, execute } = useGtvFetch<CreatorConfig>({
+  api: '/api/creator/preCheck',
+  immediate: true,
+  success(res) {
+    conditionList.value = res.data.rules
+  },
 })
 
-const __ = useNuxtApp()
-const { u: user } = storeToRefs(useUserStore())
+const apply = __.$Api.createGtvApi({
+  url: '/api/creator/apply',
+})
+async function onSubmit() {
+  try {
+    const res = await apply({}) as any
 
-const router = useRouter()
-function createClub() {
-  if (user.value.creator !== 4) {
-    return __.$Toast('只有认证创作者才可以创建粉丝团')
+    __.$Confirm({
+      message: res.data.msg,
+      showCancelButton: false,
+    })
   }
-  router.push(`/user/create-club`)
+  catch (err) { }
 }
+
+// 获取制片人信息
+const creatorInfo = __.$Api.createGtvApi({
+  url: '/api/creator/info',
+  axiosConfig: {
+    showSuccess: false,
+    showError: false,
+  },
+})
+onMounted(async () => {
+  try {
+    await creatorInfo({})
+    isCreator.value = true
+  }
+  catch (err) {
+    isCreator.value = false
+  }
+})
 </script>
 
 <template>
@@ -111,9 +82,11 @@ function createClub() {
       </template>
     </van-nav-bar>
     <dx-list :loading="loading" :pull-down-refresh="execute" class="px-2.2 pt-[32px] pb-[46.5px]">
-      <h3 class="title">创作者专享特权</h3>
+      <h3 class="title">
+        创作者专享特权
+      </h3>
       <div class="menu dx-grid-2 gap-[13px]">
-        <div class="menu-item flex-col-center gap-2.1" v-for="item in menuList" :key="item.icon">
+        <div v-for="item in menuList" :key="item.icon" class="menu-item flex-col-center gap-2.1">
           <img class="size-[60px]" :src="item.icon" alt="">
           <h4 class="text-2xl text-base14">{{ item.title }}</h4>
           <p class="text-sm text-base8 text-center font-medium">{{ item.sub }}</p>
@@ -127,21 +100,28 @@ function createClub() {
       </div>
 
       <div class="condition">
-        <div class="condition-item flex items-center justify-between" v-for="item in conditionList" :key="item.icon">
+        <div v-for="item in conditionList" :key="item.icon" class="condition-item flex items-center justify-between">
           <div class="flex-center gap-2.1">
             <img class="size-[32px]" :src="item.icon" alt="">
             <h3>{{ item.title }}</h3>
           </div>
-          <div :class="`text-sm ${item.status === 0 ? 'text-[#666666]' : 'text-[#53ed94]'}`">
-            {{ item.status === 0 ? '未达标' : '已达标' }}
+          <div :class="`text-sm ${item.reached === 0 ? 'text-[#666666]' : 'text-[#53ed94]'}`">
+            {{ item.reached_str }}
           </div>
         </div>
       </div>
 
-      <dx-button class="w-full apply-now" round disabled>立即申请</dx-button>
+      <dx-button
+        class="w-full apply-now"
+        round
+        :disabled="creatorBtnDisabled"
+        @click="onSubmit"
+      >
+        立即申请
+      </dx-button>
     </dx-list>
   </div>
-  <apply-producer v-model:show="applyLayer"/>
+  <apply-producer v-model:show="applyLayer" :condition-list="conditionList" :is-creator="isCreator" />
 </template>
 
 <style lang="less" scoped>
@@ -244,7 +224,6 @@ function createClub() {
     --van-button-default-height: 44px;
 
     :deep(.van-button__text) {
-      opacity: 0.5;
       font-size: 16px;
       font-weight: 500;
     }
@@ -254,6 +233,9 @@ function createClub() {
     opacity: 1;
     background-color: #444444;
     border-color: transparent;
+    .van-button__text {
+      opacity: 0.5;
+    }
   }
 }
 </style>

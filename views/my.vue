@@ -18,7 +18,7 @@ definePageMeta({
 const __ = useNuxtApp()
 
 const { u: user } = storeToRefs(useUserStore())
-const { config } = storeToRefs(useGlobalStore())
+const { config, homeConfig } = storeToRefs(useGlobalStore())
 
 const { value: codeLayer, open: showCodeLayer } = useBoolean()
 const { value: inviteLayer, open: showInviteLayer } = useBoolean()
@@ -44,7 +44,7 @@ const moreList = [
   { icon: 'user-app', title: '应用中心', link: '/my/app-center' },
   { icon: 'user-app', title: '我的观影卷', link: '/my/ticket' },
   { icon: 'user-idea', title: '意见反馈', link: '/my/feedback' },
-  { icon: 'user-update', title: '版本更新', link: '' },
+  // { icon: 'user-update', title: '版本更新', link: '' },
 ]
 
 const { loading, execute: refresh } = useMyFetch({
@@ -52,8 +52,9 @@ const { loading, execute: refresh } = useMyFetch({
 })
 
 function handleClick(key?: string) {
-  if (!key)
-    return ''
+  if (key === 'group') {
+    return __.$Utils.onWinOpen(homeConfig.value.tg)
+  }
 }
 
 onMounted(() => {
@@ -65,13 +66,13 @@ onMounted(() => {
 
 <template>
   <div class="container">
-    <div class="flex items-center justify-end pl-2.2 pb-[7.5px]">
-      <dx-link class="text-white" to="/my/info">
-        <img class="w-[26px]" src="~/assets/image-icons/setting.png" alt="">
-      </dx-link>
-    </div>
     <div class="scroll-container">
       <dx-list :loading="loading" :pull-down-refresh="refresh">
+        <div class="flex items-center justify-end pl-2.2 pb-[7.5px]">
+          <dx-link class="text-white" to="/my/info">
+            <img class="w-[26px]" src="~/assets/image-icons/setting.png" alt="">
+          </dx-link>
+        </div>
         <div class="flex items-center justify-between pl-2.1">
           <dx-link to="/my/info" class="flex-0 text-center flex-col-center">
             <div class="flex-center relative !size-[60px]">

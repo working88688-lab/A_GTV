@@ -15,38 +15,39 @@ const scrollPosition = ref({
 const tabList = [
   {
     title: '可用',
-    id: 'all'
+    id: 'all',
   },
   {
     title: '已使用',
-    id: 'used'
+    id: 'used',
   },
   {
     title: '已过期',
-    id: 'timeout'
-  }
+    id: 'timeout',
+  },
 ]
 const { key, activeTab } = useKeepAlive({
   reset: extendReset,
   active: () => {
     const params = {
-      type: tabList[activeTab.value].id
+      type: tabList[activeTab.value].id,
     }
     refresh(params)
   },
 })
+
 const { listData, loading, isEmpty, isEnd, execute, result, reset, refresh } = useFetchGtvList<TicketItem>({
   api: '/api/users/myMvTicket',
   params: {
-    type: tabList[activeTab.value].id
+    type: tabList[activeTab.value].id,
   },
   immediate: true,
   success() {
-    listData.value = [
-      {name: 'name', expired_str: 'expired_str expired_str', status: 0, status_str: ''},
-      {name: 'name', expired_str: 'expired_str expired_str', status: 1, status_str: 'status_str'},
-    ]
-  }
+    // listData.value = [
+    //   {name: 'name', expired_str: 'expired_str expired_str', status: 0, status_str: ''},
+    //   {name: 'name', expired_str: 'expired_str expired_str', status: 1, status_str: 'status_str'},
+    // ]
+  },
 })
 
 function onScroll(e: number) {
@@ -71,7 +72,7 @@ async function onTabchange() {
     renderedMap.set(activeTab.value, 1)
 
     const params = {
-      type: tabList[activeTab.value].id
+      type: tabList[activeTab.value].id,
     }
     return refresh(params).finally(() => {
       affect.value = false
@@ -105,12 +106,12 @@ function extendReset() {
 
 <template>
   <dx-list-view
+    :key="key"
     ref="list"
     class="video-wrapper"
-    :key="key"
     :list-props="{
-      loading: loading,
-      isEnd: isEnd,
+      loading,
+      isEnd,
       pullDownRefresh: refresh,
       pullup: execute,
       showEnd: false,
@@ -135,14 +136,22 @@ function extendReset() {
     </template>
     <template #list>
       <div class="dx-grid-1 px-0 gap-[7px]">
-        <div v-for="item in listData" class="ticket-item flex items-center justify-between">
-           <div>
-              <h3 class="text-2xl text-base3 font-medium mb-1.5">{{ item.name }}</h3>
-              <p class="text-base text-base8">有效期：{{ item.expired_str.split(' ')[0] }} 到期</p>
-           </div>
-           <div :class="`${item.status === 0 ? 'status-btn-ky ' : ''}status-btn`">
-              {{ item.status === 0 ? '可使用' : item.status_str }}
-           </div>
+        <div
+          v-for="item in listData"
+          :key="item.expired_str"
+          class="ticket-item flex items-center justify-between"
+        >
+          <div>
+            <h3 class="text-2xl text-base3 font-medium mb-1.5">
+              {{ item.name }}
+            </h3>
+            <p class="text-base text-base8">
+              有效期：{{ item.expired_str.split(' ')[0] }} 到期
+            </p>
+          </div>
+          <div :class="`${item.status === 0 ? 'status-btn-ky ' : ''}status-btn`">
+            {{ item.status === 0 ? '可使用' : item.status_str }}
+          </div>
         </div>
       </div>
     </template>
@@ -168,7 +177,7 @@ function extendReset() {
   .dx-grid-2{
     padding-left: 0;
     padding-right: 0;
-  } 
+  }
 
   .ticket-item {
     height: 2.4rem;

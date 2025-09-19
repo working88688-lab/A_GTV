@@ -11,35 +11,34 @@ const { u: user } = useUserStore()
 
 const tabs = [
   {
-    api: '/api/ChargeVideo/maiguo',
+    api: '/api/chargeVideo/maiguo',
     title: '视频',
     className: 'dx-grid-2',
     params: {
-      limit: 15,
+      show_type: 0
     },
     component: VideoItem,
   },
+  // {
+  //   api: '/api/topic/my_buy',
+  //   title: '剧集',
+  //   className: 'dx-grid-2',
+  //   params: {
+  //   },
+  //   props: {
+  //     showInfo: false,
+  //   },
+  //   component: EpisodesItem,
+  // },
   {
-    api: 'api/usertopic/like_topic',
-    title: '剧集',
-    className: 'dx-grid-2',
-    params: {
-      uid: user.uid,
-    },
-    props: {
-      showInfo: false,
-    },
-    component: EpisodesItem,
-  },
-  {
-    api: '/api/picture/list_buy',
+    api: '/api/image/my_buy',
     title: '色图',
     className: 'dx-grid-2',
 
     component: SexyPhotoItem,
   },
   {
-    api: '/api/users/videos',
+    api: '/api/community/buy_post',
     title: '帖子',
     className: 'dx-grid-1',
     params: {
@@ -55,7 +54,7 @@ const tabs = [
     component: GameItem,
   },
   {
-    api: '/api/users/videos',
+    api: '/api/cartoon/my_buy',
     title: '动漫',
     className: 'dx-grid-2',
     params: {
@@ -64,7 +63,7 @@ const tabs = [
     component: VideoItem,
   },
   {
-    api: 'api/book/list_my_buy',
+    api: 'api/manhua/my_buy',
     title: '漫画',
     className: 'dx-grid-2',
     props: {
@@ -74,7 +73,7 @@ const tabs = [
   },
 
   {
-    api: 'api/novel/list_buy',
+    api: 'api/story/my_buy',
     title: '小说',
     className: 'dx-grid-1',
 

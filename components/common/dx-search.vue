@@ -25,7 +25,7 @@ function search() {
     @search="search"
     @click-right-icon="search"
   >
-    <template #left-icon/>
+    <template #left-icon />
     <template #right-icon>
       <img class="w-[10.6px]" src="~/assets/images/search.png">
     </template>
@@ -36,6 +36,10 @@ function search() {
 .user-search {
   margin-bottom: 15px;
   padding: 0 16px;
+
+  :deep(.van-field__body) {
+    padding-right: 8px;
+  }
 
   :deep(.van-search__content--round) {
     background-color: rgba(255, 255, 255, 0.1);
