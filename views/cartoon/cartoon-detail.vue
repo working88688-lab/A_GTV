@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { CartoonChapter, CartoonData } from '~/types'
-// import 'vant/es/checkbox/style';
 
 const __ = useNuxtApp()
 const route = useRoute()
@@ -16,10 +15,10 @@ const { value: showBuy, open: open_Buy, close: close_Buy } = useBoolean()
 
 useNavbarTitle()
 
-const { data, loading, execute } = useMyFetch<CartoonData>({
-  api: 'api/book/detail',
+const { data, loading, execute } = useGtvFetch<CartoonData>({
+  api: '/api/manhua/detail',
   success() {
-    const { id, is_free, thumb, title } = data.value.detail
+    const { id, is_free, thumb, title } = data.value
     useDb('comics', {
       id,
       is_free,
@@ -34,11 +33,11 @@ const {
   reset: _refresh,
   loading: loadingDirs,
   refresh: refreshRecommends,
-} = useFetchList<CartoonChapter>({
-  api: 'api/book/list_episode',
+} = useFetchGtvList<CartoonData>({
+  api: '/api/manhua/recommend',
   params: {
     sort: 'asc',
-  },
+  }
 })
 
 let buy_resolver: any
@@ -55,12 +54,12 @@ const router = useRouter()
 function handleFreeAction(_item: CartoonChapter, _resolve?: any) {
   _resolve?.()
 
-  router.push(`/cartoon/reader?id=${route.query.id}&sid=${_item.episode}&title=${data.value?.detail?.title}`)
+  router.push(`/cartoon/reader?id=${route.query.id}&sid=${_item.episode}&title=${data.value?.title}`)
 }
 
-async function handleTips(item: CartoonChapter, _resolve: any) {
-  // 免费
-  if (item.is_free === 0) {
+async function handleTips(item: CartoonChapter,isPaid: boolean, _resolve: any) {
+  // 免费 大于10章前两章免费
+  if (item.is_free === 0 || !isPaid) {
     return handleFreeAction(item, _resolve)
   }
 
@@ -74,7 +73,7 @@ async function handleTips(item: CartoonChapter, _resolve: any) {
     }
   }
 
-  // 汤币
+  // 金币
   if (item.view_money !== 0) {
     if (item.is_pay === 1) {
       return handleFreeAction(item, _resolve)
@@ -84,14 +83,14 @@ async function handleTips(item: CartoonChapter, _resolve: any) {
   }
 }
 
-function onBeginReading(chapter: CartoonChapter) {
+function onBeginReading(chapter: CartoonChapter, isPaid: boolean) {
   return new Promise((resolve) => {
-    handleTips(chapter, resolve)
+    handleTips(chapter, isPaid, resolve)
   })
 }
 
 function onPay() {
-  listData.value = listData.value.map((item) => {
+  data.value.series = data.value.series.map((item) => {
     return item.episode === buy_episode.value.episode
       ? {
           ...item,
@@ -129,7 +128,7 @@ onBeforeRouteUpdate(async (to) => {
 const sort = ref(1)
 function sort_directory() {
   sort.value *= -1
-  listData.value.sort((a, b) => {
+  data.value.series.sort((a, b) => {
     if (sort.value === 1) {
       return a.episode - b.episode
     }
@@ -137,7 +136,7 @@ function sort_directory() {
     return b.episode - a.episode
   })
 
-  listData.value = [...listData.value]
+  data.value.series = [...data.value.series]
 }
 provide('sort_directory', {
   sort,
@@ -180,7 +179,7 @@ const { key, activeTab } = useKeepAlive({
 })
 
 const is_show_all_buy = computed(() => {
-  const { is_free, is_pay } = data.value?.detail ?? {}
+  const { is_free, is_pay } = data.value ?? {}
   return is_free === 2 && !is_pay
 })
 
@@ -194,9 +193,9 @@ function on_buy_all() {
     onPay: (e: any) => {
       execute({ id })
 
-      handleFreeAction(listData.value[0])
+      handleFreeAction(data.value.series[0])
     },
-    coins: data.value.detail.view_money,
+    coins: data.value.coins,
     type: 'mh',
     title: '购买整部漫画',
     _type: 2,
@@ -209,7 +208,7 @@ const { scrollTop } = useScrollTop(scrollEl)
 
 useEmitterListener('cache', (e) => {
   if (e.module === 'like' && e.data.id === route.query.id) {
-    data.value.detail.is_favorite = e.data.is_follow
+    data.value.is_favorite = e.data.is_follow
   }
 })
 </script>
@@ -231,16 +230,16 @@ useEmitterListener('cache', (e) => {
         :pull-down-refresh="refresh"
       >
         <div class="poster relative">
-          <dx-image :src="data.detail?.thumb" />
+          <dx-image :src="data?.thumb_full" />
 
           <div class="absolute left-0 bottom-0 w-full p-1 linear-bg-b">
             <h2 class="text-2xl line-clamp-2">
-              {{ data.detail?.title }}
+              {{ data?.title }}
             </h2>
             <div class="flex items-center gap-x-[19px] text-sm text-base3 pb-2">
-              <span v-if="data.detail?.views_count_str">{{'热度·' + data.detail?.views_count_str}}</span>
-              <span v-if="data.detail?.likes_count_str">{{'收藏·'+ data.detail?.likes_count_str+'人'}}</span>
-              <span>评论·xxx人</span>
+              <span v-if="data?.rating">{{'热度·' + $Utils.formatNumber(data?.rating ?? 0)}}</span>
+              <span v-if="data?.favorites">{{'收藏·'+ $Utils.formatNumber(data?.favorites ?? 0)+'人'}}</span>
+<!--              <span>评论·xxx人</span>-->
             </div>
 <!--            <div v-show="data.detail?.finished_str" class="text-sm">-->
 <!--              {{ data.detail?.tags }} | {{ data.detail?.series }}话 ({{ data.detail?.finished_str }})-->
@@ -249,15 +248,15 @@ useEmitterListener('cache', (e) => {
         </div>
         <div class="container-scroller p-1">
           <div class="text-base3 text-sm">
-            <dx-x-list class="mt-1" v-if="data.detail?.tags" :scrollbar="false">
+            <dx-x-list class="mt-1" v-if="data?.tags" :scrollbar="false">
               <ul class="flex justify-between items-center gap-x-[10px]">
-                <li class="cat-li" v-for="(item, index) in data.detail?.tags.split(',').map(s => `#${s}`)" :key="index">
+                <li class="cat-li" v-for="(item, index) in data?.tags_list.map(s => `#${s}`)" :key="index">
                   {{item}}
                 </li>
               </ul>
             </dx-x-list>
-            <h3 v-if="data.detail?.description" class="py-1 border-b-[1px] border-solid border-base9">
-              简介：{{ data.detail?.description }}
+            <h3 v-if="data?.description" class="py-1 border-b-[1px] border-solid border-base9">
+              简介：{{ data?.description }}
             </h3>
             <!-- 目录 start-->
             <p class="mt-[15px] mb-1 text-2xl text-white font-semibold">
@@ -268,16 +267,16 @@ useEmitterListener('cache', (e) => {
               ref="scroll"
               collapse
               :viewed-episodes="viewed_episodes"
-              :data="data.detail"
-              :episodes="listData"
+              :data="data"
+              :episodes="data.series"
               @read="onBeginReading"
             >
-              <template #header>
-                <div v-if="is_show_all_buy" class="flex-center ml-auto text-sm text-[#ec9331] mr-1 " @click="on_buy_all">
-                  <img class="!w-[21px] !h-[19px] mr-0.5" src="~/assets/image-icons/cart.png" alt="">
-                  整部购买
-                </div>
-              </template>
+<!--              <template #header>-->
+<!--                <div v-if="is_show_all_buy" class="flex-center ml-auto text-sm text-[#ec9331] mr-1 " @click="on_buy_all">-->
+<!--                  <img class="!w-[21px] !h-[19px] mr-0.5" src="~/assets/image-icons/cart.png" alt="">-->
+<!--                  整部购买-->
+<!--                </div>-->
+<!--              </template>-->
             </cartoon-directory>
             <!-- 目录 end-->
             <p class="mt-[15px] mb-1 text-2xl text-white font-semibold">
@@ -285,7 +284,7 @@ useEmitterListener('cache', (e) => {
             </p>
             <div class="grid grid-cols-3 gap-x-1 gap-y-2">
               <cartoon-item
-                v-for="cartoon in data.recommend_list"
+                v-for="cartoon in listData"
                 :key="cartoon.id"
                 :size="5"
                 :item="cartoon"
@@ -303,8 +302,8 @@ useEmitterListener('cache', (e) => {
         align="row"
         :use-toast="false"
         :size="0.5"
-        :like="data.detail?.is_favorite === 1"
-        api="api/comic/favorite"
+        :like="data?.is_like === 1"
+        api="api/manhua/liking"
         icon="star-o"
         active-icon="star"
       >

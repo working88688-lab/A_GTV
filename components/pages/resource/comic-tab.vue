@@ -10,7 +10,7 @@ const { com_sort_tab } = useGlobalStore()
     <template #config="{ data }">
       <div class="my-1 flex items-center justify-around">
         <template v-for="(item) in data">
-          <dx-link v-if="navigate(74)" class="flex-col-center mr-1" :to="navigate(74)">
+          <dx-link class="flex-col-center mr-1" :to="`/category?title=小说分类&type=comic&_type=${item.type}&key=${item.key}`">
             <div class="h-3.5 w-3.5 rounded-full">
               <dx-image :src="item.icon" />
             </div>

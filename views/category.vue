@@ -26,7 +26,7 @@ const MAP = {
   },
   comic: {
     config: {
-      api: 'api/comic/find_list',
+      api: '/api/manhua/filter',
       params: {
         size: 18,
       },
@@ -34,7 +34,7 @@ const MAP = {
     key: () => route.query.id as string,
     className: 'dx-grid-3',
     component: CartoonItem,
-    tab_api: 'api/comic/find_conf',
+    tab_api: '/api/manhua/filter',
     props: {
       size: 4.1,
     },
@@ -46,7 +46,11 @@ const module = computed(() => {
 
   return MAP[type]
 })
-
+const activeTab = computed(() => {
+  const value = route.query._type
+  const key = route.query.key
+  return {key: key || '', value: value || ''}
+})
 const params = ref({})
 const list = useTemplateRef('list')
 function on_tab_change(_params: any) {
@@ -61,11 +65,12 @@ const { key } = useKeepAlive({})
 
 <template>
   <div :key="key" class="container">
-    <dx-category-tabs v-if="key && module" :api="module.tab_api" @change="on_tab_change" />
+    <dx-category-tabs v-if="key && module" :activeTab="activeTab" :api="module.tab_api" @change="on_tab_change" />
     <div class="scroll-container mt-0.5">
       <dx-hoc-list
         v-if="key && module"
         ref="list"
+        is-gtv
         :key="module.key?.()"
         class="px-1"
         :use-watch="false"

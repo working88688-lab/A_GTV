@@ -24,15 +24,22 @@ export interface SeryItem {
   view_money: number
 }
 
+export interface CartoonChapter {
+  pid: number
+  episode: number
+  episode_title?: string
+  is_pay?: 0 | 1
+  is_free?: 0 | 1 | 2
+  view_money?: number
+}
+
 export interface CartoonData {
-  banner: AdItem[]
-  detail: {
     id: number
     author: string
     rating: number
     tags_list: string[]
     description: string
-    series: SeryItem[]
+    series: CartoonChapter[]
     is_like: 0 | 1
     favorites: number
     coins: number
@@ -44,14 +51,19 @@ export interface CartoonData {
     thumb: string
     title: string
     categories: string
-    views_count_str: string
-    likes_count_str: string
+    views_count_str?: string
+    likes_count_str?: string
     finished: 0 | 1
     update_time: string
     view_money: number
     is_free: 0 | 1 | 2
     tags: string
     finished_str: string
-  }
-  recommend_list: BaseCard[]
+    recommend?: number
+    status?:number
+    refresh_at?: string
+    from: number
+    now_total?: number
+    from_episode?: number
+    thumb_full: string
 }

@@ -1,17 +1,19 @@
 <script setup lang="tsx">
 import { useThrottleFn } from '@vueuse/core'
+import {useGtvFetch} from "~/composables/use-fetch";
 
 interface TabField {
-  field: string
-  conf: Array<{
-    id: number
-    name: string
+  name: string
+  items: Array<{
+    value: string | number
+    label: string
   }>
   active: any
 }
 const props = defineProps<{
   api: any
   tabs?: TabField[]
+  activeTab?: any
 }>()
 
 const emit = defineEmits<{
@@ -20,15 +22,15 @@ const emit = defineEmits<{
 const __ = useNuxtApp()
 const render_tabs = ref<TabField[]>([])
 if (props.api) {
-  const { data } = useMyFetch<TabField[]>({
+  const { data } = useGtvFetch<any>({
     api: props.api,
     immediate: true,
     success() {
-      data.value.forEach((item) => {
+      data.value?.category?.forEach((item:any) => {
+        const active = item.name === props.activeTab?.key ? props.activeTab.value : item.items?.[0]?.value
         render_tabs.value.push({
           ...item,
-          conf: [...(item?.conf ?? [])],
-          active: item.conf?.[0]?.id,
+          active,
         })
       })
     },
@@ -36,10 +38,10 @@ if (props.api) {
 }
 else if (props.tabs) {
   props.tabs.forEach((item) => {
+    const active = item.name === props.activeTab?.key ? props.activeTab.value : item.items?.[0]?.value
     render_tabs.value.push({
       ...item,
-      conf: [...(item?.conf ?? [])],
-      active: item.conf?.[0]?.id,
+      active,
     })
   })
 }
@@ -49,7 +51,7 @@ const active_tabs = computed(() => {
     (acc: Record<string, any>, cur: any) => {
       return {
         ...acc,
-        [`${cur.field}`]: cur.active,
+        [`${cur.name}`]: cur.active,
       }
     },
     {} as Record<string, any>,
@@ -76,7 +78,7 @@ function on_tab_change() {
     shrink
     @change="on_tab_change"
   >
-    <van-tab v-for="item in tab.conf" :title="item.name" :name="item.id" />
+    <van-tab v-for="item in tab.items" :title="item.label" :name="item.value" />
   </dx-tabs>
 </template>
 

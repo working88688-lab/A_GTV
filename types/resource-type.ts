@@ -205,11 +205,3 @@ export interface NovelChapter {
   txt: string
 }
 
-export interface CartoonChapter {
-  pid: number
-  episode: number
-  episode_title: string
-  is_pay: 0 | 1
-  is_free: 0 | 1 | 2
-  view_money: number
-}

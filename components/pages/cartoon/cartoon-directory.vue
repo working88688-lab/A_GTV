@@ -2,7 +2,7 @@
 import type {CartoonData, CartoonChapter} from '~/types'
 
 const props = withDefaults(defineProps<{
-  data?: CartoonData['detail']
+  data: CartoonData
   episodes?: CartoonChapter[]
   viewedEpisodes?: number[],
   collapse?: boolean
@@ -27,9 +27,12 @@ const showEpisodes = computed(() => props.collapse
   : props?.episodes)
 const showExpandBtn = computed(() => (props.collapse && props?.episodes && props?.episodes?.length > collapseNum))
 
+function isPaid(index:number) {
+  return ((props.data?.is_free === 1 || props.data?.is_free === 2 && props.data?.coins) && !(props.data.series.length >= 10&& index < 2))
+}
 
-function onRead(_item: CartoonChapter) {
-  emit('read', _item)
+function onRead(_item: CartoonChapter, isPaid: boolean) {
+  emit('read', _item, isPaid)
 }
 </script>
 
@@ -37,28 +40,27 @@ function onRead(_item: CartoonChapter) {
   <div class="scroll-container !overflow-auto">
     <div class="mb-2 flex items-center justify-between">
       <div class="flex items-center mt-1">
-        <span class="text-xl text-white">{{ data?.finished === 0 ? '连载中' : '已完结' }}</span>
-        <span class="mx-0.5 text-sm">({{ data?.update_time }})</span>
-        <span class="text-sm">更新至{{ data?.series }}话</span>
+        <span class="text-xl text-white">{{ data?.is_finish === 0 ? '连载中' : '已完结' }}</span>
+        <span class="text-sm">({{data.sub_tips}})</span>
       </div>
       <slot name="header"/>
       <div @click="sort_directory">
         <img class="!size-[20px]" src="~/assets/image-icons/sort.png" alt="icon">
       </div>
     </div>
-    <div class="flex flex-wrap gap-[20px]" :class="showExpandBtn ? 'mb-1': ''">
+    <div class="grid grid-cols-4 gap-[20px]" :class="showExpandBtn ? 'mb-1': ''">
       <div
-        v-for="item in showEpisodes"
+        v-for="(item,index) in showEpisodes"
         :key="item.episode"
         :class="{ 'bg-base2' : Number(route.query.sid) === item.episode }"
-        class="relative flex items-center py-[5.5px] px-[20px] border border-solid border-base3 rounded-[4px] text-sm text-white"
-        @click="onRead(item)"
+        class="relative flex items-center py-[5.5px] justify-center border border-solid border-base3 rounded-[4px] text-sm text-white"
+        @click="onRead(item, isPaid(index))"
       >
-        {{ item.episode_title }}
+        第{{ item.episode }}话
         <div class="absolute top-[-7.5px] right-0">
           <dx-pay-type
-            v-if="item.is_free === 1 || item.is_free === 2 && item?.view_money"
-            :coins="item?.view_money"
+            v-if="isPaid(index)"
+            :coins="data?.coins"
           />
           <span v-else class="free-tips rounded-sm text-tiny flex-center">免费</span>
         </div>
