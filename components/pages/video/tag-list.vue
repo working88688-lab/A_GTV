@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 const props = withDefaults(defineProps<{
   limit?: number
+  list?: string[]
 }>(), {
   limit: 3,
 })
@@ -9,22 +10,10 @@ const emit = defineEmits<{
   'sure': [e: any[]]
 }>()
 const __ = useNuxtApp()
-const checked = ref([{ id: 1, name: '拜金女' }])
+const checked = ref<string[]>([])
 
-const list = [
-  { id: 1, name: '拜金女' },
-  { id: 2, name: '拜金女' },
-  { id: 3, name: '拜金女' },
-  { id: 4, name: '拜金女' },
-  { id: 5, name: '拜金女' },
-  { id: 6, name: '拜金女' },
-  { id: 7, name: '拜金女' },
-  { id: 8, name: '拜金女' },
-  { id: 9, name: '拜金女' },
-]
-
-function getActive(id: number) {
-  return checked.value.find(it => it.id === id)
+function getActive(val: string) {
+  return checked.value.find(it => it === val)
 }
 
 function onClose() {
@@ -39,9 +28,9 @@ function onSubmit() {
   onClose()
 }
 
-function handleClick(item: any) {
+function handleClick(item: string) {
   // 重复点击为取消
-  const index = checked.value.findIndex(it => it.id === item.id)
+  const index = checked.value.findIndex(it => it === item)
   if (index !== -1) {
     checked.value.splice(index, index + 1)
     return
@@ -80,12 +69,12 @@ function handleClick(item: any) {
       <!-- list -->
       <div class="tag-list">
         <div
-          v-for="item in list"
-          :key="item.id"
-          :class="`tag-item${getActive(item.id) ? ' active' : ''}`"
+          v-for="(item, index) in list"
+          :key="index"
+          :class="`tag-item${getActive(item) ? ' active' : ''}`"
           @click="handleClick(item)"
         >
-          #{{ item.name }}
+          #{{ item }}
         </div>
       </div>
     </div>
@@ -95,9 +84,13 @@ function handleClick(item: any) {
 <style lang="less" scoped>
 .tag-wrapper {
   height: 100vh;
+  display: flex;
+  flex-direction: column;
 
   .tag-list {
     padding: 16px;
+    flex: 1;
+    overflow: auto;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;

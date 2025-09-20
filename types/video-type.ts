@@ -118,7 +118,6 @@ export interface TwoColumnItem extends UserInfo {
   items: VideoItem[]
 }
 
-
 export interface FilterPageItem extends VideoItem {
   image_url: string
   play_count: number
@@ -134,5 +133,16 @@ export interface CollectionItem {
 }
 
 export interface EpisodesItem {
-  
+
+}
+
+export interface VideoPreUpload {
+  is_fee: number
+  is_maker: number
+  price_max: number
+  price_strong: string
+  price_text: string
+  rule: any
+  rule_text: string
+  tags: string[]
 }

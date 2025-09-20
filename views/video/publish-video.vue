@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { CategoryItem } from '@types'
+import type { CategoryItem, VideoPreUpload } from '@types'
 import type { FormInstance, UploaderFileListItem } from 'vant'
 
 interface MyUploaderFileListItem extends UploaderFileListItem {
@@ -56,80 +56,47 @@ const { validate } = useValidator(
 const {
   data: topics,
   loading,
-} = useMyFetch<CategoryItem[]>({
-  api: 'api/MvSearch/getStyle',
+} = useGtvFetch<VideoPreUpload>({
+  api: '/api/mv/preUpload',
   immediate: true,
+  success() { },
 })
-
-// 自定义标签
-const customTag = ref()
-const customTags = ref<string[]>([])
 
 const selectTopic = ref<CategoryItem[]>([])
 const showPicker = ref(false)
 
+// 标签回显
 const selectTopicIds = computed(() => {
-  return selectTopic.value.map(item => item.id)
+  return selectTopic.value.join(',')
 })
-const selectTopicTitles = computed(() => {
-  return [...selectTopic.value.map(item => item.name), ...customTags.value].join(',')
-})
-function clearPicked() {
-  showPicker.value = false
-  selectTopic.value = []
-}
 
 function openTagPicker() {
   showPicker.value = true
 }
-
+// 选择标签
 function onSelectTopic(tag: CategoryItem[]) {
   selectTopic.value = tag
 }
 
-function addCustomTag() {
-  if (customTag.value?.length > 4) {
-    return __.$Toast('最多4个字')
-  }
-  if (customTag.value) {
-    if ((selectTopic.value.length + customTags.value.length) < 4) {
-      customTags.value.push(customTag.value)
-      customTag.value = ''
-    }
-    else {
-      __.$Toast('最多可添加4个标签')
-    }
-  }
-}
-
-function onRemoveCustomTag(index: number) {
-  customTags.value.splice(index, 1)
-}
-
-const checkApi = __.$Api.createApi({
-  url: 'api/Produce/check',
-})
 // 提交
 const submiting = ref(false)
-const hasRed = ref(false)
 const formRef = useTemplateRef<FormInstance>('form')
+
+// 提交
 function submit() {
   formRef.value?.submit()
 }
 async function onSubmit() {
-  // if (!hasRed.value) {
-  //   return __.$Toast('请确认已经阅读【汤头条视频上传规范】')
-  // }
-  const createSubmit = __.$Api.createApi({
-    url: formState.type === 'long' ? 'api/Produce/createFeatured' : 'api/Produce/createSmall',
+  const createSubmit = __.$Api.createGtvApi({
+    url: '/api/mv/upload',
     axiosConfig: {
+      showSuccess: true,
     },
   })
-
   try {
     submiting.value = true
-    const { coins: amount, images, title, videos } = formState
-    const tags = [...selectTopicIds.value, ...customTags.value]
+    const { coins, images, title, videos } = formState
+    const tags = [...selectTopicIds.value]
     const mv = videos.map(item => item.url).join(',')
     const cover = images[0]
     await validate({
@@ -140,58 +107,17 @@ async function onSubmit() {
       video_type: 'r2',
     })
 
-    const result = await checkApi({}) as any
-    const { can_release_fee, can_release, can_not_release_tips, can_not_release_fee_tips } = result.data
-    if (amount && amount > 0 && can_release_fee === 0) {
-      return __.$Toast(can_not_release_fee_tips)
-    }
-
-    if (!amount && can_release === 0) {
-      return __.$Toast(can_not_release_tips)
-    }
-    const res = await createSubmit({
+    const params = {
       title,
       tags: selectTopicIds.value,
-      tagText: customTags.value.join(','),
-      mv: {
-        source: mv,
-        amount,
-        title,
-      },
-      cover: {
-        url: cover.url,
-        width: cover.width,
-        height: cover.height,
-      },
-    })
-
-    if (res.status === 200) {
-      reset()
-
-      if (user.value.creator === 0) {
-        __.$Alert({
-          title: '加入 创作者享有特权',
-          message: () => h('div', { class: 'grid grid-cols-2 gap-0.5' }, [
-            h('div', { class: 'rounded-sm bg-base1 p-1' }, [h('div', { style: { color: '#fff' } }, '千万平台分红'), h('div', { style: { fontSize: '0.32rem' } }, '视频你来发，平台帮你赚钱，月薪平均1W+')]),
-            h('div', { class: 'rounded-sm bg-base1 p-1' }, [h('div', { style: { color: '#fff' } }, '全链路流量池'), h('div', { style: { fontSize: '0.32rem' } }, '平台旗下18款流量产品曝光机会，收益翻倍涨+')]),
-            h('div', { class: 'rounded-sm bg-base1 p-1' }, [h('div', { style: { color: '#fff' } }, '汤精阁创作培训'), h('div', { style: { fontSize: '0.32rem' } }, '1部手机即可开始创作平台全程辅导+')]),
-            h('div', { class: 'rounded-sm bg-base1 p-1' }, [h('div', { style: { color: '#fff' } }, '无限盈利空间'), h('div', { style: { fontSize: '0.32rem' } }, '平均一部剪辑过几分钟的短片，就变现几百元+')]),
-          ]),
-          confirmButtonText: '申请成为创作者',
-          showCancelButton: true,
-        }).then(() => {
-          router.replace('/my/blogger')
-        })
-      }
-      else {
-        __.$Alert({
-          message: '发布成功，等待后台审核',
-          confirmButtonText: '确定',
-        }).then(() => {
-          router.replace('/my/creation')
-        })
-      }
+      coins,
+      img_url: cover.url,
+      url: mv,
+      thumb_width: cover.width,
+      thumb_height: cover.height,
     }
+    const res = await createSubmit(params)
+    reset()
   }
   catch (error) {
     // ignore
@@ -210,7 +136,6 @@ function reset() {
   formState.images = []
   formState.videos = []
   submiting.value = false
-  clearPicked()
 }
 const { key } = useKeepAlive({
   reset,
@@ -225,30 +150,11 @@ const { key } = useKeepAlive({
 <template>
   <div v-if="key" :key="key" class="container">
     <div class="scroll-container">
-      <dx-list>
+      <dx-list :loading="loading">
         <van-form ref="form" @submit="onSubmit">
           <van-cell-group inset :border="false">
-            <!-- <van-field
-              class="dx-form-input"
-              label-align="top"
-              name="radio"
-              label="类型"
-              :border="false"
-            >
-              <template #input>
-                <van-radio-group v-model="formState.type" direction="horizontal">
-                  <van-radio class="!mr-3" shape="dot" name="long">
-                    长视频
-                  </van-radio>
-                  <van-radio class="!mr-3" shape="dot" name="small">
-                    小视频
-                  </van-radio>
-                </van-radio-group>
-              </template>
-            </van-field> -->
-
             <van-field
-              v-model="selectTopicTitles"
+              v-model="selectTopicIds"
               class="dx-form-input topic-picker"
               is-link
               readonly
@@ -274,7 +180,8 @@ const { key } = useKeepAlive({
               :border="false"
               type="number"
               class="dx-form-input amount"
-              placeholder="设置价格0-999 金币"
+              :max="topics.price_max"
+              :placeholder="`设置价格0-${topics.price_max || 0} 金币`"
               autocomplete="off"
               clearable
             >
@@ -308,14 +215,6 @@ const { key } = useKeepAlive({
               label="上传视频 最大800M以内"
               tips=""
             />
-
-            <!-- <div class="flex justify-center mt-3">
-              <van-checkbox v-model="hasRed" checked-color="#ee0a24">
-                请阅读并遵守 <dx-link :to="`/webview?url=${config.upload_protocol}&title=视频上传协议`" class="text-blue-200" @click.stop>
-                  《汤头条视频上传规范》
-                </dx-link>
-              </van-checkbox>
-            </div> -->
           </van-cell-group>
         </van-form>
       </dx-list>
@@ -334,7 +233,9 @@ const { key } = useKeepAlive({
   </div>
 
   <tag-list
+    v-if="topics.tags?.length"
     v-model:show="showPicker"
+    :list="topics.tags"
     @sure="onSelectTopic"
   />
 </template>
