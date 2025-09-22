@@ -22,8 +22,8 @@ useKeepAlive({
       v-model:active="sort"
       theme="line"
       center
-      nav
       class="tab"
+      gap="18px"
     >
       <van-tab v-for="item in mv_nag_tab" :title="item.name" :name="item.sort">
         <!-- 列表 -->
@@ -34,7 +34,7 @@ useKeepAlive({
             sort: item.sort,
           }"
           :is-gtv="true"
-          class="dx-grid-2 px-2.2 mt-2.1"
+          class="dx-grid-2 px-2.2"
         >
           <template #item="{ item: el }">
             <video-item :key="el.id" :item="el" />

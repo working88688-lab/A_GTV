@@ -106,7 +106,7 @@ export default defineComponent({
       },
       video: {
         config: (_params = {}) => ({
-          api: 'api/mvList/tagByName',
+          api: 'api/mv/listOfTag',
           params: {
             ...get_url_query(),
             ..._params,
@@ -148,9 +148,58 @@ export default defineComponent({
         className: 'dx-grid-2',
         component: RecommendItem,
       },
+      find: {
+        config: (_params = {}) => ({
+          api: route.query.api,
+          params: {
+            ...get_url_query(),
+            ..._params,
+          },
+          adConfig: {
+            key: 'list_ads',
+          },
+        }),
+        component: VideoItem,
+        className: 'dx-grid-2',
+        props: {},
+      },
+      discover: {
+        config: (_params = {}) => ({
+          api: '/api/tabnew/listOfTag',
+          params: {
+            ...get_url_query(),
+            ..._params,
+          },
+          adConfig: {
+            key: 'list_ads',
+          },
+        }),
+        component: VideoItem,
+        className: 'dx-grid-2',
+        props: {
+          lines: true,
+        },
+      },
+      home: {
+        config: (_params = {}) => ({
+          api: '/api/tabnew/list_tab_mv',
+          params: {
+            ...get_url_query(),
+            ..._params,
+          },
+          adConfig: {
+            key: 'list_ads',
+          },
+        }),
+        component: VideoItem,
+        className: 'dx-grid-2',
+        props: {},
+      },
 
     } as PageModule
-    const { porn_sort_tab, picture_sort_tab, post_sort_tab } = useGlobalStore()
+
+    const { porn_sort_tab, picture_sort_tab, post_sort_tab, homeConfig } = useGlobalStore()
+    const { mv_find_tab, mv_nag_tab, mv_original_tab: original_tag, cartoon_tab } = homeConfig
     const TABS = {
       game: porn_sort_tab,
       picture: picture_sort_tab,
@@ -164,6 +213,11 @@ export default defineComponent({
         { name: 'new', title: '最新' },
         { name: 'hot', title: '最热' },
       ],
+      find: mv_find_tab,
+      home: mv_nag_tab,
+      discover: mv_find_tab,
+      anime: cartoon_tab,
+      original_tag,
     }
 
     const module = computed(() => {
@@ -175,7 +229,7 @@ export default defineComponent({
     const tabs = computed(() => {
       const type = route.query._type as keyof typeof TABS
 
-      return TABS[type]
+      return route.query.has_sort === '0' ? null : TABS[type]
     })
     const { key } = useKeepAlive({
       active() {
@@ -198,7 +252,8 @@ export default defineComponent({
       }
       return (
         <dx-hoc-list
-          class={['px-1', module.value.className]}
+          class={['px-2.2', module.value.className]}
+          is-gtv={true}
           v-slots={slots}
           {...module.value.config?.(_params)}
         >
@@ -208,10 +263,10 @@ export default defineComponent({
 
     const render_tab_list = () => {
       return (
-        <dx-tabs class="first-no-padding" shrink v-model:active={tab_state.value}>
-          {tabs.value.map((tab: any) => {
+        <dx-tabs class="first-no-padding" gap="18px" shrink theme="line" v-model:active={tab_state.value}>
+          {tabs.value && tabs.value.map((tab: any) => {
             return (
-              <van-tab {...tab}>
+              <van-tab {...tab} title={tab.name}>
                 {render_list({
                   [module.value.sortKey || 'sort']: tab.name,
                 })}
@@ -231,4 +286,8 @@ export default defineComponent({
 })
 </script>
 
-<style scoped></style>
+<style scoped>
+.container {
+  --van-padding-xs: 16px;
+}
+</style>

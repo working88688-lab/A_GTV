@@ -44,7 +44,7 @@ const ICONS = {
     icon: itemIcon5,
     name: '热门分类',
     tap: () => {
-      router.push('/user/fan-rank')
+      router.push('/home/type')
     },
   },
 } as any

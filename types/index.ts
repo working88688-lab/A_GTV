@@ -29,7 +29,7 @@ export interface TabItem {
   id: number
   name: string
   title: string
-  type: number
+  type: number | string
   api: string
   api_list: string
   isDefault: boolean

@@ -44,6 +44,7 @@ export interface Novel {
   chapter_count: number
   description: string
   thumbnail: string
+  thumb_full: string
   is_end: 0 | 1
   type: 0 | 1 | 2
   id: number | string
@@ -59,6 +60,11 @@ export interface Novel {
   updated_at: string
   first_chapter: any
   last_chapter: any
+
+  title: string
+  desc: string
+  status: number
+  rating: number
 }
 
 export interface Ai {

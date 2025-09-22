@@ -120,13 +120,17 @@ onMounted(() => {
           </div>
 
           <div class="vip-banner flex">
-            <dx-link class="banner-item vip" to="/my/vip?type=0">
+            <dx-link class="banner-item vip" to="/my/vip">
               <div v-if="!user.is_vip">
-                <p class="text-base text-[var(--vip-active-color)] mb-0.5">请前往开通会员</p>
-                <p class="text-tiny text-[#dddddd]">享无限看片，购片折扣等权益</p>
+                <p class="text-base text-[var(--vip-active-color)] mb-0.5">
+                  请前往开通会员
+                </p>
+                <p class="text-tiny text-[#dddddd]">
+                  享无限看片，购片折扣等权益
+                </p>
               </div>
             </dx-link>
-            <dx-link class="banner-item coin relative" to="/my/recharge?type=0">
+            <dx-link class="banner-item coin relative" to="/my/recharge">
               <div class="text-base text-[#f80] font-medium absolute bottom-[9px] left-[10px] w-[140px]">
                 当前余额：{{ user?.coins }}
               </div>

@@ -78,6 +78,7 @@ defineExpose({
         :active-tab
         :tab
         :index
+        :is-rec="tab.type === props.recKey"
       />
     </van-tab>
   </dx-tabs>

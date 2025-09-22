@@ -122,7 +122,10 @@ export interface GlobalState {
   labelList: labelItem[]
 
   homeConfig: {
-    mv_nag_tab: SortType[],
+    mv_nag_tab: SortType[]
     tg: string
+    mv_find_tab: SortType[]
+    mv_original_tab: SortType[]
+    cartoon_tab: SortType[]
   }
 }

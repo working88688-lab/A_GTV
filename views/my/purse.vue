@@ -58,7 +58,7 @@ const { value: withdrawLayer, open: showWithdraw } = useBoolean()
             商城
           </h2>
           <div class="px-1">
-            <van-cell is-link to="/my/recharge?type=0">
+            <van-cell is-link to="/my/vip">
               <template #title>
                 <div class="flex items-center">
                   <img class="!size-3" src="~/assets/images/user/iconActiveMember.png" alt="">

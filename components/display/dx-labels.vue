@@ -1,26 +1,19 @@
 <script setup lang="ts">
-import type { TagItem } from '~/types'
-
 const props = defineProps<{
   items?: any[]
 }>()
-const router = useRouter()
-
-function labelClickTap(item: TagItem) {
-  router.push(`/home/label?_type=home&construct_id=${item.id}&title=${item.title}&has_sort=1`)
-}
 </script>
 
 <template>
   <div class="label-wrapper flex">
-    <div
+    <dx-link
       v-for="item in items"
       :key="item.id"
       class="label text-normal"
-      @click="labelClickTap(item)"
+      :to="`/tag?_type=home&construct_id=${item.id}&title=${item.title}&has_sort=1`"
     >
       {{ item.title }}
-    </div>
+    </dx-link>
   </div>
 </template>
 
