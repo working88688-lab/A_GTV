@@ -291,9 +291,8 @@ onBeforeMount(async () => {
               @pay="handleTips(item, index)"
             />
 
-            <div class="py-2.5 text-center">
+            <div v-if="pageData?.series?.length > 12" class="py-2.5 text-center border-b border-[#444]">
               <dx-button
-                v-if="pageData?.series?.length > 12"
                 round
                 type="default"
                 class="all"
@@ -304,7 +303,7 @@ onBeforeMount(async () => {
             </div>
 
             <!-- 推荐 -->
-            <div class="recommend py-2.5 border-t border-[#444]">
+            <div class="recommend py-2.5">
               <h3 class="text-2xl mb-2.1">
                 为您推荐
               </h3>
