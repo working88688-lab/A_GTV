@@ -1,80 +1,99 @@
 <script lang="tsx">
 import type { PropType } from 'vue'
-import type { NovelChapter } from '~/types'
+import type { Novel } from '~/types'
+import iconCoin from '@assets/images/home/icon-gold.png'
 
 export default defineComponent({
   props: {
     item: {
-      type: Object as PropType<NovelChapter>,
+      type: Object as PropType<Novel>,
       default: () => ({}),
+    },
+    data: {
+      type: Object,
+      default: () => ({})
+    },
+    index: {
+      type: Number,
+      default: undefined
     },
   },
   emits: ['pay'],
   setup(props, { emit }) {
     const __ = useNuxtApp()
-    const route = useRoute()
-    const router = useRouter()
-    const refresh = useRefresh()
     const item = props.item
     const check_pay = () => {
-      __.$Emitter.emit('pay', {
-        api: NOVEL_BUY_CHAPTER,
-        params: {
-          id: route.query.id,
-          chapter_id: item.id,
-        },
-        onPay: (e: any) => {
-          emit('pay', item)
-          refresh.set('novel-detail')
+      emit('pay')
+    }
 
-          const isDetail = route.name === 'novel-detail'
-          const action = isDetail ? 'push' : 'replace'
-          router[action](`/novel/reader?id=${route.query.id}&chapter_id=${item.id}&title=${item.name}`)
-        },
-        coins: item.coins,
-        type: 'novel',
-        title: '购买小说章节',
-        _type: item.type,
-      })
+    const renderCoins = (conin: number) => {
+      return <dx-pay-type coins={conin} />
+    }
+    const renderVip = () => {
+      return <dx-pay-type coins={0} />
+    }
+    const renderFree = () => {
+      return <div></div>
+    }
+
+    const renderIcon = () => {
+      const { data, index = 0 } = props
+      const seriesList = data.series
+      const coins = data.coins
+
+      if (seriesList.length == 1 || (seriesList.length > 1 && seriesList.length <= 5)) {
+        if (coins > 0) {
+          return renderCoins(coins)
+        } else {
+          return renderVip()
+        }
+      }
+
+      if (seriesList.length > 5 && seriesList.length < 10) {
+        if (index > 0 && index <= 1) {
+          return renderFree()
+        } else {
+          if (coins > 0) {
+            return renderCoins(coins)
+          } else {
+            return renderVip()
+          }
+        }
+      }
+
+      if (seriesList.length >= 10) {
+        if (index > 0 && index <= 2) {
+          return renderFree()
+        } else {
+          if (coins > 0) {
+            return renderCoins(coins)
+          } else {
+            return renderVip()
+          }
+        }
+      }
+
+      return null
     }
 
     const render_content = () => {
       return (
         <>
-          <span class="mr-1 flex-1 truncate text-base">{item.name}</span>
-          {props.item.type === 0
-            ? (
-                <span class="rounded-sm border border-solid border-base3 text-white px-1 py-[3px]">免费</span>
-              )
-            : props.item.type === 2
-              ? (
-                  <span class="rounded-sm bg-[#e5b87c] text-[#911e04] px-1 py-[3px]">
-                    {item.coins}
-                    金币
-                  </span>
-                )
-              : (
-                  <span class="rounded-sm bg-primary text-white px-1 py-[3px]">VIP</span>
-                )}
+          <span class="mr-1 flex-1 truncate text-base">第{item.series}话{item.title}</span>
+          {renderIcon()}
         </>
       )
     }
 
     return () =>
-      props.item.is_pay === 0
-        ? (
-            <div class="flex items-center py-1 text-mini text-base13" onClick={check_pay}>
-              {render_content()}
-            </div>
-          )
-        : (
-            <dx-link
-              class="flex items-center py-1 text-mini text-base13"
-              to={`/novel/reader?id=${route.query.id}&chapter_id=${item.id}&title=${item.name}`}
-            >
-              {render_content()}
-            </dx-link>
-          )
+      (
+        <div class="flex items-center py-1 text-normal text-[#eeeeee] border-b border-[#444]" onClick={check_pay}>
+          {render_content()}
+        </div>
+      )
   },
 })
 </script>
+
+<style scoped lang="less">
+</style>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { format_url_params } from '@utils/helper'
+
 const props = defineProps<{
   api: string
   title: string
@@ -8,9 +9,14 @@ const props = defineProps<{
 </script>
 
 <template>
-  <dx-hoc-list :api="props.api" fields="data" :pullup="false" :is-gtv="true">
+  <dx-hoc-list
+    :api="props.api"
+    fields="data"
+    :pullup="false"
+    :is-gtv="true"
+  >
     <template #header="{ data }">
-      <dx-ads class="px-1.5" :items="data?.ads ?? []"></dx-ads>
+      <dx-ads class="px-1.5" :items="data?.ads ?? []" />
       <div class="graphic-filter-state between" :class="props.type === 'comics' ? 'icon-type-two' : 'icon-type-one'">
         <div
           v-for="(_item, index) in data?.icon"
@@ -20,7 +26,7 @@ const props = defineProps<{
               title: props.title,
               _type: _item.type,
               type: props.type,
-              key: _item.key
+              key: _item.key,
             })}`
           "
           class="graphic-filter-item flex-col-center"
@@ -31,7 +37,7 @@ const props = defineProps<{
           <div class="title">{{ _item.name }}</div>
         </div>
       </div>
-      <div class="graphic-line"></div>
+      <div class="graphic-line" />
     </template>
     <template #item="{ item: card, index }">
       <div v-if="card.show_style === 'H-1*N'" :key="index" class="graphic-layout-item px-2.2">
@@ -42,7 +48,7 @@ const props = defineProps<{
               tab_id: card.tab_id,
               title: card.tab_name,
               _type: props.type,
-              _sort_key: 'order'
+              _sort_key: 'order',
             })}`"
             class="more"
           >
@@ -52,9 +58,17 @@ const props = defineProps<{
         <div class="dx-list !p-0" @touchmove.stop>
           <dx-x-list>
             <template v-if="card.items?.length > 0">
-              <novel-item v-for="(cardItem, cardIndex) in card?.items" :key="cardItem.id" :item="cardItem" type="card" class="graphic-information" />
+              <novel-item
+                v-for="(cardItem) in card?.items"
+                :key="cardItem.id"
+                :item="cardItem"
+                type="card"
+                class="graphic-information"
+              />
             </template>
-            <div v-else class="comics-empty">数据为空</div>
+            <div v-else class="comics-empty">
+              数据为空
+            </div>
           </dx-x-list>
         </div>
       </div>
@@ -66,40 +80,56 @@ const props = defineProps<{
               tab_id: card.tab_id,
               title: card.tab_name,
               _type: props.type,
-              _sort_key: 'order'
+              _sort_key: 'order',
             })}`"
             class="more"
           >
             查看更多 >
           </nuxt-link>
         </div>
-        <div class="dx-grid-3 graphic-layout-three">
+        <div class="dx-grid-3 graphic-layout-three p-0">
           <template v-if="card.items?.length > 0">
-            <novel-item v-for="(cardItem, cardIndex) in card?.items" :key="cardItem.id" :item="cardItem" type="card" />
+            <novel-item
+              v-for="(cardItem) in card?.items"
+              :key="cardItem.id"
+              :item="cardItem"
+              type="card"
+            />
           </template>
-          <div v-else class="comics-empty">数据为空</div>
+          <div v-else class="comics-empty">
+            数据为空
+          </div>
         </div>
       </div>
       <div v-else-if="card.show_style === 'V-2*N'" :key="index + 2" class="graphic-layout-item px-2.2">
         <div class="graphic-index-title">
-          <div class="title">{{ card.tab_name }}</div>
+          <div class="title">
+            {{ card.tab_name }}
+          </div>
           <nuxt-link
             :to="`/series?${format_url_params({
               tab_id: card.tab_id,
               title: card.tab_name,
               _type: props.type,
-              _sort_key: 'order'
+              _sort_key: 'order',
             })}`"
             class="more"
           >
             查看更多 >
           </nuxt-link>
         </div>
-        <div class="dx-grid-2 gap-1 px-1">
+        <div class="dx-grid-2 gap-1 px-0">
           <template v-if="card.items?.length > 0">
-            <novel-item v-for="(cardItem, cardIndex) in card?.items" :key="cardItem.id" :item="cardItem" type="card" />
+            <novel-item
+              v-for="(cardItem) in card?.items"
+              :key="cardItem.id"
+              :item="cardItem"
+              type="card"
+            />
           </template>
-          <div v-else class="comics-empty">数据为空</div>
+          <div v-else class="comics-empty">
+            数据为空
+          </div>
         </div>
       </div>
     </template>

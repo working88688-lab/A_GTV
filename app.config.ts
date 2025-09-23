@@ -484,11 +484,11 @@ export default defineAppConfig({
       path: '/novel/detail',
       meta: {
         keepalive: true,
-        title: '',
-        nav: {
-          icon: 'share2',
-          to: '/share/index',
-        },
+        // title: '',
+        // nav: {
+        //   icon: 'share2',
+        //   to: '/share/index',
+        // },
       },
     },
     {

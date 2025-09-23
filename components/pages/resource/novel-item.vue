@@ -23,7 +23,7 @@ const props = withDefaults(
             <img class="size-[20px] mr-[2px]" src="~/assets/images/resource/views.png">
             <span class="text-mini">{{ $Utils.formatNumber(item.rating) }}</span>
           </div>
-          <div :class="`text-tiny status ${item.status === 1 ? ' end' : ''}`">{{ item.status === 1 ? '完结' : '连载中' }}</div>
+          <div :class="`text-tiny status ${item.is_finish === 1 ? ' end' : ''}`">{{ item.is_finish === 1 ? '完结' : '连载中' }}</div>
         </div>
         <!-- <div class="absolute right-[4px] top-[4px] text-tiny">
           <dx-pay-type
@@ -40,30 +40,32 @@ const props = withDefaults(
       </div>
     </template>
     <template v-else>
-      <div class="flex items-end">
-        <div class="w-[90px] max-w-full flex-shrink-0">
+      <div>
+        <div class="flex-shrink-0">
           <dx-cover class="aspect-h-4 aspect-w-3" :poster="item.thumb_full">
-            <div class="absolute right-[4px] top-[4px] text-tiny">
+            <div v-if="showViewCount" class="absolute bottom-[6px] left-[5px] right-[6px] flex items-center justify-between">
+              <div class="flex-center">
+                <img class="size-[20px] mr-[2px]" src="~/assets/images/resource/views.png">
+                <span class="text-mini">{{ $Utils.formatNumber(item.rating) }}</span>
+              </div>
+            </div>
+            <!-- <div class="absolute right-[4px] top-[4px] text-tiny">
               <dx-pay-type
                 v-if="item.type === 1 || item.type === 2 && item?.coins"
                 :coins="item?.coins"
               />
-            </div>
+            </div> -->
           </dx-cover>
         </div>
-        <div class="ml-1 flex-1 overflow-hidden">
-          <div class="mb-0.5 truncate text-default text-base13">
+        <div class="flex-1 overflow-hidden">
+          <div class="mb-0.5 mt-[2px] truncate text-sm text-base13">
             {{ item.title }}
           </div>
-          <div class="line-clamp-3 min-h-[54px] text-sm text-base3">
-            {{ item.desc }}
-          </div>
-          <div class="mt-1 flex items-center text-sm text-base3">
-            <span v-if="showViewCount" class="mr-auto">{{ $Utils.formatNumber(item.rating) }}观看</span>
-            <span>
-              <template v-if="item.is_end">完结</template>
-              <template v-else>连载中/最新{{ item.chapter_count }}章</template>
+          <div class="flex items-center">
+            <span v-if="item.is_finish" class="text-base3 text-tiny">
+              完结 · 共{{ item.newest_series }}话
             </span>
+            <span v-else class=" text-myellow text-tiny">连载中 · 更新{{ item.newest_series }}章</span>
           </div>
         </div>
       </div>

@@ -13,7 +13,14 @@ export default defineComponent({
     return () => (
       <span class={`flex-center dx-pay-type rounded-sm text-tiny text-white ${props.coins ? 'is-coin' : 'is-vip'}`}>
         { slots.default?.() }
-        {props.coins ? <b class={'flex-center'}><img src={iconCoin} alt="" />{props.coins}</b> : 'VIP'}
+        {props.coins
+          ? (
+              <b class="flex-center">
+                <img src={iconCoin} alt="" />
+                {props.coins}
+              </b>
+            )
+          : 'VIP'}
       </span>
     )
   },
