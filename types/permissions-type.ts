@@ -17,8 +17,9 @@ export type ResourceType =
   | 'pic'
 
   | 'chat'
+  | 'seed'
 
-export type AwResourceType = 'mv' | 'mv_feature' | 'mv_original' | 'post'
+export type AwResourceType = 'mv' | 'mv_feature' | 'mv_original' | 'post' | 'seed'
 
 export type AwResourceDiscount = 'mv_discount_aw' | 'mv_feature_discount_aw' | 'mv_original_discount_aw' | 'post_discount_aw'
 

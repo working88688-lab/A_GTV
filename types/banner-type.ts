@@ -5,4 +5,6 @@ export interface BannerItem {
   url: string
   title: string
   item: any[]
+  icon: string
+  name: string
 }

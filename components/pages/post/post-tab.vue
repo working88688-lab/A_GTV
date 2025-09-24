@@ -47,7 +47,7 @@ function refreshCallBack() {
       </dx-resource-list>
     </template>
   </dx-tab-view>
-  <van-floating-bubble 
+  <van-floating-bubble
     v-if="active"
     class="!top-[-40px]"
     axis="xy">

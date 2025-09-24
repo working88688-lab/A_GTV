@@ -127,5 +127,6 @@ export interface GlobalState {
     mv_find_tab: SortType[]
     mv_original_tab: SortType[]
     cartoon_tab: SortType[]
+    seed_tab: SortType[]
   }
 }

@@ -545,6 +545,15 @@ export default defineAppConfig({
         keepalive: true,
       },
     },
+    // 种子详情页
+    {
+      name: 'seed-detail',
+      path: '/post/seed',
+      meta: {
+        keepalive: true,
+        title: '资源详情'
+      },
+    },
     {
       name: 'audio-detail',
       path: '/audio/detail',
