@@ -11,7 +11,7 @@ const route = useRoute()
 const MAP = {
   novel: {
     config: {
-      api: 'api/novel/find_list',
+      api: '/api/story/filter',
       params: {
         size: 18,
       },
@@ -19,7 +19,7 @@ const MAP = {
     key: () => route.query.id as string,
     className: 'dx-grid-3',
     component: NovelItem,
-    tab_api:'api/novel/find_conf',
+    tab_api:'/api/story/filter',
     props: {
       type: 'card',
     },

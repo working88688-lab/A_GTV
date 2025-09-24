@@ -72,7 +72,7 @@ const params_pay_type = computed(() => {
 })
 function open_popup(type: PayType) {
   if (type === 0 && detail.value.free_num === 0) {
-    return router.push('/my/recharge?type=0')
+    return router.push('/my/vip')
   }
 
   pay_type.value = type

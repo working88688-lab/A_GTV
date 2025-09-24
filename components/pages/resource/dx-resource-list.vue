@@ -22,6 +22,7 @@ const props = withDefaults(
     active?: boolean
     isGtv?: boolean
     usePage?: boolean
+    fields?: string
   }>(),
   {
     bannerKey: 'ads',
@@ -29,7 +30,8 @@ const props = withDefaults(
     showTopRunner: true,
     sortKey: 'sort',
     usePage: false,
-    isGtv: false
+    isGtv: false,
+    fields: 'data'
   },
 )
 
@@ -61,12 +63,12 @@ const {
   result,
   isEmpty,
   effect,
-  isReady
+  isReady,
 } = (props?.isGtv ? useFetchGtvList : useFetchList)<any>({
   api: props.api,
   immediate: true,
   params: merge_params(),
-  fields: 'data',
+  fields: props.fields,
   usePageSize: false,
   useShallowRef: !props.isRecommend,
   ...(props.fetchProps || {}),
@@ -77,13 +79,11 @@ const {
         ...rest,
       }
     }
-
   },
   before_refresh() {
     listRef.value?.resetScroll()
   },
 })
-
 
 async function pullDownRefresh() {
   // 父级容器可能需要相应下拉刷新事件

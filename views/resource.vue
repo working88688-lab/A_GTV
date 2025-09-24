@@ -17,17 +17,18 @@ const get_search_type = computed(() => {
 </script>
 
 <template>
-  <div class="container">
+  <div class="container pt-1">
     <dx-tabs
       v-model:active="activeTab"
       center
       theme="line"
       class="top-tabs text-lg"
       line-width="0"
+      gap="18px"
     >
       <template #nav-right>
         <dx-link
-          class="search-btn absolute right-0 top-1 py-0.5 pl-1.5 pr-1.5"
+          class="search-btn absolute right-0 top-0.5 pl-1.5 pr-1.5"
           :to="`/search?_index=${get_search_type}`"
         >
           <div class="h-[20px] w-[20px]">
@@ -51,7 +52,7 @@ const get_search_type = computed(() => {
         <template #title>
           <img class="resource-tab-image" alt="小说" :src="activeTab === 2 ? xsIconActive : xsIcon"/>
         </template>
-        <novel-tab :active="activeTab === 2" />
+        <novel-tab api="/api/story/index" type="novel" title="小说"/>
       </van-tab>
 <!--      <van-tab title="色图">-->
 <!--        <picture-tab :active="activeTab === 3" />-->

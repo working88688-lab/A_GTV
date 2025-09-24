@@ -408,6 +408,7 @@ export default defineAppConfig({
       path: '/my/recharge',
       meta: {
         keepalive: true,
+        title: '金币充值',
       },
     },
     {
@@ -483,11 +484,11 @@ export default defineAppConfig({
       path: '/novel/detail',
       meta: {
         keepalive: true,
-        title: '',
-        nav: {
-          icon: 'share2',
-          to: '/share/index',
-        },
+        // title: '',
+        // nav: {
+        //   icon: 'share2',
+        //   to: '/share/index',
+        // },
       },
     },
     {
@@ -699,6 +700,12 @@ export default defineAppConfig({
       name: 'live-detail',
       path: '/live/detail',
       // meta: { keepalive: true },
+    },
+    // 热门分类
+    {
+      name: 'hot-type',
+      path: '/home/type',
+      meta: { keepalive: true, title: '热门分类' },
     },
   ],
   // 底部菜单

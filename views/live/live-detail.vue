@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { random, template, uniqueId } from 'lodash-es'
 import type { VideoItem } from '~/types'
 import type { LiveDetail, RouteItem, SaoItem } from '~/types/live-type'
+import { random, uniqueId } from 'lodash-es'
 
 const __ = useNuxtApp()
 const route = useRoute()
@@ -110,7 +110,6 @@ function sendBarrage() {
   barrage.value = ''
 }
 
-
 // 根据骚话生成随机弹幕
 const {
   data: sao,
@@ -146,7 +145,7 @@ function createComments() {
 }
 // 购买
 function beforePay() {
-  
+
 }
 
 // 打赏
@@ -227,7 +226,7 @@ onBeforeRouteUpdate(async (to) => {
           <h3 class="text-default mb-[18px]">
             温馨提示
           </h3>
-           <p class="h-[40px] text-default">
+          <p class="h-[40px] text-default">
             开通VIP可畅看直播
           </p>
           <div class="btns">
@@ -244,7 +243,7 @@ onBeforeRouteUpdate(async (to) => {
               round
               class="w-[100px] !ml-3.5 vip"
               size="small"
-              to="/my/vip?type=0"
+              to="/my/vip"
             >
               开通VIP
             </dx-button>
@@ -252,7 +251,7 @@ onBeforeRouteUpdate(async (to) => {
         </template>
         <!-- 金币 -->
         <template v-else>
-           <h3 class="text-default mb-[18px]">
+          <h3 class="text-default mb-[18px]">
             温馨提示
           </h3>
           <p class="h-[40px] w-[226px] text-default text-center">

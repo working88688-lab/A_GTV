@@ -64,7 +64,7 @@ export default defineComponent({
       },
       novel: {
         config: (_params = {}) => ({
-          api: 'api/novel/list',
+          api: '/api/story/cat_list',
           params: {
             size: 18,
             ...get_common_sort_route_query(),
@@ -73,7 +73,7 @@ export default defineComponent({
         }),
         className: 'dx-grid-3',
         component: NovelItem,
-        follow_api: 'api/novel/follow_series',
+        follow_api: '/api/story/cat_list',
         props: {
           type: 'card',
         },
@@ -190,6 +190,7 @@ export default defineComponent({
           class={['px-1', module.value.className]}
           v-slots={slots}
           {...module.value.config?.(_params)}
+          is-gtv={true}
         >
         </dx-hoc-list>
       )

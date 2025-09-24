@@ -75,6 +75,7 @@ const { key, activeTab } = useKeepAlive({
           class="rank-tab mt-2.2"
           theme="button"
           shrink
+          gap="18px"
         >
           <van-tab
             v-for="sub in subTabList"

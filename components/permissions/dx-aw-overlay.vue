@@ -16,7 +16,7 @@ const tips = computed(() => {
     <div class="darkweb-mask_tips whitespace-pre-line flex-col-center p-2 text-normal leading-4 text-[#e7e7e7]">
       {{ tips }}
     </div>
-    <dx-button class="!mb-8 !w-16 font-bold" @click="__.$NavigateTo('/my/recharge?type=0')">
+    <dx-button class="!mb-8 !w-16 font-bold" @click="__.$NavigateTo('/my/vip')">
       立即开通
     </dx-button>
   </div>

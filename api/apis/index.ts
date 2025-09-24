@@ -1,10 +1,11 @@
+import gtvConfig from './modules/gtvConfig'
+import gtvHome from './modules/gtvHome'
+import gtvMy from './modules/gtvMy'
+import gtvNovel from './modules/gtvNovel'
+import gtvUser from './modules/gtvUser'
+import gtvVideo from './modules/gtvVideo'
 import User from './modules/User'
 import Video from './modules/Video'
-import gtvConfig from './modules/gtvConfig'
-import gtvUser from './modules/gtvUser'
-import gtvHome from './modules/gtvHome'
-import gtvVideo from './modules/gtvVideo'
-import gtvMy from './modules/gtvMy'
 
 export default {
   User,
@@ -17,4 +18,5 @@ export default {
   gtvHome,
   gtvVideo,
   gtvMy,
+  gtvNovel,
 }

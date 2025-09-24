@@ -31,7 +31,7 @@ const resource_vip_tip = computed(() => {
         支付{{ props.coins }}汤币解锁完整视频
       </div>
       <div class="dx-grid-2">
-        <dx-button to="/my/recharge?type=1" color="#fd6409" class="!mr-2 w-[120px] !border-0">
+        <dx-button to="/my/recharge" color="#fd6409" class="!mr-2 w-[120px] !border-0">
           立即充值
         </dx-button>
         <dx-button linear class="w-[120px]" @click="onConfirm">
@@ -47,7 +47,7 @@ const resource_vip_tip = computed(() => {
       </div>
       <div class="whitespace-pre-line mb-1" v-html="resource_vip_tip" />
       <div>
-        <dx-button to="/my/recharge?type=0" linear class="w-[120px] !mr-2">
+        <dx-button to="/my/vip" linear class="w-[120px] !mr-2">
           开通会员
         </dx-button>
         <dx-button to="/share/index" color="#fd6409" class="w-[120px] !border-0">

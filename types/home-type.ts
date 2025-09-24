@@ -75,3 +75,13 @@ export interface TagItem {
   title: string
   work_num: number
 }
+
+// 热门icon
+export interface HotTypeIcon {
+  api: string
+  has_sort: number
+  icon: string
+  name: string
+  params: Record<string, string>
+  type: string
+}

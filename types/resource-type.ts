@@ -44,6 +44,7 @@ export interface Novel {
   chapter_count: number
   description: string
   thumbnail: string
+  thumb_full: string
   is_end: 0 | 1
   type: 0 | 1 | 2
   id: number | string
@@ -59,6 +60,17 @@ export interface Novel {
   updated_at: string
   first_chapter: any
   last_chapter: any
+
+  title: string
+  desc: string
+  status: number
+  rating: number
+  created_at: string
+  series: number
+  story_id: number
+  url_full: string
+  is_finish: number
+  newest_series: number
 }
 
 export interface Ai {
@@ -205,3 +217,33 @@ export interface NovelChapter {
   txt: string
 }
 
+export interface BaseDataInfo {
+  id: number
+  thumb_full: string
+  title: string
+}
+
+export type StoryItem = {
+  created_at: string
+  series: number
+  id: number
+  story_id: number
+  title: string
+  url_full: string
+}
+
+export interface StoryData extends BaseDataInfo {
+  author: string
+  rating: number
+  tags_list: string[]
+  desc: string
+  series: Novel[]
+  is_like: 0 | 1
+  favorites: number
+  coins: number
+  is_pay: 0 | 1
+  is_finish: 0 | 1
+  update_time: string
+  now_total: string
+  recommend: number
+}

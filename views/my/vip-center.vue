@@ -222,6 +222,7 @@ function swipeChange(index: number) {
       height: 44px;
       border-radius: 50%;
       border: 1px solid;
+      overflow: hidden;
     }
 
     .info {
