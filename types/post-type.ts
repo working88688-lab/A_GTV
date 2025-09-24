@@ -6,6 +6,7 @@ export interface PostImageItem {
   cover: string
   type: number
   relate_type: number
+  media_url_full: string
 }
 
 export interface PostVideoItem {
@@ -14,6 +15,7 @@ export interface PostVideoItem {
   cover: string
   type: number
   relate_type: number
+  media_url_full: string
 }
 
 export interface PostItem {

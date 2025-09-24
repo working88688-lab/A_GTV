@@ -1,5 +1,5 @@
 <script lang="tsx">
-import type { PostImageItem } from '~/types'
+import type { PostImageItem, SeedItem } from '~/types'
 import type { PropType } from 'vue'
 import DxImage from '@components/display/dx-image.vue'
 import XgPlayer from '@components/media/xg-player.vue'
@@ -8,11 +8,11 @@ import startPlay from '~/assets/images/startPlay.png'
 export default defineComponent({
   props: {
     images: {
-      type: Array as PropType<PostImageItem[]>,
+      type: Array as PropType<SeedItem[]>,
       default: () => [],
     },
     videos: {
-      type: Array as PropType<PostImageItem[]>,
+      type: Array as PropType<SeedItem[]>,
       default: () => [],
     },
     num: {
@@ -30,11 +30,11 @@ export default defineComponent({
         <div class="grid grid-cols-1 gap-1">
           {/* 图片 */}
           {props.images.map((item) => {
-            return <DxImage src={item.media_url}></DxImage>
+            return <DxImage src={item.media_url_full}></DxImage>
           })}
           {/* 视频 */}
           {props.videos.map((item) => {
-            return <XgPlayer class="auto-size" src={item.media_url} autoplay={false} poster={item.cover}></XgPlayer>
+            return <XgPlayer class="auto-size" src={item.media_url_full} autoplay={false} poster={item.cover}></XgPlayer>
           })}
         </div>
       )
@@ -61,7 +61,7 @@ export default defineComponent({
         if (props.images.length) {
           return (
             <div class="relative w-full">
-              <DxImage class="rounded-sm" src={props.images?.[0]?.media_url}></DxImage>
+              <DxImage class="rounded-sm" src={props.images?.[0]?.media_url_full}></DxImage>
               {slots.cover?.()}
             </div>
           )
@@ -78,7 +78,7 @@ export default defineComponent({
       if (medias === 2) {
         return (
           <div class="relative mr-[6px] flex-1">
-            <DxImage class="rounded-sm" src={props.images?.[0]?.media_url}></DxImage>
+            <DxImage class="rounded-sm" src={props.images?.[0]?.media_url_full}></DxImage>
             {slots.cover?.()}
           </div>
         )
@@ -86,7 +86,7 @@ export default defineComponent({
 
       return (
         <div class="relative mr-[6px] w-[253px]">
-          <DxImage class="rounded-sm" src={props.images?.[0]?.media_url}></DxImage>
+          <DxImage class="rounded-sm" src={props.images?.[0]?.media_url_full}></DxImage>
           {slots.cover?.()}
         </div>
       )
@@ -107,7 +107,7 @@ export default defineComponent({
         }
         return (
           <div class="relative flex-1">
-            <DxImage class="rounded-sm" src={props.images?.[1]?.media_url}></DxImage>
+            <DxImage class="rounded-sm" src={props.images?.[1]?.media_url_full}></DxImage>
           </div>
         )
       }
@@ -120,7 +120,7 @@ export default defineComponent({
               'dx-mask': extraNum,
             }}
             >
-              <DxImage class="rounded-sm" src={props.images[1].media_url}></DxImage>
+              <DxImage class="rounded-sm" src={props.images[1].media_url_full}></DxImage>
               {render_extra(extraNum)}
             </div>
             <div class="dx-mask h-[90px] rounded-sm">
@@ -134,14 +134,14 @@ export default defineComponent({
       return (
         <div class="w-[90px] flex-shrink-0">
           <div class="mb-[6px] h-[90px]">
-            <DxImage class="rounded-sm" src={props.images[1].media_url}></DxImage>
+            <DxImage class="rounded-sm" src={props.images[1].media_url_full}></DxImage>
           </div>
           <div class={{
             'mb-[6px] h-[90px]': true,
             'dx-mask': showExtra,
           }}
           >
-            <DxImage class="rounded-sm" src={props.images[2].media_url}></DxImage>
+            <DxImage class="rounded-sm" src={props.images[2].media_url_full}></DxImage>
             {render_extra(extraNum - 1)}
           </div>
         </div>

@@ -216,7 +216,7 @@ useDeactivated(onClose)
             实际支付
             <span class="ml-auto text-myellow">{{ actual_coins }}汤币</span>
           </div> -->
-          <dx-link to="/my/recharge?type=1">
+          <dx-link to="/my/recharge" @click="onClose">
             <dx-button
               v-if="user?.coins === 0 || user?.coins < props.coins"
               block

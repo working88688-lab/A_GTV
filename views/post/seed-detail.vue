@@ -4,6 +4,7 @@ import { useClipboard } from '@vueuse/core'
 
 const __ = useNuxtApp()
 const route = useRoute()
+const { u: user } = useUserStore()
 
 const { copy } = useClipboard({ legacy: true })
 function onCopy(_val: string) {
@@ -18,7 +19,6 @@ const {
 } = useGtvFetch<SeedDetail>({
   api: 'api/seed/detail',
   fields: 'data',
-
 })
 const { listData, execute: get_comments, isEmpty, isEnd, refresh, reset } = useFetchGtvList<CommentItem>({
   api: 'api/seed/post_comments',
@@ -78,18 +78,19 @@ const { key } = useKeepAlive({
     <div class="scroll-container">
       <dx-list :loading="loading" :is-ready="!loading">
         <div class="content-layout">
-          <dx-ads class="mb-1 px-1" :items="result?.data?.ads ?? []" />
-          <p class="px-1 text-default mb-0.5">
+          <dx-ads class="mb-1 px-2.2" :items="result?.data?.ads ?? []" />
+          <p class="px-2.2 text-2xl mb-0.5">
             {{ detailsData?.title }}
           </p>
-          <div class="flex text-mgray px-1 van-hairline--bottom text-sm pb-1 mb-2">
-            <span>{{ detailsData?.created_at }}</span>
-            <span class="ml-auto">{{ $Utils.formatNumber(detailsData.view_num) }}浏览量</span>
+          <div class="flex items-center justify-between px-2.2 van-hairline--bottom border-[#444444] text-sm pb-1 mb-2.1">
+            <span>{{ $Utils.formatNumber(detailsData.view_num) }}浏览量</span>
+            <span>发布时间 : {{ detailsData?.created_at }}</span>
           </div>
-          <div class="px-1">
+          <p class="text-sm text-[#eeeeee] mb-1 px-2.2">{{ detailsData?.title }}</p>
+          <div class="px-2.2">
             <dx-media-preview
               :key="detailsData?.id"
-              class="my-1"
+              class="mb-2.1"
               :images="detailsData?.medias?.filter(item => item.type === 1)"
               :num="detailsData?.photo_num"
               :videos="detailsData?.medias?.filter(item => item.type === 2)"
@@ -98,10 +99,10 @@ const { key } = useKeepAlive({
               <template #cover />
             </dx-media-preview>
 
-            <div v-if="detailsData.content" class="whitespace-nowrap mb-2 rounded-sm break-words mt-1 bg-white p-1" v-html="detailsData.content" />
+            <div v-if="detailsData?.content" class="whitespace-nowrap mb-2 rounded-sm break-words mt-1 bg-white p-1" v-html="detailsData.content" />
 
-            <template v-if="detailsData.is_pay === 0">
-              <dx-button v-if="detailsData.type === 1" block @click="beforePay">
+            <div v-if="detailsData.is_pay === 0" class="px-[14.5px] btn-box">
+              <dx-button v-if="detailsData.type === 1" block round @click="beforePay">
                 开通VIP获取种子下载链接
               </dx-button>
 
@@ -109,11 +110,12 @@ const { key } = useKeepAlive({
                 v-if="detailsData.type === 2"
                 linear
                 block
+                round
                 @click="beforePay"
               >
                 支付{{ detailsData.coins }}金币获取种子下载链接
               </dx-button>
-            </template>
+            </div>
             <div v-else>
               <template v-if="detailsData.link">
                 <div class="bg-white rounded-sm p-1 flex items-center">
@@ -170,8 +172,8 @@ const { key } = useKeepAlive({
                           :like="comment.is_like === 1"
                           api="seed/like"
                           :likes="comment.like_num"
-                          icon="good-job-o"
-                          active-icon="good-job"
+                          icon="heart-line"
+                          active-icon="heart"
                           :params="{
                             type: 'comment',
                           }"
@@ -193,51 +195,13 @@ const { key } = useKeepAlive({
       ref="commentRef"
       v-model="commentValue"
       v-model:reply="reply"
-      class="whitespace-nowrap text-tiny"
-      api="seed/comment"
+      class="whitespace-nowrap text-tiny h-[70px]"
+      api="api/seed/comment"
       :params="{ comment_id: reply.id, seed_id: route.query.id }"
       @success="() => refresh({ id: route.query.id })"
     >
-      <template #right>
-        <dx-btn-like
-          :id="route.query.id"
-          class="ml-1"
-          size="0.5rem"
-          align="row"
-          :params="{
-            type: 'post',
-          }"
-          :like="detailsData?.is_like === 1"
-          api="seed/like"
-          :use-toast="false"
-          icon="like-o"
-          active-icon="like"
-          active-color="#ff416a"
-        >
-          <template #default>
-            <span>
-              点赞
-            </span>
-          </template>
-        </dx-btn-like>
-        <dx-btn-like
-          :id="route.query.id"
-          class="ml-1"
-          align="row"
-          :like="detailsData?.is_favorite === 1"
-          api="seed/favorite"
-          :use-toast="false"
-          size="0.5rem"
-          icon="star-o"
-          active-icon="star"
-          active-color="#f89d07"
-        >
-          <template #default>
-            <span>
-              收藏
-            </span>
-          </template>
-        </dx-btn-like>
+      <template #left>
+        <dx-image class="!size-[32px]" round :src="user.avatar_url"/>
       </template>
     </dx-comment-input>
   </div>
@@ -245,4 +209,18 @@ const { key } = useKeepAlive({
 
 <style lang="postcss" scoped>
 @import '@styles/post-detail.css';
+
+.btn-box {
+  :deep(.van-button) {
+    background-color: transparent;
+    background-image: linear-gradient(98deg, #ffe391 0%, #ff9500 100%);
+    border: none;
+
+    .van-button__text {
+      color: #333;
+      font-size: 17px;
+      font-weight: 500;
+    }
+  }
+}
 </style>
