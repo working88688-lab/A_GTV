@@ -540,7 +540,7 @@ export default defineAppConfig({
     },
     {
       name: 'picture-detail',
-      path: '/picture/detail',
+      path: '/post/picture',
       meta: {
         keepalive: true,
       },
@@ -551,7 +551,7 @@ export default defineAppConfig({
       path: '/post/seed',
       meta: {
         keepalive: true,
-        title: '资源详情'
+        title: '资源详情',
       },
     },
     {

@@ -1,4 +1,4 @@
-import type {AdItem, BannerItem, HotConf, UserInfo} from '~/types'
+import type { AdItem, BannerItem, HotConf, UserInfo } from '~/types'
 
 export interface Game {
   name: string
@@ -154,7 +154,7 @@ export interface AudioItem {
   coins: number
 }
 
-export interface AnimeItem{
+export interface AnimeItem {
   play_url: string
   comment: number
   user: UserInfo
@@ -236,7 +236,7 @@ export interface BaseDataInfo {
   title: string
 }
 
-export type StoryItem = {
+export interface StoryItem {
   created_at: string
   series: number
   id: number

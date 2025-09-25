@@ -93,3 +93,32 @@ export interface CateItem {
   sub_title: string
   bg_img: string
 }
+
+export interface ImageItem {
+  id: number
+  picture_id: number
+  img_height: string
+  img_width: string
+  img_url_full: string
+}
+
+export interface ImageData {
+  author: string
+  rating: number
+  tags_list: string[]
+  desc: string
+  series: ImageItem[]
+  is_like: 0 | 1
+  favorites: number
+  coins: number
+  is_pay: 0 | 1
+  is_finish: 0 | 1
+  update_time: string
+  total: string
+  has_right: boolean
+  id: number
+  thumb_full: string
+  title: string
+  is_free: number
+  refresh_at: string
+}

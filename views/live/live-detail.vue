@@ -396,7 +396,9 @@ onBeforeRouteUpdate(async (to) => {
       <!-- 广告 -->
       <dx-ads v-if="data.banners?.length" :list="data.banners" />
 
-      <div class="text-2xl font-medium mb-1.5">热门直播</div>
+      <div class="text-2xl font-medium mb-1.5">
+        热门直播
+      </div>
       <!-- <div class="dx-grid-2 px-0">
         <live-item v-for="(item, _index) in recommendList" :key="item.id + _index" :item="item" />
       </div> -->

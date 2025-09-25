@@ -86,7 +86,9 @@ const { key } = useKeepAlive({
             <span>{{ $Utils.formatNumber(detailsData.view_num) }}浏览量</span>
             <span>发布时间 : {{ detailsData?.created_at }}</span>
           </div>
-          <p class="text-sm text-[#eeeeee] mb-1 px-2.2">{{ detailsData?.title }}</p>
+          <p class="text-sm text-[#eeeeee] mb-1 px-2.2">
+            {{ detailsData?.title }}
+          </p>
           <div class="px-2.2">
             <dx-media-preview
               :key="detailsData?.id"
@@ -102,7 +104,12 @@ const { key } = useKeepAlive({
             <div v-if="detailsData?.content" class="whitespace-nowrap mb-2 rounded-sm break-words mt-1 bg-white p-1" v-html="detailsData.content" />
 
             <div v-if="detailsData.is_pay === 0" class="px-[14.5px] btn-box">
-              <dx-button v-if="detailsData.type === 1" block round @click="beforePay">
+              <dx-button
+                v-if="detailsData.type === 1"
+                block
+                round
+                @click="beforePay"
+              >
                 开通VIP获取种子下载链接
               </dx-button>
 

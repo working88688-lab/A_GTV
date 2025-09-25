@@ -12,7 +12,12 @@ const activeTab = ref(0)
     stop-propagation
   >
     <van-tab title="色图">
-      <picture-tab :active="activeTab === 0" />
+      <picture-tab
+        :active="activeTab === 0"
+        api="api/image/index"
+        title="色图"
+        type="images"
+      />
     </van-tab>
     <van-tab title="种子">
       <seed-tab :active="activeTab === 1" />

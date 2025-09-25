@@ -81,7 +81,7 @@ useDeactivated(onClose)
         <dx-button
           class="flex-1"
           block
-          to="/my/recharge"
+          to="/my/vip"
           @click="onClose"
         >
           {{ props.confirmText }}

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ComicsItem from '~/components/pages/resource/comics-item.vue'
 import NovelItem from '~/components/pages/resource/novel-item.vue'
 import CartoonItem from '~/components/pages/search/cartoon-item.vue'
 
@@ -19,7 +20,7 @@ const MAP = {
     key: () => route.query.id as string,
     className: 'dx-grid-3',
     component: NovelItem,
-    tab_api:'/api/story/filter',
+    tab_api: '/api/story/filter',
     props: {
       type: 'card',
     },
@@ -39,6 +40,21 @@ const MAP = {
       size: 4.1,
     },
   },
+  images: {
+    config: {
+      api: '/api/image/filter',
+      params: {
+        size: 18,
+      },
+    },
+    key: () => route.query.id as string,
+    className: 'dx-grid-3',
+    component: ComicsItem,
+    tab_api: '/api/image/filter',
+    props: {
+      page: 'images',
+    },
+  },
 }
 
 const module = computed(() => {
@@ -49,7 +65,7 @@ const module = computed(() => {
 const activeTab = computed(() => {
   const value = route.query._type
   const key = route.query.key
-  return {key: key || '', value: value || ''}
+  return { key: key || '', value: value || '' }
 })
 const params = ref({})
 const list = useTemplateRef('list')
@@ -65,7 +81,12 @@ const { key } = useKeepAlive({})
 
 <template>
   <div :key="key" class="container">
-    <dx-category-tabs v-if="key && module" :activeTab="activeTab" :api="module.tab_api" @change="on_tab_change" />
+    <dx-category-tabs
+      v-if="key && module"
+      :activeTab="activeTab"
+      :api="module.tab_api"
+      @change="on_tab_change"
+    />
     <div class="scroll-container mt-0.5">
       <dx-hoc-list
         v-if="key && module"
@@ -83,7 +104,12 @@ const { key } = useKeepAlive({})
         v-bind="module.props"
       >
         <template #item="{ item }">
-          <component :is="module.component" :key="item.id" v-bind="module.props" :item="item" />
+          <component
+            :is="module.component"
+            :key="item.id"
+            v-bind="module.props"
+            :item="item"
+          />
         </template>
       </dx-hoc-list>
     </div>
