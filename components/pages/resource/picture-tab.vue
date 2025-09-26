@@ -16,7 +16,7 @@ const props = defineProps<{
     :is-gtv="true"
   >
     <template #header="{ data }">
-      <dx-ads class="px-2.2 mb-1" :items="data?.ads ?? []" />
+      <dx-ads class="px-2.2 mb-1" :list="data?.ads ?? []" />
       <div class="flex gap-x-[14px] px-2.2 mb-2.1">
         <dx-link
           v-for="(_item, index) in data?.icon"

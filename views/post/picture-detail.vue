@@ -136,7 +136,7 @@ onBeforeMount(async () => {
       :border="false"
       :title="pageData?.title?.length > 15 ? '图集详情' : pageData?.title"
       left-arrow
-      @click-left="__.$Back"
+      @click-left="router.back"
     />
     <div class="scroll-container">
       <dx-list v-model:loading="loading" :is-ready="!loading">

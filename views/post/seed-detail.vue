@@ -78,7 +78,7 @@ const { key } = useKeepAlive({
     <div class="scroll-container">
       <dx-list :loading="loading" :is-ready="!loading">
         <div class="content-layout">
-          <dx-ads class="mb-1 px-2.2" :items="result?.data?.ads ?? []" />
+          <dx-ads class="mb-1 px-2.2" :list="result?.data?.ads ?? []" />
           <p class="px-2.2 text-2xl mb-0.5">
             {{ detailsData?.title }}
           </p>

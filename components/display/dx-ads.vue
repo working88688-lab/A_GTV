@@ -1,5 +1,5 @@
 <script lang="tsx">
-import type { BannerItem } from '@types'
+import type { AdItem, BannerItem } from '@types'
 import type { PropType } from 'vue'
 import ScrollView from '@components/common/dx-x-list.vue'
 import MySwiper from '@components/display/dx-swipe.vue'
@@ -12,7 +12,7 @@ export default defineComponent({
 
   props: {
     list: {
-      type: Array as PropType<BannerItem[]>,
+      type: Array as PropType<BannerItem[] | AdItem[]>,
       default: () => [],
     },
   },

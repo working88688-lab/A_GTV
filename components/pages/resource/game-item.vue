@@ -17,8 +17,14 @@ const props = defineProps<{
     <div class="my-0.5 truncate">
       {{ item.name }}
     </div>
-    <div class="mb-0.5 text-sm text-base3">
-      {{ item.tags.split(',').join('/') }}
+    <div class="flex mb-0.5 text-sm text-base3 gap-0.5">
+      <dx-tag
+        v-for="(item, index) in item.tags.split(',')"
+        :text="item"
+        :key="index"
+        symbol=""
+        class="!rounded-[4px] !px-[5px] !m-0"
+      />
     </div>
     <div class="flex items-center justify-between text-sm text-base3">
       <span>{{ $Utils.formatNumber(item.like_count) }}点赞</span>

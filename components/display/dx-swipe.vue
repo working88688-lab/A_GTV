@@ -14,7 +14,7 @@ const props = withDefaults(
     height: 140,
     isLink: true,
     autoplay: 0,
-    numIndicator: true
+    numIndicator: true,
   },
 )
 </script>
