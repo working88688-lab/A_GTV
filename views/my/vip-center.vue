@@ -43,7 +43,7 @@ function swipeChange(index: number) {
       @click-left="$router.back"
     >
       <template #right>
-        <dx-link to="/my/recharge-records" class="text-center text-tiny">
+        <dx-link to="/my/recharge-records?type=1" class="text-center text-tiny">
           充值明细
         </dx-link>
       </template>

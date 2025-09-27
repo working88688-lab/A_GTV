@@ -19,6 +19,9 @@ const {
 } = useGtvFetch<SeedDetail>({
   api: 'api/seed/detail',
   fields: 'data',
+  success() {
+    useDb('seed', toRaw(detailsData.value))
+  },
 })
 const { listData, execute: get_comments, isEmpty, isEnd, refresh, reset } = useFetchGtvList<CommentItem>({
   api: 'api/seed/post_comments',

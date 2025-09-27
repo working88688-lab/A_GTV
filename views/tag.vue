@@ -269,7 +269,7 @@ export default defineComponent({
             return (
               <van-tab {...tab} title={tab.name}>
                 {render_list({
-                  [module.value.sortKey || 'sort']: tab.name,
+                  [module.value.sortKey || 'sort']: tab.sort,
                 })}
               </van-tab>
             )

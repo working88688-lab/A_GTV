@@ -230,7 +230,7 @@ useDeactivated(onClose)
           </dx-link>
 
           <dx-button
-            v-if="user?.my_ticket_number == 0"
+            v-if="user?.my_ticket_number == 0 && props.ticketApi"
             block
             round
             class="!h-[45px] !mt-3"

@@ -27,7 +27,7 @@ const { data, loading, execute: fetchVideo } = useGtvFetch<LiveDetail>({
     id: route.query.id,
   },
   success() {
-    // useDb('longs', toRaw(data.value.row))
+    // useDb('videos', toRaw(data.value.row))
     selectHls.label = data.value.live.use_hls?.label ?? ''
     selectHls.url = data.value.live.use_hls?.url ?? ''
   },

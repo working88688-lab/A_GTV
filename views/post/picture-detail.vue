@@ -15,6 +15,9 @@ const {
   loading,
 } = useGtvFetch<ImageData>({
   api: 'api/image/detail',
+  success() {
+    useDb('images', toRaw(pageData.value))
+  },
 })
 
 const { value: shareLayer, open: showShare } = useBoolean()

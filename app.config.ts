@@ -379,6 +379,11 @@ export default defineAppConfig({
       meta: {},
     },
     {
+      name: 'coin-records',
+      path: '/my/coin-records',
+      meta: { title: '金币明细' },
+    },
+    {
       name: 'consumptions',
       path: '/my/consumptions',
       meta: {

@@ -128,5 +128,9 @@ export interface GlobalState {
     mv_original_tab: SortType[]
     cartoon_tab: SortType[]
     seed_tab: SortType[]
+    index_ads_url: string
+    index_ads_thumb: string
+    pop_ads: AdItem[]
+    maintain_tips: string
   }
 }
