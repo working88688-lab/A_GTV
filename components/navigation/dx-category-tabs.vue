@@ -14,7 +14,7 @@ const props = defineProps<{
   api: any
   tabs?: TabField[]
   activeTab?: any
-  type?: string
+  type?: any
 }>()
 
 const emit = defineEmits<{
