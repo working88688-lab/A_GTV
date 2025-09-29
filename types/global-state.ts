@@ -70,6 +70,8 @@ export interface GlobalState {
 
     porn_sort_tab: SortType[]
 
+    cartoon_tab: SortType[]
+    
     picture_sort_tab: SortType[]
 
     post_sort_tab: SortType[]

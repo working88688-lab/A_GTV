@@ -25,16 +25,17 @@ const { com_sort_tab } = useGlobalStore()
         <div v-for="(group, index) in items" :key="index" class="mb-1.5">
           <dx-more-link
             class="mb-1 px-1"
-            :title="group.tab_name"
+            :title="group.tab_name"sss
             icon="arrow-right"
             sticky
             :to="`/series?_type=comic&${format_url_params({
+                  has_sort: '1',
                   title: group.tab_name,
                   tab_id: group.tab_id
                 })}`"
           />
           
-          <div v-if="group.show_style === 1" class="px-1">
+          <div v-if="group.show_style === 'H-1*N'" class="px-1">
             <dx-x-list>
               <div class="flex">
                 <div v-for="item in group.items.slice(0, group.show_number)" :key="item.id" class="mr-1 w-[100px]">
@@ -43,7 +44,7 @@ const { com_sort_tab } = useGlobalStore()
               </div>
             </dx-x-list>
           </div>
-          <div v-else class="mb-1" :class="group.show_style === 2 ? 'dx-grid-2' : 'dx-grid-3'">
+          <div v-else class="mb-1" :class="group.show_style === 'V-3*N' ? 'dx-grid-3' : 'dx-grid-2'">
             <cartoon-item
               v-for="item in group.items.slice(0, group.show_number)"
               :key="item.id"

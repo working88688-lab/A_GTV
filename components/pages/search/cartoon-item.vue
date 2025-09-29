@@ -20,10 +20,10 @@ const __ = useNuxtApp()
 
 function nav() {
   if (props.replace) {
-    __.$Replace(`/${props.page}?id=${props.item?.id}&title=${props.item?.title}`)
+    __.$Replace(`/${props.page}?id=${props.item?.id}`)
   }
   else {
-    __.$NavigateTo(`/${props.page}?id=${props.item?.id}&title=${props.item?.title}`)
+    __.$NavigateTo(`/${props.page}?id=${props.item?.id}`)
   }
 }
 </script>
@@ -48,8 +48,8 @@ function nav() {
     <div class="text-white text-base mt-0.5" :class="[titleOneLine ? 'truncate' : 'line-clamp-2']">
       {{ props.item?.title }}
     </div>
-    <div v-if="item.finished_str" class="text-base mt-0.5" :class="[titleOneLine ? 'truncate' : 'line-clamp-2', item?.finished === 1 ? 'text-base3': 'text-myellow']">
-        {{`${item.finished_str}·共${item.tip1}` }}
+    <div class="text-base mt-0.5" :class="[titleOneLine ? 'truncate' : 'line-clamp-2', item?.is_finish === 1 ? 'text-base3': 'text-myellow']">
+        {{`${item.is_finish === 1 ?'已完结': '连载中'}·${item.sub_tips}` }}
     </div>
   </div>
 </template>

@@ -4,6 +4,7 @@ import historyStore from './modules/history'
 import playerStore from './modules/player'
 import stackStore from './modules/stack'
 import userStore from './modules/user'
+import readModeStore from './modules/readMode'
 
 export default function useStore() {
   const store = {
@@ -12,6 +13,7 @@ export default function useStore() {
     history: historyStore(),
     stack: stackStore(),
     player: playerStore(),
+    readMode: readModeStore()
   }
 
   Object.defineProperty(store, '$reset', {
@@ -34,4 +36,5 @@ export {
   playerStore as usePlayerStore,
   stackStore as useStackStore,
   userStore as useUserStore,
+  readModeStore as useReadModeStore
 }

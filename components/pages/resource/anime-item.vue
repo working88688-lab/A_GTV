@@ -7,27 +7,25 @@ const props = withDefaults(
     replace?: boolean
     showTop?: boolean
     isLink?: boolean
-    type?: 0 | 1
   }>(),
   {
     item: () => ({}) as unknown as AnimeItem,
     replace: false,
     showTop: true,
-    isLink: true,
-    type: 1
+    isLink: true
   }
 )
 </script>
 <!--todo 字段需要根据接口重新对接-->
 <template>
   <dx-stack-link
-    :id="props.item.id"
+    :id="item.id"
     :item="item"
     :replace="replace"
     :is-link="isLink"
     class="flex w-full flex-col items-center"
   >
-    <dx-cover class="card-item-thumb mr-1" :poster="item.thumbnail">
+    <dx-cover class="card-item-thumb mr-1" :poster="item.cover_full">
       <div v-if="item.is_top && showTop" class="video_top">
         <img src="~/assets/images/icon_video_top.png">
       </div>
@@ -38,12 +36,12 @@ const props = withDefaults(
     </dx-cover>
     <div class="card-right-info flex flex-col justify-around text-base text-base3">
       <div class="video-title line-clamp-2 text-base">
-        {{ item?.name }}
+        {{ item?.title }}
       </div>
       <div class="flex items-center text-sm text-base3">
         <div class="flex items-center">
           <img class="size-[18px] mr-0.5" src="~/assets/images/home/video-views.png">
-          {{ $Utils.formatNumber(item.view_count) }}
+          {{ $Utils.formatNumber(item.play_count) }}
         </div>
         <div class="ml-auto flex items-center">
           {{ item.favorite_count }}

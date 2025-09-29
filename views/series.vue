@@ -98,10 +98,9 @@ export default defineComponent({
       },
       anime: {
         config: (_params = {}) => ({
-          api: '/api/audio/list',
+          api: route.query.api,
           params: {
             size: 18,
-
             sort: tab_state,
             ...get_common_sort_route_query(),
             ..._params,
@@ -109,7 +108,6 @@ export default defineComponent({
         }),
         className: 'dx-grid-2',
         component: AnimeItem,
-        follow_api: 'api/audio/follow_series',
         props: {
           type: 'item',
         },
@@ -131,23 +129,25 @@ export default defineComponent({
       },
     } as unknown as PageModule
 
-    const { porn_sort_tab, com_sort_tab, picture_sort_tab } = useGlobalStore()
+    const { porn_sort_tab, com_sort_tab, picture_sort_tab, cartoon_sort_tab } = useGlobalStore()
+    console.log(cartoon_sort_tab, '-------cartoon_sort_tab')
     const TABS = {
       picture: picture_sort_tab,
       novel: com_sort_tab,
       audio: com_sort_tab,
-      anime: com_sort_tab,
+      anime: cartoon_sort_tab,
       game: porn_sort_tab,
-      comic: [
-        {
-          title: '最新',
-          name: 'new'
-        },
-        {
-          title: '最热',
-          name: 'hot'
-        }
-      ]
+      comic: cartoon_sort_tab
+      // comic: [
+      //   {
+      //     title: '最新',
+      //     name: 'new'
+      //   },
+      //   {
+      //     title: '最热',
+      //     name: 'hot'
+      //   }
+      // ]
     }
 
     const module = computed(() => {
@@ -157,9 +157,9 @@ export default defineComponent({
     })
 
     const tabs = computed(() => {
-      const { has_sort } = module.value
+      const { has_sort } = route.query
       const type = route.query._type as keyof typeof TABS
-
+      console.log(has_sort, '-----', has_sort === '1')
       return has_sort === '1' ? TABS[type] : undefined
     })
 

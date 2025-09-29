@@ -103,6 +103,7 @@ defineExpose({
   scrollTo,
   scrollToEnd,
   check,
+  wrapperRef
 })
 </script>
 

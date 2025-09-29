@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { CartoonChapter, CartoonData } from '~/types'
 import { useDebounceFn } from '@vueuse/core'
+import {useReaderScroll} from './useScrollHooks'
 
 interface Item {
-  img_url: string
+  img_url_full: string
 }
 
 const __ = useNuxtApp()
@@ -12,46 +13,79 @@ const hide = ref(false)
 const showDirectory = ref(false)
 const comicsList = shallowRef<Item[]>([])
 
+const showSet = ref(false)
 const isEmpty = ref(false)
 const router = useRouter()
 const route = useRoute()
-const readApi = __.$Api.createApi({
-  url: 'api/book/read',
+const readApi = __.$Api.createGtvApi({
+  url: '/api/manhua/read',
 })
 
-const { data, loading, execute } = useMyFetch<CartoonData>({
-  api: 'api/book/detail',
-})
-
-const {
-  listData: dirs,
-  reset: _refresh,
-  refresh: getDirs,
-} = useFetchList<CartoonChapter>({
-  api: 'api/book/list_episode',
-  params: {
-    sort: 'asc',
+const { data, loading, execute } = useGtvFetch<CartoonData>({
+  api: '/api/manhua/detail',
+  success() {
+    data.value.series.forEach(item => {
+      item.local_free = isFreeFn(item.episode)
+    })
+    const { id, is_free, thumb_full, title } = data.value
+    useDb('comics', {
+      id,
+      is_free,
+      thumb:thumb_full,
+      title,
+    })
   },
 })
 
-async function onRead(id: any, episode: any) {
+const { startAutoRead, stopAutoRead, isRunning } = useReaderScroll({
+  container: scrollerRef,
+  onBottom: () => {
+    //自动下一话
+    handleNext()
+  }
+})
+
+// 5-10话前1话免费大于10话前两话免费 
+function isFreeFn(episode:number) {
+  const seriesList = data.value?.series
+  const isPays = data.value?.is_pay
+
+  // 如果已经付费，直接免费处理
+  if (isPays !== 0) {
+    return true
+  }
+
+  const episodeThreshold =
+    seriesList.length >= 5 &&  seriesList.length < 10? 1 :
+      seriesList.length > 10 ? 2 :
+        0
+  if (episode > episodeThreshold) {
+    return false
+  }
+  // 默认免费处理
+  return true
+}
+
+async function onRead(id: any, s_id: any) {
   const params = {
     id,
-    episode,
+    s_id
   }
   try {
     loading.value = true
     const { data } = await readApi(params) as any
-    comicsList.value = [...data.read]
-
-    const _isEmpty = data.read?.length === 0
+    comicsList.value = [...data.data]
+    const _isEmpty = data.data?.length === 0
     isEmpty.value = _isEmpty
     if (_isEmpty) {
       __.$Toast('该漫画无法查看，没有漫画数据或需要权限')
     }
 
     await nextTick()
-
+    startAutoRead(true)
+    setTimeout(() => {
+      toggleHide()
+    }, 1800)
     scrollerRef.value?.scrollTo?.(0)
   }
   catch (error) {
@@ -64,72 +98,52 @@ async function onRead(id: any, episode: any) {
 
 function toggleHide() {
   hide.value = !hide.value
+  if(hide.value) {
+    startAutoRead()
+  } else {
+    stopAutoRead()
+  }
 }
 const refresh = useRefresh()
 function read_novel(chapter: CartoonChapter) {
-  if (chapter.is_pay === 1) {
-    router.replace(`/cartoon/reader?id=${route.query.id}&sid=${chapter.episode}&title=${chapter.episode_title}`)
-  }
-  else {
+  const url = `/cartoon/reader?id=${route.query.id}&sid=${chapter.episode}&title=第${chapter.episode}话`
+  if (data.value.is_pay === 1 || chapter.local_free) {
+    router.replace(url)
+  } else {
     __.$Emitter.emit('pay', {
-      api: CARTOON_BUY,
+      api: '/api/manhua/buy',
       params: {
         id: chapter.pid,
         episode: chapter.episode,
       },
       onPay: (e: any) => {
         refresh.set('cartoon-detail')
-        router.replace(`/cartoon/reader?id=${route.query.id}&sid=${chapter.episode}&title=${chapter.episode_title}`)
+        router.replace(url)
       },
-      coins: chapter.view_money,
+      coins: data.value.coins,
       type: 'mh',
-      title: '购买漫画',
-      _type: chapter.is_free,
+      title: '购买整部漫画',
+      _type: data.value.is_free,
     })
   }
 }
 
-function onSelect(chapter: CartoonChapter) {
-  const { episode, episode_title } = chapter
-
-  if (chapter.is_pay === 1) {
-    read_novel(chapter)
-  }
-  else {
-    const { id } = route.query
-    __.$Emitter.emit('pay', {
-      api: CARTOON_BUY,
-      params: {
-        id,
-        episode,
-      },
-      onPay: (_e: any) => {
-        router.replace(`/cartoon/reader?id=${route.query.id}&sid=${episode}&title=${episode_title}`)
-      },
-      coins: data.value.detail.view_money,
-      type: 'mh',
-      title: '购买漫画章节',
-      _type: chapter.is_free,
-
-    })
-  }
-}
 async function handlePrev() {
-  const current_index = dirs.value.findIndex(_chapter => _chapter.episode === Number(route.query.sid))
+  const current_index = data.value.series.findIndex(_chapter => _chapter.episode === Number(route.query.sid))
 
   if (current_index === 0) {
-    return __.$Toast('已经是第一章了～')
+    return __.$Toast('已经是第一话了～')
   }
-  const current_chapter = dirs.value[current_index - 1]
+  const current_chapter = data.value.series[current_index - 1]
 
   read_novel(current_chapter)
 }
 async function handleNext() {
-  const current_index = dirs.value.findIndex(_chapter => _chapter.episode === Number(route.query.sid))
-  if (current_index === dirs.value.length - 1) {
-    return __.$Toast('已经是最后一章了～')
+  const current_index = data.value.series.findIndex(_chapter => _chapter.episode === Number(route.query.sid))
+  if (current_index === data.value.series.length - 1) {
+    return __.$Toast('已经是最后一话了～')
   }
-  const current_chapter = dirs.value[current_index + 1]
+  const current_chapter = data.value.series[current_index + 1]
 
   read_novel(current_chapter)
 }
@@ -137,7 +151,6 @@ async function handleNext() {
 function _fetch(id: any, sid: any) {
   execute({ id })
   onRead(id, sid)
-  getDirs({ id })
 }
 
 onBeforeRouteUpdate(async (to) => {
@@ -171,23 +184,6 @@ const onTouchMove = useDebounceFn(() => {
   }
 }, 50)
 
-const sort = ref(1)
-function sort_directory() {
-  sort.value *= -1
-  dirs.value.sort((a, b) => {
-    if (sort.value === 1) {
-      return a.episode - b.episode
-    }
-
-    return b.episode - a.episode
-  })
-
-  dirs.value = [...dirs.value]
-}
-provide('sort_directory', {
-  sort,
-  sort_directory,
-})
 </script>
 
 <template>
@@ -207,8 +203,8 @@ provide('sort_directory', {
       <dx-list ref="scrollerRef" :is-empty="isEmpty" empty-tip="该漫画无法查看，没有漫画数据或需要权限">
         <dx-image
           v-for="(item,) in comicsList"
-          :key="item.img_url"
-          :src="item.img_url"
+          :key="item.img_url_full"
+          :src="item.img_url_full"
           loading-height="8rem"
         />
       </dx-list>
@@ -216,100 +212,44 @@ provide('sort_directory', {
     <div class="comisc-swiper" :class="[hide ? 'active' : '']">
       <div class="reader-bottom">
         <div class="flex-1 flex-col-center" @click="showDirectory = true">
-          <div class="w-3 mb-0.5">
-            <img src="~/assets/image-icons/directory.png">
-          </div>
+          <img class="w-3 mb-0.5" src="~/assets/images/resource/cartoon/ic-ml.png" alt="目录" />
           <div class="text">
             目录
           </div>
         </div>
         <div class="flex-1 flex-col-center" @click="handlePrev">
-          <dx-btn-like
-            :id="route.query?.id"
-            class="flex-center"
-            :use-toast="false"
-            :size="0.62"
-            :like="data.detail?.is_favorite === 1"
-            api="api/comic/favorite"
-            icon="star-o"
-            active-icon="star"
-          >
-            <template #default="{ isLike }">
-              <span class="mt-0.5">{{ isLike ? '已收藏' : '收藏' }}</span>
-            </template>
-          </dx-btn-like>
-        </div>
-        <dx-link class="flex-1 flex-col-center" to="/share/index">
-          <div class="w-3 mb-0.5">
-            <img src="~/assets/image-icons/share.png">
+          <img class="w-3 mb-0.5" src="~/assets/images/resource/cartoon/ic-syh.png" alt="上一话" />
+          <div class="text">
+            上一话
           </div>
-          分享
-        </dx-link>
+        </div>
+        <div class="flex-1 flex-col-center" @click="handleNext">
+          <img class="w-3 mb-0.5" src="~/assets/images/resource/cartoon/ic-xyh.png" alt="下一话" />
+          <div class="text">
+            下一话
+          </div>
+        </div>
+        <div class="flex-1 flex-col-center" @click="showSet = true">
+          <img class="w-3 mb-0.5" src="~/assets/images/resource/cartoon/ic-sz.png" alt="设置" />
+          <div class="text">
+            设置
+          </div>
+        </div>
       </div>
     </div>
-
-    <transition name="van-slide-left">
-      <div v-show="!hide" class="prev action-item px-2 py-1.5 rounded-l-full absolute left-1 top-1/2 -translate-50" @click="handlePrev">
-        上一话
-      </div>
-    </transition>
-
-    <transition name="van-slide-right">
-      <div v-show="!hide" class="next action-item px-2 py-1.5 rounded-r-full absolute right-1 top-1/2 -translate-50" @click="handleNext">
-        下一话
-      </div>
-    </transition>
-    <van-popup
-      v-model:show="showDirectory"
-      position="right"
-      :lock-scroll="false"
-      :style="{ width: '70%', height: '100%' }"
-      teleport="body"
-      class="safe-top-popup"
-      safe-area-inset-bottom
-    >
-      <div class="directory-container">
-        <div class="directory-header">
-          <div class="text-2xl text-white truncate">
-            {{ data.detail?.title }}
-          </div>
-          <div class="close" @click="showDirectory = false">
-            <!-- <img src="~/assets/image/comics/close.png" /> -->
-          </div>
-        </div>
-        <div class="scroll-container">
-          <dx-list>
-            <div class="pb-2">
-              <cartoon-directory
-                :data="data.detail"
-                :episodes="dirs"
-                @read="onSelect"
-              />
-            </div>
-          </dx-list>
-        </div>
-      </div>
-    </van-popup>
+    <reader-set v-model:show="showSet" />
+    <cartoon-directory
+      v-if="showDirectory"
+      defaultShowPopup
+      :data="data"
+      :episodes="data.series"
+      @read="read_novel"
+      @closePopup="showDirectory = false"
+    />
   </div>
 </template>
 
 <style lang="postcss" scoped>
-.directory-container {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.reader-content {
-  flex: 1;
-}
-
-.action-item {
-  background-color: var(--dx-opacity-bg);
-  writing-mode: vertical-rl;
-  font-size: 11px;
-}
 .header {
   position: absolute;
   top: 0;

@@ -1,16 +1,16 @@
-import type { AdItem } from '~/types'
 
 export interface BaseCard {
   id: number
   thumb: string
   title: string
   is_free: number
-  finished? : number
-  finished_str? : string
-  tip1?: string
   coins?: number
   view_money?: number
   views_count_str?: string
+  is_finish?: number
+  thumb_full?: string
+  sub_tips?: string
+  
 }
 
 export interface SeryItem {
@@ -29,8 +29,9 @@ export interface CartoonChapter {
   episode: number
   episode_title?: string
   is_pay?: 0 | 1
-  is_free?: 0 | 1 | 2
+  is_free: 0 | 1 | 2
   view_money?: number
+  local_free?: boolean
 }
 
 export interface CartoonData {
@@ -40,7 +41,7 @@ export interface CartoonData {
     tags_list: string[]
     description: string
     series: CartoonChapter[]
-    is_like: 0 | 1
+    is_like: number
     favorites: number
     coins: number
     is_pay: 0 | 1

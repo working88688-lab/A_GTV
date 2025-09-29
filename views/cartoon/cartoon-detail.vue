@@ -3,26 +3,29 @@ import type { CartoonChapter, CartoonData } from '~/types'
 
 const __ = useNuxtApp()
 const route = useRoute()
-
+const userStore = useUserStore()
+const { u: user } = storeToRefs(userStore)
 const sid = ref()
 const isRead = ref<any>()
 const buy_episode = ref()
 
 const viewed_episodes = ref<number[]>([])
 
-const { value: showShare, open: open_share, close: close_share } = useBoolean()
-const { value: showBuy, open: open_Buy, close: close_Buy } = useBoolean()
+const { value: showBuy, open: open_Buy } = useBoolean()
 
 useNavbarTitle()
 
 const { data, loading, execute } = useGtvFetch<CartoonData>({
   api: '/api/manhua/detail',
   success() {
-    const { id, is_free, thumb, title } = data.value
+    data.value.series.forEach(item => {
+      item.local_free = isFreeFn(item.episode)
+    })
+    const { id, is_free, thumb_full, title } = data.value
     useDb('comics', {
       id,
       is_free,
-      thumb,
+      thumb:thumb_full,
       title,
     })
   },
@@ -34,10 +37,7 @@ const {
   loading: loadingDirs,
   refresh: refreshRecommends,
 } = useFetchGtvList<CartoonData>({
-  api: '/api/manhua/recommend',
-  params: {
-    sort: 'asc',
-  }
+  api: '/api/manhua/recommend'
 })
 
 let buy_resolver: any
@@ -45,7 +45,7 @@ async function handleBuyAction(_item: CartoonChapter, _resolve?: any) {
   buy_resolver = _resolve
 
   buy_episode.value = {
-    ..._item,
+    ..._item
   }
   open_Buy()
 }
@@ -53,54 +53,49 @@ async function handleBuyAction(_item: CartoonChapter, _resolve?: any) {
 const router = useRouter()
 function handleFreeAction(_item: CartoonChapter, _resolve?: any) {
   _resolve?.()
-
-  router.push(`/cartoon/reader?id=${route.query.id}&sid=${_item.episode}&title=${data.value?.title}`)
+  isRead.value = { _current: _item }
+  router.push(`/cartoon/reader?id=${route.query.id}&sid=${_item.episode}&title=第${_item.episode}话`)
 }
 
-async function handleTips(item: CartoonChapter,isPaid: boolean, _resolve: any) {
-  // 免费 大于10章前两章免费
-  if (item.is_free === 0 || !isPaid) {
+async function handleTips(item:CartoonChapter, _resolve: any) {
+  // 免费
+  if (item.local_free) {
     return handleFreeAction(item, _resolve)
-  }
-
-  //   vip
-  if (item.is_free === 1) {
-    if (item.is_pay === 1) {
-      return handleFreeAction(item, _resolve)
-    }
-    else {
-      return open_share()
-    }
-  }
-
-  // 金币
-  if (item.view_money !== 0) {
-    if (item.is_pay === 1) {
-      return handleFreeAction(item, _resolve)
-    }
-
+  } else if (data.value.coins > 0) {
+    // 金币
     return handleBuyAction(item, _resolve)
+  } else {
+    // vip
+    if(user.value.is_vip === 1) {
+      return handleFreeAction(item, _resolve)
+    } else {
+      // 判断用户非vip
+      return openBuyVip(_resolve)
+    }
   }
 }
 
-function onBeginReading(chapter: CartoonChapter, isPaid: boolean) {
+async function openBuyVip(_resolve:any) {
+  await __.$Alert({
+    title: '开通会员',
+    message: 'VIP可查看精彩漫漶 开通VIP来享用吧！',
+    teleport: 'body',
+    closeOnClickOverlay: true,
+    confirmButtonColor: 'linear-gradient(to right, #6de6fb, #428af7)',
+    confirmButtonText: '前往开通',
+  })
+  _resolve()
+  __.$NavigateTo('/my/vip')
+}
+
+function onBeginReading(item:CartoonChapter) {
   return new Promise((resolve) => {
-    handleTips(chapter, isPaid, resolve)
+    handleTips(item, resolve)
   })
 }
 
 function onPay() {
-  data.value.series = data.value.series.map((item) => {
-    return item.episode === buy_episode.value.episode
-      ? {
-          ...item,
-          is_pay: 1,
-        }
-      : item
-  })
-
-  buy_episode.value.is_pay = 1
-
+  data.value.is_pay = 1
   handleFreeAction(buy_episode.value, buy_resolver)
 }
 
@@ -124,23 +119,6 @@ onBeforeRouteUpdate(async (to) => {
   execute({
     id,
   })
-})
-const sort = ref(1)
-function sort_directory() {
-  sort.value *= -1
-  data.value.series.sort((a, b) => {
-    if (sort.value === 1) {
-      return a.episode - b.episode
-    }
-
-    return b.episode - a.episode
-  })
-
-  data.value.series = [...data.value.series]
-}
-provide('sort_directory', {
-  sort,
-  sort_directory,
 })
 
 function reset() {
@@ -178,33 +156,26 @@ const { key, activeTab } = useKeepAlive({
   },
 })
 
-const is_show_all_buy = computed(() => {
-  const { is_free, is_pay } = data.value ?? {}
-  return is_free === 2 && !is_pay
-})
+// 5-10话前1话免费大于10话前两话免费 
+function isFreeFn(episode:number) {
+    const seriesList = data.value?.series
+    const isPays = data.value?.is_pay
 
-function on_buy_all() {
-  const { id } = route.query
-  __.$Emitter.emit('pay', {
-    api: CARTOON_BUY_ALL,
-    params: {
-      id,
-    },
-    onPay: (e: any) => {
-      execute({ id })
-
-      handleFreeAction(data.value.series[0])
-    },
-    coins: data.value.coins,
-    type: 'mh',
-    title: '购买整部漫画',
-    _type: 2,
-
-  })
+    // 如果已经付费，直接免费处理
+    if (isPays !== 0) {
+      return true
+    }
+  
+    const episodeThreshold =
+      seriesList.length >= 5 &&  seriesList.length < 10? 1 :
+        seriesList.length > 10 ? 2 :
+          0
+    if (episode > episodeThreshold) {
+      return false
+    }
+    // 默认免费处理
+    return true
 }
-
-const scrollEl = useTemplateRef('scroll')
-const { scrollTop } = useScrollTop(scrollEl)
 
 useEmitterListener('cache', (e) => {
   if (e.module === 'like' && e.data.id === route.query.id) {
@@ -226,7 +197,6 @@ useEmitterListener('cache', (e) => {
       <dx-list
         ref="list"
         :loading="loading"
-        :disabled-refresh="scrollTop > 0"
         :pull-down-refresh="refresh"
       >
         <div class="poster relative">
@@ -241,9 +211,6 @@ useEmitterListener('cache', (e) => {
               <span v-if="data?.favorites">{{'收藏·'+ $Utils.formatNumber(data?.favorites ?? 0)+'人'}}</span>
 <!--              <span>评论·xxx人</span>-->
             </div>
-<!--            <div v-show="data.detail?.finished_str" class="text-sm">-->
-<!--              {{ data.detail?.tags }} | {{ data.detail?.series }}话 ({{ data.detail?.finished_str }})-->
-<!--            </div>-->
           </div>
         </div>
         <div class="container-scroller p-1">
@@ -259,7 +226,7 @@ useEmitterListener('cache', (e) => {
               简介：{{ data?.description }}
             </h3>
             <!-- 目录 start-->
-            <p class="mt-[15px] mb-1 text-2xl text-white font-semibold">
+            <p class="mt-1 text-xl text-white font-semibold">
               目录
             </p>
             <cartoon-directory
@@ -271,12 +238,6 @@ useEmitterListener('cache', (e) => {
               :episodes="data.series"
               @read="onBeginReading"
             >
-<!--              <template #header>-->
-<!--                <div v-if="is_show_all_buy" class="flex-center ml-auto text-sm text-[#ec9331] mr-1 " @click="on_buy_all">-->
-<!--                  <img class="!w-[21px] !h-[19px] mr-0.5" src="~/assets/image-icons/cart.png" alt="">-->
-<!--                  整部购买-->
-<!--                </div>-->
-<!--              </template>-->
             </cartoon-directory>
             <!-- 目录 end-->
             <p class="mt-[15px] mb-1 text-2xl text-white font-semibold">
@@ -295,41 +256,38 @@ useEmitterListener('cache', (e) => {
         </div>
       </dx-list>
     </div>
-    <div class="grid grid-cols-2">
-      <dx-btn-like
-        :id="route.query?.id"
-        class="flex-center bg-base2"
-        align="row"
-        :use-toast="false"
-        :size="0.5"
-        :like="data?.is_like === 1"
-        api="api/manhua/liking"
-        icon="star-o"
-        active-icon="star"
-      >
-        <template #default="{ isLike }">
-          <span>{{ isLike ? '已收藏' : '收藏' }}</span>
-        </template>
-      </dx-btn-like>
-
+    <div class="grid grid-cols-2 justify-between p-2">
+      <div class="flex items-center justify-between px-3 opacity-75">
+        <dx-btn-like
+          :id="data.id"
+          :like="data.is_like"
+          :likes="data.favorites"
+          :size="0.54"
+          :params="{id: data.id}"
+          api="/api/manhua/liking"
+          :use-toast="false"
+          align="row"
+        />
+        <dx-link class="flex items-center justify-end" to="/share/index" @click.stop>
+           <img class="w-[20px] h-[20px]" src="~/assets/image-icons/share.png" alt="share"> 
+          分享
+        </dx-link>
+      </div>
       <dx-button
-        class="!h-5 !rounded-none"
+        class="!h-5 !rounded-3xl !bg-blue-fade"
         :round="false"
-        @click="onBeginReading(isRead?._current_sid ?? listData[0])"
+        @click="onBeginReading(isRead?._current ?? data.series[0])"
       >
-        {{ isRead ? `继续阅读第${isRead._current_sid}话` : '开始阅读' }}
+        {{ isRead?._current ? `继续阅读第${isRead._current.episode}话` : '开始阅读' }}
       </dx-button>
     </div>
-
-    <!--  分享提示弹框 -->
-    <dx-share-popup v-model:show="showShare" type="mh" show-cancel />
     <!-- 购买提示弹框 -->
     <dx-buy-popup
       v-model:show="showBuy"
-      title="购买漫画章节 "
-      :api="CARTOON_BUY"
-      :params="{ id: route.query.id, episode: buy_episode?.episode }"
-      :coins="buy_episode?.view_money ?? 0"
+      title="购买整部漫画"
+      api="/api/manhua/buy"
+      :params="{ id: route.query.id}"
+      :coins="data?.coins ?? 0"
       :success-handler="res => res.status === 200 && !res.data.status"
       type="mh"
       @pay:success="onPay"

@@ -191,6 +191,8 @@ export interface AnimeItem{
   self_tag: string
   name?: string
   view_count?: string
+  cover_full?: string
+  play_count:number
 }
 
 export interface AudioChapter {

@@ -195,7 +195,27 @@ export default defineComponent({
         className: 'dx-grid-2',
         props: {},
       },
-
+      anime: {
+        config: (_params = {}) => ({
+          api: route.query.api,
+          params: {
+            ...get_url_query(),
+            ..._params
+          }
+        }),
+        component: VideoCard,
+        className: 'dx-grid-2',
+        props: {
+          mvType: 3
+        },
+        rewrite_props(item: any) {
+          return {
+            cover_thumb_url: item.cover_full,
+            rating: item.play_count,
+            ...item
+          }
+        }
+      },
     } as PageModule
 
     const { porn_sort_tab, picture_sort_tab, post_sort_tab, homeConfig } = useGlobalStore()

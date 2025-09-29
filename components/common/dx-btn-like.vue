@@ -4,7 +4,7 @@ import type { ApiLike, AxiosCustomRequestConfig } from '@types'
 const props = withDefaults(
   defineProps<{
     id?: any
-    like?: boolean
+    like?: boolean | number
     likes?: number
     api: any
     params?: any
@@ -53,7 +53,7 @@ const [name, bem] = createNamespace('like')
 
 const __ = useNuxtApp()
 
-const isLike = ref(props.like)
+const isLike = ref(!!(props.like || props.like === 1))
 const localLikes = ref(props.likes || 0)
 
 const _api
@@ -97,7 +97,7 @@ async function onLike(_data: any) {
   }
 }
 watchEffect(() => {
-  isLike.value = props.like
+  isLike.value = !!(props.like || props.like === 1)
   localLikes.value = props.likes || 0
 })
 

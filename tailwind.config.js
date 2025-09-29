@@ -49,6 +49,9 @@ export default {
         sm: '4px',
         DEFAULT: '8px',
       },
+      backgroundImage: {
+        'blue-fade': 'linear-gradient(to bottom, #36f, #4e3af9 200%)',
+      }
     },
     fontSize: {
       'tiny': '10px',

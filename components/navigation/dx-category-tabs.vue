@@ -14,6 +14,7 @@ const props = defineProps<{
   api: any
   tabs?: TabField[]
   activeTab?: any
+  type?: string
 }>()
 
 const emit = defineEmits<{
@@ -26,13 +27,26 @@ if (props.api) {
     api: props.api,
     immediate: true,
     success() {
-      data.value?.category?.forEach((item:any) => {
-        const active = item.name === props.activeTab?.key ? props.activeTab.value : item.items?.[0]?.value
-        render_tabs.value.push({
-          ...item,
-          active,
+      if(props.type === 'anime') {
+        Object.keys(data.value.search).forEach((key:any) => {
+          const items = data.value.search[key].map((sub:any) => ({label: sub.name, value: sub.key}))
+          const active = key === props.activeTab?.value ? props.activeTab.key : items[0]?.value
+          render_tabs.value.push({
+            name: key,
+            items,
+            active
+          })
         })
-      })
+        console.log(render_tabs.value)
+      } else {
+        data.value?.category?.forEach((item:any) => {
+          const active = item.name === props.activeTab?.key ? props.activeTab.value : item.items?.[0]?.value
+          render_tabs.value.push({
+            ...item,
+            active,
+          })
+        })
+      }
     },
   })
 }
