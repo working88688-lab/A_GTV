@@ -8,10 +8,9 @@ const props = defineProps<{
 }>()
 
 const __ = useNuxtApp()
-const globalStore = useGlobalStore()
 const restData = ref()
-const { mv_nag_tab } = globalStore.homeConfig
-const sort = ref(mv_nag_tab?.[0].name)
+const { mv_nag_tab } = storeToRefs(useGlobalStore())
+const sort = ref(mv_nag_tab.value?.[0].name)
 
 const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetchGtvList<any>({
   api: getCurrentTabData(props.item.api) as unknown as ApiLike,

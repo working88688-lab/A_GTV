@@ -9,7 +9,7 @@ const activeTab = ref(0)
 </script>
 
 <template>
-  <dx-loading v-if="loading"/>
+  <dx-loading v-if="loading" />
   <dx-tabs
     v-model:active="activeTab"
     class="dx-tabs first-no-padding"
@@ -24,6 +24,7 @@ const activeTab = ref(0)
         :tabs="data.flags.map((item: Record<string, any>) => ({ name: item.key, title: item.name }))"
         :params="{ ...tab.api_params, size: 12 }"
         :show-top-banner="false"
+        :is-gtv="true"
       >
         <template #config>
           <dx-ads :list="data.ads" />

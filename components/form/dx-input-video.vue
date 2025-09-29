@@ -38,7 +38,7 @@ function onBeforeUpload() {
   uploadRef.value?.click()
 }
 async function onVideoUpload(e: Event) {
-  const file = (e.target as HTMLInputElement).files?.[0]
+  const file = (e.target as HTMLInputElement).files?.[0] as any
 
   if (file.size > 2 * 1024 * 1024 * 1024) {
     __.$Toast('上传文件需小于2GB')
@@ -53,7 +53,7 @@ async function onVideoUpload(e: Event) {
 
     videos.value = [{ url: res }]
   }
-  catch (error) {
+  catch (error: any) {
     console.log('error: ', error)
     if (error?.code === 'ERR_CANCELED') {
       console.log('请求被取消')

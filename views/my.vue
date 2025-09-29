@@ -18,7 +18,7 @@ definePageMeta({
 const __ = useNuxtApp()
 
 const { u: user } = storeToRefs(useUserStore())
-const { config, homeConfig } = storeToRefs(useGlobalStore())
+const { config } = storeToRefs(useGlobalStore())
 
 const { value: codeLayer, open: showCodeLayer } = useBoolean()
 const { value: inviteLayer, open: showInviteLayer } = useBoolean()
@@ -53,7 +53,7 @@ const { loading, execute: refresh } = useMyFetch({
 
 function handleClick(key?: string) {
   if (key === 'group') {
-    return __.$Utils.onWinOpen(homeConfig.value.tg)
+    return __.$Utils.onWinOpen(config.value.tg)
   }
 }
 
@@ -105,11 +105,11 @@ onMounted(() => {
               <span class="text-base6">观看次数</span>
             </dx-link>
 
-            <dx-link :to="`/user/fans?uuid=${user.uuid}`" class="flex flex-col items-center justify-center border-item">
+            <dx-link :to="`/user/fans?uid=${user.uid}`" class="flex flex-col items-center justify-center border-item">
               <span class="text-2xl font-medium number">{{ user.fans_count }}</span>
               <span class="text-base6">粉丝</span>
             </dx-link>
-            <dx-link :to="`/user/follow?uuid=${user.uuid}`" class="flex flex-col items-center justify-center border-item">
+            <dx-link :to="`/user/follow?uid=${user.uid}`" class="flex flex-col items-center justify-center border-item">
               <span class="text-2xl font-medium number">{{ user.followed_count }}</span>
               <span class="text-base6">关注</span>
             </dx-link>

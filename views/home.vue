@@ -11,7 +11,7 @@ const showAd = ref(true)
 
 const show_16_grid_ad = ref(false)
 const globalStore = useGlobalStore()
-const { config, hasShowHomeNotice, homeConfig } = storeToRefs(globalStore)
+const { config, hasShowHomeNotice } = storeToRefs(globalStore)
 /**
  * 状态声明
  */
@@ -28,16 +28,6 @@ function onAdlDialogClose() {
   if (adsShowIndex.value === config.value.pop_ads?.length) {
     adsShowIndex.value += 1
     show_16_grid_ad.value = true
-  }
-}
-
-function on_grid_ad_close() {
-  show_16_grid_ad.value = false
-  if (globalStore.config.notice) {
-    globalStore.updateHomeNoticeStatus()
-    setTimeout(() => {
-      showOfficialNewsDialog.value = true
-    }, 300)
   }
 }
 
@@ -68,7 +58,7 @@ onActivated(() => {
     <!-- 轮播列表 end -->
     <!-- gif广告 start -->
     <activity-popup
-      v-for="(item, index) in homeConfig?.pop_ads"
+      v-for="(item, index) in config?.pop_ads"
       :key="index"
       :item="item"
       :show="!hasShowHomeNotice && showAd && adsShowIndex === index"
@@ -84,7 +74,7 @@ onActivated(() => {
       class="offical-dialog"
       :lock-scroll="false"
       close-on-click-overlay
-      :content="homeConfig?.maintain_tips"
+      :content="config?.maintain_tips"
       @close="onNavToAppCenter"
       @confirm="officialDialogClose"
     />

@@ -1,7 +1,6 @@
 <script lang="tsx">
 import type { AdItem, BannerItem } from '@types'
 import type { PropType } from 'vue'
-import ScrollView from '@components/common/dx-x-list.vue'
 import MySwiper from '@components/display/dx-swipe.vue'
 import { vTouchStopHorizontal } from '@utils/directives/v-touch-stop-horizontal'
 
@@ -46,17 +45,18 @@ export default defineComponent({
           arr[i] = secondRow[i - firstRow.length]
         }
       }
-
       return arr
     })
-    const scrollRef = useTemplateRef<InstanceType<typeof ScrollView>>('scroll')
 
-    watch(() => props.list, async () => {
-      await nextTick()
-      scrollRef.value?.refresh()
+    const slideNum = 10
+    const swiperList = computed(() => {
+      const arr = []
+      for (let i = 0; i < Math.ceil(props.list.length / slideNum); i++) {
+        const item = props.list.slice(i * slideNum, (i + 1) * slideNum)
+        arr.push(item)
+      }
+      return arr
     })
-
-    const { config } = storeToRefs(useGlobalStore())
 
     const renderIconSwiper = () => {
       return (
@@ -68,28 +68,34 @@ export default defineComponent({
           }}
           v-myTouch
         >
-          <ScrollView ref="scroll" scrollbar={props.list?.length > 10}>
-            <div class="flex flex-wrap icon-container-scrollbar">
-              {
-                rearrangeArray.value.map((item) => {
-                  return (
-                    <dx-ad-link
-                      key={item.id}
-                      class="icon-ad-container"
-                      data={item}
-                    >
-                      <div class="flex-col-center">
-                        <div class="img-container rounded-sm overflow-hidden">
-                          <dx-image fit="fill" src={item.img_url} alt={item.title} />
-                        </div>
-                        <span class="text-mini truncate max-w-full mt-0.5">{ item.title }</span>
-                      </div>
-                    </dx-ad-link>
-                  )
-                })
-              }
-            </div>
-          </ScrollView>
+          <van-swipe>
+            {
+              swiperList.value.map((slide, index) => {
+                return (
+                  <van-swipe-item class="grid grid-rows-2 grid-cols-5 icon-container-scrollbar" key={index}>
+                    {
+                      slide.map((item) => {
+                        return (
+                          <dx-ad-link
+                            key={item.id}
+                            class="icon-ad-container"
+                            data={item}
+                          >
+                            <div class="flex-col-center">
+                              <div class="img-container rounded-sm overflow-hidden">
+                                <dx-image fit="fill" src={item.img_url} alt={item.title} />
+                              </div>
+                              <span class="text-sm text-[#dddddd] truncate max-w-full mt-[8px]">{ item.title }</span>
+                            </div>
+                          </dx-ad-link>
+                        )
+                      })
+                    }
+                  </van-swipe-item>
+                )
+              })
+            }
+          </van-swipe>
         </div>
       )
     }
@@ -109,10 +115,22 @@ export default defineComponent({
 <style lang="postcss" scoped>
 .icon-container {
   --size: 54px;
-  --gap: 18px;
+  --gap: 16px;
+  --gap-y: 10px;
 
   width: 100%;
+
+  :deep(.van-swipe__indicators) {
+    --van-swipe-indicator-size: 3px;
+    --van-swipe-indicator-active-background: #36f;
+
+    .van-swipe__indicator--active {
+      width: 14px;
+    }
+  }
+
   .icon-container-scrollbar {
+    padding-bottom: 12px;
     gap: 0 var(--gap);
     width: calc(var(--size) * var(--col-num) + var(--gap-num) * var(--gap));
   }
@@ -123,6 +141,6 @@ export default defineComponent({
 }
 .icon-ad-container {
   width: var(--size);
-  margin-bottom: var(--gap);
+  margin-bottom: var(--gap-y);
 }
 </style>

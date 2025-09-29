@@ -223,12 +223,14 @@ class HttpApi {
       useCompress: boolean
     }) => {
       try {
-        return this.app.$G.getConfig().then(({ config }: any) => {
+        return this.app.$G.getConfig().then(({ imgUploadUrl }: any) => {
+          console.log(imgUploadUrl, 9888);
+          
           return UploadImage({
-            baseURL: `${config.img_upload_url}`,
+            baseURL: `${imgUploadUrl}`,
             method: 'POST',
             onUploadProgress,
-            data: { file, signKey: config.upload_img_key },
+            data: { file },
           })
         })
       }

@@ -204,8 +204,8 @@ export default defineComponent({
 
     } as PageModule
 
-    const { porn_sort_tab, picture_sort_tab, post_sort_tab, homeConfig } = useGlobalStore()
-    const { mv_find_tab, mv_nag_tab, mv_original_tab: original_tag, cartoon_tab } = homeConfig
+    const { porn_sort_tab, picture_sort_tab, post_sort_tab, config } = useGlobalStore()
+    const { mv_find_tab, mv_nag_tab, mv_original_tab: original_tag, cartoon_tab } = config
     const TABS = {
       game: porn_sort_tab,
       picture: picture_sort_tab,

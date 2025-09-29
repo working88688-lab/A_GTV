@@ -50,7 +50,7 @@ function imgFinish() {
   tick()
 }
 const globalStore = useGlobalStore()
-const { homeConfig: config } = storeToRefs(globalStore)
+const { config } = storeToRefs(globalStore)
 
 async function getImg() {
   if (config.value.index_ads_thumb) {

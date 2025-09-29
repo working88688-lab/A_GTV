@@ -11,7 +11,7 @@ export function useAndroid() {
 
     if (res === 'confirm') {
       if (isAndroid) {
-        window.location.href = globalStore.config.versionMsg.apk
+        window.location.href = globalStore.config.pwa_apk
       }
       else {
         __.$Utils.onWinOpen(user.invited_url)

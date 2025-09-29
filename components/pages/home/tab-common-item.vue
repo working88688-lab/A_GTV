@@ -8,9 +8,8 @@ const props = defineProps<{
 }>()
 
 const __ = useNuxtApp()
-const globalStore = useGlobalStore()
-const { mv_nag_tab } = globalStore.homeConfig
-const sort = ref(mv_nag_tab?.[0].name)
+const { mv_nag_tab } = storeToRefs(useGlobalStore())
+const sort = ref(mv_nag_tab.value?.[0].name)
 const restData = ref()
 const banners = ref<BannerItem[]>([])
 const mid_style_category = ref<any[]>([])

@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import type { BannerItem, Picture, SeedResult } from '@types'
+import type { BannerItem, SeedResult } from '@types'
 
-const { seed_tab } = useGlobalStore().homeConfig
-const seedTab = ref(seed_tab[0]?.sort)
+const globalStore = useGlobalStore()
+const { seed_tab } = storeToRefs(globalStore)
+const seedTab = ref(seed_tab.value[0]?.sort || '')
 
 const banners = ref<BannerItem[]>([])
 const { listData, execute, loading, refresh, isEmpty, isEnd, result } = useFetchGtvList<SeedResult>({
@@ -25,7 +26,7 @@ watch(
   () => seedTab.value,
   (val) => {
     refresh({ sort: val })
-  }
+  },
 )
 </script>
 

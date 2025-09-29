@@ -9,10 +9,11 @@ const { key } = useKeepAlive({
 <template>
   <div v-if="key" :key="key" class="container">
     <dx-hoc-list
-      api="/api/user/fans"
+      api="/api/users/fans"
       class="dx-grid-1"
+      :is-gtv="true"
       :params="{
-        uuid: route.query.uuid,
+        uid: route.query.uid,
       }"
     >
       <template #item="{ item }">
