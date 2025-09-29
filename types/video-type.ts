@@ -17,6 +17,11 @@ export interface MvData {
   row: VideoItem
   ads: BannerItem[]
   topic_mv: CollectionItem[]
+
+  topic_info?: {
+    id: number
+    title: string
+  }
 }
 
 export interface CollectItem {

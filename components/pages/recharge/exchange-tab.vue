@@ -1,20 +1,21 @@
 <script setup lang="ts">
-import type { VipItem } from '~/types'
+import type { UserInfo, VipItem } from '~/types'
 
 const emit = defineEmits<{
   scroll: [e: number]
 }>()
 const __ = useNuxtApp()
-const selectIndex = ref(0)
-const { u: user } = storeToRefs(useUserStore())
+const selectItem = ref<VipItem>()
 const { value: payLayer, open: showPay } = useBoolean()
 // const { value: withdrawLayer, open: showWithdraw } = useBoolean()
-const { data, loading, execute } = useMyFetch<{
-  product: VipItem[]
-  product_coins_text: string
-  run_light: string
+const { data, loading, execute, result } = useGtvFetch<{
+  user: UserInfo
+  desc: string
+  list: {
+    online: VipItem[]
+  }
 }>({
-  api: 'api/order/productList',
+  api: 'api/product/list',
   params: {
     type: 2,
     pay_type: 'online',
@@ -22,15 +23,9 @@ const { data, loading, execute } = useMyFetch<{
   immediate: true,
 })
 
-const selectItem = computed(() => {
-  return data.value.product?.[selectIndex.value] ?? {}
-})
 
-function onSelect(index: number) {
-  selectIndex.value = index
-}
-
-function onConfirm() {
+function onConfirm(item: VipItem) {
+  selectItem.value = item
   showPay()
 }
 
@@ -43,109 +38,149 @@ function onScroll(e: Event) {
   <div class="container">
     <div class="scroll-container">
       <dx-list :pull-down-refresh="execute" :loading="loading" :is-ready="!loading" @scroll="onScroll">
-        <div class="scroll-bg">
-          <div v-if="data?.run_light" class="mb-1.5 pl-1">
-            <dx-notice-bar background="rgba(150, 150, 150, 0.1)" :text="data.run_light" />
-          </div>
-          <div class="px-1">
-            <div class="coins-header mb-1.5 flex h-[110px] items-center justify-between pl-2 pr-2.5">
-              <div>
-                <div class="mb-0.5 text-normal text-[#e6e6e6]">
-                  账户余额
-                </div>
-                <div
-                  class="text-2xl "
-                >
-                  {{ user.coins }}
-                  汤币
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-4">
-              <div class="grid grid-cols-3 gap-[10px]">
-                <div
-                  v-for="(item, index) in data.product"
-                  :key="index"
-                  class="card flex-col-center pb-1.5 pt-2"
-                  :class="{
-                    'is-selected': index === selectIndex,
-                  }"
-                  @click="onSelect(index)"
-                >
-                  <span class="">{{ item.pname }}</span>
-                  <span class="mb-[2px] text-2xl font-medium my-0.5">¥ {{ item.promo_price }}</span>
-                  <span v-if="item.free_coins" class="text-sm">赠送{{ item.free_coins }}汤币</span>
-
-                  <div v-if="item.free_coins" class="tag">
-                    赠送
-                  </div>
-                </div>
-              </div>
-
-              <h6 class="mb-1 mt-2 text-2xl">
-                支付提醒
-              </h6>
-              <div class="whitespace-pre-line text-sm text-base3" v-html="data.product_coins_text" />
+        <div class="coin_card" style="pointer-events: auto;">
+          <div>
+            <div class="coin_num">{{ data?.user?.coins }}</div>
+            <div class="coin_text">金币余额</div>
+            <div class="btn_list">
+              <dx-link to="/my/coin-records" class="card_btn">金币明细</dx-link>
+              <dx-link to="/my/recharge-records?type=2" class="card_btn">充值记录</dx-link>
             </div>
           </div>
+        </div>
+        <div class="px-1.5 pb-3.5">
+          <div class="recharge_title">在线充值</div>
+          <div class="product_list">
+            <div
+              v-for="item in data?.list?.online"
+              :key="item.id"
+              class="product_item"
+              @click="onConfirm(item)"
+            >
+              <div class="p_name">{{ item.coins }}金币</div>
+              <img src="~/assets/images/recharge/recharge_coin@3x.png">
+              <div class="p_price">
+                <span>¥</span>{{ item.p }}
+              </div>
+              <div class="p_text"></div>
+            </div>
+          </div>
+          <div className="recharge_title">温馨提示</div>
+          <div class="tips_text" v-html="data.desc.replaceAll('##', '<br/>')" />
         </div>
       </dx-list>
     </div>
-
-    <div class="mt-1">
-      <div class="mx-1 flex items-center justify-between rounded-full bg-mgray py-0.5 pl-2 pr-0.5">
-        <div class="flex items-baseline">
-          <span class="font-medium">合计：</span>
-          <div class="text-[#f7bb0f]">
-            <span class="text-4xl font-bold">{{ selectItem?.promo_price ?? 0 }}</span>
-            <span class="ml-[2px] align-text-top text-sm font-semibold">元</span>
-          </div>
-        </div>
-
-        <dx-button class="!h-[40px] !w-[115px] font-medium" round @click="onConfirm">
-          立即充值
-        </dx-button>
-      </div>
-
-      <div class="flex-center mb-1.5 mt-1 text-sm">
-        支付中如有问题反馈，请联系
-        <dx-link class="text-primary" to="/user/customer">
-          在线客服
-        </dx-link>
-      </div>
-    </div>
-    <payment-action v-model:show="payLayer" :data="selectItem" />
+    <payment-action v-if="selectItem" v-model:show="payLayer" :data="selectItem" />
   </div>
 </template>
 
 <style lang="postcss" scoped>
-.scroll-bg {
-  padding-top: var(--van-nav-bar-height);
-  background-position: right top;
-  background-size: 100% 180px;
-  background-repeat: no-repeat;
-  background-image: url(~/assets/images/recharge/recharge-coin-banner.jpg)
-}
-.card {
-  background-color: var(--dx-base2-color);
-  border-radius: 6px;
-  position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  height: 120px;
-  .tag {
-    position: absolute;
-    left: -1px;
-    top: -1px;
-    background: linear-gradient(to right, #fc4a46, #fb783f);
-    font-size: 10px;
-    padding: 2px 6px;
-    border-radius: 8px 0 12px 0;
+.container {
+  .coin_card {
+    width: 9.413rem;
+    height: 4rem;
+    background: url('~/assets/images/recharge/recharge_bg@3x.png') no-repeat;
+    background-size: 100% 100%;
+    margin: 0.533rem auto;
+    line-height: 1;
+    padding: 0.533rem 0.666rem;
+
+    .coin_num {
+      color: var(--dx-base3-color);
+      font-weight: bold;
+      font-size: 0.906rem;
+    }
+
+    .coin_text {
+      color: var(--dx-base8-color);
+      font-size: 0.32rem;
+      margin-top: 0.4rem;
+    }
+
+    .btn_list {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.506rem;
+
+      .card_btn {
+        width: 3.466rem;
+        height: 0.96rem;
+        border-radius: 0.05rem;
+        line-height: 0.96rem;
+        text-align: center;
+        font-size: 0.346rem;
+        background: rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+      }
+    }
   }
 
-  &.is-selected {
-    border-color: var(--dx-primary-color);
-    background: linear-gradient(135deg, #7c3c57, #27262b, #27262b, #592f31);
+  .recharge_title {
+    font-size: 0.4rem;
+    font-weight: 500;
+    color: var(--dx-base3-color);
+  }
+
+  .product_list {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 0.4rem;
+
+    .product_item {
+      width: 2.93rem;
+      height: 3.8666rem;
+      background: #242430;
+      border-radius: 0.213rem;
+      margin-right: 0.28rem;
+      margin-bottom: 0.28rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+
+      .p_name {
+        color: #f3b610;
+        font-size: 0.533rem;
+      }
+
+      .p_price {
+        font-size: 0.8rem;
+        color: var(--dx-base3-color);
+        font-weight: bold;
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+
+        span {
+          font-size: 0.4266rem;
+        }
+      }
+
+      .p_text {
+        color: var(--dx-base8-color);
+        font-size: 0.32rem;
+      }
+
+      img {
+        width: 1.066rem;
+        height: 1.066rem;
+      }
+
+      &:nth-of-type(3n) {
+        margin-right: 0;
+      }
+    }
+  }
+
+  .tips_text {
+    margin-top: 0.4rem;
+    color: var(--dx-base8-color);
+    font-size: 0.4rem;
+    line-height: 1.7;
   }
 }
 </style>

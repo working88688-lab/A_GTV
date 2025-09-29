@@ -40,7 +40,7 @@ export default defineComponent({
 })
 </script>
 
-<style lang="postcss">
+<style lang="postcss" scoped>
 .tag-item {
   display: flex;
   height: 25px;

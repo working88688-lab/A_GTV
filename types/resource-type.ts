@@ -1,4 +1,4 @@
-import type {AdItem, HotConf, UserInfo} from '~/types'
+import type { AdItem, BannerItem, HotConf, UserInfo } from '~/types'
 
 export interface Game {
   name: string
@@ -108,6 +108,19 @@ export interface Picture {
   refresh_at: string
   tags: string
   user: UserInfo
+  medias: SeedItem[]
+}
+
+export interface SeedItem {
+  cover: string
+  id: number
+  media_url: string
+  media_url_full: string
+  ori_media_url: string
+  pid: number
+  thumb_height: number
+  thumb_width: number
+  type: number
 }
 
 export interface PictureItem {
@@ -141,7 +154,7 @@ export interface AudioItem {
   coins: number
 }
 
-export interface AnimeItem{
+export interface AnimeItem {
   play_url: string
   comment: number
   user: UserInfo
@@ -225,7 +238,7 @@ export interface BaseDataInfo {
   title: string
 }
 
-export type StoryItem = {
+export interface StoryItem {
   created_at: string
   series: number
   id: number
@@ -248,4 +261,42 @@ export interface StoryData extends BaseDataInfo {
   update_time: string
   now_total: string
   recommend: number
+}
+
+export interface SeedResult {
+  banners: BannerItem[]
+  posts: Picture[]
+}
+
+export interface SeedDetail {
+  id: number
+  user: UserInfo
+  created_at: string
+  is_follow: 0 | 1
+  content: string
+  medias: SeedItem[]
+  is_like: 0 | 1
+  is_favorite: 0 | 1
+  comment_num: number
+  topic: {
+    name: string
+    id: number
+  }
+  coins: number
+  set_top: number
+  view_num: number
+  like_num: number
+  is_best: 0 | 1
+  title: string
+  contact: string
+  is_pay: 0 | 1
+  price: number
+  post_auth: 0 | 1
+  cityname: string
+  type: number
+  photo_num: number
+  updated_at: string
+  link: string
+  secret: string
+  extract_code: string
 }

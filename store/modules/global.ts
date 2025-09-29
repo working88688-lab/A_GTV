@@ -21,7 +21,6 @@ const globalStore = defineStore('global', {
       { id: 5, title: '畅销' },
       { id: 6, title: '随机' },
     ],
-    homeConfig: {} as GlobalState['homeConfig'],
   }),
 
   getters: {
@@ -30,26 +29,34 @@ const globalStore = defineStore('global', {
       return this.homeConfig.cartoon_tab?.map(item => ({name: item.sort, title: item.name}))
     },
     porn_sort_tab(): SortTab[] {
-      return this.config.porn_sort_tab?.map(item => ({ name: item.sort, title: item.name }))
+      return []
     },
     com_sort_tab(): SortTab[] {
-      return this.config.com_sort_tab?.map(item => ({ name: item.sort, title: item.name }))
+      return []
     },
     picture_sort_tab(): SortTab[] {
-      return this.config.picture_sort_tab?.map(item => ({ name: item.sort, title: item.name }))
+      return []
     },
     post_sort_tab(): SortTab[] {
-      return this.config.post_sort_tab?.map(item => ({ name: item.sort, title: item.name }))
+      return []
     },
     aw_sort_tab(): SortTab[] {
-      return this.config.aw_sort_tab?.map(item => ({ name: item.sort, title: item.name }))
+      return []
     },
     vlog_nav(): SortTab[] {
-      return this.config.vlog_nav?.map(item => ({ name: item.value, title: item.name, default: item.default }))
+      return []
     },
 
     vlog_nav_find_tag(): SortTab[] {
-      return this.config.vlog_nav_find_tag?.map(item => ({ name: item.value, title: item.name }))
+      return []
+    },
+
+    seed_tab(): SortTab[] {
+      return this.config.seed_tab?.map(item => ({ name: item.name, sort: item.sort }))
+    },
+
+    mv_nag_tab(): SortTab[] {
+      return this.config.mv_nag_tab?.map(item => ({ name: item.name, sort: item.sort }))
     },
   },
   // 提交状态
@@ -86,18 +93,17 @@ const globalStore = defineStore('global', {
         const __ = useNuxtApp()
 
         if (parallel) {
-          const [{ data }, user, { data: homeData }] = await Promise.all([__.$Api.globalConfig(), __.$Store.user.info(), __.$Api.gtvConfig.getConfig()])
+          const [{ data: oldData }, user, { data }] = await Promise.all([__.$Api.globalConfig(), __.$Store.user.info(), __.$Api.gtvConfig.getConfig()])
           this.setConfigByKeys(data)
-          this.homeConfig = homeData
+          // const [user, { data: homeData }] = await Promise.all([__.$Store.user.info(), __.$Api.gtvConfig.getConfig()])
           return data
         }
         else {
-          const { data } = await __.$Api.globalConfig()
+          const { data: oldData } = await __.$Api.globalConfig()
           await __.$Store.user.info()
-          this.setConfigByKeys(data)
 
-          const { data: homeData } = await __.$Api.gtvConfig.getConfig()
-          this.homeConfig = homeData
+          const { data } = await __.$Api.gtvConfig.getConfig()
+          this.setConfigByKeys(data)
 
           return data
         }

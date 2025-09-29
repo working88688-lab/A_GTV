@@ -1,24 +1,24 @@
 <script setup lang="ts">
-import sqIcon from '@assets/images/post/tab/ic-sq.png'
 import sqIconActive from '@assets/images/post/tab/ic-sq-a.png'
-import zyIcon from '@assets/images/post/tab/ic-zy.png'
+import sqIcon from '@assets/images/post/tab/ic-sq.png'
 import zyIconActive from '@assets/images/post/tab/ic-zy-a.png'
+import zyIcon from '@assets/images/post/tab/ic-zy.png'
 
 const activeTab = ref(0)
-
 </script>
 
 <template>
-  <div class="container">
+  <div class="container pt-1">
     <dx-tabs
       v-model:active="activeTab"
       class="post-tabs text-lg"
-      theme="line"
+      theme="button"
       center
+      gap="18px"
     >
       <template #nav-right>
         <dx-link
-          class="search-btn absolute right-1.5 top-1 py-0.5 pl-1.5"
+          class="search-btn absolute right-0 top-0.5 pl-1.5 pr-1.5"
           to="/search?_index=3"
         >
           <div class="h-[15px] w-[15px]">
@@ -28,13 +28,13 @@ const activeTab = ref(0)
       </template>
       <van-tab>
         <template #title>
-          <img class="w-[48px] h-[30px]" alt="社区" :src="activeTab === 0 ? sqIconActive : sqIcon"/>
+          <img class="w-[48px] h-[30px]" alt="社区" :src="activeTab === 0 ? sqIconActive : sqIcon">
         </template>
-        <post-tab :active="activeTab === 0"/>
+        <post-tab :active="activeTab === 0" />
       </van-tab>
       <van-tab>
         <template #title>
-          <img class="w-[48px] h-[30px]" alt="资源" :src="activeTab === 1 ? zyIconActive : zyIcon"/>
+          <img class="w-[48px] h-[30px]" alt="资源" :src="activeTab === 1 ? zyIconActive : zyIcon">
         </template>
         <post-resource />
       </van-tab>

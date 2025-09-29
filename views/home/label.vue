@@ -2,8 +2,8 @@
 // const props = defineProps<{}>()
 const globalStore = useGlobalStore()
 const route = useRoute()
-const { mv_nag_tab } = globalStore.homeConfig
-const sort = ref(mv_nag_tab?.[0].name)
+const { mv_nag_tab } = storeToRefs(globalStore)
+const sort = ref(mv_nag_tab.value?.[0].name)
 
 useKeepAlive({
   active() {

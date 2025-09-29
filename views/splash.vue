@@ -50,12 +50,10 @@ function imgFinish() {
   tick()
 }
 const globalStore = useGlobalStore()
-const ads = computed(() => {
-  return globalStore.config.ads ? Array.isArray(globalStore.config.ads) ? globalStore.config.ads : [globalStore.config.ads] : []
-})
+const { config } = storeToRefs(globalStore)
 
 async function getImg() {
-  if (ads.value.length) {
+  if (config.value.index_ads_thumb) {
     imgFinish()
   }
   else {
@@ -70,8 +68,8 @@ onMounted(() => {
   const affCode = getUrlParams(aff_code)
 
   if (affCode && !__.$Store.user.u.invited_by) {
-    const invitation = __.$Api.createApi({
-      url: 'api/user/invitation',
+    const invitation = __.$Api.createGtvApi({
+      url: '/api/users/invitation',
       axiosConfig: {
         showError: false,
         throwError: false,
@@ -97,17 +95,14 @@ onBeforeUnmount(() => {
   <div class="container">
     <div class="welcome-ad">
       <Swiper :modules="modules" :slides-per-view="1" class="app-swiper w-full h-full">
-        <SwiperSlide
-          v-for="(item, index) in ads"
-          :key="item.id"
-        >
+        <SwiperSlide>
           <dx-link
             class="block w-full h-full"
-            :to="item.url"
+            :to="config.index_ads_url"
             external
             target="__blank"
           >
-            <dx-image :key="index" :src="item.img_url" />
+            <dx-image :src="config.index_ads_thumb" />
           </dx-link>
         </SwiperSlide>
       </Swiper>

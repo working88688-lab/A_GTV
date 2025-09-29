@@ -1,149 +1,130 @@
 <script setup lang="ts">
+import { format_url_params } from '@utils/helper'
+
 const props = defineProps<{
-  active: boolean
+  api: string
+  title: string
+  type?: string
 }>()
-
-const { picture_sort_tab } = useGlobalStore()
-
-const picture_active_tab = ref(0)
 </script>
 
 <template>
-  <dx-tab-view
-    label-key="name"
-    api="/api/picture/home"
-    gap="0"
+  <dx-hoc-list
+    :api="props.api"
+    fields="data"
+    :pullup="false"
+    :is-gtv="true"
   >
-    <template #tab="{ tab, isRec, activeTab }">
-      <dx-resource-list
-        v-if="tab.type !== 'follow'"
-        :api="tab.api_list"
-        resource-type="picture"
-        :tabs="isRec ? [] : picture_sort_tab"
-        :params="{ ...tab.params_list, size: isRec ? 5 : 12 }"
-        :is-recommend="isRec"
-        :active="props.active"
-      >
-        <template v-if="isRec" #config="{ data }">
-          <div class="my-1 flex items-center justify-around">
-            <template v-for="(item,) in data">
-              <dx-link v-if="navigate(item.type)" class="flex-col-center" :to="navigate(item.type)">
-                <div class="h-3.5 w-3.5 rounded-full">
-                  <dx-image :src="item.icon" />
-                </div>
-                <div class="my-0.5">
-                  {{ item.title }}
-                </div>
-              </dx-link>
-              <dx-link
-                v-else
-                :to="`/series?_type=picture&${format_url_params({
-                  ...item.param,
-                  title: item.title,
-                  api: item.api,
-                })}`"
-                class="flex-col-center"
-              >
-                <div class="h-3.5 w-3.5 rounded-full">
-                  <dx-image :src="item.icon" />
-                </div>
-                <div class="my-0.5">
-                  {{ item.title }}
-                </div>
-              </dx-link>
-            </template>
-          </div>
-        </template>
-
-        <template #list="{ items }">
-          <template v-if="isRec">
-            <div v-for="(group, index) in items" :key="index" class="mb-1.5">
-              <template v-if="group.list.length">
-                <dx-more-link
-                  class="mb-1 px-1"
-                  :title="group.title"
-                  icon="arrow-right"
-                  sticky
-                  :to="`/series?_type=picture&${format_url_params({
-                    ...group.api_params,
-                    title: group.title,
-                    has_sort: group.has_sort,
-                    has_follow: group.has_follow,
-                    is_follow: group.is_follow,
-                    api: group.more_api,
-                  })}`"
-                />
-
-                <div v-if="group.show_style === 3" class="px-1">
-                  <dx-x-list>
-                    <div class="flex">
-                      <div v-for="item in group.list.slice(0, group.show_max)" :key="item.id" class="mr-1 w-[150px]">
-                        <SexyPhotoItem :key="item.id" :item="item" />
-                      </div>
-                    </div>
-                  </dx-x-list>
-                </div>
-                <div v-else class="mb-1" :class="get_display_style(group.show_style, 'dx-grid-2')">
-                  <SexyPhotoItem
-                    v-for="item in group.list.slice(0, group.show_max)"
-                    :key="item.id"
-                    :item="item"
-                  />
-                </div>
-              </template>
-            </div>
-          </template>
-          <div v-else class="dx-grid-2 gap-1">
-            <SexyPhotoItem v-for="item in items" :key="item.id" :item="item" />
-          </div>
-        </template>
-      </dx-resource-list>
-      <template v-else>
-        <dx-tabs
-          v-if="activeTab === 0"
-          v-model:active="picture_active_tab"
-          center
-          gap="8px"
-          class="novel-tabs text-medium -mt-2"
+    <template #header="{ data }">
+      <dx-ads class="px-2.2 mb-1" :list="data?.ads ?? []" />
+      <div class="flex gap-x-[14px] px-2.2 mb-2.1">
+        <dx-link
+          v-for="(_item, index) in data?.icon"
+          :key="index"
+          :to="
+            `/category?${format_url_params({
+              title,
+              type: type as string,
+              _type: _item.type,
+              key: _item.key,
+            })}`
+          "
+          class="relative flex-1 text-center flex-col-center"
         >
-          <van-tab title="色图">
-            <dx-hoc-list api="api/picture/list_follow_picture" class="dx-grid-2">
-              <template #item="{ item }">
-                <SexyPhotoItem :item />
-              </template>
-            </dx-hoc-list>
-          </van-tab>
-          <van-tab title="系列">
-            <dx-hoc-list api="api/picture/list_follow_series" class="dx-grid-1">
-              <template #item="{ item }">
-                <SeriesItem
-                  :key="item.id"
-                  type="picture"
-                  api="api/picture/follow_series"
-                  :to="`/series?_type=picture&${format_url_params({
-                    ...item.api_params,
-                    title: item.title,
-                    has_sort: item.has_sort,
-                    has_follow: item.has_follow,
-                    is_follow: item.is_follow,
-                  })}`"
-                  v-bind="{
-                    ...item,
-                    title: item.title,
-                    workNum: item.works_num,
-                    follow: item.follow_num,
-                    poster: item.thumb,
-                  }"
-                />
-              </template>
-            </dx-hoc-list>
-          </van-tab>
-        </dx-tabs>
-      </template>
+          <div class="icon">
+            <dx-image no-bg :src="_item.icon" />
+          </div>
+          <div class="absolute bottom-1 left-0 w-full">
+            {{ _item.name }}
+          </div>
+        </dx-link>
+      </div>
     </template>
-  </dx-tab-view>
+    <template #item="{ item: card, index }">
+      <div v-if="card.show_style === 'H-1*N' && card.items?.length !== 0" :key="index" class="graphic-layout-item">
+        <dx-more-link
+          :border="false"
+          :to="`/tag?${format_url_params({
+            tab: card.tab_id,
+            title: card.tab_name,
+            _type: props.type as string,
+            _sort_key: 'order',
+          })}`"
+          class="px-2.2 mb-[12px]"
+        >
+          <template #title>
+            {{ card.tab_name }}
+          </template>
+        </dx-more-link>
+        <div class="dx-list" @touchmove.stop>
+          <dx-x-list>
+            <div v-for="(cardItem,) in card?.items" :key="cardItem.id" class="w-[106px] inline-block mr-1 last:mr-0">
+              <comics-item
+                :item="cardItem"
+                :page="props.type"
+                :lines="false"
+              />
+            </div>
+          </dx-x-list>
+        </div>
+      </div>
+      <div v-else-if="card.show_style === 'V-3*N' && card.items?.length !== 0" :key="index + 1" class="graphic-layout-item">
+        <dx-more-link
+          :border="false"
+          :to="`/tag?${format_url_params({
+            tab: card.tab_id,
+            title: card.tab_name,
+            _type: props.type as string,
+            _sort_key: 'order',
+          })}`"
+          class="px-2.2 mb-[12px]"
+        >
+          <template #title>
+            {{ card.tab_name }}
+          </template>
+        </dx-more-link>
+        <div class="dx-grid-3">
+          <comics-item
+            v-for="(cardItem,) in card?.items"
+            :key="cardItem.id"
+            :item="cardItem"
+            :page="props.type"
+          />
+        </div>
+      </div>
+      <div v-else-if="card.show_style === 'V-2*N' && card.items?.length !== 0" :key="index + 2" class="graphic-layout-item">
+        <dx-more-link
+          :border="false"
+          :to="`/tag?${format_url_params({
+            tab: card.tab_id,
+            title: card.tab_name,
+            _type: props.type as string,
+            _sort_key: 'order',
+          })}`"
+          class="px-2.2 mb-[12px]"
+        >
+          <template #title>
+            {{ card.tab_name }}
+          </template>
+        </dx-more-link>
+        <div class="dx-grid-2">
+          <comics-item
+            v-for="(cardItem) in card?.items"
+            :key="cardItem.id"
+            :item="cardItem"
+            :page="props.type"
+          />
+        </div>
+      </div>
+    </template>
+  </dx-hoc-list>
 </template>
 
-<style scoped>
+<style lang="postcss" scoped>
+.graphic-layout-item {
 
+  :deep(.dx-more-link--title) {
+    font-size: 14px;
+  }
+}
 </style>

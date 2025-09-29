@@ -4,8 +4,8 @@ import type { PageModuleConfig } from '~/types'
 import VideoItem from '~/components/pages/creator/video-item.vue'
 import RecommendItem from '~/components/pages/home/recommend-item.vue'
 import PostTopicItem from '~/components/pages/post/post-topic-item.vue'
+import ComicsItem from '~/components/pages/resource/comics-item.vue'
 import GameItem from '~/components/pages/resource/game-item.vue'
-import SexyPhotoItem from '~/components/pages/resource/sexy-photo-item.vue'
 import ScandalousListItem from '~/components/pages/scandalous/scandalous-list-item.vue'
 
 interface PageModule {
@@ -35,6 +35,10 @@ export default defineComponent({
     }
 
     const tab_state = ref()
+    const common_tabs = [
+      { sort: 'new', name: '最新' },
+      { sort: 'hot', name: '最热' },
+    ]
     const MAP = {
       game: {
         config: (_params = {}) => ({
@@ -62,9 +66,9 @@ export default defineComponent({
         className: 'dx-grid-1',
         component: ScandalousListItem,
       },
-      picture: {
+      images: {
         config: (_params = {}) => ({
-          api: 'api/picture/tag_picture',
+          api: 'api/image/cat_list',
           params: {
             size: 18,
             ..._params,
@@ -72,9 +76,11 @@ export default defineComponent({
           routeQueries: ['tag'],
         }),
         key: () => route.query.tag as string,
-
-        className: 'dx-grid-2',
-        component: SexyPhotoItem,
+        props: {
+          page: 'images',
+        },
+        className: 'dx-grid-3',
+        component: ComicsItem,
       },
       post: {
         config: (_params = {}) => ({
@@ -218,26 +224,21 @@ export default defineComponent({
       },
     } as PageModule
 
-    const { porn_sort_tab, picture_sort_tab, post_sort_tab, homeConfig } = useGlobalStore()
-    const { mv_find_tab, mv_nag_tab, mv_original_tab: original_tag, cartoon_tab } = homeConfig
+    const { porn_sort_tab, picture_sort_tab, post_sort_tab, config } = useGlobalStore()
+    const { mv_find_tab, mv_nag_tab, mv_original_tab: original_tag, cartoon_tab } = config
     const TABS = {
       game: porn_sort_tab,
       picture: picture_sort_tab,
       post: post_sort_tab,
       aw: post_sort_tab,
-      tag: [
-        { name: 'new', title: '最新' },
-        { name: 'hot', title: '最热' },
-      ],
-      theme: [
-        { name: 'new', title: '最新' },
-        { name: 'hot', title: '最热' },
-      ],
+      tag: common_tabs,
+      theme: common_tabs,
       find: mv_find_tab,
       home: mv_nag_tab,
       discover: mv_find_tab,
       anime: cartoon_tab,
       original_tag,
+      images: common_tabs,
     }
 
     const module = computed(() => {
@@ -288,7 +289,7 @@ export default defineComponent({
             return (
               <van-tab {...tab} title={tab.name}>
                 {render_list({
-                  [module.value.sortKey || 'sort']: tab.name,
+                  [module.value.sortKey || 'sort']: tab.sort,
                 })}
               </van-tab>
             )

@@ -37,7 +37,7 @@ const _placeholder = computed(() => {
     ? props.placeholder
     : reply.value?.[props.userKey]
       ? `回复：${reply.value?.[props.userKey]?.nickname}`
-      : '善语结善缘，恶言伤人心'
+      : '我来抢楼'
 })
 
 const __ = useNuxtApp()
@@ -134,9 +134,10 @@ defineExpose({
 
 <template>
   <div ref="containerRef" class="comment-input-container" :class="classNames">
-    <div class="flex items-center px-1 py-1">
+    <div class="flex-center h-full px-2.2 py-[17px] gap-1">
+      <slot name="left" />
+
       <div class="input-box">
-        <van-icon name="edit" class="text-base4" />
         <input
           ref="inputRef"
           v-model="model"
@@ -149,9 +150,8 @@ defineExpose({
       </div>
 
       <slot name="right" />
-      <div class="flex-col-center ml-1 text-primary" @click="onSubmit">
+      <div class="flex-center send-box" @click="onSubmit">
         <nuxt-icon class="text-3xl" name="send" />
-        <span class="text-sm">发送</span>
       </div>
     </div>
     <!-- <div class="van-safe-area-bottom" /> -->
@@ -160,7 +160,7 @@ defineExpose({
 
 <style lang="postcss" scoped>
 .comment-input-container {
-  background-color: #2d2d2d;
+  background-color: #000;
 
   &--fixed {
     position: fixed;
@@ -177,10 +177,10 @@ defineExpose({
   display: flex;
   align-items: center;
   flex: 1;
-  height: 1rem;
-  border-radius: 6px;
-  padding: 0 12px;
-  background-color: var(--dx-search-tag-bg-color);
+  height: 100%;
+  padding-left: 15.5px;
+  border-radius: 32px;
+  background-color: #131623;
   img {
     width: 0.25rem;
     height: auto;
@@ -198,5 +198,12 @@ defineExpose({
   input::placeholder {
     color: var(--dx-base3-color);
   }
+}
+
+.send-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 32px;
+  background-image: linear-gradient(to bottom, #36f, #4e3af9);
 }
 </style>

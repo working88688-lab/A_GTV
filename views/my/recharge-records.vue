@@ -3,12 +3,13 @@ import type { RechargeItem } from '~/types'
 import { useClipboard } from '@vueuse/core'
 
 const __ = useNuxtApp()
+const route = useRoute()
 
-const { listData, loading, execute, isEmpty, isEnd, page } = useFetchGtvList<RechargeItem>({
+const { listData, loading, refresh, isEmpty, isEnd } = useFetchGtvList<RechargeItem>({
   api: 'api/p/orderList',
   immediate: true,
   params: {
-    type: 1
+    type: route.query.type || 1
   }
 })
 
@@ -17,6 +18,12 @@ const { copy } = useClipboard({ source: '', legacy: true })
 function onCopy(value: string) {
   copy(value)
   __.$Toast(`复制编号${value}成功`)
+}
+
+function getData() {
+  return refresh({
+    type: route.query.type || 1
+  })
 }
 </script>
 
@@ -34,7 +41,7 @@ function onCopy(value: string) {
       </template>
     </van-nav-bar>
     <div class="scroll-container">
-      <dx-list v-model:loading="loading" :is-empty="isEmpty" :is-end="isEnd" :pullup="execute">
+      <dx-list v-model:loading="loading" :is-empty="isEmpty" :is-end="isEnd" :pull-down-refresh="getData" >
         <div class="p-2">
           <div v-for="item in listData" :key="item.order_id" class="mb-2 rounded-sm bg-[#404040] p-2 last:mb-0">
             <div class="flex items-center justify-between text-2xl">

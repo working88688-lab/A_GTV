@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import type { CommentItem, GameDetail, PayType } from '~/types'
+import type { CommentItem, GameDetail, PayType } from '@types'
 import { useClipboard } from '@vueuse/core'
 
 const __ = useNuxtApp()
 
-const favorite_ref = ref()
 const route = useRoute()
 const router = useRouter()
+const { u: user } = useUserStore()
 const { value: show_buy, open: open_buy } = useBoolean()
-const { value: show_share, open: open_share } = useBoolean()
+// const { value: show_share, open: open_share } = useBoolean()
 
 const {
   data: detail,
@@ -17,17 +17,7 @@ const {
 } = useMyFetch<GameDetail>({
   api: 'api/porngame/detail',
   success() {
-    const { id, name, coins, type, tags, thumb, buy_fake, like_count } = detail.value.detail
-    useDb('games', {
-      id,
-      name,
-      coins,
-      type,
-      tags,
-      thumb,
-      buy_fake,
-      like_count,
-    })
+    useDb('games', toRaw(detail.value.detail))
   },
 })
 
@@ -52,6 +42,7 @@ function pullup() {
 const { onBeforeComment, reply, commentValue } = useComment()
 
 function navigateToItem(item: any) {
+  console.log('item: ', item)
   if (item.id === Number(route.query.id)) {
     const id = item.id
     fetch_data({
@@ -66,19 +57,13 @@ function navigateToItem(item: any) {
   }
 }
 
-const pay_type = ref<PayType>(0)
+const pay_type = ref<PayType>(2)
 const params_pay_type = computed(() => {
-  return pay_type.value === 0 ? 1 : 2
+  return pay_type.value === 2 ? 1 : 2
 })
 function open_popup(type: PayType) {
-  if (type === 0 && detail.value.free_num === 0) {
-    return router.push('/my/vip')
-  }
-
   pay_type.value = type
-  if (detail.value.detail.type === 2) {
-    return open_share()
-  }
+
   open_buy()
 }
 function onPay() {
@@ -127,31 +112,40 @@ const { key } = useKeepAlive({
     setNavbarTitle(route.query.title as string)
   },
 })
-// TODO: 游戏收藏状态不是实时更新
 </script>
 
 <template>
   <div :key="key" class="container">
     <dx-spin v-show="loading" />
-    <div class="scroll-container">
-      <dx-list v-if="!loading" :loading="loading_comments" :pullup="pullup" :is-empty="isEmpty" :is-end="isEnd">
+    <div class="scroll-container px-2.2">
+      <dx-list
+        v-if="!loading"
+        :loading="loading_comments"
+        :pullup="pullup"
+        :is-empty="isEmpty"
+        :is-end="isEnd"
+      >
         <!-- 内容 -->
-        <div class="px-1">
-          <dx-swipe :list="detail.detail?.medias" class="my-1 flex-shrink-0">
+        <div class="mb-2.5">
+          <dx-swipe
+            :list="detail.detail?.medias"
+            :num-indicator="false"
+            :height="195"
+            class="my-1 flex-shrink-0"
+          >
             <template #item="{ item }">
-              <div class="aspect-h-3 aspect-w-7">
-                <dx-image fit="fill" :src="item.cover" :alt="item.title" />
-              </div>
+              <dx-image fit="cover" :src="item.cover" :alt="item.title" />
             </template>
           </dx-swipe>
-          <div v-if="!loading" class="mb-1 mt-0.5 text-base13">
-            <div class="mb-1 text-default font-medium text-white">
+
+          <div v-if="!loading" class="mb-1 mt-0.5">
+            <div class="mb-1 text-xl font-medium border-left">
               游戏简介：
             </div>
-            <div class="mb-2 whitespace-pre-line" v-html="detail.detail?.intro" />
+            <div class="mb-2 whitespace-pre-line break-words" v-html="detail.detail?.desc" />
 
             <template v-if="detail.detail?.play_intro">
-              <div class="mb-1 text-default font-medium text-white">
+              <div class="mb-1 text-xl font-medium border-left">
                 游戏玩法：
               </div>
               <div class="whitespace-pre-line" v-html="detail.detail.play_intro" />
@@ -159,146 +153,180 @@ const { key } = useKeepAlive({
           </div>
 
           <div class="relative my-1">
-            <div class="text-default">
+            <div class="mb-0.5 text-xl font-medium border-left">
               游戏下载：
             </div>
-
-            <dx-lock class="mt-1.5" :has-right="detail.detail?.is_pay === 1">
-              <template #show>
-                <template v-if="detail.detail?.download_url">
-                  <div
-                    v-for="item in detail.detail.download_url.split(',')"
-                    :key="item"
-                    class="break-words  mb-1"
-                    @click="onCopy(item)"
-                  >
-                    {{ item }}
-                    <span class="text-myellow">（点击复制）</span>
-                  </div>
-                </template>
+            <template v-if="detail.detail?.is_pay">
+              <template v-if="detail.detail?.download_url">
                 <div
-                  v-for="item in detail.detail?.hide_content"
-                  v-else
-                  :key="item.name"
-                  class="break-words  mb-1"
-                  @click="onCopy(item.val)"
+                  v-for="item in detail.detail.download_url.split(',')"
+                  :key="item"
+                  class="break-words text-myellow"
+                  @click="onCopy(item)"
                 >
-                  【{{ item.name }}】：{{ item.val }}<span class="text-myellow">（点击复制）</span>
+                  {{ item }}（点击复制）
                 </div>
               </template>
 
-              <template #hidden>
-                <div class="text-myellow">
-                  内容已隐藏，解锁后查看
-                </div>
-              </template>
-            </dx-lock>
-
-            <div v-if="detail.detail?.is_pay === 0" class="mt-2">
-              <div v-if="detail.detail?.type === 3" class="grid grid-cols-2 gap-1">
-                <dx-button :round="false" :disabled="detail.free_num === 0" @click="open_popup(2)">
+              <div
+                v-for="item in detail.detail?.hide_content"
+                v-else
+                :key="item.name"
+                class="my-1 flex items-center rounded-sm bg-white p-1"
+              >
+                <template v-if="item.val">
+                  <span class="flex-shrink-0 text-normal font-medium">{{ item.name }}：</span>
+                  <div class="mr-1 truncate text-sm text-primary">
+                    {{ item.val }}
+                  </div>
+                  <dx-button class="!ml-auto !h-[28px] min-w-6 flex-shrink-0" size="tiny" @click="onCopy(item.val)">
+                    <span class="text-sm">复制</span>
+                  </dx-button>
+                </template>
+              </div>
+            </template>
+            <template v-else>
+              <div
+                class="content flex-center overflow-hidden rounded-sm text-normal"
+              >
+                <img class="w-[16px] mr-1" src="~/assets/image-icons/lock.png" alt="">
+                内容已隐藏，解锁后查看
+              </div>
+              <div v-if="detail.detail?.type === 2" class="grid grid-cols-2 gap-1">
+                <dx-button
+                  :disabled="detail.free_num === 0"
+                  linear
+                  round
+                  class="!text-base12 font-medium"
+                  color="linear-gradient(97deg, #afc7f5 0%, #4a95ff 100%)"
+                  @click="open_popup(2)"
+                >
                   免费解锁（剩余{{ detail.free_num }}次）
                 </dx-button>
 
                 <dx-button
-                  color="var(--dx-blue-color)"
-                  :round="false"
+                  round
+                  class="!text-base12 font-medium"
+                  color="linear-gradient(97deg, #afc7f5 0%, #4a95ff 100%)"
                   @click="open_popup(1)"
                 >
-                  支付{{ detail.detail?.coins }}金币解锁
+                  {{ detail.detail?.coins }}金币解锁
                 </dx-button>
               </div>
               <dx-button
-                v-if="detail.detail?.type === 2"
-                class="block"
-                block
-                :round="false"
-                color="var(--dx-blue-color)"
-                @click="open_popup(1)"
-              >
-                开通VIP解锁
-              </dx-button>
-              <dx-button
                 v-if="detail.detail?.type === 1"
-                class="block"
+                class="block !text-base12 font-medium"
                 block
-                :round="false"
-                color="var(--dx-blue-color)"
+                round
+                color="linear-gradient(97deg, #afc7f5 0%, #4a95ff 100%)"
                 @click="open_popup(1)"
               >
-                支付{{ detail.detail?.coins }}汤币解锁
+                {{ detail.detail?.coins }}金币解锁
               </dx-button>
-            </div>
+            </template>
           </div>
 
-          <div class="mb-1.5 mt-2 flex flex-wrap">
+          <div class="mt-2 flex flex-wrap">
             <dx-tag
-              v-for="item in detail?.detail?.tags?.split(',').filter(i => i)"
+              v-for="item in detail.detail?.tags?.split(',').filter(i => i)"
               :key="item"
-              class="mr-0.5"
-              :to="`/tag?_type=game&tag=${item}&title=${item}`"
+              class="mr-0.5 !text-base6"
               :text="item"
+              :type="1"
+              symbol=""
             />
           </div>
 
-          <div class="flex justify-center text-sm text-white">
+          <div class="mt-1 pb-1 flex justify-end text-sm gap-x-[52px] border-b border-[#444]">
             <dx-btn-like
               :id="detail?.detail?.id"
-              ref="favorite_ref"
-              class="mr-4"
-              :size="0.56"
+              align="row"
+              size="0.6rem"
               :likes="detail?.detail?.like_count"
+              :use-toast="false"
               :like="detail?.detail?.is_like === 1"
               api="api/porngame/like"
-              :use-toast="false"
-            />
-
-            <div class="flex-col-center">
-              <nuxt-icon name="lock" class="text-4xl" />
-              {{ $Utils.formatNumber(detail?.detail?.buy_fake) }}
+              class="text-base6"
+            >
+              <template #default="{ likes }">
+                {{ $Utils.formatNumber(likes) }}
+              </template>
+            </dx-btn-like>
+            <div class="flex-center text-base6">
+              <nuxt-icon name="down" :filled="true" class="text-3xl text-base6 mr-0.5"/>
+              {{ $Utils.formatNumber(detail?.detail?.favorite_ct) }}
             </div>
+            <dx-link class="flex-center text-base6" to="/share/index">
+              <nuxt-icon name="share4" :filled="true" class="text-3xl text-base6 mr-0.5"/>
+              分享
+            </dx-link>
           </div>
         </div>
         <!-- 广告 -->
-        <div class="px-1">
-          <dx-ads :list="detail.ads" class="my-1 flex-shrink-0">
-            <template #item="{ item }">
-              <div class="aspect-h-2 aspect-w-7">
-                <dx-image fit="fill" :src="item.img_url" :alt="item.title" />
-              </div>
-            </template>
-          </dx-ads>
+        <div class="mb-2.5" v-if="detail.ads.length">
+          <dx-ads :list="detail.ads" />
         </div>
-        <div class="van-hairline--bottom mb-1 pt-1" />
-        <div class="dx-grid-2 mb-1.5 gap-1">
-          <div v-if="detail.previous" @click="navigateToItem(detail.previous)">
-            <dx-cover class="aspect-h-9 aspect-w-16" :poster="detail.previous.thumb">
-              <span class="dx-cover-top-left">上一篇</span>
-              <span class="dx-cover-bottom-left right-0 line-clamp-2">{{ detail.previous.name }}</span>
+
+        <!-- 上一篇，下一篇 -->
+        <div class="dx-grid-2 mb-2.5 bg-base2 rounded-[8px] py-2.1">
+          <div
+            v-if="detail.previous?.id"
+            class="cursor-pointer overflow-hidden pl-2.1 pr-1 font-medium"
+            @click="navigateToItem(detail.previous)"
+          >
+            <div class="text-primary text-normal mb-2.1">&lt;&lt;上一篇</div>
+            <p class="text-base text-[#dadada] line-clamp-2">{{ detail.previous.name }}</p>
+          </div>
+          <div
+            v-if="detail.next?.id"
+            class="cursor-pointer overflow-hidden pl-2.1 pr-1"
+            @click="navigateToItem(detail.next)"
+          >
+            <div class="text-primary text-normal mb-2.1">&gt;&gt;下一篇</div>
+            <p class="text-base text-[#dadada] line-clamp-2">{{ detail.next.name }}</p>
+          </div>
+        </div>
+        <div class="dx-grid-2 mb-2.5 gap-1 text-white">
+          <div
+            v-if="detail.previous?.id"
+            class="cursor-pointer overflow-hidden rounded-sm"
+            @click="navigateToItem(detail.previous)"
+          >
+            <dx-cover class="aspect-h-9 aspect-w-16" :poster="detail.previous?.thumb">
+              <div class="absolute left-[7px] bottom-[7px] right-[7px] truncate text-sm">
+                {{ detail.previous.name }}
+              </div>
             </dx-cover>
           </div>
-          <div v-if="detail.next" @click="navigateToItem(detail.next)">
-            <dx-cover class="aspect-h-9 aspect-w-16" :poster="detail.next.thumb">
-              <span class="dx-cover-top-left">下一篇</span>
-              <span class="dx-cover-bottom-left right-0 line-clamp-2">{{ detail.next.name }}</span>
+          <div
+            v-if="detail.next?.id"
+            class="cursor-pointer overflow-hidden rounded-sm"
+            @click="navigateToItem(detail.next)"
+          >
+            <dx-cover class="aspect-h-9 aspect-w-16" :poster="detail.next?.thumb">
+              <div class="absolute left-[7px] bottom-[7px] right-[7px] truncate text-sm">
+                {{ detail.next.name }}
+              </div>
             </dx-cover>
           </div>
         </div>
         <!-- 推荐 -->
-        <div class="px-1">
+        <div>
           <h6 class="mb-0.5 text-xl font-medium">
             相关推荐
           </h6>
-          <dx-x-list v-if="detail.recommend_list?.length">
+          <dx-x-list v-if="detail.recommend_list?.length" @click.stop>
             <div class="flex text-base4">
               <div
                 v-for="(item, index) in detail.recommend_list"
                 :key="index"
-                class="mr-1 flex w-[150px] flex-shrink-0 flex-col whitespace-normal rounded-sm bg-base1 last:mr-0"
-                @click="navigateToItem(item)"
+                class="mr-1 flex w-[150px] flex-shrink-0 flex-col whitespace-normal rounded-sm last:mr-0"
+                @click.stop="navigateToItem(item)"
               >
                 <dx-cover class="aspect-h-9 aspect-w-16" :poster="item.thumb">
-                  <span class="dx-cover-bottom-left right-0 truncate">{{ item.name }}</span>
+                  <span class="linear-bg absolute bottom-0 left-0 right-0 truncate p-0.5 text-white">
+                    {{ item.name }}
+                  </span>
                 </dx-cover>
               </div>
             </div>
@@ -306,9 +334,9 @@ const { key } = useKeepAlive({
         </div>
 
         <!-- 评论 -->
-        <div class="mt-2 px-1">
+        <div class="mt-2">
           <h3 class="mb-1 text-xl font-medium">
-            评论（{{ detail.detail?.comment_count ?? 0 }}）
+            全部评论（{{ detail.detail?.comment_count ?? 0 }}）
           </h3>
 
           <div class="grid grid-cols-1 gap-1">
@@ -316,8 +344,9 @@ const { key } = useKeepAlive({
               v-for="item in listData"
               :id="detail.detail?.id"
               :key="item.id"
+              class="van-hairline--bottom"
               :item="item"
-              more-api="api/porngame/comments_reply"
+              avatar-key="avatar_url"
               @comment="onBeforeComment"
             />
           </div>
@@ -331,43 +360,80 @@ const { key } = useKeepAlive({
       v-model:reply="reply"
       api="api/porngame/comment"
       :params="{ comment_id: reply.id, porn_id: route.query.id }"
-      @success="() => refresh({ id: route.query.id })"
     >
-      <template #right>
-        <dx-btn-like
-          :id="detail?.detail?.id"
-          class="ml-2 mr-1 w-[36px]"
-          :size="0.5"
-          :like="detail?.detail?.is_favorite === 1"
-          api="api/porngame/favorite"
-          :use-toast="false"
-          icon="star"
-          active-icon="star"
-          active-color="#ffa909"
-        >
-          <template #default="{ isLike }">
-            <span class="mt-0.5 whitespace-nowrap text-sm">
-              {{ isLike ? '已收藏' : '收藏' }}
-            </span>
-          </template>
-        </dx-btn-like>
+      <template #left>
+        <dx-image class="!size-[32px]" round :src="user.avatar_url"/>
       </template>
     </dx-comment-input>
 
+    <!-- @success="() => refresh({ id: route.query.id })" -->
     <!-- 购买提示弹框 -->
     <dx-buy-popup
       v-model:show="show_buy"
-      api="/api/porngame/buy"
+      alert-title="解锁失败"
+      api="api/porngame/buy"
       :params="{ id: route.query.id, type: params_pay_type }"
       :coins="detail.detail?.coins"
       :pay-type="pay_type"
-      :success-handler="res => res.status === 200"
+      :success-handler="res => res.status === 1"
       :free-num="detail.free_num"
-      title="购买下载地址"
+      title="解锁游戏"
       type="porn"
+      :cancel-to="pay_type === 1 ? '/renewal' : undefined"
+      :message="pay_type === 1 ? '剩余金币不足， 开通VIP畅享无限解锁！' : '剩余免费次数不足，开通VIP畅享无限解锁！'"
+      :cancel-button-text="pay_type === 2 ? '再想想' : '去开通'"
       @pay:success="onPay"
     />
     <!--  分享提示弹框 -->
-    <dx-share-popup v-model:show="show_share" type="porn" show-cancel />
+    <!-- <dx-share-popup v-model:show="show_share" type="porn" show-cancel /> -->
   </div>
 </template>
+
+<style lang="postcss" scoped>
+.container {
+
+  :deep(.van-swipe__indicators) {
+    --van-swipe-indicator-size: 3px;
+    --van-swipe-indicator-inactive-background: rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+
+    .van-swipe__indicator--active {
+      width: 4px;
+      background-color: #f00;
+    }
+  }
+
+  .border-left {
+    position: relative;
+    padding-left: 12px;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 3px;
+      width: 4px;
+      height: 18px;
+      flex-grow: 0;
+      border-radius: 1px;
+      background-image: linear-gradient(174deg, #4577ff 0%, #4d3af9 99%);
+    }
+  }
+
+  :deep(.dx-like) {
+    .nuxt-icon {
+      margin-right: 4px;
+    }
+  }
+
+}
+.content {
+  height: 101.5px;
+  background: url("~/assets/images/post/game-detail-bg.png");
+  background-size: 100% 100%;
+  margin: 12px 0 15px;
+}
+:deep(.dx-tag) {
+  background-color: unset !important;
+}
+</style>

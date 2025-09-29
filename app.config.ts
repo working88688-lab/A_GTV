@@ -7,6 +7,7 @@ export default defineAppConfig({
   // 接口配置
   api: {
     baseURL: 'https://api3.vzabrvru.xyz/pwa.php',
+    // baseURL: 'https://pwa.abriyezu.xyz/pwa.php',
     gtvBaseURL: 'https://pwa.abriyezu.xyz/pwa.php',
     withCredentials: false,
     version: '9.3.2',
@@ -379,6 +380,11 @@ export default defineAppConfig({
       meta: {},
     },
     {
+      name: 'coin-records',
+      path: '/my/coin-records',
+      meta: { title: '金币明细' },
+    },
+    {
       name: 'consumptions',
       path: '/my/consumptions',
       meta: {
@@ -540,9 +546,18 @@ export default defineAppConfig({
     },
     {
       name: 'picture-detail',
-      path: '/picture/detail',
+      path: '/post/picture',
       meta: {
         keepalive: true,
+      },
+    },
+    // 种子详情页
+    {
+      name: 'seed-detail',
+      path: '/post/seed',
+      meta: {
+        keepalive: true,
+        title: '资源详情',
       },
     },
     {

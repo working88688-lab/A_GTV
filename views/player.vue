@@ -39,7 +39,14 @@ const {
   useShallowRef: false,
   params: { id: route.query.id },
   success() {
-    useDb('longs', toRaw(data.value.row))
+    if (data.value.topic_mv?.length) {
+      console.log(toRaw(data.value.row), 99);
+      
+      useDb('collect', toRaw(data.value.row))
+    }
+    else {
+      useDb('videos', toRaw(data.value.row))
+    }
   },
 })
 
@@ -321,6 +328,8 @@ const { onBeforeComment, reply, commentValue } = useComment()
         theme="line"
         title-active-color="var(--dx-base3-color)"
         title-inactive-color="var(--dx-base8-color)"
+        class="pt-1"
+        gap="10px"
       >
         <template #nav-right>
           <div class="report flex-center absolute right-1.5" @click="showReport">
@@ -352,7 +361,7 @@ const { onBeforeComment, reply, commentValue } = useComment()
                       分享
                     </dx-link>
                     <div class="info-btn-item flex-center gap-0.5" @click="_showGroupLayer">
-                      <nuxt-icon v-if="data.row?.is_like" class="text-4xl mb-[2px]" name="heart" />
+                      <nuxt-icon v-if="data.row?.is_like" class="text-4xl mb-[2px] text-mred" name="heart" />
                       <nuxt-icon v-else class="text-4xl mb-[2px]" name="heart-line" />
                       <span>{{ data.row?.like }}</span>
                     </div>

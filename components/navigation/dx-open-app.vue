@@ -17,7 +17,7 @@ function isIosWkWebView() {
 function onClick() {
   if (isMobile) {
     if (isAndroid) {
-      window.location.href = globalStore.config.versionMsg.apk
+      window.location.href = globalStore.config.pwa_apk
     }
     else {
       if (isSafari) {

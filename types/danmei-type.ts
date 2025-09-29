@@ -31,6 +31,8 @@ export interface DanMeiItem {
   tip: string,
   status_str: string,
   user: any | object
+  cover_thumb_url: string
+  coins: number
 }
 
 export interface DanMeiListItem {

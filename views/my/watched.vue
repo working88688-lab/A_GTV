@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import VideoItem from '~/components/pages/creator/video-item.vue'
 import EpisodesItem from '~/components/pages/home/episodes-item.vue'
+import ComicsItem from '~/components/pages/resource/comics-item.vue'
 import GameItem from '~/components/pages/resource/game-item.vue'
 import NovelItem from '~/components/pages/resource/novel-item.vue'
 import SexyPhotoItem from '~/components/pages/resource/sexy-photo-item.vue'
@@ -13,23 +14,25 @@ const { key, activeTab } = useKeepAlive({
 const tabs = [
   {
     title: '视频',
-    tableName: 'longs',
+    tableName: 'videos',
     component: VideoItem,
     className: 'dx-grid-2',
   },
   {
     title: '剧集',
-    tableName: 'episodes',
+    tableName: 'collect',
     component: EpisodesItem,
     className: 'dx-grid-2',
     props: {
       showInfo: false,
-    },
+      type: 'watched',
+      showIcon: true
+    }
   },
   {
     title: '色图',
     tableName: 'images',
-    component: SexyPhotoItem,
+    component: ComicsItem,
     className: 'dx-grid-2',
   },
   {
@@ -60,7 +63,7 @@ const tabs = [
     title: '小说',
     tableName: 'novels',
     component: NovelItem,
-    className: 'dx-grid-1',
+    className: 'dx-grid-3',
   },
 ] as const
 </script>
@@ -94,3 +97,27 @@ const tabs = [
     </dx-tabs>
   </div>
 </template>
+
+<style lang="less" scoped>
+.container {
+
+  .hot-item {
+    width: 100%;
+
+    :deep(.hot-title) {
+      color: var(--dx-base13-color);
+      font-size: 14px;
+    }
+  }
+
+  :deep(.van-tab) {
+    padding: 0 16px;
+  }
+
+  :deep(.dx-grid-1),
+  :deep(.dx-grid-2) {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+</style>

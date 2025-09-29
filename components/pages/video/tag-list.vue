@@ -99,7 +99,7 @@ function handleClick(item: string) {
       margin-bottom: 15px;
       border-radius: 20px;
       background-color: #222433;
-      padding: 7.5px 18px;
+      padding: 7.5px 18px !important;
       font-size: 12px;
       font-weight: 500;
       color: var(--dx-video-title-color);

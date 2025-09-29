@@ -7,14 +7,14 @@ const props = withDefaults(
   defineProps<{
     api: any
     params?: any
-    labelKey?: 'title' | 'name'
+  labelKey?: 'title' | 'name'
     listProps?: any
     resourceType?: string
     defaultKey?: string
     tabProps?: TabsProps
     recKey?: string
     isGtv?: boolean
-    dataKey?: string
+    fields?: string
   }>(),
   {
     labelKey: 'title',
@@ -35,8 +35,8 @@ const { data, loading, isError, result } = (props.isGtv ? useGtvFetch : useMyFet
   params: props.params,
   success() {
     // activeTab.value = data.value.findIndex(it => it.type === 'home')
-    if (props.dataKey) {
-      const list = (result.value?.data as unknown as TabItem)[props.dataKey]
+    if (props.fields) {
+      const list = (result.value?.data as unknown as TabItem)[props.fields]
       updateActiveTab(list ?? [])
       data.value = list
 

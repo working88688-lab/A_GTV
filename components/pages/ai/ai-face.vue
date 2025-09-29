@@ -8,7 +8,7 @@
       :is-gtv="true"
       api="api/ai/list_face_cate"
       label-key="name"
-      data-key="list"
+      fields="list"
     >
       <template #tab="{ tab }">
         <dx-hoc-list

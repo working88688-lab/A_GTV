@@ -1,17 +1,18 @@
 <script setup lang="ts">
-import mhIcon from '@assets/images/resource/tab/ic-mh.png'
-import mhIconActive from '@assets/images/resource/tab/ic-mh-sele.png'
-import dmIcon from '@assets/images/resource/tab/ic-dm.png'
 import dmIconActive from '@assets/images/resource/tab/ic-dm-sele.png'
-import xsIcon from '@assets/images/resource/tab/ic-xs.png'
+import dmIcon from '@assets/images/resource/tab/ic-dm.png'
+import mhIconActive from '@assets/images/resource/tab/ic-mh-sele.png'
+import mhIcon from '@assets/images/resource/tab/ic-mh.png'
 import xsIconActive from '@assets/images/resource/tab/ic-xs-sele.png'
+import xsIcon from '@assets/images/resource/tab/ic-xs.png'
+
 const activeTab = ref(0)
 
 const get_search_type = computed(() => {
   return {
     0: 7,
     1: 9,
-    2: 8
+    2: 8,
   }[activeTab.value]
 })
 </script>
@@ -38,25 +39,25 @@ const get_search_type = computed(() => {
       </template>
       <van-tab>
         <template #title>
-          <img class="resource-tab-image" alt="漫画" :src="activeTab === 0 ? mhIconActive : mhIcon"/>
+          <img class="resource-tab-image" alt="漫画" :src="activeTab === 0 ? mhIconActive : mhIcon">
         </template>
         <comic-tab />
       </van-tab>
       <van-tab>
         <template #title>
-          <img class="resource-tab-image" alt="动漫" :src="activeTab === 1 ? dmIconActive : dmIcon"/>
+          <img class="resource-tab-image" alt="动漫" :src="activeTab === 1 ? dmIconActive : dmIcon">
         </template>
         <anime-tab :active="activeTab === 1" />
       </van-tab>
       <van-tab>
         <template #title>
-          <img class="resource-tab-image" alt="小说" :src="activeTab === 2 ? xsIconActive : xsIcon"/>
+          <img class="resource-tab-image" alt="小说" :src="activeTab === 2 ? xsIconActive : xsIcon">
         </template>
-        <novel-tab api="/api/story/index" type="novel" title="小说"/>
+        <novel-tab api="/api/story/index" type="novel" title="小说" />
       </van-tab>
-<!--      <van-tab title="色图">-->
-<!--        <picture-tab :active="activeTab === 3" />-->
-<!--      </van-tab>-->
+      <!--      <van-tab title="色图"> -->
+      <!--        <picture-tab :active="activeTab === 3" /> -->
+      <!--      </van-tab> -->
     </dx-tabs>
   </div>
 </template>

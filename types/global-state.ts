@@ -11,9 +11,10 @@ export interface STabItem {
 }
 
 export interface SortTab {
-  name: string
-  title: string
+  name?: string
+  title?: string
   default?: boolean
+  sort?: string
 }
 
 export interface ExternalApp {
@@ -29,7 +30,7 @@ export interface labelItem {
 }
 
 export interface GlobalState {
-  config: {
+  configOld?: {
     apps: ExternalApp[]
 
     notice?: {
@@ -123,11 +124,40 @@ export interface GlobalState {
 
   labelList: labelItem[]
 
-  homeConfig: {
-    mv_nag_tab: SortType[]
-    tg: string
+  config: {
+    maintain_tips?: string
+    activity_thumb?: string
+    activity_url?: string
+    uid?: number
+    share_url?: string
+    isBindMobile?: string
+    index_ads_thumb?: string
+    index_ads_url?: string
+    tg?: string
+    can_aw?: 0 | 1
+    can_aw_tips?: string
+    pop_ads_v2?: Array<AdItem>
+
     mv_find_tab: SortType[]
+    mv_nag_tab: SortType[]
     mv_original_tab: SortType[]
+    post_tab: SortType[]
     cartoon_tab: SortType[]
+    github_url: string
+    ai_tab: any[]
+
+    rank_by_conf: any[]
+    rank_time_conf: any[]
+    seed_tab: SortType[]
+    mv_vip_tab: SortType[]
+    r2Key: string
+    r2URL: string
+    r2CompleteURL: string
+    seo_description: string
+    seo_title: string
+    seo_keywords: string
+    pwa_download_url: string
+    pwa_apk: string
+    pop_ads: AdItem[]
   }
 }

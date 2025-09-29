@@ -26,7 +26,7 @@ function onClickCell(index: number) {
           :is-gtv="true"
         >
           <template #nav="{ data }">
-            <dx-ads v-if="data?.banners?.length" class="px-2.2 mt-1" :items="data?.banners ?? []" />
+            <dx-ads v-if="data?.banners?.length" class="px-2.2 mt-1" :list="data?.banners ?? []" />
           </template>
           
           <template #item="{ item }">
@@ -42,7 +42,7 @@ function onClickCell(index: number) {
           :is-gtv="true"
         >
           <template #nav="{ data }">
-            <dx-ads class="mb-1 px-1" :items="data?.banners ?? []" />
+            <dx-ads class="mb-1 px-1" :list="data?.banners ?? []" />
           </template>
           <template #item="{ item, index }">
             <div class="list-content px-2.2 mt-1.5">

@@ -52,6 +52,10 @@ class Global {
   async _getConfig() {
     try {
       const data = await this.app.$Store.global.synch()
+
+      console.log(data, 989);
+      
+
       this._config = data
       return data
     }

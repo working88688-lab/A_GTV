@@ -27,7 +27,7 @@ const { data, loading, execute: fetchVideo } = useGtvFetch<LiveDetail>({
     id: route.query.id,
   },
   success() {
-    // useDb('longs', toRaw(data.value.row))
+    // useDb('videos', toRaw(data.value.row))
     selectHls.label = data.value.live.use_hls?.label ?? ''
     selectHls.url = data.value.live.use_hls?.url ?? ''
   },
@@ -396,7 +396,9 @@ onBeforeRouteUpdate(async (to) => {
       <!-- 广告 -->
       <dx-ads v-if="data.banners?.length" :list="data.banners" />
 
-      <div class="text-2xl font-medium mb-1.5">热门直播</div>
+      <div class="text-2xl font-medium mb-1.5">
+        热门直播
+      </div>
       <!-- <div class="dx-grid-2 px-0">
         <live-item v-for="(item, _index) in recommendList" :key="item.id + _index" :item="item" />
       </div> -->
