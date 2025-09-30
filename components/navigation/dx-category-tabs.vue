@@ -22,13 +22,18 @@ const emit = defineEmits<{
 }>()
 const __ = useNuxtApp()
 const render_tabs = ref<TabField[]>([])
+const priority: Record<string, number> = {
+  cate: 0,
+  sort: 1
+};
+
 if (props.api) {
   const { data } = useGtvFetch<any>({
     api: props.api,
     immediate: true,
     success() {
       if(props.type === 'anime') {
-        Object.keys(data.value.search).forEach((key:any) => {
+        Object.keys(data.value.search).sort((a, b) => priority[a] - priority[b]).forEach((key:any) => {
           const items = data.value.search[key].map((sub:any) => ({label: sub.name, value: sub.key}))
           const active = key === props.activeTab?.value ? props.activeTab.key : items[0]?.value
           render_tabs.value.push({
