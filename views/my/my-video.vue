@@ -59,6 +59,7 @@ const { key, activeTab } = useKeepAlive({
                 :type="0"
                 show-top
                 :item="item"
+                :is-link="false"
               >
                 <template v-if="activeTab === 1 || activeTab === 2" #icon>
                   <div class="video-status">

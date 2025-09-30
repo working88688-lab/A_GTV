@@ -23,6 +23,7 @@ const props = withDefaults(
     :item="item"
     :replace="replace"
     :is-link="isLink"
+    :mv-type="3"
     class="flex w-full flex-col items-center"
   >
     <dx-cover class="card-item-thumb mr-1" :poster="item.cover_full">

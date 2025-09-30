@@ -25,9 +25,9 @@
 </template>
 
 <script setup lang="ts">
-import type { VideoItem } from '~/types'
+import type { OriginalItem, VideoItem } from '~/types'
 const props = defineProps<{
-  videoInfo?: VideoItem
+  videoInfo?: VideoItem | OriginalItem
 }>()
 
 const emit = defineEmits<{

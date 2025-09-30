@@ -402,7 +402,12 @@ export default defineAppConfig({
       path: '/player',
       meta: { keepalive: true },
     },
+    {
+      name: 'original-player',
+      path: `/original-player`,
 
+      meta: { keepalive: true }
+    },
     {
       name: 'customer',
       path: '/user/customer',

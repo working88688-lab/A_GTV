@@ -15,7 +15,7 @@ const globalStore = useGlobalStore()
 const resource_vip_tip = computed(() => {
   const key = `mv_pop_vip_tips` as const
 
-  return globalStore.config.pop_conf?.[key]?.replace(/ /g, '\n')
+  return globalStore.config.pop_conf?.[key]?.replace(/ /g, '\n') ?? '开通VIP无限畅看！'
 })
 </script>
 

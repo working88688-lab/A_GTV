@@ -1,10 +1,19 @@
 <script setup lang="ts">
-import type { DanMeiListItem } from "@types";
+import type { DanMeiItem, DanMeiListItem } from "@types";
 
 const props = defineProps<{
   data: DanMeiListItem
 }>()
 const col3Type = ['near_topic', 'play_count', 'like_count']
+
+
+function getCurrentId(item: DanMeiItem) {
+  if (item.mv_id_ary.length) {
+    return item.mv_id_ary[0]
+  }
+  return item.id
+}
+
 </script>
 
 <template>
@@ -29,7 +38,7 @@ const col3Type = ['near_topic', 'play_count', 'like_count']
     </dx-more-link>
     <dx-x-list :scrollbar="false" class="mt-1.5">
       <div class="near-series flex" :class="{'flex-wrap': data.type !== 'near_topic'}">
-        <dx-stack-link :id="item.id" class="near-item" v-for="item in data.item">
+        <dx-stack-link :id="getCurrentId(item)" class="near-item" v-for="item in data.item">
           <div class="near-cover">
             <dx-image class="dx-cover-poster rounded-sm" :src="item.image_url" />
             <div class="danmei-item-info text-sm flex text-base3">{{  data.type !== 'near_topic'? `更新至${item.video_count}集` : item.tip }}</div>
@@ -48,7 +57,7 @@ const col3Type = ['near_topic', 'play_count', 'like_count']
       </template>
     </dx-more-link>
     <div class="recommend_box mt-1.5" >
-      <dx-stack-link :id="item.id" class="recommend_item" v-for="item in data.item">
+      <dx-stack-link :id="getCurrentId(item)" class="recommend_item" v-for="item in data.item">
         <div class="recommend_thumb">
           <dx-image class="dx-cover-poster rounded-sm" :src="item.image_url" />
           <div class="danmei-item-info text-sm flex text-base3">{{  `更新至${item.video_count}集` }}</div>

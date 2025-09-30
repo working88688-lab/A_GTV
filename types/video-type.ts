@@ -151,3 +151,41 @@ export interface VideoPreUpload {
   rule_text: string
   tags: string[]
 }
+
+
+export interface VideoEpisode {
+  id: number
+  name: string
+  selected: boolean
+  sort: number
+}
+
+
+export interface OriginalItem {
+  coins: number
+  com_count: number
+  cover_full: string
+  created_at: string
+  id: number
+  is_like: 0 | 1
+  is_pay: 0 | 1
+  is_free: 0 | 1
+  play_count: number
+  source: string
+  preview_video: string
+  tags: string[]
+  title: string
+  video_id: number
+  like_count: number
+  videos: Array<VideoEpisode>
+}
+
+export interface OriginalData {
+  detail: OriginalItem
+  ads: AdItem[]
+  recommend: OriginalItem[]
+  topic_info?: {
+    id: number
+    title: string
+  }
+}

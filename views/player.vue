@@ -39,9 +39,7 @@ const {
   useShallowRef: false,
   params: { id: route.query.id },
   success() {
-    if (data.value.topic_mv?.length) {
-      console.log(toRaw(data.value.row), 99);
-      
+    if (data.value.topic_mv?.length) {      
       useDb('collect', toRaw(data.value.row))
     }
     else {
@@ -347,13 +345,13 @@ const { onBeforeComment, reply, commentValue } = useComment()
                   <p class="text-base3 line-clamp-2 flex-1">
                     {{ data.row?.title }}
                   </p>
-                  <p class="flex-center ml-1.5 text-default">
+                  <!-- <p class="flex-center ml-1.5 text-default">
                     简介 <nuxt-icon class="text-3xl" name="arrow-right" />
-                  </p>
+                  </p> -->
                 </div>
                 <div class="play-info flex items-center justify-between">
                   <span>
-                    播放次数:{{ data.row?.rating }}
+                    播放次数:{{ $Utils.formatNumber(data.row?.rating) }}
                   </span>
                   <div class="btn-list flex-center">
                     <dx-link to="/share/index" class="info-btn-item flex-center gap-0.5 mr-2.1">
