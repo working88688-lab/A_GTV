@@ -86,7 +86,7 @@ onMounted(() => {
                 登录/注册
                 <van-icon name="arrow" />
               </dx-link>
-              <dx-link v-if="user.vip" to="/my/upgrade" class="text-sm ml-1">
+              <dx-link v-if="user.vip" to="/my/vip" class="text-sm ml-1">
                 升级会员
                 <van-icon name="arrow" />
               </dx-link>

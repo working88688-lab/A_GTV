@@ -158,12 +158,6 @@ export default defineAppConfig({
       meta: { title: '设置' },
     },
     {
-      name: 'edit',
-      path: '/my/edit',
-      meta: { title: '个人管理' },
-    },
-
-    {
       name: 'myshare',
       path: '/share/index',
     },
@@ -221,11 +215,6 @@ export default defineAppConfig({
       meta: { title: '我的观影券' },
     },
     {
-      name: 'club',
-      path: '/my/club',
-      meta: { title: '粉丝团', keepalive: true },
-    },
-    {
       name: 'order',
       path: '/my/order',
       meta: { keepalive: true },
@@ -241,12 +230,6 @@ export default defineAppConfig({
       path: '/my/notice-detail',
       meta: { title: '' },
     },
-    {
-      name: 'announcement',
-      path: '/my/announcement',
-      meta: {},
-    },
-
     {
       name: 'post-detail',
       path: '/post/detail',
@@ -554,18 +537,6 @@ export default defineAppConfig({
       path: '/ai/home',
       meta: { title: 'AI换脸', keepalive: true },
     },
-
-    {
-      name: 'upgrade',
-      path: '/my/upgrade',
-      meta: { keepalive: true },
-    },
-
-    {
-      name: 'blogger',
-      path: '/my/blogger',
-      meta: { title: '认证官方创作者' },
-    },
     {
       name: 'creation',
       path: '/my/creation',
@@ -596,12 +567,6 @@ export default defineAppConfig({
       path: '/user/edit-club',
       meta: { title: '编辑粉丝团', middleware: ['club'] },
     },
-    {
-      name: 'level',
-      path: '/my/level',
-      meta: { title: '等级中心' },
-    },
-
     {
       name: 'user-rank',
       path: '/user/rank',

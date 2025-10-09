@@ -191,7 +191,7 @@ async function onSubmit() {
           confirmButtonText: '申请成为创作者',
           showCancelButton: true,
         }).then(() => {
-          router.replace('/my/blogger')
+          router.replace('/my/creation')
         })
       }
       else {
