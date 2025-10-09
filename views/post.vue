@@ -4,7 +4,15 @@ import sqIcon from '@assets/images/post/tab/ic-sq.png'
 import zyIconActive from '@assets/images/post/tab/ic-zy-a.png'
 import zyIcon from '@assets/images/post/tab/ic-zy.png'
 
+const route = useRoute()
 const activeTab = ref(0)
+
+onActivated(() => {
+  const type = route.query.type
+  if (type) {
+    activeTab.value = Number(type)
+  }
+})
 </script>
 
 <template>

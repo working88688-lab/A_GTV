@@ -93,14 +93,6 @@ export default defineAppConfig({
       },
     },
     {
-      name: 'fan-rank',
-      path: '/user/fan-rank',
-      meta: {
-        keepalive: true,
-        title: '榜单',
-      },
-    },
-    {
       name: 'search',
       path: '/search',
       meta: { keepalive: true },
@@ -161,16 +153,6 @@ export default defineAppConfig({
       name: 'follow',
       path: '/user/follow',
       meta: { title: '关注', keepalive: true },
-    },
-    {
-      name: 'fan-rule',
-      path: '/user/fan-rule',
-      meta: { title: '', keepalive: true },
-    },
-    {
-      name: 'fan-group',
-      path: '/user/fan-group',
-      meta: { title: '' },
     },
 
     {
@@ -514,37 +496,6 @@ export default defineAppConfig({
       name: 'edit-video',
       path: '/video/edit',
       meta: { title: '编辑视频', keepalive: true },
-    },
-    {
-      name: 'create-club',
-      path: '/user/create-club',
-      meta: { title: '开通粉丝团', middleware: ['club'] },
-    },
-    {
-      name: 'edit-club',
-      path: '/user/edit-club',
-      meta: { title: '编辑粉丝团', middleware: ['club'] },
-    },
-    {
-      name: 'user-rank',
-      path: '/user/rank',
-      meta: { title: '', keepalive: true },
-    },
-
-    {
-      name: 'user-work',
-      path: '/user/work',
-      meta: { keepalive: true },
-    },
-    {
-      name: 'user-video',
-      path: '/user/video',
-      meta: { title: '更多视频', keepalive: true },
-    },
-    {
-      name: 'add-collect',
-      path: '/user/add-collect',
-      meta: { title: '' },
     },
     // 直播
     {

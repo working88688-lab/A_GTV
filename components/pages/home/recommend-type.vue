@@ -37,7 +37,7 @@ const ICONS = {
     icon: itemIcon4,
     name: '资源',
     tap: () => {
-      router.push('/user/fan-rank')
+      router.push('/post?type=1')
     },
   },
   5: {
