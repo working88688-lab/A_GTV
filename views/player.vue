@@ -125,16 +125,6 @@ const mv_resource_type = computed(() => {
 function pauseVideo() {
   playerRef.value?.pause?.()
 }
-const dynamic = useDynamicStore()
-function _showRewardLayer() {
-  router.push(`/player/reward?id=${route.query.id}`)
-
-  dynamic.update_cache('REWARD', {
-    id: route.query.id,
-    user: data.value.row.user,
-  })
-  pauseVideo()
-}
 function onVideoEnd() {
   if (data.value?.row?.preview_tip) {
     previewEnd.value = true
@@ -374,25 +364,6 @@ const { onBeforeComment, reply, commentValue } = useComment()
                     :text="item"
                   />
                 </div>
-                <!-- <div class="grid grid-cols-4 gap-2 van-hairline--top pt-2 my-1">
-                  <div class="info-btn-item" @click="_showGroupLayer">
-                    <img v-if="data.row?.is_like" src="~/assets/image-icons/like.png">
-                    <img v-else src="~/assets/image-icons/dislike.png">
-                    <span>喜欢</span>
-                  </div>
-                  <div class="info-btn-item" @click="onLookmv">
-                    <img src="~/assets/image-icons/want.png">
-                    <span>求续集</span>
-                  </div>
-                  <div class="info-btn-item" @click="_showRewardLayer">
-                    <img src="~//assets/image-icons/coin.png">
-                    <span>打赏</span>
-                  </div>
-                  <div class="info-btn-item" @click="onTip">
-                    <img src="~/assets/image-icons/download.png">
-                    <span>下载</span>
-                  </div>
-                </div> -->
               </div>
 
               <template v-if="data.topic_mv?.length > 0">

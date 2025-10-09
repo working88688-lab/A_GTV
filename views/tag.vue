@@ -54,18 +54,6 @@ export default defineComponent({
         className: 'dx-grid-2',
         component: GameItem,
       },
-      scandalous: {
-        config: () => ({
-          api: 'api/contents/list_contents_tag',
-          params: {},
-          routeQueries: ['tag'],
-        }),
-        key: () => route.query.tag as string,
-
-        props: {},
-        className: 'dx-grid-1',
-        component: ScandalousListItem,
-      },
       images: {
         config: (_params = {}) => ({
           api: 'api/image/cat_list',

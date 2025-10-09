@@ -43,31 +43,6 @@ export default defineAppConfig({
         title: '',
       },
     },
-    // 黑料
-    {
-      name: 'scandalous',
-      path: '/scandalous',
-      meta: {
-        keepalive: true,
-        bottom: true,
-      },
-    },
-    {
-      name: 'scandalous-rank',
-      path: '/scandalous/rank',
-      meta: {
-        keepalive: true,
-        title: '排行榜',
-      },
-    },
-    {
-      name: 'scandalous-detail',
-      path: '/scandalous/detail',
-      meta: {
-        title: '黑料详情',
-        keepalive: true,
-      },
-    },
     // 每日推荐 daily-recommend
     {
       name: 'daily-recommend',
@@ -239,11 +214,6 @@ export default defineAppConfig({
       name: 'qiupian-detail',
       path: '/post/qiupian',
       meta: { title: '求片' },
-    },
-    {
-      name: 'reward',
-      path: '/player/reward',
-      meta: { keepalive: true },
     },
     {
       name: 'login',
@@ -424,13 +394,6 @@ export default defineAppConfig({
       },
     },
     {
-      name: 'novel-chapter',
-      path: '/novel/chapter',
-      meta: {
-        keepalive: true,
-      },
-    },
-    {
       name: 'novel-reader',
       path: '/novel/reader',
       meta: {
@@ -505,11 +468,6 @@ export default defineAppConfig({
     {
       name: 'post-topic',
       path: '/post/topic',
-      meta: { keepalive: true },
-    },
-    {
-      name: 'aw-category',
-      path: '/post/category',
       meta: { keepalive: true },
     },
     {
