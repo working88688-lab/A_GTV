@@ -118,16 +118,6 @@ export default defineAppConfig({
       },
     },
     {
-      name: 'collect',
-      path: '/home/collect',
-      meta: { title: '精选合集', keepalive: true },
-    },
-    {
-      name: 'collect-detail',
-      path: '/home/collect-detail',
-      meta: { keepalive: true, title: '' },
-    },
-    {
       name: 'fan-rank',
       path: '/user/fan-rank',
       meta: {
@@ -157,13 +147,6 @@ export default defineAppConfig({
       path: '/my',
       meta: { bottom: true, keepalive: true },
     },
-
-    {
-      name: 'creator',
-      path: '/home/creator',
-      meta: { title: '创作达人', keepalive: true },
-    },
-
     {
       name: 'lookmv',
       path: '/lookmv',
@@ -361,7 +344,7 @@ export default defineAppConfig({
       name: 'original-player',
       path: `/original-player`,
 
-      meta: { keepalive: true }
+      meta: { keepalive: true },
     },
     {
       name: 'customer',
@@ -544,12 +527,6 @@ export default defineAppConfig({
     {
       name: 'aw-category',
       path: '/post/category',
-      meta: { keepalive: true },
-    },
-
-    {
-      name: 'add-group',
-      path: '/group/add',
       meta: { keepalive: true },
     },
     {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DailyList } from '~/types';
+import type { DailyList } from '~/types'
 
 const affect = ref(false)
 const videoList = ref<DailyList[]>([])
@@ -9,9 +9,10 @@ const { execute, loading, refresh, result, isEnd, isEmpty, page } = useFetchGtvL
   params: {},
   success() {
     const data = result.value.data
-    if (page.page == 1) {
+    if (page.page === 1) {
       videoList.value = [data]
-    } else {
+    }
+    else {
       videoList.value?.push(data)
     }
   },
@@ -30,12 +31,12 @@ onMounted(() => {
   <dx-list-view
     ref="list"
     :list-props="{
-      loading: loading,
-      isEnd: isEnd,
+      loading,
+      isEnd,
       pullDownRefresh: refresh,
       pullup: execute,
       showEnd: false,
-      isEmpty: isEmpty,
+      isEmpty,
     }"
     :is-empty="isEmpty"
     :is-end="isEnd"
@@ -43,17 +44,22 @@ onMounted(() => {
   >
     <template #list>
       <div class="daily-wrapper">
-        <div class="daily-list-box" v-for="item in videoList">
+        <div v-for="item in videoList" :key="item.info.id" class="daily-list-box">
           <div class="daily-title">{{ item.info.title }}</div>
           <div class="daily-list">
-            <feature-item v-for="el in item.list" :data="el" type="showFollow" :show-info="false" class="block mb-3.5"/>
+            <feature-item
+              v-for="el in item.list"
+              :data="el"
+              type="showFollow"
+              :show-info="false"
+              class="block mb-3.5"
+            />
           </div>
         </div>
       </div>
     </template>
   </dx-list-view>
 </template>
-
 
 <style lang="less" scoped>
 .daily-wrapper {
