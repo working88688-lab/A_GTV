@@ -8,7 +8,6 @@ export type ResourceType =
   | 'mh'
   | 'mv_feature'
   | 'mv_original'
-  | 'audio'
   | 'face'
   | 'porn'
   | 'strip'

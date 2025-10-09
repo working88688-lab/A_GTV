@@ -47,69 +47,6 @@ function onCopy(_val: string) {
           @click="$router.back"
         />
       </template>
-      <!-- <van-tab title="约炮">
-        <dx-tabs v-model:active="datingTab" shrink>
-          <van-tab v-for="tab in dating_tabs" :title="tab.title">
-            <dx-hoc-list
-              v-if="key"
-              class="dx-grid-1"
-              api="api/girl/list_my_buy"
-              :params="{ is_comment: tab.is_comment }"
-            >
-              <template #item="{ item }">
-                <dx-link :key="item.id" :to="`/dating/detail?id=${item.id}`">
-                  <div class="flex">
-                    <div class="w-[100px] flex-shrink-0">
-                      <dx-cover class="m-0 aspect-w-3 aspect-h-4" :poster="item.cover" />
-                    </div>
-                    <div class="ml-1">
-                      <div c>
-                        {{ item.title }}
-                      </div>
-                      <div class="text-sm text-base3 my-0.5">
-                        <div class="m-0 line-clamp-2">
-                          {{ item.desc }}
-                        </div>
-                        <div class="text-sm mt-1">
-                          支付金额：{{ item.buy_price }}金币
-                        </div>
-                      </div>
-                      <div class="grid grid-cols-2 gap-2.5 mt-2">
-                        <dx-button
-                          v-if="tab.is_comment === 0"
-                          to="/user/customer"
-                          size="mini"
-                          round
-                          class="!h-[32px]"
-                          @click.stop.prevent
-                        >
-                          <span class="text-normal font-medium">
-
-                            专属客服
-                          </span>
-                        </dx-button>
-                        <dx-button
-                          :to="`/dating/dcomment?id=${item.id}`"
-                          :class="{ 'col-start-2': tab.is_comment === 1 }"
-                          size="mini"
-                          round
-                          class="!h-[32px]"
-                          color="var(--dx-base2-color)"
-                          @click.stop.prevent
-                        >
-                          <span class="text-normal font-medium">
-                            评价
-                          </span>
-                        </dx-button>
-                      </div>
-                    </div>
-                  </div>
-                </dx-link>
-              </template>
-            </dx-hoc-list>
-          </van-tab>
-        </dx-tabs>
-      </van-tab> -->
       <van-tab title="裸聊">
         <dx-tabs v-model:active="nudeTab" shrink>
           <van-tab v-for="tab in dating_tabs" :title="tab.title">

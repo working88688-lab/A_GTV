@@ -67,7 +67,12 @@ function swipe_to(index: number) {
           :class="[route.query.type === '1' ? 'dx-grid-2' : 'dx-grid-3']"
           class="custom-indicator-container mx-auto mt-3 w-[300px]"
         >
-          <div v-for="item in total" class="flex-center" :class="{ 'is-active': active === item - 1 }">
+          <div
+            v-for="item in total"
+            :key="item.id"
+            class="flex-center"
+            :class="{ 'is-active': active === item - 1 }"
+          >
             <div
               class="custom-indicator w-[56px] rounded-sm px-1 py-0.5 text-center text-sm"
               @click="swipe_to(item - 1)"

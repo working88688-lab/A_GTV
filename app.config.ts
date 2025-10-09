@@ -169,46 +169,6 @@ export default defineAppConfig({
       path: '/lookmv',
       meta: { title: '发布求片' },
     },
-
-    {
-      name: 'dating',
-      path: '/dating',
-      meta: { keepalive: true },
-    },
-    // {
-    //   name: 'dating-certify',
-    //   path: '/dating/certify',
-    //   meta: { title: '约炮认证' },
-    // },
-    // {
-    //   name: 'datedetail',
-    //   path: '/dating/detail',
-    // },
-    {
-      name: 'nude-publish',
-      path: '/dating/nude-publish',
-      meta: { title: '发布裸聊', middleware: 'chat' },
-    },
-    {
-      name: 'nude-success',
-      path: '/dating/nude-success',
-      meta: { title: '预约成功', middleware: 'chat' },
-    },
-    {
-      name: 'nude-edit',
-      path: '/dating/nude-edit',
-      meta: { title: '编辑裸聊', middleware: 'chat' },
-    },
-    {
-      name: 'nude-certification',
-      path: '/dating/nude-certification',
-      meta: { title: '发布裸聊', middleware: 'chat' },
-    },
-    {
-      name: 'nude-store',
-      path: '/dating/nude-store',
-      meta: { middleware: 'chat', keepalive: true },
-    },
     {
       name: 'info',
       path: '/my/info',
@@ -227,11 +187,6 @@ export default defineAppConfig({
     {
       name: 'promotion',
       path: '/share/promotion',
-    },
-    {
-      name: 'dcomment',
-      path: '/dating/dcomment',
-      meta: { title: '发布体验评价' },
     },
     {
       name: 'promotion',
@@ -566,14 +521,6 @@ export default defineAppConfig({
       },
     },
     {
-      name: 'audio-detail',
-      path: '/audio/detail',
-      meta: {
-        keepalive: true,
-      },
-    },
-
-    {
       name: 'Tag',
       path: '/tag',
       meta: { keepalive: true, title: '' },
@@ -604,16 +551,6 @@ export default defineAppConfig({
       name: 'add-group',
       path: '/group/add',
       meta: { keepalive: true },
-    },
-    {
-      name: 'nude',
-      path: '/dating/nude',
-      meta: { keepalive: true },
-    },
-    {
-      name: 'nude-buy',
-      path: '/dating/nude-buy',
-      meta: { title: '裸聊预约' },
     },
     {
       name: 'tiktok',
