@@ -152,14 +152,12 @@ export interface VideoPreUpload {
   tags: string[]
 }
 
-
 export interface VideoEpisode {
   id: number
   name: string
   selected: boolean
   sort: number
 }
-
 
 export interface OriginalItem {
   coins: number
@@ -178,6 +176,7 @@ export interface OriginalItem {
   video_id: number
   like_count: number
   videos: Array<VideoEpisode>
+  user: UserInfo
 }
 
 export interface OriginalData {

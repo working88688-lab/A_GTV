@@ -39,7 +39,7 @@ const {
   useShallowRef: false,
   params: { id: route.query.id },
   success() {
-    if (data.value.topic_mv?.length) {      
+    if (data.value.topic_mv?.length) {
       useDb('collect', toRaw(data.value.row))
     }
     else {
@@ -558,7 +558,7 @@ const { onBeforeComment, reply, commentValue } = useComment()
       :success-handler="res => res.status === 1"
       :type="mv_resource_type"
       :is-aw="data.row?.is_aw"
-      :videoTitle="data.row?.title"
+      :video-title="data.row?.title"
       :nickname="data.row?.user.nickname"
       @pay:success="onPay"
     >

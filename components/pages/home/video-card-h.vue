@@ -40,7 +40,7 @@ const props = withDefaults(
         {{ item.title }}
       </h6>
       <div class="flex items-center justify-between">
-        <dx-avatar-info :item="item.user" :avatar-props="{size: 0.88}"/>
+        <dx-avatar-info :item="item.user" :avatar-props="{ size: 0.88 }" />
         <span class="text-base8">{{ $Utils.formatNumber(item.like) }}点赞</span>
       </div>
     </div>

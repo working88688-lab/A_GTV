@@ -18,7 +18,7 @@ const props = withDefaults(
 
 <template>
   <dx-stack-link :id="item?.id" replace class="collection-item-default">
-    <div :class="`collect-item ${item.id == Number(id) ? 'active' : ''}`">
+    <div :class="`collect-item ${item.id === Number(id) ? 'active' : ''}`">
       <p>{{ item.std_name }}</p>
       <img v-if="item.coins" class="absolute w-3 top-0 right-0" src="~/assets/images/video/detail_coin.png" alt="">
     </div>

@@ -21,57 +21,58 @@ let isActive = true
 const previewEnd = ref(false)
 const paying = ref(false)
 const selected = ref(Number(route.query.sort || 1))
+// 举报类型
+const reportTypeList = ref<string[]>([])
 
 const mvType = ref((route.query.type as unknown as '2' | '3') || '2')
 const API_MAP = {
   detail: {
     2: 'api/original/detail',
-    3: 'api/cartoon/detail'
+    3: 'api/cartoon/detail',
   },
   comments: {
     2: 'api/original/comment_list',
-    3: 'api/cartoon/comment_list'
+    3: 'api/cartoon/comment_list',
   },
   buy: {
     2: 'api/original/buy',
-    3: 'api/cartoon/buy'
+    3: 'api/cartoon/buy',
   },
   like: {
     2: 'api/original/like',
-    3: 'api/cartoon/like'
+    3: 'api/cartoon/like',
   },
   like_comment: {
     2: 'api/original/like_comment',
-    3: 'api/cartoon/like_comment'
-  }
+    3: 'api/cartoon/like_comment',
+  },
 }
 
 const {
   data,
   loading,
   execute: fetchVideo,
-  result
+  result,
 } = useGtvFetch<OriginalData>({
   api: API_MAP.detail[mvType.value],
   success() {
     useDb(mvType.value === '2' ? 'original' : 'cartoon', toRaw(data.value.detail))
 
-    console.log(data.value.detail, 99);
-    
-  }
+    console.log(data.value.detail, 99)
+  },
 })
 
 const {
-  listData: listData,
+  listData,
   execute: get_comments,
   loading: loading_comments,
   isEnd,
   isEmpty,
   refresh,
-  reset
+  reset,
 } = useFetchGtvList<CommentItem>({
   api: API_MAP.comments[mvType.value],
-  startRefreshEmptyData: true
+  startRefreshEmptyData: true,
 })
 
 const play_url = computed(() => {
@@ -110,9 +111,9 @@ function beforePay() {
   }
 }
 
-const onVideoEnd = () => {
-  console.log(123);
-  
+function onVideoEnd() {
+  console.log(123)
+
   if (preview_tip.value) {
     previewEnd.value = true
   }
@@ -121,12 +122,12 @@ const onVideoEnd = () => {
 // 评论
 function _getComments() {
   return get_comments({
-    id: id.value
+    id: id.value,
   })
 }
 function refreshComments() {
   return refresh({
-    id: id.value
+    id: id.value,
   })
 }
 
@@ -134,27 +135,29 @@ async function onPay() {
   try {
     paying.value = true
     const _api = __.$Api.createGtvApi({
-      url: API_MAP.buy[mvType.value]
+      url: API_MAP.buy[mvType.value],
     })
     const res = await _api({ id: data.value.detail.video_id })
     if (res.status === 1) {
       const { data: _data, ...rest } = res
       data.value.detail = {
-        ..._data
+        ..._data,
       }
       data.value.detail.is_pay = 1
       // @ts-ignore
       result.value = {
-        ...rest
+        ...rest,
       }
       previewEnd.value = false
 
       return __.$Toast('购买成功')
     }
     // to_recharge(res, 0, '余额')
-  } catch (error) {
+  }
+  catch (error) {
     console.log('error: ', error)
-  } finally {
+  }
+  finally {
     paying.value = false
   }
 }
@@ -189,10 +192,11 @@ function onComment() {
 function init_fetch() {
   fetchVideo({
     id: id.value,
-    selected: selected.value
+    selected: selected.value,
   })
   // 评论
   refreshComments()
+  getReportType()
 }
 
 function onBack() {
@@ -202,6 +206,22 @@ function onBack() {
   data.value = {}
   isActive = false
   previewEnd.value = false
+}
+
+// 获取投诉类型
+function getReportType() {
+  __.$Api.gtvVideo.getReportType().then((res) => {
+    reportTypeList.value = res.data
+  })
+}
+// 投诉
+function addReport(content: string) {
+  __.$Api.gtvVideo.videoReportPush({
+    content,
+    mv_id: id.value,
+  }).then(() => {
+    __.$Toast('举报信息已提交～')
+  })
 }
 
 onActivated(() => {
@@ -222,7 +242,7 @@ onDeactivated(() => {
 
 // useActivatiedEventListener(window, 'popstate', onBack)
 
-onBeforeRouteUpdate(async to => {
+onBeforeRouteUpdate(async (to) => {
   previewEnd.value = false
   await nextTick()
   id.value = to.query.id as string
@@ -248,12 +268,20 @@ const { onBeforeComment, reply, commentValue } = useComment()
           @end="onVideoEnd"
         />
       </template>
-      <div v-else class="translate-50 absolute left-1/2 top-1/2 text-xl font-semibold text-white">资源不存在</div>
+      <div v-else class="translate-50 absolute left-1/2 top-1/2 text-xl font-semibold text-white">
+        资源不存在
+      </div>
 
       <div v-show="data.detail && preview_tip" class="preview-tip" @click="beforePay">
-       <div>{{ preview_tip }}</div>
+        <div>{{ preview_tip }}</div>
       </div>
-      <van-icon name="arrow-left" size="0.6rem" class="btn-back text-4xl text-white" @click="$router.back" />
+      <div class="btn-back !p-0 !top-1.5 !left-1.5" @click="$router.back">
+        <van-icon
+          name="arrow-left"
+          size="0.6rem"
+          class="text-4xl text-white"
+        />
+      </div>
     </div>
 
     <div class="scroll-container relative">
@@ -263,22 +291,22 @@ const { onBeforeComment, reply, commentValue } = useComment()
         title-active-color="var(--dx-base3-color)"
         title-inactive-color="var(--dx-base8-color)"
         class="pt-1"
-        gap="10px"
+        gap="0"
       >
-        <template #nav-right>
+        <!-- <template #nav-right>
           <div class="report flex-center absolute right-1.5" @click="showReport">
-            <img class="w-[22px]" src="~/assets/images/video/report_icon.png" alt="">
-            <span class="text-base8">举报</span>
+            <span class="text-base8 text-sm">投诉</span>
+            <img class="w-[12px] ml-[8px]" src="~/assets/images/video/report_cartoon.png" alt="">
           </div>
-        </template>
+        </template> -->
 
-        <van-tab title="详情">
+        <van-tab title="简介">
           <div class="thin-line" />
           <dx-list>
-            <div class="dx-list">
+            <div class="dx-list !px-2.2">
               <div class="info-top">
                 <div class="info-title flex items-center">
-                  <p class="text-base3 line-clamp-2 flex-1">
+                  <p class="line-clamp-2 flex-1">
                     {{ data.detail?.title }}
                   </p>
                   <!-- <p class="flex-center ml-1.5 text-default">
@@ -286,12 +314,12 @@ const { onBeforeComment, reply, commentValue } = useComment()
                   </p> -->
                 </div>
                 <div class="play-info flex items-center justify-between">
-                  <span>
+                  <span class="text-base3">
                     播放次数:{{ $Utils.formatNumber(data.detail?.play_count) }}
                   </span>
-                  <div class="btn-list flex-center">
-                    <dx-link to="/share/index" class="info-btn-item flex-center gap-0.5 mr-2.1">
-                      <nuxt-icon class="text-4xl mb-[2px]" name="share" />
+                  <div class="btn-list flex-center text-base3">
+                    <dx-link to="/share/index" class="info-btn-item flex-center gap-0.5 mr-2.1 !bg-transparent">
+                      <nuxt-icon class="text-3xl" name="share5" :filled="true" />
                       分享
                     </dx-link>
                     <dx-btn-like
@@ -321,7 +349,7 @@ const { onBeforeComment, reply, commentValue } = useComment()
                 </div>
               </div>
 
-              <template v-if="data.detail.videos?.length > 0">
+              <template v-if="data.detail?.videos?.length > 0">
                 <van-cell
                   class="heji-link"
                   :border="false"
@@ -334,19 +362,19 @@ const { onBeforeComment, reply, commentValue } = useComment()
                 <dx-x-list>
                   <div class="collect-list">
                     <!-- TODO 添加 -->
-                    <!-- <collect-item
-                      v-for="item in data.detail.videos"
+                    <collect-item
+                      v-for="item in data.detail?.videos"
                       :id="id"
                       :key="item.id"
                       :item="item"
-                    /> -->
+                    />
                   </div>
                 </dx-x-list>
               </template>
 
               <!-- TODO user -->
-              <div class="flex items-center justify-between">
-                <!-- <dx-avatar-info :key="data.detail?.user?.uuid" :item="data.detail?.user" />
+              <div v-if="data.detail?.user?.uuid" class="flex items-center justify-between">
+                <dx-avatar-info :key="data.detail?.user?.uuid" :item="data.detail?.user" />
                 <dx-btn-follow
                   class="ml-1.5"
                   :attention="data.detail?.user.is_attention"
@@ -363,15 +391,17 @@ const { onBeforeComment, reply, commentValue } = useComment()
                       {{ text }}
                     </dx-button>
                   </template>
-                </dx-btn-follow> -->
+                </dx-btn-follow>
               </div>
 
               <dx-ads class="mt-1.5" :items="data?.ads ?? []" />
 
               <div v-if="data.recommend?.length" class="info-recommend">
-                <p class="info-recommend-title">为你推荐</p>
+                <p class="info-recommend-title">
+                  为你推荐
+                </p>
                 <div class="grid grid-cols-2 gap-1">
-                  <video-card
+                  <video-card-h
                     v-for="(item, index) in data.recommend"
                     :key="index"
                     :index="index"
@@ -380,14 +410,14 @@ const { onBeforeComment, reply, commentValue } = useComment()
                     :show-type="false"
                     :mv-type="Number(mvType || 1)"
                     :show-duration="false"
-                    :item="{ thumb_cover: item.cover_full, ...item, count_play: item.play_count }"
+                    :item="{ cover_thumb_url: item.cover_full, ...item, rating: item.play_count }"
                   />
                 </div>
               </div>
             </div>
           </dx-list>
         </van-tab>
-         <van-tab class="h-full" title="评论">
+        <van-tab class="h-full" title="评论">
           <div class="h-full flex flex-col">
             <div class="thin-line" />
             <div class="flex-1 overflow-auto">
@@ -415,12 +445,12 @@ const { onBeforeComment, reply, commentValue } = useComment()
                     <template #right="{ comment }">
                       <dx-btn-like
                         :id="Number(route.query.id)"
-                        :like="comment.hasLike"
-                        api="api/comments/liking"
-                        :likes="comment.likes"
+                        :like="comment.is_like === 1"
+                        :api="API_MAP.like_comment[mvType]"
+                        :likes="comment.like_num"
                         align="row"
                         :params="{
-                          commentId: comment.id,
+                          comment_id: comment.id,
                         }"
                         :axios-config="{ successCode: 1 }"
                         :use-toast="false"
@@ -434,11 +464,11 @@ const { onBeforeComment, reply, commentValue } = useComment()
             <dx-comment-input
               v-model="commentValue"
               v-model:reply="reply"
-              content-key="comment"
+              content-key="content"
               user-key="member"
-              api="api/comments/create"
-              :axios-config="{ successCode: 251 }"
-              :params="{ commentId: reply.id, mv_id: route.query.id }"
+              api="api/cartoon/comment"
+              :axios-config="{ successCode: 1 }"
+              :params="{ commentId: reply.id, id: route.query.id }"
               @success="refreshComments"
               @submit="onComment"
             />
@@ -447,22 +477,21 @@ const { onBeforeComment, reply, commentValue } = useComment()
       </dx-tabs>
     </div>
 
-    <!-- 底部评论 -->
-    <!-- <video-comment :id="id" ref="submitRef" :type="Number(mvType)" @comment="refresh_comments" /> -->
     <!-- 非vip 观看分享提示 -->
-    <dx-share-popup v-model:show="shareLayer" title=""></dx-share-popup>
+    <dx-share-popup v-model:show="shareLayer" title="" />
     <!-- 金币提示弹框 -->
-    <buy-popup v-model:show="buyLayer" :video-info="data.detail" @submit="onPay"></buy-popup>
+    <buy-popup v-model:show="buyLayer" :video-info="data.detail" @submit="onPay" />
+
     <van-overlay z-index="10" :show="paying">
-      <dx-loading></dx-loading>
+      <dx-loading />
     </van-overlay>
 
-    <!-- <video-report-popup
+    <video-report-popup
       v-model:show="videoReport"
       :list="reportTypeList"
       title="请选择投诉理由"
       @submit="addReport"
-    /> -->
+    />
   </div>
 </template>
 
@@ -470,5 +499,24 @@ const { onBeforeComment, reply, commentValue } = useComment()
 @import '@styles/player.css';
 .container {
   --van-tab-font-size: 15px;
+
+  :deep(.dx-tabs) {
+
+    .van-tab--active {
+      transform: scale(1);
+    }
+
+    .van-tab__text {
+      font-size: 14px;
+      color: #fff;
+    }
+  }
+
+  .video-box {
+    .btn-back {
+      border-radius: 22px;
+      background-color: rgba(0, 0, 0, 0.3);
+    }
+  }
 }
 </style>
