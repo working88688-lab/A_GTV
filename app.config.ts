@@ -235,12 +235,6 @@ export default defineAppConfig({
       path: '/my/vip',
       meta: {},
     },
-    // 我的下载
-    {
-      name: 'my-download',
-      path: '/my/download',
-      meta: { title: '我的下载', keepalive: true },
-    },
     // 我的视频
     {
       name: 'my-video',
