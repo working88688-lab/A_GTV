@@ -121,6 +121,7 @@ export interface SeedItem {
   thumb_height: number
   thumb_width: number
   type: number
+  cover_url_full?: string
 }
 
 export interface PictureItem {
@@ -206,6 +207,7 @@ export interface AnimeItem {
   view_count?: string
   cover_full?: string
   play_count:number
+  favorite_count?:any
 }
 
 export interface AudioChapter {

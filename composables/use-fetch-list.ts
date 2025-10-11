@@ -149,7 +149,6 @@ export function useFetchList<T>({
         data.value = [..._data]
         // @ts-ignore
         listData.value = [...listData.value, ..._data]
-
         if (useRestData) {
           restData.value.push(get_rest_data(res.data, fields))
         }

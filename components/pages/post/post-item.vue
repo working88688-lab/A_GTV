@@ -10,33 +10,25 @@ const props = withDefaults(
     isLink: true,
   },
 )
-
 const __ = useNuxtApp()
-
+const mediaObj = computed<{imgs:[],videos:[]}>(() => {
+  return props.item?.medias.reduce((all,cur) => {
+    if(cur.type === 1) {
+      all.imgs.push(cur)
+    } else {
+      all.videos.push(cur)
+    }
+    return all
+  },{imgs:[],videos:[]})
+})
 const params = ref({
-  type: props.item.is_like ? 'unset' : 'set',
+  type: props.item.is_follow === 1 ? 'unset' : 'set',
   id: props.item.id,
 })
 function onLike(_item: any) {
   params.value.type = _item.isLike ? 'unset' : 'set'
 }
 
-const topcis = computed(() => {
-  const { topics, topic_ids } = props.item || {}
-
-  const topic_id_arr = topic_ids.split(',')
-  const topics_title_arr = topics.split(',')
-
-  const _topics: Array<{ id: string, name: string }> = []
-  const len = topic_id_arr.length
-  for (let i = 0; i < len; i++) {
-    _topics.push({
-      id: topic_id_arr[i],
-      name: topics_title_arr[i],
-    })
-  }
-  return _topics
-})
 </script>
 
 <template>
@@ -44,7 +36,7 @@ const topcis = computed(() => {
     <user-item
       :item="{
             ...item.user,
-            thumb: item.user?.thumb_url,
+            thumb: item.user?.avatar_url,
           }"
     >
       <template #desc>
@@ -52,9 +44,9 @@ const topcis = computed(() => {
       </template>
       <template #right>
         <dx-btn-follow
-          :key="item.user?.uuid"
-          :attention="item.user?.is_follow ? 1 : 0"
-          :uid="item.user?.uuid"
+          :key="item?.user?.uuid"
+          :attention="item?.user?.is_attention"
+          :uid="item?.user?.uuid"
         >
           <template #default="{ text }">
             <dx-button class="!h-[28px] !w-[60px] !p-0 !text-sm">
@@ -72,19 +64,18 @@ const topcis = computed(() => {
     </div>
     <div class="mb-1 flex">
       <dx-media-preview
-        :images="item.imgs"
-        :num="item.photo_num"
-        :videos="item.videos"
+        :images="mediaObj.imgs"
+        :num="item.photo_num || item.video_num"
+        :videos="mediaObj.videos"
         :show-mask="true"
       />
     </div>
-    <div v-if="topcis.length" class="flex flex-wrap">
+    <div v-if="item.topic" class="flex flex-wrap">
       <dx-tag
-        v-for="(item, index) in topcis"
-        :key="index"
-        :to="`/post/topic?id=${item.id}&title=${item.name}`"
+        :key="item?.topic.id"
+        :to="`/post/topic?id=${item?.topic.id}&title=${item?.topic.name}`"
         class="post-tag-item mr-0.5 !bg-[#303345]"
-        :text="item.name"
+        :text="item?.topic.name"
         @click.stop
       />
     </div>
@@ -98,11 +89,11 @@ const topcis = computed(() => {
         <dx-btn-like
           :id="item.id"
           class="tt_num_item"
-          :like="item.is_like"
+          :like="item.is_follow === 1"
           :likes="item.like_num"
           :size="0.54"
           :params="params"
-          :api="POST_LIKE"
+          api="/api/community/like_post"
           :use-toast="false"
           align="row"
           @success="onLike"

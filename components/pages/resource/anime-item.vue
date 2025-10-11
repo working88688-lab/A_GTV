@@ -16,7 +16,6 @@ const props = withDefaults(
   }
 )
 </script>
-<!--todo 字段需要根据接口重新对接-->
 <template>
   <dx-stack-link
     :id="item.id"

@@ -1,43 +1,49 @@
 <script setup lang="ts">
-const { api = 'api/community/home', type = 0, active = false } = defineProps<{
-  api?: string
-  type?: number
+import type {TabItem} from "@types";
+
+const { active = false } = defineProps<{
   active?: boolean
 }>()
 
 const { post_sort_tab } = useGlobalStore()
-
-function isFollow(name: string) {
-  return name === '关注'
-}
-
-const topicRef = useTemplateRef('topic')
-function refreshCallBack() {
-  topicRef.value?.refresh?.()
-}
+const tab_state = ref<number | string | undefined>()
+const tabs = ref<TabItem[]>([])
+const { data } = useGtvFetch<TabItem>({
+  api: '/api/community/home',
+  immediate: true,
+  success() {
+    tabs.value = data.value.list ?? []
+    const activeItem = tabs.value.find(item => item.type !== 'follow')
+    tab_state.value = activeItem?.id ?? 1
+  }
+})
 </script>
 
 <template>
-  <dx-tab-view
-    :api="api"
-    gap="0"
-    label-key="name"
-    :params="{ p_type: type }"
+  <dx-tabs
+    v-model:active="tab_state"
+    class="text-medium first-no-padding"
+    gap="8px"
+    shrink
+    theme="line"
+    stop-propagation
   >
-    <template #tab="{ tab }">
+    <van-tab v-for="tab in tabs" :title="tab.name" :key="tab.id" :name="tab.id">
       <dx-resource-list
-        :api="tab.api_list"
+        v-if="tab.type !== 'follow'"
+        is-gtv
+        use-page
+        api="api/community/list_construct"
         :loading-when-refresh="false"
         :tabs="post_sort_tab"
-        :params="tab.params_list"
-        :fetch-props="{ fields: 'posts' }"
-        sort-key="tag"
+        :params="{category_id: tab.id}"
+        sort-key="sort"
+        fields="list"
         :show-top-banner="false"
         :show-top-runner="false"
-        :refresh-call-back="refreshCallBack"
       >
-        <template #config>
-          <post-topic-items ref="topic" :api="tab.api_topic" :params="tab.params_topic" />
+        <template #topic="{data}">
+          <post-topic-items :data="data" />
         </template>
         <template #list="{ items }">
           <div class="dx-grid-1">
@@ -45,13 +51,13 @@ function refreshCallBack() {
           </div>
         </template>
       </dx-resource-list>
-    </template>
-  </dx-tab-view>
+    </van-tab>
+  </dx-tabs>
   <van-floating-bubble
     v-if="active"
     class="!top-[-40px]"
     axis="xy">
-    <dx-link :to="`/post/publish?p_type=${type}`">
+    <dx-link :to="`/post/publish?p_type=0`">
       <img class="w-[48px] h-[48px]" src="@assets/images/post/ic_fb.png">
     </dx-link>
   </van-floating-bubble>

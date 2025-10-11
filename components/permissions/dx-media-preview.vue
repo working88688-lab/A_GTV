@@ -34,7 +34,7 @@ export default defineComponent({
           })}
           {/* 视频 */}
           {props.videos.map((item) => {
-            return <XgPlayer class="auto-size" src={item.media_url_full} autoplay={false} poster={item.cover}></XgPlayer>
+            return <XgPlayer class="auto-size" src={item.media_url_full} autoplay={false} poster={item?.cover_url_full||item.cover}></XgPlayer>
           })}
         </div>
       )
@@ -68,7 +68,7 @@ export default defineComponent({
         }
         return (
           <div class="relative w-full">
-            <DxImage class="rounded-sm" src={props.videos[0].cover}></DxImage>
+            <DxImage class="rounded-sm" src={props.videos[0]?.cover_url_full||props.videos[0].cover}></DxImage>
             <img class="translate-50 absolute left-1/2 top-1/2 z-10 !h-4.5 !w-4.5" src={startPlay} alt="" />
             {slots.cover?.()}
           </div>
@@ -100,7 +100,7 @@ export default defineComponent({
         if (props.videos.length) {
           return (
             <div class="dx-mask flex-1 rounded-sm">
-              <DxImage class="rounded-sm" src={props.videos[0].cover}></DxImage>
+              <DxImage class="rounded-sm" src={props.videos[0]?.cover_url_full||props.videos[0].cover}></DxImage>
               <img class="translate-50 absolute left-1/2 top-1/2 z-10 !h-4.5 !w-4.5" src={startPlay} alt="" />
             </div>
           )
@@ -124,7 +124,7 @@ export default defineComponent({
               {render_extra(extraNum)}
             </div>
             <div class="dx-mask h-[90px] rounded-sm">
-              <DxImage class="rounded-sm" src={props.videos[0].cover}></DxImage>
+              <DxImage class="rounded-sm" src={props.videos[0]?.cover_url_full||props.videos[0].cover}></DxImage>
               <img class="translate-50 absolute left-1/2 top-1/2 z-10 !h-4.5 !w-4.5" src={startPlay} alt="" />
             </div>
           </div>

@@ -167,27 +167,6 @@ function submit() {
       <dx-list>
         <van-form ref="form" @submit="onSubmit">
           <van-cell-group inset :border="false">
-<!--            <van-field-->
-<!--              class="dx-form-input"-->
-<!--              label-align="top"-->
-<!--              name="radio"-->
-<!--              label="类型"-->
-<!--              :border="false"-->
-<!--            >-->
-<!--              <template #input>-->
-<!--                <van-radio-group v-model="formState.p_type" direction="horizontal" @change="onTypeChange">-->
-<!--                  <van-radio-->
-<!--                    v-for="item in config.plaza"-->
-<!--                    :key="item.p_type"-->
-<!--                    class="!mr-3"-->
-<!--                    shape="dot"-->
-<!--                    :name="item.p_type"-->
-<!--                  >-->
-<!--                    {{ item.name }}-->
-<!--                  </van-radio>-->
-<!--                </van-radio-group>-->
-<!--              </template>-->
-<!--            </van-field>-->
             <van-field
               v-model="selectTopicTitles"
               class="dx-form-input topic-picker"

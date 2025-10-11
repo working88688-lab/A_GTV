@@ -26,7 +26,7 @@ const globalStore = defineStore('global', {
   getters: {
     cartoon_sort_tab(): SortTab[]{
       console.log(this.config, '-------config')
-      return this.homeConfig.cartoon_tab?.map(item => ({name: item.sort, title: item.name}))
+      return this.config.cartoon_tab?.map(item => ({name: item.sort, title: item.name}))
     },
     porn_sort_tab(): SortTab[] {
       return []
@@ -38,7 +38,7 @@ const globalStore = defineStore('global', {
       return []
     },
     post_sort_tab(): SortTab[] {
-      return []
+      return this.config.post_tab?.map(item => ({name: item.sort, title: item.name}))
     },
     aw_sort_tab(): SortTab[] {
       return []
