@@ -11,7 +11,7 @@ const props = withDefaults(
   {
     item: () => ({}) as unknown as DanMeiItem,
     showInfo: true,
-    showIcon: false
+    showIcon: false,
   },
 )
 
@@ -56,7 +56,7 @@ const imgSrc = computed(() => {
 
 <style lang="less" scoped>
 .hot-item {
-  width: 91px;
+  width: 110px;
 
   .card_item_thumb {
     position: relative;
@@ -76,8 +76,9 @@ const imgSrc = computed(() => {
   }
 
   .hot-title {
-    padding: 0.23rem 0;
-    font-size: 0.347rem;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #eee;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

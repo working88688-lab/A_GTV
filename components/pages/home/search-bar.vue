@@ -54,7 +54,7 @@ const __ = useNuxtApp()
 .searchHeader-input {
   background-color: var(--dx-base7-color);
   border-radius: 30px;
-  height: 32px;
+  height: 31px;
   padding: 0 15.4px;
 
   img {

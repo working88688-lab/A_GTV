@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const tabRef = ref()
 
+const { key } = useKeepAlive()
+
 function onClickCell(index: number) {
   tabRef.value?.scrollTo(index + 1)
 }
@@ -9,8 +11,9 @@ function onClickCell(index: number) {
 <template>
   <div class="container">
     <dx-tab-view
-      label-key="name"
+      v-if="key"
       ref="tabRef"
+      label-key="name"
       gap="0px"
       default-key="isDefault"
       api="/api/live/nav"
@@ -28,7 +31,6 @@ function onClickCell(index: number) {
           <template #nav="{ data }">
             <dx-ads v-if="data?.banners?.length" class="px-2.2 mt-1" :list="data?.banners ?? []" />
           </template>
-          
           <template #item="{ item }">
             <live-item :key="item.id" :item />
           </template>

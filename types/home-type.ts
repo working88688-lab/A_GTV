@@ -1,4 +1,4 @@
-import type { UserInfo, VideoItem } from '~/types'
+import type { DanMeiItem, UserInfo, VideoItem } from '~/types'
 
 export interface RecommendItem {
   id: number
@@ -84,4 +84,34 @@ export interface HotTypeIcon {
   name: string
   params: Record<string, string>
   type: string
+}
+
+// 热门榜单
+export interface HotTopic {
+  name: string
+  type: string
+  item: DanMeiItem[]
+}
+
+// 每日推荐
+export interface MeiRi {
+  name: string
+  type: string
+  subName: string
+  item: VideoItem[]
+}
+
+export interface RankListItem {
+  cover_thumb_url: string
+  id: number
+  like: number
+  rating: number
+  title: string
+  user: UserInfo
+}
+
+export interface RankItem {
+  name: string
+  type: string
+  list: RankListItem[]
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ApiLike, BannerItem, RecommendList, TabItem } from '~/types'
+import type { ApiLike, BannerItem, HotTopic, MeiRi, RankItem, RecommendList, TabItem } from '~/types'
 
 const props = defineProps<{
   item: TabItem
@@ -12,28 +12,42 @@ const sort = ref(mv_nag_tab.value?.[0].name)
 const banners = ref<BannerItem[]>([])
 const mid_style_category = ref<any[]>([])
 const mid_style_recommend = ref<any[]>([])
+const hot_topic = ref<HotTopic>()
+const mei_ri = ref<MeiRi>()
+const rank = ref<RankItem[]>([])
 
 const is_recommend = props.item.name === '推荐'
 
-const videoList = ref<RecommendList[]>([])
 const { listData, execute, loading, refresh, result, isEnd, page } = useFetchGtvList<any>({
   api: getCurrentTabData(props.item.api) as unknown as ApiLike,
   params: {
     ...(props.item?.params ?? {}),
   },
   success() {
-    if (result.value.data?.banner?.length) {
-      banners.value = result.value.data.banner
+    const { data } = result.value
+    if (data?.banner?.length) {
+      banners.value = data.banner
     }
 
-    if (!mid_style_category.value.length && result.value.data?.mid_style_category?.length) {
-      mid_style_category.value = result.value.data.mid_style_category
+    if (!mid_style_category.value.length && data?.mid_style_category?.length) {
+      mid_style_category.value = data.mid_style_category
     }
 
-    if (!mid_style_recommend.value.length && result.value.data?.mid_style_recommend?.length) {
-      mid_style_recommend.value = result.value.data.mid_style_recommend
+    if (!mid_style_recommend.value.length && data?.mid_style_recommend?.length) {
+      mid_style_recommend.value = data.mid_style_recommend
     }
-    videoList.value = result.value.data.items
+
+    if (!hot_topic.value?.item?.length && data?.hot_topic?.item?.length) {
+      hot_topic.value = data?.hot_topic
+    }
+
+    if (!mei_ri.value?.item?.length && data?.mei_ri?.item?.length) {
+      mei_ri.value = data?.mei_ri
+    }
+
+    if (!rank.value.length && data?.rank?.length) {
+      rank.value = data.rank
+    }
   },
   immediate: true,
   startRefreshEmptyData: false,
@@ -41,7 +55,6 @@ const { listData, execute, loading, refresh, result, isEnd, page } = useFetchGtv
   usePageSize: false,
 })
 
-const restData = computed(() => result.value.data)
 // 获取数据
 function getCurrentTabData(url: string) {
   return __.$Api.createGtvApi({ url, method: 'post' })
@@ -110,7 +123,7 @@ useEmitterListener('cache', async (cacheData) => {
       :pull-down-refresh="refresh"
     >
       <!-- 广告 -->
-      <dx-ads v-if="restData?.ads?.length" class="mt-2.5 px-2.2" :list="restData?.ads" />
+      <dx-ads v-if="banners?.length" class="mb-2.5 px-2.2" :list="banners" />
 
       <!-- 标签 -->
       <dx-labels v-if="mid_style_category.length" class="px-2.2" :items="mid_style_category.slice(0, 12)" />
@@ -119,43 +132,56 @@ useEmitterListener('cache', async (cacheData) => {
       <recommend-type v-if="mid_style_recommend.length" :items="mid_style_recommend" class="mb-2.2 px-2.2" />
 
       <!-- 精选推荐 -->
-      <template v-if="restData?.mei_ri?.item?.length">
-        <dx-more-link more-text="查看更多" to="/home/daily-recommend" class="px-2.2">
+      <template v-if="mei_ri?.item?.length">
+        <dx-more-link
+          more-text="查看更多"
+          to="/home/daily-recommend"
+          class="px-2.2"
+        >
           <template #title>
-            <b class="text-white mr-1.5 text-normal">{{ restData?.mei_ri?.name || '' }}</b>
-            <span class="text-base6 text-sm">{{ restData?.mei_ri?.subName || '' }}</span>
+            <b class="text-white mr-1.5 text-normal">{{ mei_ri?.name || '' }}</b>
+            <span class="text-base6 text-sm">{{ mei_ri?.subName || '' }}</span>
           </template>
         </dx-more-link>
         <!-- 精选推荐列表 -->
-        <video-list-cover class="mt-1.5 px-2.2" :list="restData?.mei_ri.item" />
+        <video-list-cover class="mt-1.5 px-2.2" :list="mei_ri.item" />
       </template>
 
       <!-- 热门剧集 -->
-      <template v-if="restData?.hot_topic?.item?.length">
-        <dx-more-link class="mt-1.5 px-2.2" more-text="查看更多" to="/home/filter-page?type=0">
+      <template v-if="hot_topic?.item?.length">
+        <dx-more-link
+          class="mt-2.5 px-2.2"
+          more-text="查看更多"
+          to="/home/filter-page?type=0"
+          :border="false"
+        >
           <template #title>
             <b class="text-white mr-1.5 text-normal">热门剧集</b>
           </template>
         </dx-more-link>
         <!-- 热门剧集list -->
-        <dx-x-list :scrollbar="false" class="mt-1.5 px-2.2">
+        <dx-x-list :scrollbar="false" class="mt-1.5 mx-2.2">
           <div class="hot-series flex">
-            <episodes-item v-for="el in restData.hot_topic.item" :item="el" />
+            <episodes-item v-for="el in hot_topic.item" :item="el" />
           </div>
         </dx-x-list>
       </template>
 
       <!-- 榜单 -->
-      <rankings v-if="restData?.rank?.length" :data="restData?.rank" class="mt-2.5 px-2.2" />
+      <rankings v-if="rank?.length" :data="rank" class="mt-2.5 ml-2.2" />
 
       <!-- 广告 -->
-      <dx-ads v-if="restData?.ads?.length" :list="restData?.ads" class="mt-2.5 px-2.2" />
+      <dx-ads v-if="banners.length" :list="banners" class="mt-2.5 px-2.2" />
 
       <template v-if="is_recommend">
         <!-- 遍历list -->
-        <div v-for="el in listData" :key="`${el.type}-${el.tabId}`" class="recommend-wrapper">
+        <div v-for="el in listData" :key="`${el.type}-${el.tabId}`" class="recommend-wrapper mt-2.5">
           <template v-if="el.list?.length">
-            <dx-more-link :to="`/home/recommend?tabId=${el.id}&${format_url_params({ name: el.title })}`" class="px-2.2 mt-2">
+            <dx-more-link
+              :to="`/home/recommend?tabId=${el.id}&${format_url_params({ name: el.title })}`"
+              class="px-2.2"
+              :border="false"
+            >
               <template #title>
                 <b class="text-white mr-1.5 text-normal">
                   {{ el.title }}
@@ -163,16 +189,6 @@ useEmitterListener('cache', async (cacheData) => {
               </template>
             </dx-more-link>
             <video-list-cover class="mt-2 px-2.2" :list="el.list" />
-            <div class="btn-box mt-2.5 flex justify-between text-xl px-2.2">
-              <dx-link to="/my/vip" class="flex-1 flex-center recommend-btn vip">
-                <img src="~/assets/images/home/recommend/btn-vip.png" alt="">
-                <span>开通VIP免费看</span>
-              </dx-link>
-              <div class="flex-1 flex-center recommend-btn change" @click="handlePage(el)">
-                <img src="~/assets/images/home/recommend/btn-change.png" alt="">
-                <span>换一换</span>
-              </div>
-            </div>
           </template>
         </div>
       </template>
@@ -180,7 +196,7 @@ useEmitterListener('cache', async (cacheData) => {
         <dx-tabs
           v-model:active="sort"
           theme="line"
-          class="common-tab mt-2.2"
+          class="common-tab"
           @click-tab="onClickTab"
         >
           <van-tab
@@ -191,25 +207,30 @@ useEmitterListener('cache', async (cacheData) => {
           />
         </dx-tabs>
         <!-- 列表 -->
-        <video-list-cover class="mt-2 px-2.2" :list="listData" />
+        <video-list-cover class="mt-2.2 px-2.2" :list="listData" />
       </template>
     </dx-list>
   </div>
 </template>
 
 <style lang="less" scoped>
+.container {
+  :deep(.dx-more-link) {
+    .dx-more-link--title {
+      line-height: 20px;
+    }
+
+    .nuxt-icon {
+      font-size: 18px !important;
+    }
+  }
+}
+
 .hot-series {
   gap: 9px;
 }
 
 .recommend-wrapper {
-  :deep(.dx-more-link--title) {
-    padding-left: 0;
-
-    &::before {
-      display: none;
-    }
-  }
 
   .btn-box {
     gap: 13px;
