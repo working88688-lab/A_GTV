@@ -19,9 +19,9 @@ const props = defineProps<{
     </div>
     <div class="flex mb-0.5 text-sm text-base3 gap-0.5">
       <dx-tag
-        v-for="(item, index) in item.tags.split(',')"
-        :text="item"
+        v-for="(el, index) in item.tags.split(',')"
         :key="index"
+        :text="el"
         symbol=""
         class="!rounded-[4px] !px-[5px] !m-0"
       />

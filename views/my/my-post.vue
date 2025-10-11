@@ -1,23 +1,23 @@
 <script setup lang="ts">
 const tabs = [
   {
-    title: '待审核',
-    status: 0,
+    title: '发布成功',
+    status: 'release',
     props: {
       isLink: false,
     },
   },
   {
-    title: '已发布',
-    status: 1,
+    title: '审核中',
+    status: 'verify',
     props: {
       isLink: true,
     },
   },
 
   {
-    title: '审核失败',
-    status: 2,
+    title: '未通过',
+    status: 'refuse',
     props: {
       isLink: false,
     },
@@ -31,7 +31,12 @@ const { key, activeTab } = useKeepAlive()
   <div v-if="key" :key="key" class="container">
     <dx-tabs v-model:active="activeTab" theme="line" class="dx-grid-1">
       <van-tab v-for="tab in tabs" :key="tab.status" :title="tab.title">
-        <dx-hoc-list api="api/community/my_release_posts" :params="{ status: tab.status }">
+        <dx-hoc-list
+          api="/api/community/my_post"
+          :params="{ stat: tab.status }"
+          :is-gtv="true"
+          fields="post"
+        >
           <template #item="{ item }">
             <post-item :key="item.id" :item="item" v-bind="tab.props" />
           </template>

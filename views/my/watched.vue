@@ -26,8 +26,8 @@ const tabs = [
     props: {
       showInfo: false,
       type: 'watched',
-      showIcon: true
-    }
+      showIcon: true,
+    },
   },
   {
     title: '色图',
@@ -52,6 +52,14 @@ const tabs = [
     tableName: 'cartoon',
     component: VideoItem,
     className: 'dx-grid-2',
+    extraProps: (props = {}) => {
+      const { item } = props as any
+      return {
+        ...item,
+        cover_thumb_url: item.cover_full,
+        rating: item.play_count,
+      }
+    },
   },
   {
     title: '漫画',
@@ -84,11 +92,16 @@ const tabs = [
                 :is="tab.component"
                 v-for="(item, index) in items"
                 :key="item.id"
-                :item
-                v-bind="{ ...(tab.props || {}),
-                          ...(tab.extraProps?.({
-                            item, index, items,
-                          }) || {}) }"
+                :item="
+                  tab.extraProps?.({
+                    item,
+                    index,
+                    items,
+                  }) || item
+                "
+                v-bind="{
+                  ...(tab.props || {}),
+                }"
               />
             </div>
           </template>

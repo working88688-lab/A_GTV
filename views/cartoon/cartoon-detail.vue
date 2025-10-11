@@ -21,13 +21,7 @@ const { data, loading, execute } = useGtvFetch<CartoonData>({
     data.value.series.forEach(item => {
       item.local_free = isFreeFn(item.episode)
     })
-    const { id, is_free, thumb_full, title } = data.value
-    useDb('comics', {
-      id,
-      is_free,
-      thumb:thumb_full,
-      title,
-    })
+    useDb('comics', toRaw(data.value))
   },
 })
 

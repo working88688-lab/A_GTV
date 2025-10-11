@@ -34,11 +34,20 @@ const tabs = [
   {
     api: '/api/image/my_liking',
     title: '色图',
-    className: 'dx-grid-2',
+    className: 'dx-grid-3',
     props: {
       size: 4.15,
     },
     component: SexyPhotoItem,
+    extraProps: (props = {}) => {
+      const { item } = props as any
+      return {
+        ...item,
+        thumb: item.thumb_full,
+        view_count: item.rating,
+        works_num: item.total,
+      }
+    },
   },
   {
     api: '/api/community/favorit_post',
@@ -61,17 +70,26 @@ const tabs = [
     params: {
     },
     component: VideoItem,
+    extraProps: (props = {}) => {
+      const { item } = props as any
+      return {
+        ...item,
+        cover_thumb_url: item.cover_full,
+        rating: item.play_count,
+        works_num: item.total,
+      }
+    },
   },
   {
     api: 'api/manhua/my_liking',
     title: '漫画',
-    className: 'dx-grid-2',
+    className: 'dx-grid-3',
     component: CartoonItem,
   },
   {
     api: 'api/story/my_liking',
     title: '小说',
-    className: 'dx-grid-1',
+    className: 'dx-grid-3',
     component: NovelItem,
     params: {
     },
@@ -85,7 +103,12 @@ const { key, activeTab } = useKeepAlive({
 
 <template>
   <div :key="key" class="container">
-    <dx-tabs v-model:active="activeTab" theme="line" class="first-no-padding">
+    <dx-tabs
+      v-model:active="activeTab"
+      theme="line"
+      class="first-no-padding"
+      gap="20px"
+    >
       <van-tab v-for="tab in tabs" :title="tab.title">
         <dx-hoc-list
           v-if="key"
@@ -93,13 +116,18 @@ const { key, activeTab } = useKeepAlive({
           :api="tab.api"
           :is-gtv="true"
           :params="tab.params"
-          class="mt-2.2"
         >
-          <template #item="{ item }">
+          <template #item="{ item, items, index }">
             <component
               :is="tab.component"
               v-bind="tab.props"
-              :item="item"
+              :item="
+                tab.extraProps?.({
+                  item,
+                  index,
+                  items,
+                }) || item
+              "
             />
           </template>
         </dx-hoc-list>
@@ -125,7 +153,8 @@ const { key, activeTab } = useKeepAlive({
   }
 
   :deep(.dx-grid-1),
-  :deep(.dx-grid-2) {
+  :deep(.dx-grid-2) ,
+  :deep(.dx-grid-3) {
     padding-left: 16px;
     padding-right: 16px;
   }
