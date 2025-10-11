@@ -15,7 +15,7 @@ const tabs = [
     title: '视频',
     className: 'dx-grid-2',
     params: {
-      show_type: 0
+      show_type: 0,
     },
     component: VideoItem,
   },
@@ -61,6 +61,14 @@ const tabs = [
       uid: 2,
     },
     component: VideoItem,
+    extraProps: (props = {}) => {
+      const { item } = props as any
+      return {
+        ...item,
+        cover_thumb_url: item.cover_full,
+        rating: item.play_count,
+      }
+    },
   },
   {
     api: 'api/manhua/my_buy',
@@ -88,7 +96,7 @@ const { key, activeTab } = useKeepAlive({
 
 <template>
   <div :key="key" class="container">
-    <dx-tabs v-model:active="activeTab" class="first-no-padding">
+    <dx-tabs v-model:active="activeTab" class="first-no-padding" gap="18px">
       <van-tab v-for="tab in tabs" :title="tab.title">
         <dx-hoc-list
           v-if="key"
@@ -98,11 +106,17 @@ const { key, activeTab } = useKeepAlive({
           :params="tab.params"
         >
           <!-- v-bind:="tab.mergeProps?.({ items, index, page: page.page })" -->
-          <template #item="{ item, items, index, page }">
+          <template #item="{ item, items, index }">
             <component
               :is="tab.component"
               v-bind="tab.props"
-              :item="item"
+              :item="
+                tab.extraProps?.({
+                  item,
+                  index,
+                  items,
+                }) || item
+              "
             />
           </template>
         </dx-hoc-list>

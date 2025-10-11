@@ -30,7 +30,7 @@ const menuList = [
   { icon: iconVideo, title: '我的视频', link: '/my/video' },
   { icon: iconPosts, title: '我的帖子', link: '/my/post' },
   { icon: iconCollect, title: '我的收藏', link: '/my/like' },
-  { icon: iconDownload, title: '我的下载', link: '/my/download' },
+  // { icon: iconDownload, title: '我的下载', link: '/my/download' },
   { icon: iconAi, title: '我的 AI', link: '/ai/record' },
   { icon: iconShare, title: '分享无限看', link: '/share/index' },
   { icon: iconShare2, title: '分享邀请', link: '/my/proxy' },

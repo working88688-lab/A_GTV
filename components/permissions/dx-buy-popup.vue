@@ -35,7 +35,7 @@ const props = withDefaults(
 
     successText: '购买成功',
     params: () => ({}),
-    successHandler: (res: any) => res.status === 200,
+    successHandler: (res: any) => res.status === 1,
   },
 )
 
@@ -86,12 +86,19 @@ async function onPayTicket() {
       paying.value = false
       onClose()
       if (props.successHandler(res)) {
-        // todo 待完善
-      } else {
+        emit('pay:success', res)
+        props.showSuccessAlert
+        && __.$Alert({
+          message: props.successText,
+        })
+        __.$Store.user.info()
+      }
+      else {
         __.$Toast(res.msg)
       }
     }
-  } catch (error) {
+  }
+  catch (error) {
     console.log('error: ', error)
     paying.value = false
   }
@@ -126,7 +133,8 @@ async function onPay() {
           message: props.successText,
         })
         __.$Store.user.info()
-      } else {
+      }
+      else {
         await __.$Alert({
           message: props.payType === 1 ? (res.msg || res.data?.msg) || '汤币余额不足，立即充值' : '免费次数不足，立即充值',
           confirmButtonText: '汤币充值',
@@ -226,11 +234,10 @@ useDeactivated(onClose)
             >
               余额不足，去充值
             </dx-button>
-
           </dx-link>
 
           <dx-button
-            v-if="user?.my_ticket_number == 0 && props.ticketApi"
+            v-if="user?.my_ticket_number === 0 && props.ticketApi"
             block
             round
             class="!h-[45px] !mt-3"
@@ -239,7 +246,7 @@ useDeactivated(onClose)
           >
             用观影券免费购
           </dx-button>
-          
+
           <dx-button
             block
             round

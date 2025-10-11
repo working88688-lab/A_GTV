@@ -12,7 +12,7 @@ const props = withDefaults(
     item: undefined,
     page: 'cartoon/detail',
     replace: false,
-    titleOneLine: true
+    titleOneLine: true,
   },
 )
 
@@ -48,8 +48,8 @@ function nav() {
     <div class="text-white text-base mt-0.5" :class="[titleOneLine ? 'truncate' : 'line-clamp-2']">
       {{ props.item?.title }}
     </div>
-    <div class="text-base mt-0.5" :class="[titleOneLine ? 'truncate' : 'line-clamp-2', item?.is_finish === 1 ? 'text-base3': 'text-myellow']">
-        {{`${item.is_finish === 1 ?'已完结': '连载中'}·${item.sub_tips}` }}
+    <div class="text-base mt-0.5" :class="[titleOneLine ? 'truncate' : 'line-clamp-2', item?.is_finish === 1 ? 'text-base3' : 'text-myellow']">
+      {{`${item.is_finish === 1 ? '已完结' : '连载中'}·${item.sub_tips}` }}
     </div>
   </div>
 </template>

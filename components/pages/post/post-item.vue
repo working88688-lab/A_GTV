@@ -35,9 +35,9 @@ function onLike(_item: any) {
   <dx-link class="rounded-sm bg-base1 p-1" :to="props.isLink ? `/post/detail?id=${item.id}` : undefined">
     <user-item
       :item="{
-            ...item.user,
-            thumb: item.user?.avatar_url,
-          }"
+        ...item.user,
+        thumb: item.user?.avatar_url,
+      }"
     >
       <template #desc>
         <span class="text-sm text-[#acacac]">{{ item.created_at || item.updated_at }}</span>

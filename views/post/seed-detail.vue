@@ -128,31 +128,31 @@ const { key } = useKeepAlive({
             </div>
             <div v-else>
               <template v-if="detailsData.link">
-                <div class="bg-white rounded-sm p-1 flex items-center">
+                <div class="bg-white rounded-sm p-1 flex items-center text-mgray">
                   <span class="text-normal font-medium flex-shrink-0">
                     网盘地址：
                   </span>
-                  <div class="mr-1 truncate text-sm text-mgray">
+                  <div class="mr-1 truncate text-sm">
                     {{ detailsData.link }}
                   </div> <dx-button class="!ml-auto min-w-6 !h-[28px] flex-shrink-0" size="tiny" @click="onCopy(detailsData.link)">
                     <span class="text-sm">复制</span>
                   </dx-button>
                 </div>
-                <div v-if="detailsData.extract_code" class="bg-white rounded-sm p-1 flex my-1 items-center">
+                <div v-if="detailsData.extract_code" class="bg-white rounded-sm p-1 flex my-1 items-center text-mgray">
                   <span class="text-normal font-medium flex-shrink-0">
                     提取密码：
                   </span>
-                  <div class="mr-1 truncate text-sm text-mgray">
+                  <div class="mr-1 truncate text-sm">
                     {{ detailsData.extract_code }}
                   </div> <dx-button class="!ml-auto min-w-6 !h-[28px] flex-shrink-0" size="tiny" @click="onCopy(detailsData.extract_code)">
                     <span class="text-sm">复制</span>
                   </dx-button>
                 </div>
-                <div v-if="detailsData.secret" class="bg-white rounded-sm p-1 flex my-1 items-center">
+                <div v-if="detailsData.secret" class="bg-white rounded-sm p-1 flex my-1 items-center text-mgray">
                   <span class="text-normal font-medium flex-shrink-0">
                     解压密码：
                   </span>
-                  <div class="mr-1 truncate text-sm text-mgray">
+                  <div class="mr-1 truncate text-sm">
                     {{ detailsData.secret }}
                   </div> <dx-button class="!ml-auto min-w-6 !h-[28px] flex-shrink-0" size="tiny" @click="onCopy(detailsData.secret)">
                     <span class="text-sm">复制</span>
