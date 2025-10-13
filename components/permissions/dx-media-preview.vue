@@ -23,6 +23,10 @@ export default defineComponent({
       type: Boolean,
       default: false,
     },
+    inDetail: {
+      type: Boolean,
+      default: false
+    }
   },
   setup(props, { slots }) {
     const render_content = () => {
@@ -147,6 +151,25 @@ export default defineComponent({
         </div>
       )
     }
+    
+    const render_detail_preview_main = () => {
+      if (props.images.length) {
+        return (
+          <div class="relative w-full">
+            <DxImage class="rounded-sm" src={props.images?.[0]?.media_url_full}></DxImage>
+            {slots.cover?.()}
+          </div>
+        )
+      }
+      return (
+        <div class="relative w-full">
+          <DxImage class="rounded-sm" src={props.videos[0]?.cover_url_full||props.videos[0].cover}></DxImage>
+          <img class="translate-50 absolute left-1/2 top-1/2 z-10 !h-4.5 !w-4.5" src={startPlay} alt="" />
+          {slots.cover?.()}
+        </div>
+      )
+    }
+    
     const render_preview = () => {
       return medias
         ? (

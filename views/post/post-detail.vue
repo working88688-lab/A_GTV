@@ -1,21 +1,34 @@
 <script setup lang="ts">
 import type { CommentItem, PostItem } from '~/types'
 import { useClipboard } from '@vueuse/core'
+import {useGtvFetch} from "~/composables/use-fetch";
 
 const PAGE_RESOURCE = 'post'
 
 const __ = useNuxtApp()
 
 const route = useRoute()
-const router = useRouter()
+const detail = ref<PostItem>({} as PostItem)
+
+const mediaObj = computed<{imgs:[],videos:[]}>(() => {
+  return detail.value?.medias.reduce((all,cur) => {
+    if(cur.type === 1) {
+      all.imgs.push(cur)
+    } else {
+      all.videos.push(cur)
+    }
+    return all
+  },{imgs:[],videos:[]})
+})
 
 const {
-  data: detail,
+  data,
   loading,
   execute: fetch_data,
-} = useMyFetch<PostItem>({
-  api: '/api/community/post_detail',
+} = useGtvFetch<{ads: any[], data: PostItem}>({
+  api: '/api/community/post_detail_by_id',
   success() {
+    detail.value = data.value.data
     useDb('posts', toRaw(detail.value))
   },
 })
@@ -27,17 +40,10 @@ const {
   isEnd,
   execute: fetch_comments,
   refresh,
-  reset,
-} = useFetchList<CommentItem>({
-  api: '/api/community/post_comments',
+} = useFetchGtvList<CommentItem>({
+  api: '/api/community/list_commentsnew',
 })
 
-const {
-  data: recommends,
-  execute: getRecommends,
-} = useMyFetch<PostItem[]>({
-  api: '/api/community/detail_recommend',
-})
 
 function pullup() {
   return fetch_comments({
@@ -45,21 +51,6 @@ function pullup() {
   })
 }
 const { onBeforeComment, reply, commentValue } = useComment()
-
-function navigateToItem(item: any) {
-  if (item.id === Number(route.query.id)) {
-    const id = item.id
-    fetch_data({
-      id,
-    })
-    refresh({
-      id,
-    })
-  }
-  else {
-    router.replace(`/post/detail?id=${item.id}`)
-  }
-}
 
 function onPay() {
   const id = route.query.id
@@ -70,12 +61,12 @@ function onPay() {
 
 function check_pay() {
   __.$Emitter.emit('pay', {
-    api: '/api/community/unlock',
+    api: '/api/community/unlock_post',
     params: {
       id: route.query.id,
     },
     onPay,
-    coins: detail.value?.unlock_coins,
+    coins: detail.value?.price,
     type: PAGE_RESOURCE,
     title: '解锁帖子',
     isAw: detail.value?.is_aw,
@@ -83,12 +74,16 @@ function check_pay() {
   })
 }
 
-function onFavorite({ isLike }: { isLike: boolean }) {
-  detail.value.is_like = isLike
+const params = ref({
+  type: detail.value.is_follow === 1 ? 'unset' : 'set',
+  id: detail.value.id,
+})
+function onLike(_item: any) {
+  params.value.type = detail.value.is_follow ? 'unset' : 'set'
 }
 
 const mask_config = computed(() => {
-  const { type: pay_type, is_pay, coins } = detail.value || {}
+  const { type: pay_type, is_pay, price: coins } = detail.value || {}
   return get_permission({
     pay_type,
     is_vip: __.$Store.user.u.vip,
@@ -102,15 +97,11 @@ onBeforeRouteUpdate((to) => {
   detail.value = {}
   // @ts-ignore
   recommends.value = {}
-  reset()
   const id = to.query.id
   fetch_data({
     id,
   })
   refresh({
-    id,
-  })
-  getRecommends({
     id,
   })
 })
@@ -119,7 +110,6 @@ const { key } = useKeepAlive({
   reset: () => {
     // @ts-ignore
     detail.value = {}
-    reset()
     commentValue.value = ''
   },
 
@@ -131,27 +121,7 @@ const { key } = useKeepAlive({
     refresh({
       id,
     })
-    getRecommends({
-      id,
-    })
   },
-})
-
-const topcis = computed(() => {
-  const { topics, topic_ids } = detail.value || {}
-
-  const topic_id_arr = topic_ids.split(',')
-  const topics_title_arr = topics.split(',')
-
-  const _topics: Array<{ id: string, name: string }> = []
-  const len = topic_id_arr.length
-  for (let i = 0; i < len; i++) {
-    _topics.push({
-      id: topic_id_arr[i],
-      name: topics_title_arr[i],
-    })
-  }
-  return _topics
 })
 
 function onLoadComment(_item: any) {
@@ -166,16 +136,11 @@ function onLoadComment(_item: any) {
     return item
   })
 }
-
-const { copy } = useClipboard({ legacy: true })
-function onCopy(_val: string) {
-  copy(_val)
-  __.$Toast('复制成功')
-}
 </script>
 
 <template>
   <div v-if="key" :key="key" class="container">
+    <dx-ads :list="data?.ads" />
     <dx-spin v-show="loading" />
     <div class="scroll-container px-1">
       <dx-list
@@ -193,7 +158,7 @@ function onCopy(_val: string) {
         <user-item
           :item="{
             ...detail.user,
-            thumb: detail.user?.thumb_url,
+            thumb: detail.user?.avatar_url,
           }"
         >
           <template #desc>
@@ -202,7 +167,7 @@ function onCopy(_val: string) {
           <template #right>
             <dx-btn-follow
               :key="detail.user?.uuid"
-              :attention="detail.user?.is_follow ? 1 : 0"
+              :attention="detail.user?.is_attention"
               :uid="detail.user?.uuid"
             >
               <template #default="{ text, follow }">
@@ -224,12 +189,11 @@ function onCopy(_val: string) {
           <!-- 权限预览 -->
           <dx-media-preview
             class="mb-1.5"
-            :images="detail?.imgs ?? []"
-            :num="detail?.photo_num ?? []"
-            :videos="detail?.videos ?? []"
+            :images="mediaObj.imgs"
+            :num="detail.photo_num || detail.video_num"
+            :videos="mediaObj.videos"
             v-bind="mask_config"
           />
-
           <div v-if="detail.is_pay === 0" class="mb-1.5 grid grid-cols-1">
             <dx-button v-if="detail?.type === 1" @click="check_pay">
               开通VIP解锁完整帖子
@@ -239,21 +203,14 @@ function onCopy(_val: string) {
               v-else-if="detail?.type === 2"
               @click="check_pay"
             >
-              支付{{ detail?.unlock_coins }}汤币解锁{{ detail?.p_type === 2 ? '联系方式' : '原创帖子' }}
+              支付{{ detail?.price }}金币解锁原创帖子
             </dx-button>
           </div>
 
-          <!-- 商城联系方式 -->
-          <div v-if="detail.p_type === 2 && detail.contact && detail.is_pay === 1" class="my-1.5 text-xl">
-            <div @click="onCopy(detail.contact)">
-              联系方式：<span class="text-myellow">{{ detail.contact }}(点击复制)</span>
-            </div>
-            <div />
-          </div>
           <!-- 标签 -->
-          <div v-if="topcis.length" class="flex flex-wrap">
+          <div v-if="detail?.topic && detail?.topic.length" class="flex flex-wrap">
             <dx-tag
-              v-for="item in topcis"
+              v-for="item in detail?.topic"
               :key="item.id"
               :to="`/post/topic?id=${item.id}&title=${item.name}`"
               class="mr-0.5"
@@ -267,34 +224,43 @@ function onCopy(_val: string) {
               <van-icon class="mr-[2px]" name="eye-o" size="0.6rem" />
               {{ $Utils.formatNumber(detail?.view_num) }}
             </div>
-
             <dx-btn-like
-              :id="detail?.id"
-              align="row"
-              :likes="detail?.like_num"
-              :like="detail.is_like"
-              :api="POST_LIKE"
+              :id="detail.id"
+              class="tt_num_item"
+              :like="detail.is_follow === 1"
+              :likes="detail.like_num"
+              :size="0.54"
+              :params="params"
+              api="/api/community/like_post"
               :use-toast="false"
-              :params="{
-                type: detail.is_like ? 'unset' : 'set',
-              }"
-              @success="onFavorite"
-            >
-              <template #icon="{ isLike }">
-                <nuxt-icon
-                  :class="{
-                    'text-primary': isLike,
-                  }"
-                  class="mr-[2px] text-3xl"
-                  :name="isLike ? 'heart' : 'heart-line'"
-                />
-              </template>
-            </dx-btn-like>
-
-            <div class="flex items-center">
-              <van-icon name="chat-o" size="0.58rem" class="mr-[2px]" />
-              {{ $Utils.formatNumber(detail?.comment_num) }}
-            </div>
+              align="row"
+              @success="onLike"
+            />
+<!--            <dx-btn-like-->
+<!--              :id="detail?.id"-->
+<!--              :like="detail.is_favorite"-->
+<!--              api="api/community/favorite"-->
+<!--              icon="star"-->
+<!--              active-icon="star"-->
+<!--              :use-toast="false"-->
+<!--              :size="0.5"-->
+<!--              class="ml-1 w-[36px] whitespace-nowrap text-sm"-->
+<!--              active-color="#FFB800"-->
+<!--            >-->
+<!--              <template #default="{ isLike }">-->
+<!--                <nuxt-icon-->
+<!--                  :class="{-->
+<!--                    'text-myellow': isLike,-->
+<!--                  }"-->
+<!--                  class="mr-[2px] text-3xl"-->
+<!--                  :name="isLike ? 'start' : 'start-o'"-->
+<!--                />-->
+<!--              </template>-->
+<!--            </dx-btn-like>-->
+<!--            <div class="flex items-center">-->
+<!--              <van-icon name="chat-o" size="0.58rem" class="mr-[2px]" />-->
+<!--              {{ $Utils.formatNumber(detail?.comment_num) }}-->
+<!--            </div>-->
 
             <dx-link to="/share/index" class="flex items-center">
               <van-icon name="share-o" class="mr-[2px]" size="0.6rem" />
@@ -304,37 +270,6 @@ function onCopy(_val: string) {
         </div>
 
         <div class="van-hairline--bottom mb-1 pt-1" />
-
-        <!-- 相关推荐 -->
-        <template v-if="recommends?.length">
-          <h6 class="mb-1 text-xl font-medium">
-            相关推荐
-          </h6>
-          <dx-x-list v-if="recommends?.length" :key="recommends?.length">
-            <div class="flex text-[#e6e6e6]">
-              <div
-                v-for="(item, index) in recommends"
-                :key="index"
-                class="relative mr-1 flex w-[162px] h-[86px] flex-shrink-0 flex-col whitespace-normal rounded-sm bg-base1 last:mr-0"
-                @click="navigateToItem(item)"
-              >
-                <div class="w-full h-full dx-mask">
-                  <dx-image :src="item.imgs[0]?.media_url ?? item.videos[0]?.cover" />
-                </div>
-                <div class="absolute left-0 right-0 top-0 bottom-0 text-mini flex-center">
-                  <div class="px-0.5 w-full text-center">
-                    <div class="truncate text-white text-xl">
-                      {{ item.title }}
-                    </div>
-                    <div class="line-clamp-2">
-                      {{ item.content }}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </dx-x-list>
-        </template>
 
         <!-- 评论 -->
         <div class="mt-2">
@@ -349,8 +284,9 @@ function onCopy(_val: string) {
               :key="item.id"
               :item="item"
               user-key="member"
-              more-api="api/community/reply_comment"
-              comment-key="cid"
+              create-key="created_at"
+              more-api="/api/community/list_commentsnew"
+              comment-key="id"
               @comment="onBeforeComment"
               @load-more="onLoadComment"
             >
@@ -382,28 +318,11 @@ function onCopy(_val: string) {
       v-model="commentValue"
       v-model:reply="reply"
       user-key="member"
-      api="api/community/comment"
-      :params="{ cid: reply.id, post_id: route.query.id }"
+      api="/api/community/commentnew"
+      :params="{ comment_id: reply.id, post_id: route.query.id }"
       content-key="comment"
       @success="() => refresh({ id: route.query.id })"
     >
-      <template #right>
-        <dx-btn-like
-          :id="detail?.id"
-          :like="detail.is_favorite"
-          api="api/community/favorite"
-          icon="star"
-          active-icon="star"
-          :use-toast="false"
-          :size="0.5"
-          class="ml-1 w-[36px] whitespace-nowrap text-sm"
-          active-color="#ffa909"
-        >
-          <template #default="{ isLike }">
-            {{ isLike ? '已收藏' : '收藏' }}
-          </template>
-        </dx-btn-like>
-      </template>
     </dx-comment-input>
   </div>
 </template>

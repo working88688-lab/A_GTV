@@ -11,6 +11,10 @@ export default defineComponent({
       type: Boolean,
       default: false,
     },
+    scrollOpacity: {
+      type: Boolean,
+      default: true
+    }
   },
   setup(props, { slots }) {
     const list_ref = useTemplateRef<HTMLElement>('scrollRef')
@@ -44,9 +48,10 @@ export default defineComponent({
       return Math.min(1, scrollTop.value / MAX_DISTANCE)
     })
     const nav_style = computed(() => {
+      const opacity = props.scrollOpacity ? opacity_percent.value : 1
       return {
-        'backgroundColor': `rgba(7,2,2, ${opacity_percent.value})`,
-        '--van-nav-bar-title-text-color': `rgba(255,255,255, ${opacity_percent.value})`,
+        'backgroundColor': `rgba(7,2,2, ${opacity})`,
+        '--van-nav-bar-title-text-color': `rgba(255,255,255, ${opacity})`,
       }
     })
 

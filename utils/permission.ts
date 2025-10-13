@@ -33,7 +33,7 @@ export function get_permission({ resource_type, pay_type, is_vip, is_pay, coins 
   if (pay_type === 2) {
     return {
       type: pay_type,
-      tips: `支付${coins}汤币解锁完整帖子`,
+      tips: `支付${coins}金币解锁完整帖子`,
       showMask: true,
     }
   }
@@ -47,7 +47,7 @@ export function get_permission({ resource_type, pay_type, is_vip, is_pay, coins 
 
 const PAY_TYPES = {
   0: '',
-  1: '汤币',
+  1: '金币',
   2: 'VIP',
 }
 export function get_pay_type(type: keyof typeof PAY_TYPES) {

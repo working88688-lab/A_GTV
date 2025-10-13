@@ -5,9 +5,11 @@ const props = withDefaults(
   defineProps<{
     item: PostItem
     isLink?: boolean
+    bgClass?:string
   }>(),
   {
     isLink: true,
+    bgClass: 'bg-base1'
   },
 )
 const __ = useNuxtApp()
@@ -32,7 +34,7 @@ function onLike(_item: any) {
 </script>
 
 <template>
-  <dx-link class="rounded-sm bg-base1 p-1" :to="props.isLink ? `/post/detail?id=${item.id}` : undefined">
+  <dx-link class="rounded-sm p-1" :class="bgClass" :to="props.isLink ? `/post/detail?id=${item.id}` : undefined">
     <user-item
       :item="{
         ...item.user,
@@ -100,6 +102,7 @@ function onLike(_item: any) {
         />
       </template>
     </bottom-action>
+    <div class="w-full h-[1px] mt-3 bg-[#383a47]"></div>
   </dx-link>
 </template>
 

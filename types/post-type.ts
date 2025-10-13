@@ -28,10 +28,11 @@ export interface PostItem {
   is_like: boolean
   is_favorite: boolean
   comment_num: number
-  topic: {
-    name: string
-    id: number
-  }
+  topic: any //这里在帖子主页返回的是对象，接口需要调整（单个帖子是会同时多个标签的）
+  // topic: {
+  //   name: string
+  //   id: number
+  // }[]
   is_aw: number
   type: number
   look: number
@@ -65,6 +66,7 @@ export interface PostItem {
   medias: any[]
   contact: string
   video_num: number
+  price: number
 }
 
 export interface TopicItem {
@@ -77,6 +79,7 @@ export interface TopicItem {
   post_num: number
   follow_num: number
   intro: string
+  bg_thumb_full: string
 }
 
 export interface MidConf {
