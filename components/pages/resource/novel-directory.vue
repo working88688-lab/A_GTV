@@ -87,11 +87,12 @@ function onOpen() {
           <div class="reader-directory-list">
             <div class="dx-list">
               <novel-chapter-item
-                v-for="(item) in series"
+                v-for="(item, index) in series"
                 :key="item.id"
                 :data="data"
                 :index="item.series"
                 :item="item"
+                @pay="onSelect(item, index)"
               />
             </div>
           </div>

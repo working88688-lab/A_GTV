@@ -78,6 +78,7 @@ const props = withDefaults(
   padding: 2px 4px;
   border-radius: 16px;
   background-color: #36f;
+  line-height: 1;
 
   &.end {
     background-color: #e6e6e6;

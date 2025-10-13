@@ -1,8 +1,8 @@
 <script setup lang="ts">
+import AnimeItem from '~/components/pages/resource/anime-item.vue'
 import ComicsItem from '~/components/pages/resource/comics-item.vue'
 import NovelItem from '~/components/pages/resource/novel-item.vue'
 import CartoonItem from '~/components/pages/search/cartoon-item.vue'
-import AnimeItem from '~/components/pages/resource/anime-item.vue'
 
 const __ = useNuxtApp()
 
@@ -24,9 +24,9 @@ const MAP = {
     tab_api: '/api/story/filter',
     props: {
       type: 'card',
-    }
+    },
   },
-  anime:{
+  anime: {
     config: {
       api: '/api/cartoon/search_cate',
       params: {
@@ -39,7 +39,7 @@ const MAP = {
     tab_api: '/api/cartoon/construct_cate',
     props: {
       size: 4.1,
-    }
+    },
   },
   comic: {
     config: {
@@ -54,7 +54,7 @@ const MAP = {
     tab_api: '/api/manhua/filter',
     props: {
       size: 4.1,
-    }
+    },
   },
   images: {
     config: {
@@ -99,16 +99,17 @@ const { key } = useKeepAlive({})
   <div :key="key" class="container">
     <dx-category-tabs
       v-if="key && module"
-      :activeTab="activeTab"
-      :type="route.query.type" :api="module.tab_api"
+      :active-tab="activeTab"
+      :type="route.query.type"
+      :api="module.tab_api"
       @change="on_tab_change"
     />
     <div class="scroll-container mt-0.5">
       <dx-hoc-list
         v-if="key && module"
         ref="list"
-        is-gtv
         :key="module.key?.()"
+        is-gtv
         class="px-1"
         :use-watch="false"
         :class="module.className"

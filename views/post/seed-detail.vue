@@ -5,6 +5,8 @@ import { useClipboard } from '@vueuse/core'
 const __ = useNuxtApp()
 const route = useRoute()
 const { u: user } = useUserStore()
+const imagePreivewVisible = ref(false)
+const startPosition = ref(1)
 
 const { copy } = useClipboard({ legacy: true })
 function onCopy(_val: string) {
@@ -59,6 +61,11 @@ function get_comments_api() {
     id,
   })
 }
+const images = computed(() => detailsData.value?.medias?.filter(item => item.type === 1).map(it => it.media_url_full))
+function imagePreview(index: number) {
+  startPosition.value = index
+  imagePreivewVisible.value = true
+}
 
 const { key } = useKeepAlive({
   active() {
@@ -100,6 +107,7 @@ const { key } = useKeepAlive({
               :num="detailsData?.photo_num"
               :videos="detailsData?.medias?.filter(item => item.type === 2)"
               :show-mask="false"
+              @preview="imagePreview"
             >
               <template #cover />
             </dx-media-preview>
@@ -211,14 +219,41 @@ const { key } = useKeepAlive({
       @success="() => refresh({ id: route.query.id })"
     >
       <template #left>
-        <dx-image class="!size-[32px]" round :src="user.avatar_url"/>
+        <dx-image class="!size-[32px]" round :src="user.avatar_url" />
       </template>
     </dx-comment-input>
+    <!-- 图片预览 -->
+    <van-image-preview
+      v-model:show="imagePreivewVisible"
+      :images="images"
+      :closeable="true"
+      :start-position="startPosition"
+      class-name="van-popup--bottom"
+    >
+      <template #image="{ src }">
+        <dx-image :src="src" />
+      </template>
+    </van-image-preview>
   </div>
 </template>
 
 <style lang="postcss" scoped>
 @import '@styles/post-detail.css';
+
+.container {
+
+  :deep(.van-image-preview) {
+
+    .van-image-preview__index {
+      bottom: var(--van-padding-md);
+      top: auto;
+    }
+
+    .van-image-preview__close-icon {
+      color: #fff;
+    }
+  }
+}
 
 .btn-box {
   :deep(.van-button) {

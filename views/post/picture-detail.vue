@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { ImageData } from '@types'
-import { showImagePreview } from 'vant'
 import coinsicon from '~/assets/images/comics/coins.png'
 
 const route = useRoute()
@@ -126,7 +125,7 @@ function imagePreview(index: number) {
   imagePreivewVisible.value = true
 }
 
-onBeforeMount(async () => {
+onActivated(async () => {
   const { id } = route.query
   init(Number(id))
 })
@@ -150,20 +149,23 @@ onBeforeMount(async () => {
           <span>{{ $Utils.formatNumber(pageData.rating) }}浏览量</span>
           <span>发布时间 : {{ pageData?.refresh_at }}</span>
         </div>
-        <p class="text-sm text-[#eeeeee] mb-1 px-2.2">
+        <!-- <p class="text-sm text-[#eeeeee] mb-1 px-2.2">
           {{ pageData?.title }}
-        </p>
-        <dx-image
-          v-for="(item, _index) in pageData?.series"
-          :key="_index"
-          :src="item.img_url_full"
-          loading-height="8rem"
-          @click="imagePreview(_index)"
-        />
+        </p> -->
+        <div class="px-2.2">
+          <dx-image
+            v-for="(item, _index) in pageData?.series"
+            :key="_index"
+            :src="item.img_url_full"
+            loading-height="8rem"
+            class="mt-1.5"
+            @click="imagePreview(_index)"
+          />
+        </div>
       </dx-list>
     </div>
     <div v-show="!loading" class="atlas-bottom van-safe-area-bottom">
-      <div class="atlas-content">
+      <div class="atlas-content text-base3">
         <dx-btn-like
           :id="pageData.id"
           class="text-xl"
@@ -179,7 +181,7 @@ onBeforeMount(async () => {
         />
 
         <dx-link class="flex-center" to="/my/proxy">
-          <nuxt-icon class="text-3xl" name="share" />
+          <nuxt-icon class="text-3xl" name="share5" :filled="true" />
           <span class="ml-0.5">分享</span>
         </dx-link>
 
@@ -194,7 +196,7 @@ onBeforeMount(async () => {
             购买即可看全套{{ pageData?.total }}张
           </template>
           <template v-else-if="pageData?.is_pay === 0 && pageData?.coins === 0 && !pageData?.has_right">
-            会员可看全套{{ pageData?.total }}张
+            开通VIP即可浏览全套{{ pageData?.total }}张
           </template>
           <template v-else>
             已解锁（全套{{ pageData?.total }}张）
