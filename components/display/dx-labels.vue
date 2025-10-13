@@ -21,7 +21,7 @@ const props = defineProps<{
 .label-wrapper {
   flex-wrap: wrap;
   gap: 8.5px 6px;
-  margin: 20px 0 4px;
+  margin-bottom: 16px;
 
   .label {
     flex: 0 0 calc(25% - 4.5px);

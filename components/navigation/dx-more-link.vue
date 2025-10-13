@@ -21,7 +21,7 @@ const props = withDefaults(
 <template>
   <dx-link class="dx-more-link flex items-center justify-between" :class="{ 'is-sticky': props.sticky }" :to="to">
     <div
-      class="dx-more-link--title text-2xl"
+      class="dx-more-link--title text-2xl flex-center"
       :class="{
         'has-border': border,
       }"
@@ -35,7 +35,7 @@ const props = withDefaults(
       <div class="flex items-center text-base6 text-sm">
         {{ moreText }}
         <div class="flex items-center rounded-full">
-          <nuxt-icon class="mr-[-8px] text-3xl" :name="icon" />
+          <nuxt-icon class="text-3xl" :name="icon" />
         </div>
       </div>
     </slot>
@@ -48,7 +48,7 @@ const props = withDefaults(
     &.has-border {
       position: relative;
 
-      padding-left: 10px;
+      padding-left: 11px;
       &::before {
         position: absolute;
         left: 0;
@@ -56,8 +56,8 @@ const props = withDefaults(
         content: '';
         display: block;
         width: 4.5px;
-        border-radius: 2px;
-        background-color: var(--dx-primary-color);
+        border-radius: 1px;
+        background-image: linear-gradient(171deg, #4577ff 0%, #4d3af9 98%);
         top: 50%;
         transform: translateY(-50%);
       }

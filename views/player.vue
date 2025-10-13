@@ -287,7 +287,7 @@ const { onBeforeComment, reply, commentValue } = useComment()
         :preview-config="{
           mode: +!!data?.row?.preview_tip,
         }"
-        :autoplay="false"
+        :autoplay="true"
         @end="onVideoEnd"
       />
 
@@ -404,12 +404,12 @@ const { onBeforeComment, reply, commentValue } = useComment()
                 </dx-x-list>
               </template>
 
-              <div class="flex items-center justify-between">
-                <dx-avatar-info :key="data.row?.user?.uuid" :item="data.row?.user" />
+              <div v-if="data.row?.user?.uid" class="flex items-center justify-between">
+                <dx-avatar-info :key="data.row.user.uid" :item="data.row.user" />
                 <dx-btn-follow
                   class="ml-1.5"
-                  :attention="data.row?.user.is_attention"
-                  :uid="data.row?.user.uid"
+                  :attention="data.row.user.is_attention"
+                  :uid="data.row.user.uid"
                   symbol="+"
                 >
                   <template #default="{ text, follow }">

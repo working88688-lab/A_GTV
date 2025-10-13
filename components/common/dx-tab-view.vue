@@ -7,7 +7,7 @@ const props = withDefaults(
   defineProps<{
     api: any
     params?: any
-  labelKey?: 'title' | 'name'
+    labelKey?: 'title' | 'name'
     listProps?: any
     resourceType?: string
     defaultKey?: string

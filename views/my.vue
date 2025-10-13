@@ -59,8 +59,6 @@ function handleClick(key?: string) {
 
 onMounted(() => {
   openCredentials()
-
-  console.log(user.value, 99)
 })
 </script>
 

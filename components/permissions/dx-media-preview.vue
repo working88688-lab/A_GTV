@@ -1,6 +1,6 @@
 <script lang="tsx">
-import type { PostImageItem, SeedItem } from '~/types'
 import type { PropType } from 'vue'
+import type { SeedItem } from '~/types'
 import DxImage from '@components/display/dx-image.vue'
 import XgPlayer from '@components/media/xg-player.vue'
 import startPlay from '~/assets/images/startPlay.png'
@@ -28,17 +28,19 @@ export default defineComponent({
       default: false
     }
   },
-  setup(props, { slots }) {
+  emits: ['preview'],
+  setup(props, { slots, emit }) {
     const render_content = () => {
       return (
         <div class="grid grid-cols-1 gap-1">
           {/* 图片 */}
-          {props.images.map((item) => {
-            return <DxImage src={item.media_url_full}></DxImage>
+          {props.images.map((item, index) => {
+            // @ts-ignore
+            return <DxImage onClick={() => emit('preview', index)} src={item.media_url_full}></DxImage>
           })}
           {/* 视频 */}
           {props.videos.map((item) => {
-            return <XgPlayer class="auto-size" src={item.media_url_full} autoplay={false} poster={item?.cover_url_full||item.cover}></XgPlayer>
+            return <XgPlayer class="auto-size" src={item.media_url_full} autoplay={false} poster={item?.cover_url_full || item.cover}></XgPlayer>
           })}
         </div>
       )
@@ -72,7 +74,7 @@ export default defineComponent({
         }
         return (
           <div class="relative w-full">
-            <DxImage class="rounded-sm" src={props.videos[0]?.cover_url_full||props.videos[0].cover}></DxImage>
+            <DxImage class="rounded-sm" src={props.videos[0]?.cover_url_full || props.videos[0].cover}></DxImage>
             <img class="translate-50 absolute left-1/2 top-1/2 z-10 !h-4.5 !w-4.5" src={startPlay} alt="" />
             {slots.cover?.()}
           </div>
@@ -104,7 +106,7 @@ export default defineComponent({
         if (props.videos.length) {
           return (
             <div class="dx-mask flex-1 rounded-sm">
-              <DxImage class="rounded-sm" src={props.videos[0]?.cover_url_full||props.videos[0].cover}></DxImage>
+              <DxImage class="rounded-sm" src={props.videos[0]?.cover_url_full || props.videos[0].cover}></DxImage>
               <img class="translate-50 absolute left-1/2 top-1/2 z-10 !h-4.5 !w-4.5" src={startPlay} alt="" />
             </div>
           )
@@ -128,7 +130,7 @@ export default defineComponent({
               {render_extra(extraNum)}
             </div>
             <div class="dx-mask h-[90px] rounded-sm">
-              <DxImage class="rounded-sm" src={props.videos[0]?.cover_url_full||props.videos[0].cover}></DxImage>
+              <DxImage class="rounded-sm" src={props.videos[0]?.cover_url_full || props.videos[0].cover}></DxImage>
               <img class="translate-50 absolute left-1/2 top-1/2 z-10 !h-4.5 !w-4.5" src={startPlay} alt="" />
             </div>
           </div>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ApiLike, TabItem, VideoItem } from '~/types'
+import type { ApiLike, TabItem } from '~/types'
 
 const props = defineProps<{
   item: TabItem
@@ -8,18 +8,13 @@ const props = defineProps<{
 }>()
 
 const __ = useNuxtApp()
-const videoList = ref<VideoItem[]>([])
 
-const noFocus = computed(() => Boolean(videoList))
-
-const { execute, loading, refresh, result, isEnd } = useFetchGtvList<any>({
+const { listData, execute, loading, refresh, isEnd } = useFetchGtvList<any>({
   api: getCurrentTabData(props.item.api) as unknown as ApiLike,
   params: {
     ...(props.item?.params ?? {}),
   },
-  success() {
-    videoList.value = result.value.data?.vlist || []
-  },
+  success() { },
 })
 // 获取数据
 function getCurrentTabData(url: string) {
@@ -30,6 +25,8 @@ function fetchData() {
     ...(props.item?.params ?? {}),
   })
 }
+
+const noFocus = computed(() => Boolean(listData.value.length === 0))
 
 onMounted(() => {
   fetchData()
@@ -42,7 +39,7 @@ onMounted(() => {
       v-model:loading="loading"
       :pullup="execute"
       :is-end="isEnd"
-      :is-empty="videoList.length === 0"
+      :is-empty="listData.length === 0"
       :pull-down-refresh="refresh"
     >
       <!-- 没有关注人 -->
@@ -60,7 +57,7 @@ onMounted(() => {
         </div>
       </template>
       <feature-item
-        v-for="el in videoList"
+        v-for="el in listData"
         :data="el"
         :type="props.type || ''"
         class="block mb-3.5 px-[11px]"

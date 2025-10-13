@@ -63,7 +63,12 @@ const { key, activeTab } = useKeepAlive({
 
 <template>
   <div :key="key" class="container relative">
-    <dx-tabs v-if="key" v-model:active="activeTab" theme="line">
+    <dx-tabs
+      v-if="key"
+      v-model:active="activeTab"
+      theme="line"
+      gap="15px"
+    >
       <van-tab
         v-for="tab in tabList"
         :key="tab.name + tab.id"

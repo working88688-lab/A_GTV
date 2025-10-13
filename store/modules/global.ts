@@ -30,7 +30,7 @@ const globalStore = defineStore('global', {
       return []
     },
     post_sort_tab(): SortTab[] {
-      return this.config.post_tab?.map(item => ({name: item.sort, title: item.name}))
+      return this.config.post_tab?.map(item => ({ name: item.sort, title: item.name }))
     },
     aw_sort_tab(): SortTab[] {
       return []
@@ -85,17 +85,15 @@ const globalStore = defineStore('global', {
         const __ = useNuxtApp()
 
         if (parallel) {
-          const [{ data: oldData }, user, { data }] = await Promise.all([__.$Api.globalConfig(), __.$Store.user.info(), __.$Api.gtvConfig.getConfig()])
+          const [user, { data }] = await Promise.all([__.$Store.user.info(), __.$Api.gtvConfig.getConfig()])
           this.setConfigByKeys(data)
-          // const [user, { data: homeData }] = await Promise.all([__.$Store.user.info(), __.$Api.gtvConfig.getConfig()])
           return data
         }
         else {
-          const { data: oldData } = await __.$Api.globalConfig()
-          await __.$Store.user.info()
-
           const { data } = await __.$Api.gtvConfig.getConfig()
           this.setConfigByKeys(data)
+
+          await __.$Store.user.info()
 
           return data
         }

@@ -136,4 +136,8 @@ async function onSubmit(type) {
 
 <style lang="postcss" scoped>
 @import '@styles/login.css';
+
+.login-input-box {
+  padding: 0;
+}
 </style>

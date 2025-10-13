@@ -129,7 +129,7 @@ function reset() {
 
 // get Vip
 function getVip(vip: number) {
-  return ['', '月度会员', '季度会员', '年度会员', '永久会员'][vip || 0]
+  return ['', '月度会员', '季度会员', '年度会员', '永久会员', '半年会员'][vip || 0] || ''
 }
 
 const { key, activeTab } = useKeepAlive({
@@ -143,7 +143,7 @@ const { key, activeTab } = useKeepAlive({
 
   active: () => {
     getUserInfo({
-      uid: uid.value,
+      to_uid: uid.value,
     })
     refreshBuys({
       uid: uid.value,
@@ -320,10 +320,14 @@ async function onTabchange() {
             <!-- 信息 -->
             <div class="user_info flex items-center gap-0.5">
               <b class="nickname text-xl">{{ userInfo?.nickname }}</b>
-              <span :class="`vip_type type_${userInfo?.vip_level}`">{{ getVip(userInfo?.vip_level) }}</span>
+              <span v-if="getVip(userInfo?.vip_level)" class="vip_type">
+                {{ getVip(userInfo?.vip_level) }}
+              </span>
               <span class="creator">创作者Lv{{ userInfo?.auth_level }}</span>
             </div>
-            <div class="id_item mb-[5px] text-mini text-base6">ID:{{ userInfo?.uid }}</div>
+            <div class="id_item mb-[5px] text-mini text-base6">
+              ID:{{ userInfo?.uid }}
+            </div>
             <div class="number_info text-mini">
               <div class="number_item">
                 粉丝·{{ $Utils.formatNumber(userInfo?.fans_count) }}
@@ -343,14 +347,14 @@ async function onTabchange() {
         <!-- 简介 -->
         <div class="user_tips line-clamp-2 px-2.2 text-normal mb-2.1">
           简介：{{ userInfo?.person_signnatrue || '他还没有自我介绍～' }}
-          <span v-if="userInfo?.person_signnatrue.length > 33" class="text-sm text-primary">展开</span>
+          <!-- <span v-if="userInfo?.person_signnatrue?.length > 33" class="text-sm text-primary">展开</span> -->
         </div>
 
         <!-- 关注 -->
         <dx-btn-follow
           :key="userInfo?.uid"
           class="px-2.2 follow"
-          :attention="userInfo?.is_followed ? 1 : 0"
+          :attention="userInfo?.is_attention"
           :uid="userInfo?.uid"
         >
           <template #default="{ text }">
