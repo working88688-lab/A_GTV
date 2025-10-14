@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { ForumItem } from '@types'
 import type { FormInstance, UploaderFileListItem } from 'vant'
+import {useGtvFetch} from "~/composables/use-fetch";
 
 const __ = useNuxtApp()
 const route = useRoute()
@@ -46,7 +47,7 @@ const { validate } = useValidator(
   },
 )
 
-const createPost = __.$Api.createApi({
+const createPost = __.$Api.createGtvApi({
   url: 'api/community/post',
   axiosConfig: {
     showError: true,
@@ -61,7 +62,7 @@ const {
   openPicker: openTagPicker,
   clearPicked,
   pickedTitles: selectTopicTitles,
-} = usePicker<ForumItem>('id', 'name', { max: 5 })
+} = usePicker<ForumItem>('id', 'name', { max: 1 })
 
 const submiting = ref(false)
 async function onSubmit() {
@@ -94,9 +95,9 @@ async function onSubmit() {
     })
     reset()
     __.$Alert({
-      message: '帖子发布成功，等待后台审核\n 您可以前往我的圈子查看审核状态',
+      message: '帖子发布成功，等待后台审核\n 您可以前往我的帖子查看审核状态',
       confirmButtonText: '继续发布',
-      cancelButtonText: '我的圈子',
+      cancelButtonText: '我的帖子',
       showCancelButton: true,
     }).catch(() => {
       router.push('/my/post')
@@ -130,8 +131,8 @@ const {
   data: topics,
   execute,
   loading,
-} = useMyFetch<ForumItem[]>({
-  api: 'api/community/topic_opt',
+} = useGtvFetch<ForumItem[]>({
+  api: '/api/community/topics',
 })
 function onOpen() {
   execute({
@@ -183,6 +184,7 @@ function submit() {
             <van-action-sheet
               v-model:show="showPicker"
               teleport="body"
+              :style="{ height: '100vh' }"
               title="选择标签"
               @open="onOpen"
             >
