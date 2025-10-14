@@ -17,7 +17,7 @@ const props = defineProps<{
     <div class="my-0.5 truncate">
       {{ item.name }}
     </div>
-    <div class="flex mb-0.5 text-sm text-base3 gap-0.5">
+    <div v-if="item?.tags" class="flex mb-0.5 text-sm text-base3 gap-0.5">
       <dx-tag
         v-for="(el, index) in item.tags.split(',')"
         :key="index"

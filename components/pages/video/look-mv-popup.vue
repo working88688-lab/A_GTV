@@ -93,7 +93,7 @@ useDeactivated(onClose)
               v-model="formState.coins"
               type="number"
               label-align="top"
-              label="打赏金额（汤币/个）"
+              label="打赏金额（金币/个）"
               placeholder="设置打赏推荐更积极收获多多"
             />
             <div class="thin-line" />

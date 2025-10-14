@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { SwipeInstance } from 'vant'
 import type { VipItem } from '~/types'
 
+const swipeRef = ref<SwipeInstance>()
 const activeIndex = ref(0)
 const scrollTop = ref(0)
 const { value: payLayer, open: showPay } = useBoolean()
@@ -23,11 +25,10 @@ const { data, loading, execute } = useGtvFetch<{
     type: 1,
   },
   immediate: true,
-  success() {
-  },
+  success() { },
 })
 
-const selectItem = computed(() => data.value.list.online[activeIndex.value])
+const selectItem = computed(() => data.value.list?.online[activeIndex.value])
 
 function swipeChange(index: number) {
   activeIndex.value = index
@@ -51,6 +52,7 @@ function swipeChange(index: number) {
 
     <div v-if="data?.list?.online" class="swipe-container">
       <van-swipe
+        ref="swipeRef"
         v-model:active="activeIndex"
         :loop="false"
         :width="280"
@@ -84,9 +86,9 @@ function swipeChange(index: number) {
       @scroll="onScroll"
     >
       <!-- 会员权益 -->
-      <div v-if="selectItem.right?.length" class="benefits">
+      <div v-if="selectItem?.right?.length" class="benefits">
         <img class="title" src="~/assets/images/user/vip-benefits.png" alt="">
-        <div v-for="item in selectItem.right" :key="item.id" class="benefit-item flex-center gap-2.1">
+        <div v-for="item in selectItem?.right" :key="item.id" class="benefit-item flex-center gap-2.1">
           <div class="icon">
             <dx-image :src="item.img_url" class="w-full" />
           </div>
@@ -119,6 +121,8 @@ function swipeChange(index: number) {
 
 <style lang="postcss" scoped>
 .container {
+  overflow-x: hidden;
+
   &.is-fixed {
     :deep(.van-tabs__wrap) {
       background-color: var(--dx-container-color);

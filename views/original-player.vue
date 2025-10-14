@@ -57,8 +57,6 @@ const {
   api: API_MAP.detail[mvType.value],
   success() {
     useDb(mvType.value === '2' ? 'original' : 'cartoon', toRaw(data.value.detail))
-
-    console.log(data.value.detail, 99)
   },
 })
 
@@ -293,13 +291,6 @@ const { onBeforeComment, reply, commentValue } = useComment()
         class="pt-1"
         gap="0"
       >
-        <!-- <template #nav-right>
-          <div class="report flex-center absolute right-1.5" @click="showReport">
-            <span class="text-base8 text-sm">投诉</span>
-            <img class="w-[12px] ml-[8px]" src="~/assets/images/video/report_cartoon.png" alt="">
-          </div>
-        </template> -->
-
         <van-tab title="简介">
           <div class="thin-line" />
           <dx-list>
@@ -309,9 +300,6 @@ const { onBeforeComment, reply, commentValue } = useComment()
                   <p class="line-clamp-2 flex-1">
                     {{ data.detail?.title }}
                   </p>
-                  <!-- <p class="flex-center ml-1.5 text-default">
-                    简介 <nuxt-icon class="text-3xl" name="arrow-right" />
-                  </p> -->
                 </div>
                 <div class="play-info flex items-center justify-between">
                   <span class="text-base3">
@@ -436,7 +424,7 @@ const { onBeforeComment, reply, commentValue } = useComment()
                     :key="item.id"
                     :item="item"
                     item-key="mv_id"
-                    avatar-key="thumb"
+                    avatar-key="avatar_url"
                     comment-key="commentId"
                     more-api="api/mvComment/reply"
                     @comment="onBeforeComment"

@@ -129,7 +129,7 @@ function submit(type: number) {
       : () =>
           h('div', null, [
             h('div', null, '您的余额不足，请充值'),
-            h('div', null, [h('span', null, '剩余汤币：'), h('span', { class: 'text-primary' }, user_coins)]),
+            h('div', null, [h('span', null, '剩余金币：'), h('span', { class: 'text-primary' }, user_coins)]),
           ])
   if (
     (type === 0

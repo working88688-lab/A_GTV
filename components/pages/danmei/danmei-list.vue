@@ -19,7 +19,7 @@ function getCurrentId(item: DanMeiItem) {
 <template>
   <!-- 顶部tab详情列表 start-->
   <template v-if="data.type === 'topic'">
-    <dx-stack-link :id="item.id" class="flex gap-x-[10px] py-0 px-[10px] mt-[15px]" v-for="item in data.item">
+    <dx-stack-link :id="getCurrentId(item)" class="flex gap-x-[10px] py-0 px-[10px] mt-[15px]" v-for="item in data.item">
       <dx-image class="topic_recommend_left rounded-sm" :src="item.image_url" />
       <div class="flex-1 overflow-hidden flex flex-col justify-between py-[5px] text-[12px] ">
         <div class="w-full truncate line-clamp-2 text-base3">{{ item.title }}</div>

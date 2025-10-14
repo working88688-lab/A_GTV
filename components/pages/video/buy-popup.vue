@@ -13,7 +13,7 @@
         <p class="mb-1">还有更多精彩内容哦！</p>
         <p class="">
           支付
-          <span class="text-primary">{{ videoInfo?.coins }}汤币</span>
+          <span class="text-primary">{{ videoInfo?.coins }}金币</span>
           购买即可观看完整版
         </p>
       </div>

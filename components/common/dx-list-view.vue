@@ -68,8 +68,8 @@ function onSwipe(d: 'left' | 'right') {
           </div>
           <slot name="middle" />
           <dx-spin v-show="props.loading" />
-          <dx-empty v-show="props.isEmpty && isReady && !props.loading" class="mt-3" />
           <slot name="list" />
+          <dx-empty v-show="props.isEmpty && isReady && !props.loading" class="mt-3" />
 
           <dx-end-tip v-show="isEnd && !isEmpty" />
         </div>

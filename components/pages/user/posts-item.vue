@@ -43,18 +43,18 @@ const topcis = computed(() => {
   <dx-link class="rounded-sm py-2.5 post-border" :to="props.isLink ? `/post/detail?id=${item.id}` : undefined">
     <div class="user-info flex items-center justify-between">
       <div class="flex-center">
-        <dx-avatar :item="item" :size="1.17" class="mr-0.5" />
+        <dx-avatar :item="item?.user" :size="1.17" class="mr-0.5" />
         <div class="info text-base6 text-sm ml-0.5">
           <div>
-            <b class="text-xl text-base13 mr-[6.3px]">灵魂归宿</b>
+            <b class="text-xl text-base13 mr-[6.3px]">{{ item?.user?.nickname }}</b>
             <span>粉丝·678.8w</span>
           </div>
-          <p>2025年9月12日</p>
+          <p>{{ item.created_at || item.updated_at }}</p>
         </div>
       </div>
 
-      <dx-btn-follow :key="item?.uid" :attention="item?.is_followed ? 1 : 0" :uid="item?.uid">
-        <template #default="{ text, follow }">
+      <dx-btn-follow :key="item?.user?.uid" :attention="item?.user?.is_attention ? 1 : 0" :uid="item?.user?.uid">
+        <template #default="{ text }">
           <dx-button class="gz_btn" round>
             {{ text }}
           </dx-button>
@@ -63,8 +63,8 @@ const topcis = computed(() => {
     </div>
 
     <div class="user_tips line-clamp-2 text-normal my-1">
-      简介：{{ item?.person_signnatrue || '他还没有自我介绍～' }} 
-      <span v-if="item?.person_signnatrue?.length > 33" class="text-sm text-primary">展开</span>
+      简介：{{ item?.content || '他还没有自我介绍～' }}
+      <!-- <span v-if="item?.content?.length > 33" class="text-sm text-primary">展开</span> -->
     </div>
 
     <div class="flex-center gap-1 mb-1">
@@ -72,30 +72,38 @@ const topcis = computed(() => {
       <dx-image />
     </div>
 
-    <div class="tag-wrapper">
-      <van-tag
-        plain
-        round
-        size="large"
-        type="primary"
-      >
-        #标签标签
-      </van-tag>
+    <div v-if="item.topic" class="flex flex-wrap">
+      <dx-tag
+        :key="item?.topic.id"
+        :to="`/post/topic?id=${item?.topic.id}&title=${item?.topic.name}`"
+        class="post-tag-item mr-0.5 !bg-[#303345]"
+        :text="item?.topic.name"
+        @click.stop
+      />
     </div>
 
     <div class="number-info flex items-center justify-between mt-1 text-base6 text-sm">
-      <div class="number-item">
-        <nuxt-icon class="text-3xl" name="views" :filled="true" />
-        <span>1.2k</span>
-      </div>
-      <div class="number-item">
-        <nuxt-icon class="text-3xl" name="comment" :filled="true" />
-        <span>1.2k</span>
-      </div>
-      <div class="number-item">
-        <nuxt-icon class="text-3xl" name="heart-line" />
-        <span>1.2k</span>
-      </div>
+      <bottom-action
+        class="text-sm text-base3"
+        :view-num="item.view_num"
+        :comment-num="item.comment_num"
+        :item="item"
+      >
+        <template #like>
+          <dx-btn-like
+            :id="item.id"
+            class="tt_num_item"
+            :like="item.is_follow === 1"
+            :likes="item.like_num"
+            :size="0.54"
+            :params="params"
+            api="/api/community/like_post"
+            :use-toast="false"
+            align="row"
+            @success="onLike"
+          />
+        </template>
+      </bottom-action>
     </div>
   </dx-link>
 </template>

@@ -157,5 +157,11 @@ export interface GlobalState {
     pwa_download_url: string
     pwa_apk: string
     pop_ads: AdItem[]
+    vip_level: VipLevelItem[]
   }
+}
+
+export interface VipLevelItem {
+  level: number
+  title: string
 }

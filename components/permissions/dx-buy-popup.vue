@@ -49,7 +49,7 @@ const loading = ref(false)
 const paying = defineModel<boolean>('paying')
 
 const _title = computed(() => {
-  return props.title || (props.payType === 1 ? '支付汤币' : '免费解锁')
+  return props.title || (props.payType === 1 ? '支付金币' : '免费解锁')
 })
 const userStore = useUserStore()
 const { u: user } = storeToRefs(userStore)
@@ -136,8 +136,8 @@ async function onPay() {
       }
       else {
         await __.$Alert({
-          message: props.payType === 1 ? (res.msg || res.data?.msg) || '汤币余额不足，立即充值' : '免费次数不足，立即充值',
-          confirmButtonText: '汤币充值',
+          message: props.payType === 1 ? (res.msg || res.data?.msg) || '金币余额不足，立即充值' : '免费次数不足，立即充值',
+          confirmButtonText: '金币充值',
           showCancelButton: true,
         })
         onClose()
@@ -177,7 +177,7 @@ useDeactivated(onClose)
         {{ _title }}
       </div>
       <!-- <div v-if="payType === 1" class="flex items-center justify-between px-1 pb-1">
-        <span>汤币余额：{{ user.coins ?? 0 }}</span>
+        <span>金币余额：{{ user.coins ?? 0 }}</span>
         <dx-link to="/my/recharge?type=1" class="text-primary underline underline-offset-2" @click="onClose">
           立即充值
         </dx-link>
@@ -204,7 +204,7 @@ useDeactivated(onClose)
 
         <!-- <div v-if="payType === 1" class="mb-1 flex items-end justify-between pb-1">
           <span>支付金额</span>
-          <span class="text-myellow">{{ props.coins }}汤币</span>
+          <span class="text-myellow">{{ props.coins }}金币</span>
         </div>
         <div v-if="payType === 1" class="mb-1.5 flex items-center justify-between text-myellow">
           <template v-if="discount === 1">
@@ -222,7 +222,7 @@ useDeactivated(onClose)
         <div class="van-hairline--top flex-1">
           <!-- <div v-if="payType === 1" class="mb-2.5 flex items-center justify-between">
             实际支付
-            <span class="ml-auto text-myellow">{{ actual_coins }}汤币</span>
+            <span class="ml-auto text-myellow">{{ actual_coins }}金币</span>
           </div> -->
           <dx-link to="/my/recharge" @click="onClose">
             <dx-button

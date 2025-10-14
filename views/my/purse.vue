@@ -29,7 +29,7 @@ const { value: withdrawLayer, open: showWithdraw } = useBoolean()
                   <van-icon name="arrow" />
                 </div>
                 <div class="mt-0.5 text-3xl text-morange">
-                  {{ user.coins }}汤币
+                  {{ user.coins }}金币
                 </div>
               </div>
               <div class="mt-2 flex justify-end">
@@ -41,16 +41,16 @@ const { value: withdrawLayer, open: showWithdraw } = useBoolean()
             <div class="mt-4 flex items-center justify-around text-xl">
               <div>
                 <div class="text-morange">
-                  {{ user?.mv_income }}汤币
+                  {{ user?.mv_income }}金币
                 </div>
-                <div>视频汤币收益</div>
+                <div>视频金币收益</div>
               </div>
               <div class="line" />
               <div>
                 <div class="text-morange">
-                  {{ user?.post_income }}汤币
+                  {{ user?.post_income }}金币
                 </div>
-                <div>贴文汤币收益</div>
+                <div>贴文金币收益</div>
               </div>
             </div>
           </div>
@@ -70,7 +70,7 @@ const { value: withdrawLayer, open: showWithdraw } = useBoolean()
               <template #title>
                 <div class="flex items-center">
                   <img class="!size-3" src="~/assets/images/user/iconWalletGold.png" alt="">
-                  <span class="ml-1">充值汤币</span>
+                  <span class="ml-1">充值金币</span>
                 </div>
               </template>
             </van-cell>

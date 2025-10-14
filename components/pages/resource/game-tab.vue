@@ -25,6 +25,7 @@ const activeTab = ref(0)
         :params="{ ...tab.api_params, size: 12 }"
         :show-top-banner="false"
         :is-gtv="true"
+        fields="list"
       >
         <template #config>
           <dx-ads :list="data.ads" />

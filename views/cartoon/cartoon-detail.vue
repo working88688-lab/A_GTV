@@ -282,7 +282,6 @@ useEmitterListener('cache', (e) => {
       api="/api/manhua/buy"
       :params="{ id: route.query.id}"
       :coins="data?.coins ?? 0"
-      :success-handler="res => res.status === 200 && !res.data.status"
       type="mh"
       @pay:success="onPay"
     />

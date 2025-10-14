@@ -309,7 +309,7 @@ const { key } = useKeepAlive({
               :border="false"
               type="number"
               class="dx-form-input"
-              placeholder="单条视频最高20汤币"
+              placeholder="单条视频最高20金币"
               autocomplete="off"
               clearable
             />

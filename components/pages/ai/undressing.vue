@@ -68,7 +68,7 @@ async function submit() {
   }
   if (data.value.ai_ty_coins > data.value.coins && Number(data.value.free_num) === 0) {
     return __.$Alert({
-      message: '免费次数或者汤币不足，请选择以下方式继续为心仪女孩脱衣',
+      message: '免费次数或者金币不足，请选择以下方式继续为心仪女孩脱衣',
       confirmButtonText: '前往充值',
       showCancelButton: true,
       cancelButtonText: '分享好友',
@@ -96,7 +96,7 @@ async function submit() {
   <div class="container">
     <div class="text-center text-normal mb-1 bg-base2 mx-1.5 py-0.5">
       处理一张照片的费用是
-      <span class="text-myellow">{{ data.ai_ty_coins }}汤币</span>
+      <span class="text-myellow">{{ data.ai_ty_coins }}金币</span>
       ， 您有免费次数
       <span class="text-myellow">{{ data.free_num || 0 }}</span>
     </div>

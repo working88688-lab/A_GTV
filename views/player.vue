@@ -561,7 +561,7 @@ const { onBeforeComment, reply, commentValue } = useComment()
     </dx-buy-popup>
     <!-- 预览VIP提示框 -->
     <dx-share-popup v-model:show="shareLayer" type="mv" show-cancel />
-    <!-- 预览汤币购买提示框 -->
+    <!-- 预览金币购买提示框 -->
     <buy-popup v-model:show="buyLayer" :video-info="data.row" @submit="showPayLayer" />
     <!-- <tags-popup v-model:show="tagsLayer" :name="tag" /> -->
     <collect-popup

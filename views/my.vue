@@ -3,7 +3,6 @@ import type { ApiLike } from '~/types'
 import iconAi from '~/assets/images/my/ai.png'
 import iconBuy from '~/assets/images/my/buy.png'
 import iconCollect from '~/assets/images/my/collect.png'
-import iconDownload from '~/assets/images/my/download.png'
 import iconPosts from '~/assets/images/my/posts.png'
 import iconShare2 from '~/assets/images/my/share2.png'
 import iconShare from '~/assets/images/my/share.png'
@@ -55,6 +54,10 @@ function handleClick(key?: string) {
   if (key === 'group') {
     return __.$Utils.onWinOpen(config.value.tg)
   }
+}
+// get Vip
+function getVip(vip: number) {
+  return config.value.vip_level.find(it => it.level === Number(vip))?.title || ''
 }
 
 onMounted(() => {
@@ -118,8 +121,11 @@ onMounted(() => {
           </div>
 
           <div class="vip-banner flex">
-            <dx-link class="banner-item vip" to="/my/vip">
-              <div v-if="!user.is_vip">
+            <dx-link class="banner-item vip relative" to="/my/vip">
+              <div v-if="user.is_vip" class="absolute bottom-[9px]">
+                {{ getVip(user?.vip_level) }}
+              </div>
+              <div v-else>
                 <p class="text-base text-[var(--vip-active-color)] mb-0.5">
                   请前往开通会员
                 </p>

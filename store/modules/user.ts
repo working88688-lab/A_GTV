@@ -20,8 +20,8 @@ const userStore = defineStore('user', {
       auth_status: 0, // 用户状态{1,待审核,2:未通过,3:禁用,4:正常}
       avatar_url: '', // 用户头像
       can_watch: 3, // 剩余观看次数
-      coins: 0, // 汤币
-      coins_total: 0, // 汤币总数
+      coins: 0, // 金币
+      coins_total: 0, // 金币总数
       consumption: 0,
       fans_count: 0, // 粉丝数
       followed_count: 0, // 关注数

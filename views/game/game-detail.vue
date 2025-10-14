@@ -14,7 +14,7 @@ const {
   data: detail,
   loading,
   execute: fetch_data,
-} = useMyFetch<GameDetail>({
+} = useGtvFetch<GameDetail>({
   api: 'api/porngame/detail',
   success() {
     useDb('games', toRaw(detail.value.detail))
@@ -29,7 +29,7 @@ const {
   execute: fetch_comments,
   refresh,
   reset,
-} = useFetchList<CommentItem>({
+} = useFetchGtvList<CommentItem>({
   api: 'api/porngame/comment_list',
 })
 
@@ -131,7 +131,7 @@ const { key } = useKeepAlive({
             :list="detail.detail?.medias"
             :num-indicator="false"
             :height="195"
-            class="my-1 flex-shrink-0"
+            class="my-1 flex-shrink-0 game-swiper"
           >
             <template #item="{ item }">
               <dx-image fit="cover" :src="item.cover" :alt="item.title" />
@@ -175,7 +175,7 @@ const { key } = useKeepAlive({
                 class="my-1 flex items-center rounded-sm bg-white p-1"
               >
                 <template v-if="item.val">
-                  <span class="flex-shrink-0 text-normal font-medium">{{ item.name }}：</span>
+                  <span class="flex-shrink-0 text-normal font-medium text-mgray">{{ item.name }}：</span>
                   <div class="mr-1 truncate text-sm text-primary">
                     {{ item.val }}
                   </div>
@@ -253,17 +253,17 @@ const { key } = useKeepAlive({
               </template>
             </dx-btn-like>
             <div class="flex-center text-base6">
-              <nuxt-icon name="down" :filled="true" class="text-3xl text-base6 mr-0.5"/>
-              {{ $Utils.formatNumber(detail?.detail?.favorite_ct) }}
+              <nuxt-icon name="down" :filled="true" class="text-3xl text-base6 mr-0.5" />
+              {{ $Utils.formatNumber(detail?.detail?.buy_fake) }}
             </div>
             <dx-link class="flex-center text-base6" to="/share/index">
-              <nuxt-icon name="share4" :filled="true" class="text-3xl text-base6 mr-0.5"/>
+              <nuxt-icon name="share4" :filled="true" class="text-3xl text-base6 mr-0.5" />
               分享
             </dx-link>
           </div>
         </div>
         <!-- 广告 -->
-        <div class="mb-2.5" v-if="detail.ads.length">
+        <div v-if="detail?.ads?.length" class="mb-2.5">
           <dx-ads :list="detail.ads" />
         </div>
 
@@ -274,16 +274,24 @@ const { key } = useKeepAlive({
             class="cursor-pointer overflow-hidden pl-2.1 pr-1 font-medium"
             @click="navigateToItem(detail.previous)"
           >
-            <div class="text-primary text-normal mb-2.1">&lt;&lt;上一篇</div>
-            <p class="text-base text-[#dadada] line-clamp-2">{{ detail.previous.name }}</p>
+            <div class="text-primary text-normal mb-2.1">
+              &lt;&lt;上一篇
+            </div>
+            <p class="text-base text-[#dadada] line-clamp-2">
+              {{ detail.previous.name }}
+            </p>
           </div>
           <div
             v-if="detail.next?.id"
             class="cursor-pointer overflow-hidden pl-2.1 pr-1"
             @click="navigateToItem(detail.next)"
           >
-            <div class="text-primary text-normal mb-2.1">&gt;&gt;下一篇</div>
-            <p class="text-base text-[#dadada] line-clamp-2">{{ detail.next.name }}</p>
+            <div class="text-primary text-normal mb-2.1">
+              &gt;&gt;下一篇
+            </div>
+            <p class="text-base text-[#dadada] line-clamp-2">
+              {{ detail.next.name }}
+            </p>
           </div>
         </div>
         <div class="dx-grid-2 mb-2.5 gap-1 text-white">
@@ -379,7 +387,7 @@ const { key } = useKeepAlive({
       :free-num="detail.free_num"
       title="解锁游戏"
       type="porn"
-      :cancel-to="pay_type === 1 ? '/renewal' : undefined"
+      :cancel-to="pay_type === 1 ? '/my/vip-center' : undefined"
       :message="pay_type === 1 ? '剩余金币不足， 开通VIP畅享无限解锁！' : '剩余免费次数不足，开通VIP畅享无限解锁！'"
       :cancel-button-text="pay_type === 2 ? '再想想' : '去开通'"
       @pay:success="onPay"
@@ -392,14 +400,16 @@ const { key } = useKeepAlive({
 <style lang="postcss" scoped>
 .container {
 
-  :deep(.van-swipe__indicators) {
-    --van-swipe-indicator-size: 3px;
-    --van-swipe-indicator-inactive-background: rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
+  .game-swiper {
+    :deep(.van-swipe__indicators) {
+      --van-swipe-indicator-size: 3px;
+      --van-swipe-indicator-inactive-background: rgba(0, 0, 0, 0.1);
+      border-radius: 8px;
 
-    .van-swipe__indicator--active {
-      width: 4px;
-      background-color: #f00;
+      .van-swipe__indicator--active {
+        width: 4px;
+        background-color: #f00;
+      }
     }
   }
 

@@ -6,6 +6,7 @@ const __ = useNuxtApp()
 const route = useRoute()
 const listRef = useTemplateRef('list')
 const uid = computed(() => route.query.uuid)
+const { config } = useGlobalStore()
 
 const {
   data: userInfo,
@@ -129,7 +130,7 @@ function reset() {
 
 // get Vip
 function getVip(vip: number) {
-  return ['', '月度会员', '季度会员', '年度会员', '永久会员', '半年会员'][vip || 0] || ''
+  return config.vip_level.find(it => it.level === Number(vip))?.title || ''
 }
 
 const { key, activeTab } = useKeepAlive({
@@ -319,7 +320,7 @@ async function onTabchange() {
           <div class="user_info_right">
             <!-- 信息 -->
             <div class="user_info flex items-center gap-0.5">
-              <b class="nickname text-xl">{{ userInfo?.nickname }}</b>
+              <b class="nickname text-xl truncate">{{ userInfo?.nickname }}</b>
               <span v-if="getVip(userInfo?.vip_level)" class="vip_type">
                 {{ getVip(userInfo?.vip_level) }}
               </span>
@@ -372,73 +373,101 @@ async function onTabchange() {
         theme="line"
         center
         static
+        gap="15px"
         @change="onTabchange"
       >
-        <van-tab title="购买" />
-        <van-tab title="收藏" />
-        <van-tab title="视频" />
-        <van-tab title="剧集" />
-        <van-tab title="帖子" />
+        <van-tab title="购买">
+          <dx-search @search="search" />
+          <dx-list
+            :loading="tabConfig.loading"
+            :is-empty="tabConfig.isEmpty"
+            :is-end="tabConfig.isEnd"
+          >
+            <div class="dx-grid-2">
+              <video-item
+                v-for="(item,) in buys"
+                :key="item.id"
+                :type="0"
+                show-top
+                :item="item"
+              />
+            </div>
+          </dx-list>
+        </van-tab>
+        <van-tab title="收藏">
+          <dx-search @search="search" />
+          <dx-list
+            :loading="tabConfig.loading"
+            :is-empty="tabConfig.isEmpty"
+            :is-end="tabConfig.isEnd"
+          >
+            <div class="dx-grid-2">
+              <video-item
+                v-for="(item,) in collects"
+                :key="item.id"
+                :type="0"
+                show-top
+                :item="item"
+              />
+            </div>
+          </dx-list>
+        </van-tab>
+        <van-tab title="视频">
+          <dx-search @search="search" />
+          <dx-list
+            :loading="tabConfig.loading"
+            :is-empty="tabConfig.isEmpty"
+            :is-end="tabConfig.isEnd"
+          >
+            <div class="dx-grid-2">
+              <feature-item
+                v-for="(item) in videos"
+                :data="item"
+                type="showFollow"
+                :show-info="false"
+                class="block mb-3.5"
+              />
+            </div>
+          </dx-list>
+        </van-tab>
+        <van-tab title="剧集">
+          <dx-list
+            :loading="tabConfig.loading"
+            :is-empty="tabConfig.isEmpty"
+            :is-end="tabConfig.isEnd"
+          >
+            <div class="dx-grid-2">
+              <episodes-item
+                v-for="(item) in episodes"
+                :key="item.id"
+                :item="item"
+                class="!w-[auto]"
+              >
+                <template #playCount>
+                  {{ $Utils.formatNumber(item.play_count) }}次播放
+                </template>
+              </episodes-item>
+            </div>
+          </dx-list>
+        </van-tab>
+        <van-tab title="帖子">
+          <dx-search @search="search" />
+          <dx-list
+            :loading="tabConfig.loading"
+            :is-empty="tabConfig.isEmpty"
+            :is-end="tabConfig.isEnd"
+          >
+            <div class="dx-grid-1">
+              <post-item
+                v-for="(item) in posts"
+                :key="item.id"
+                :item
+                show-title
+              />
+            </div>
+          </dx-list>
+        </van-tab>
       </dx-tabs>
-    </template>
-
-    <template #middle>
-      <dx-search @search="search" />
-    </template>
-
-    <template #list>
-      <!-- 购买 -->
-      <div v-show="activeTab === 0" class="dx-grid-2">
-        <video-item
-          v-for="(item,) in buys"
-          :key="item.id"
-          :type="0"
-          show-top
-          :item="item"
-        />
-      </div>
-      <!-- 收藏 -->
-      <div v-show="activeTab === 1" class="dx-grid-2">
-        <video-item
-          v-for="(item,) in collects"
-          :key="item.id"
-          :type="0"
-          show-top
-          :item="item"
-        />
-      </div>
-      <!-- 视频 -->
-      <div v-show="activeTab === 2" class="dx-grid-2">
-        <feature-item
-          v-for="(item) in videos"
-          :data="item"
-          type="showFollow"
-          :show-info="false"
-          class="block mb-3.5"
-        />
-      </div>
-
-      <!-- 剧集 -->
-      <div v-show="activeTab === 3" class="dx-grid-2">
-        <episodes-item
-          v-for="(item) in episodes"
-          :key="item.id"
-          :item="item"
-          class="!w-[auto]"
-        >
-          <template #playCount>{{ $Utils.formatNumber(item.play_count) }}次播放 </template>
-        </episodes-item>
-      </div>
-
-      <!-- 帖子 -->
-      <div v-show="activeTab === 4" class="dx-grid-1">
-        <posts-item
-          v-for="(item) in posts"
-          :key="item.id"
-          :item
-          show-title
-        />
-      </div>
     </template>
   </dx-list-view>
 </template>
@@ -487,8 +516,8 @@ async function onTabchange() {
       height: 22px;
 
       .nickname {
+        max-width: 156px;
         color: var(--dx-video-title-color);
-        line-height: 12px;
       }
 
       .vip_type {

@@ -45,8 +45,8 @@ export interface PayPopupOptions {
   params?: Record<string, any>
   type: ResourceType
   vip_type?: ResourceType
-  payType?: PayType | number // 次数还是汤币vip
-  _type: number // 1 VIP  2 汤币
+  payType?: PayType | number // 次数还是金币vip
+  _type: number // 1 VIP  2 金币
   freeNum?: number
   isAw?: number
   onPay: (...args: any[]) => void

@@ -49,11 +49,15 @@
 .btn-box {
   position: fixed;
   bottom: 0;
-  left: 0;
+  left: 50%;
   width: 100%;
+  max-width: var(--device-width);
   padding: 50px 16px;
+  transform: translateX(-50%);
 
   :deep(.van-button) {
+    margin: 0 auto;
+    display: block;
     height: 44px;
     background-image: var(--btn-linear-gradient-bg);
 

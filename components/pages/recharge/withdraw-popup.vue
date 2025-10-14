@@ -24,14 +24,14 @@ const formState = reactive<{
 const __ = useNuxtApp()
 
 const title = computed(() => {
-  return props.type === 1 ? '汤币提现' : '代理提现'
+  return props.type === 1 ? '金币提现' : '代理提现'
 })
 function onClose() {
   emit('update:show', false)
 }
 
 const rules = ref([
-  '1、提现汤币仅限于上传视频的收益，充值汤币不可提现',
+  '1、提现金币仅限于上传视频的收益，充值金币不可提现',
   '2、每次提现最低200元起，只可提现100的整数',
   '3、收款人账户卡号和姓名必须一致，到账时间为24小时内',
 ])
@@ -163,11 +163,11 @@ useDeactivated(onClose)
           <van-cell-group inset>
             <div class="flex flex-1 justify-between">
               <span>
-                {{ type == 1 ? '汤币收益' : '代理收益' }}
+                {{ type == 1 ? '金币收益' : '代理收益' }}
                 <span>{{ info.coins }}</span>
                 (可提现)
               </span>
-              <span v-if="type == 1">(1汤币={{ info.rate }}元)</span>
+              <span v-if="type == 1">(1金币={{ info.rate }}元)</span>
             </div>
             <div class="mt-0.5">
               <input

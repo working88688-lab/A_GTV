@@ -31,7 +31,7 @@ export interface ScandalousDetailData {
   thumb: string
   is_pay: 0 | 1
   coins: number
-  type: 0 | 1 | 2 // 0免费 1VIP 2汤币
+  type: 0 | 1 | 2 // 0免费 1VIP 2金币
   tags: string
   like_num: number
   is_like: 0 | 1

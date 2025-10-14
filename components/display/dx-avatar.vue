@@ -48,10 +48,10 @@ const creatorclasss = computed(() => {
 })
 
 function toUserPage(e: Event) {
-  if (props.isLink && props.item.uuid && props.item.uuid !== __.$Store.user.u.uuid) {
+  if (props.isLink && props.item.uid && props.item.uid !== __.$Store.user.u.uid) {
     e.stopPropagation()
     e.preventDefault()
-    __.$NavigateTo(`/user?uuid=${props.item.uuid}`)
+    __.$NavigateTo(`/user?uuid=${props.item.uid}`)
   }
 }
 </script>

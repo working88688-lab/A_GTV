@@ -17,7 +17,7 @@ const classNames = computed(() => {
   <div :class="classNames" class="my-1.5 flex items-center justify-end last:mb-0">
     <div class="mr-4 w-16">
       <div class="text-[#282828]">
-        汤币视频免费观影券
+        金币视频免费观影券
       </div>
       <div class="text-sm text-gray-400">
         {{ item?.expired_str ? `到期${item?.expired_str}` : '' }}

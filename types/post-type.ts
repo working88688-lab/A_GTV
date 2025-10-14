@@ -61,7 +61,7 @@ export interface PostItem {
   topics: string
   topic_ids: string
   updated_at: string
-  cityname?:any
+  cityname?: any
   medias: any[]
   contact: string
   video_num: number

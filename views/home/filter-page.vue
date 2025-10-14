@@ -28,8 +28,13 @@ const { execute, loading, refresh, result, isEnd, isEmpty } = useFetchGtvList<an
 
 function fetchData(data: { val: string, name: string }) {
   filterData.value[data.name] = data.val
-  console.log(filterData.value)
   refresh(filterData.value)
+}
+function getCurrentId(item: any) {
+  if (item.mv_id_ary?.length && !isVideo.value) {
+    return item.mv_id_ary[0]
+  }
+  return item.id
 }
 
 onMounted(() => {
@@ -62,7 +67,7 @@ onUnmounted(() => {
       <div class="filter-list dx-grid-2">
         <dx-stack-link
           v-for="item in videoList"
-          :id="item.id"
+          :id="getCurrentId(item)"
           :item="item"
           class="mb-2.1 flex w-full flex-col items-center last:mb-0"
         >

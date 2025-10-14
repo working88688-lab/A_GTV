@@ -21,14 +21,14 @@ const resource_vip_tip = computed(() => {
 
 <template>
   <div class=" text-white video-placeholder text-base">
-    <!-- 汤币 -->
+    <!-- 金币 -->
     <template v-if="props.coins > 0">
       <div class="mb-2 text-xl">
         温馨提示
       </div>
       <div>视频已预览完毕</div>
       <div class="mb-2 text-sm">
-        支付{{ props.coins }}汤币解锁完整视频
+        支付{{ props.coins }}金币解锁完整视频
       </div>
       <div class="dx-grid-2">
         <dx-button to="/my/recharge" color="#fd6409" class="!mr-2 w-[120px] !border-0">

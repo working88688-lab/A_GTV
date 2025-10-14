@@ -2,10 +2,10 @@
 import CartoonItem from '@components/pages/search/cartoon-item.vue'
 import VideoItem from '~/components/pages/creator/video-item.vue'
 import EpisodesItem from '~/components/pages/home/episodes-item.vue'
+import PostItem from '~/components/pages/post/post-item.vue'
+import ComicsItem from '~/components/pages/resource/comics-item.vue'
 import GameItem from '~/components/pages/resource/game-item.vue'
 import NovelItem from '~/components/pages/resource/novel-item.vue'
-import SexyPhotoItem from '~/components/pages/resource/sexy-photo-item.vue'
-import PostsItem from '~/components/pages/user/posts-item.vue'
 
 const { u: user } = useUserStore()
 
@@ -37,17 +37,9 @@ const tabs = [
     className: 'dx-grid-3',
     props: {
       size: 4.15,
+      page: 'images',
     },
-    component: SexyPhotoItem,
-    extraProps: (props = {}) => {
-      const { item } = props as any
-      return {
-        ...item,
-        thumb: item.thumb_full,
-        view_count: item.rating,
-        works_num: item.total,
-      }
-    },
+    component: ComicsItem,
   },
   {
     api: '/api/community/favorit_post',
@@ -55,7 +47,7 @@ const tabs = [
     className: 'dx-grid-1',
     params: {
     },
-    component: PostsItem,
+    component: PostItem,
   },
   {
     api: '/api/porngame/list_like',

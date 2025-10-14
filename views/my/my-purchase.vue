@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import CartoonItem from '@components/pages/search/cartoon-item.vue'
 import VideoItem from '~/components/pages/creator/video-item.vue'
-import EpisodesItem from '~/components/pages/home/episodes-item.vue'
+import PostItem from '~/components/pages/post/post-item.vue'
+import ComicsItem from '~/components/pages/resource/comics-item.vue'
 import GameItem from '~/components/pages/resource/game-item.vue'
 import NovelItem from '~/components/pages/resource/novel-item.vue'
-import SexyPhotoItem from '~/components/pages/resource/sexy-photo-item.vue'
-import PostsItem from '~/components/pages/user/posts-item.vue'
 
 const { u: user } = useUserStore()
 
@@ -19,47 +18,31 @@ const tabs = [
     },
     component: VideoItem,
   },
-  // {
-  //   api: '/api/topic/my_buy',
-  //   title: '剧集',
-  //   className: 'dx-grid-2',
-  //   params: {
-  //   },
-  //   props: {
-  //     showInfo: false,
-  //   },
-  //   component: EpisodesItem,
-  // },
   {
     api: '/api/image/my_buy',
     title: '色图',
     className: 'dx-grid-2',
-
-    component: SexyPhotoItem,
+    component: ComicsItem,
+    props: {
+      page: 'images',
+    },
   },
   {
     api: '/api/community/buy_post',
     title: '帖子',
     className: 'dx-grid-1',
-    params: {
-      uid: 2,
-    },
-    component: PostsItem,
+    component: PostItem,
   },
   {
     api: 'api/porngame/list_buy',
     title: '黄游',
     className: 'dx-grid-2',
-
     component: GameItem,
   },
   {
     api: '/api/cartoon/my_buy',
     title: '动漫',
     className: 'dx-grid-2',
-    params: {
-      uid: 2,
-    },
     component: VideoItem,
     extraProps: (props = {}) => {
       const { item } = props as any
