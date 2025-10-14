@@ -15,3 +15,8 @@
   border: 1px solid #ef0f31;
   color: #ef0f31;
 }
+
+.post-tag-item {
+  color: #3366ff;
+  border-radius: 15px;
+}

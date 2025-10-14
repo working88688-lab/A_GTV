@@ -1,19 +1,25 @@
 <script setup lang="ts">
 
-const props = defineProps<{
+const props = withDefaults(
+  defineProps<{
     data?: Record<string, any>
-  }>()
-
+    dataKey?:string
+    noticeKey?: string
+  }>(),
+  {
+    dataKey: 'topics',
+    noticeKey: 'notice'
+  },
+)
 </script>
 
 <template>
   <div>
-    <dx-ads :list="data?.banner" />
-    <dx-notice-bar :text="data?.notice" />
-    <template v-if="data && data?.topics?.length">
+    <dx-notice-bar v-if="data && data[noticeKey]" :text="data[noticeKey]" />
+    <template v-if="data && data[dataKey] && data[dataKey].length">
       <div class="grid grid-cols-3 gap-1 mt-1">
         <dx-link
-          v-for="item in data?.topics"
+          v-for="item in data[dataKey]"
           class="cover-item relative bg-base1 text-center text-base w-[109px] h-[75px]"
           :to="`/post/topic?${format_url_params({
             id: item.id.toString(),

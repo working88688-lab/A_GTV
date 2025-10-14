@@ -1,7 +1,5 @@
 <script setup lang="ts">
 import type { CommentItem, PostItem } from '~/types'
-import { useClipboard } from '@vueuse/core'
-import {useGtvFetch} from "~/composables/use-fetch";
 
 const PAGE_RESOURCE = 'post'
 
@@ -208,13 +206,13 @@ function onLoadComment(_item: any) {
           </div>
 
           <!-- 标签 -->
-          <div v-if="detail?.topic && detail?.topic.length" class="flex flex-wrap">
+          <div v-if="detail?.topic" class="flex flex-wrap">
             <dx-tag
-              v-for="item in detail?.topic"
-              :key="item.id"
-              :to="`/post/topic?id=${item.id}&title=${item.name}`"
-              class="mr-0.5"
-              :text="item.name"
+              :key="detail.topic.id"
+              :to="`/post/topic?id=${detail.topic.id}&title=${detail.topic.name}`"
+              class="post-tag-item mr-0.5 !bg-[#303345]"
+              :text="detail.topic.name"
+              @click.stop
             />
           </div>
 
@@ -236,31 +234,6 @@ function onLoadComment(_item: any) {
               align="row"
               @success="onLike"
             />
-<!--            <dx-btn-like-->
-<!--              :id="detail?.id"-->
-<!--              :like="detail.is_favorite"-->
-<!--              api="api/community/favorite"-->
-<!--              icon="star"-->
-<!--              active-icon="star"-->
-<!--              :use-toast="false"-->
-<!--              :size="0.5"-->
-<!--              class="ml-1 w-[36px] whitespace-nowrap text-sm"-->
-<!--              active-color="#FFB800"-->
-<!--            >-->
-<!--              <template #default="{ isLike }">-->
-<!--                <nuxt-icon-->
-<!--                  :class="{-->
-<!--                    'text-myellow': isLike,-->
-<!--                  }"-->
-<!--                  class="mr-[2px] text-3xl"-->
-<!--                  :name="isLike ? 'start' : 'start-o'"-->
-<!--                />-->
-<!--              </template>-->
-<!--            </dx-btn-like>-->
-<!--            <div class="flex items-center">-->
-<!--              <van-icon name="chat-o" size="0.58rem" class="mr-[2px]" />-->
-<!--              {{ $Utils.formatNumber(detail?.comment_num) }}-->
-<!--            </div>-->
 
             <dx-link to="/share/index" class="flex items-center">
               <van-icon name="share-o" class="mr-[2px]" size="0.6rem" />
@@ -320,7 +293,7 @@ function onLoadComment(_item: any) {
       user-key="member"
       api="/api/community/commentnew"
       :params="{ comment_id: reply.id, post_id: route.query.id }"
-      content-key="comment"
+      content-key="content"
       @success="() => refresh({ id: route.query.id })"
     >
     </dx-comment-input>

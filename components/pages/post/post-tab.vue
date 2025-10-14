@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import type {TabItem} from "@types";
-
+import type {TabItem, AdItem} from "@types";
 const { active = false } = defineProps<{
   active?: boolean
 }>()
@@ -8,13 +7,16 @@ const { active = false } = defineProps<{
 const { post_sort_tab } = useGlobalStore()
 const tab_state = ref<number | string | undefined>()
 const tabs = ref<TabItem[]>([])
-const { data } = useGtvFetch<TabItem>({
+const ads = ref<AdItem[]>([])
+const { data } = useGtvFetch<{list: {tab: [],ads:[]}}>({
   api: '/api/community/home',
   immediate: true,
   success() {
-    tabs.value = data.value.list ?? []
+    tabs.value = data.value?.list?.tab ?? []
+    ads.value = data.value?.list?.ads ?? []
     const activeItem = tabs.value.find(item => item.type !== 'follow')
-    tab_state.value = activeItem?.id ?? 1
+    // tab_state.value = activeItem?.id ?? 1
+    tab_state.value = -1
   }
 })
 </script>
@@ -29,8 +31,10 @@ const { data } = useGtvFetch<TabItem>({
     stop-propagation
   >
     <van-tab v-for="tab in tabs" :title="tab.name" :key="tab.id" :name="tab.id">
+      <dx-ads v-if="ads && ads.length" :list="ads" />
+      <post-follow v-if="tab.type === 'follow'" />
       <dx-resource-list
-        v-if="tab.type !== 'follow'"
+        v-else
         is-gtv
         use-page
         api="api/community/list_construct"

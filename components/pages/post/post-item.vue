@@ -108,9 +108,4 @@ function onLike(_item: any) {
 
 <style lang="postcss" scoped>
 @import '@styles/post.css';
-
-.post-tag-item {
-  color: #3366ff;
-  border-radius: 15px;
-}
 </style>
