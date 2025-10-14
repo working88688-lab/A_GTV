@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const { com_sort_tab } = useGlobalStore()
 </script>
 
 <template>

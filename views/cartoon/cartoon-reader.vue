@@ -113,8 +113,7 @@ function read_novel(chapter: CartoonChapter) {
     __.$Emitter.emit('pay', {
       api: '/api/manhua/buy',
       params: {
-        id: chapter.pid,
-        episode: chapter.episode,
+        id: route.query.id,
       },
       onPay: (e: any) => {
         refresh.set('cartoon-detail')
@@ -123,7 +122,7 @@ function read_novel(chapter: CartoonChapter) {
       coins: data.value.coins,
       type: 'mh',
       title: '购买整部漫画',
-      _type: data.value.is_free,
+      _type: data.value.coins > 0 ? 2 : 1,
     })
   }
 }
