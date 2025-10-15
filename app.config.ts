@@ -302,6 +302,7 @@ export default defineAppConfig({
     {
       name: 'my-income',
       path: '/my/income',
+      meta: { keepalive: true },
     },
     {
       name: 'my-purchase',
