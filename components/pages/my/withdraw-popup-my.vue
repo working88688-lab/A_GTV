@@ -99,7 +99,7 @@ onDeactivated(() => {
     @open="execute"
   >
     <div class="grey-bg container">
-      <dx-navbar
+      <van-nav-bar
         class="custom-nav-bar"
         right-text="提现记录"
         :border="false"
@@ -107,7 +107,7 @@ onDeactivated(() => {
         left-arrow
         @click-left="onClose"
         @click-right="__.$NavigateTo('/my/withdraw-record')"
-      ></dx-navbar>
+      ></van-nav-bar>
       <div class="scroll-container">
         <div class="user-withdraw-content">
           <div class="header-box">

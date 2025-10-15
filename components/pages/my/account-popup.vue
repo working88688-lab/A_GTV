@@ -9,11 +9,10 @@
     @closed="onClosed"
   >
     <div class="container">
-      <dx-navbar
+      <van-nav-bar
         class="custom-nav-bar"
         right-text="提现账号"
         :border="false"
-        fixed
         title="提现账号"
         left-arrow
         @click-left="onClose"
@@ -29,8 +28,9 @@
             alt=""
           />
         </template>
-      </dx-navbar>
-      <div>
+      </van-nav-bar>
+      <div class="scroll-container">
+        <div class="w-full h-full  overflow-y-auto">
           <div v-for="(item, index) in accountList" :key="index" class="user-account-item" @click="handleChoose(item)">
             <div :class="['radio-box', item?.id === selectAccount?.id ? 'active' : '']">
               <div class="radio-box-inner" />
@@ -47,6 +47,7 @@
               <p class="text">添加银行卡</p>
             </div>
           </div>
+        </div>
       </div>
       <div class="user-account-list-bottom">
         <dx-button class="user-public-btn" @click="onSelectAccount">确认提现</dx-button>
@@ -166,8 +167,7 @@ const onDeleteItem = async () => {
   await __.$Alert({
     title: '删除',
     message: '是否删除当前账户',
-    closeOnClickOverlay: true,
-    confirmButtonColor: 'linear-gradient(to right, #6de6fb, #428af7)'
+    closeOnClickOverlay: true
   })
   await __.$Api.gtvUser.delAccount({
     id
