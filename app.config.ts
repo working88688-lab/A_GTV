@@ -300,8 +300,8 @@ export default defineAppConfig({
       meta: { title: '推广赚钱' },
     },
     {
-      name: 'promotion-income',
-      path: '/my/promotion-income',
+      name: 'my-income',
+      path: '/my/income',
     },
     {
       name: 'my-purchase',

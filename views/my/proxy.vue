@@ -76,10 +76,10 @@ function _showWithdraw() {
             </div>
           </div>
         </div>
-        
+
         <!-- btn -->
         <div class="flex-center gap-1">
-          <dx-link class="flex1" to="/my/promotion-income">
+          <dx-link class="flex1" to="/my/income">
             <img class="w-full" src="~/assets/images/recharge/tuiguang_shouyi.png" alt="">
           </dx-link>
           <dx-link class="flex1" to="/share/records">
@@ -91,16 +91,16 @@ function _showWithdraw() {
         </div>
       </div>
 
-        <!-- 为什么选我们 -->
-        <div class="mt-5">
-          <img class="h-3 mx-auto mb-5" src="~/assets/images/recharge/tuiguang_title_icon.png" alt="">
-          <div class="flex flex-wrap px-2.5 justify-between">
-            <img class="w-[160px] mb-2.5" src="~/assets/images/recharge/tuiguang_1.png" alt="">
-            <img class="w-[160px] mb-2.5" src="~/assets/images/recharge/tuiguang_2.png" alt="">
-            <img class="w-[160px] mb-2.5" src="~/assets/images/recharge/tuiguang_3.png" alt="">
-            <img class="w-[160px] mb-2.5" src="~/assets/images/recharge/tuiguang_4.png" alt="">
-          </div>
+      <!-- 为什么选我们 -->
+      <div class="mt-5">
+        <img class="h-3 mx-auto mb-5" src="~/assets/images/recharge/tuiguang_title_icon.png" alt="">
+        <div class="flex flex-wrap px-2.5 justify-between">
+          <img class="w-[160px] mb-2.5" src="~/assets/images/recharge/tuiguang_1.png" alt="">
+          <img class="w-[160px] mb-2.5" src="~/assets/images/recharge/tuiguang_2.png" alt="">
+          <img class="w-[160px] mb-2.5" src="~/assets/images/recharge/tuiguang_3.png" alt="">
+          <img class="w-[160px] mb-2.5" src="~/assets/images/recharge/tuiguang_4.png" alt="">
         </div>
+      </div>
     </dx-list>
     <withdraw-popup v-model:show="withdrawLayer" :type="2" />
   </div>
