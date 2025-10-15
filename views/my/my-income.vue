@@ -29,7 +29,7 @@ onMounted(() => {
   <div class="container">
     <van-nav-bar
       class="my-nav-bar"
-      title="推广收益"
+      title="收益明细"
       right-text="提现记录"
       :border="false"
       left-arrow
