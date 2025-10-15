@@ -1,15 +1,16 @@
 <script lang="ts" setup>
 import type { IncomeItem } from '~/types'
 import type { PromotionIncomeItem } from '~/types/my-type'
+import { IncomeType } from '~/types'
 
 const props = withDefaults(
   defineProps<{
     api: string
-    type: 'video' | 'post' | 'proxy'
+    type: IncomeType
   }>(),
   {
     api: '',
-    type: 'video',
+    type: IncomeType.Video,
   },
 )
 const emit = defineEmits(['withdraw'])
@@ -18,17 +19,17 @@ const showWithdraw = ref(false)
 const income = ref<IncomeItem>()
 
 const keys = {
-  video: {
+  [IncomeType.Video]: {
     coins: 'score',
     today: 'today_score',
     total: 'score_total',
   },
-  post: {
+  [IncomeType.Post]: {
     coins: 'post_coins',
     today: 'today_post_coins',
     total: 'total_post_coins',
   },
-  proxy: {
+  [IncomeType.Proxy]: {
     coins: 'tui_coins',
     today: 'today_tui_coins',
     total: 'total_tui_coins',

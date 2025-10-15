@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import IncomeItem from '~/components/pages/my/income-item.vue'
+import { IncomeType } from '~/types'
 
 const __ = useNuxtApp()
 const tabList = [
-  { title: '视频收益', component: IncomeItem, type: 'video', api: '/api/videoincome/videoProfit' },
-  { title: '贴文收益', component: IncomeItem, type: 'post', api: '/api/videoincome/postProfit' },
-  { title: '推广收益', component: IncomeItem, type: 'proxy', api: '/api/proxy/userMoney' },
+  { title: '视频收益', component: IncomeItem, type: IncomeType.Video, api: '/api/videoincome/videoProfit' },
+  { title: '贴文收益', component: IncomeItem, type: IncomeType.Post, api: '/api/videoincome/postProfit' },
+  { title: '推广收益', component: IncomeItem, type: IncomeType.Proxy, api: '/api/proxy/userMoney' },
 ]
 const { key, activeTab } = useKeepAlive({
 

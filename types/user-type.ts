@@ -170,3 +170,9 @@ export interface Feedback {
   reply_content: string
   addtime_str: string
 }
+
+export enum IncomeType {
+  Video = 'video',
+  Post = 'post',
+  Proxy = 'proxy',
+}
