@@ -79,7 +79,7 @@ function _showWithdraw() {
 
         <!-- btn -->
         <div class="flex-center gap-1">
-          <dx-link class="flex1" to="/my/income">
+          <dx-link class="flex1" to="/my/income?type=2">
             <img class="w-full" src="~/assets/images/recharge/tuiguang_shouyi.png" alt="">
           </dx-link>
           <dx-link class="flex1" to="/share/records">

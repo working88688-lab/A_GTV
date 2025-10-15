@@ -18,10 +18,6 @@ const items = ref<any[]>([])
 const { loading, runTask } = useAsync({
   asyncTask: async () => {
     const res = await fetchDataFromIndexDB()
-
-    console.log(res);
-    
-
     items.value = [...res]
   },
 })

@@ -43,6 +43,9 @@ const tabs = [
     tableName: 'posts',
     component: PostItem,
     className: 'dx-grid-1',
+    props: {
+      bgClass: 'bg-transparent',
+    },
   },
   {
     title: '黄游',
@@ -134,6 +137,10 @@ const tabs = [
   :deep(.dx-grid-2) {
     padding-left: 16px;
     padding-right: 16px;
+  }
+
+  :deep(.cursor-pointer) {
+    padding: 0 !important;
   }
 }
 </style>

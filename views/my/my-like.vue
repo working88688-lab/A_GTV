@@ -48,6 +48,10 @@ const tabs = [
     params: {
     },
     component: PostItem,
+    fields: 'post',
+    props: {
+      bgClass: 'bg-transparent',
+    },
   },
   {
     api: '/api/porngame/list_like',
@@ -107,6 +111,7 @@ const { key, activeTab } = useKeepAlive({
           :class="tab.className"
           :api="tab.api"
           :is-gtv="true"
+          :fields="tab.fields"
           :params="tab.params"
         >
           <template #item="{ item, items, index }">

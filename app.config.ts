@@ -341,8 +341,8 @@ export default defineAppConfig({
       name: 'withdraw-record',
       path: `/my/withdraw-record`,
       meta: {
-        title: '提现记录'
-      }
+        title: '提现记录',
+      },
     },
     {
       name: 'issues',

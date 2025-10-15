@@ -3,13 +3,16 @@ import IncomeItem from '~/components/pages/my/income-item.vue'
 import { IncomeType } from '~/types'
 
 const __ = useNuxtApp()
+const route = useRoute()
 const tabList = [
   { title: '视频收益', component: IncomeItem, type: IncomeType.Video, api: '/api/videoincome/videoProfit' },
   { title: '贴文收益', component: IncomeItem, type: IncomeType.Post, api: '/api/videoincome/postProfit' },
   { title: '推广收益', component: IncomeItem, type: IncomeType.Proxy, api: '/api/proxy/userMoney' },
 ]
 const { key, activeTab } = useKeepAlive({
-
+  active() {
+    activeTab.value = Number(route.query.type || 0)
+  },
 })
 </script>
 

@@ -56,10 +56,10 @@ const { key, activeTab } = useKeepAlive(
         </div>
       <div class="flex justify-between items-center mt-1">
         <div class="flex items-center"><span>累计收益：</span><span class="text-2xl text-[#ff7300]">{{profit?.total_post_coins}}</span></div>
-        <div class="flex items-center justify-end">
+        <dx-link to="/my/income?type=1" class="flex items-center justify-end">
           <span>收益明细</span>
           <nuxt-icon name="arrow-right"/>
-        </div>
+        </dx-link>
       </div>
     </div>
     <dx-tabs v-model:active="activeTab" theme="line" class="dx-grid-1">

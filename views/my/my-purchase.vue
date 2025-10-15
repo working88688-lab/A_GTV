@@ -32,6 +32,10 @@ const tabs = [
     title: '帖子',
     className: 'dx-grid-1',
     component: PostItem,
+    fields: 'post',
+    props: {
+      bgClass: 'bg-transparent',
+    },
   },
   {
     api: 'api/porngame/list_buy',
@@ -86,6 +90,7 @@ const { key, activeTab } = useKeepAlive({
           :class="tab.className"
           :api="tab.api"
           :is-gtv="true"
+          :fields="tab.fields"
           :params="tab.params"
         >
           <!-- v-bind:="tab.mergeProps?.({ items, index, page: page.page })" -->
