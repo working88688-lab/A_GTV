@@ -1,17 +1,42 @@
 <script lang="ts" setup>
-import type { IncomeType, PromotionIncomeItem } from '~/types/my-type'
+import type { IncomeItem } from '~/types'
+import type { PromotionIncomeItem } from '~/types/my-type'
 
 const props = withDefaults(
   defineProps<{
     api: string
+    type: 'video' | 'post' | 'proxy'
   }>(),
   {
     api: '',
+    type: 'video',
   },
 )
 const emit = defineEmits(['withdraw'])
 
-const income = ref<IncomeType>()
+const showWithdraw = ref(false)
+const income = ref<IncomeItem>()
+
+const keys = {
+  video: {
+    coins: 'score',
+    today: 'today_score',
+    total: 'score_total',
+  },
+  post: {
+    coins: 'post_coins',
+    today: 'today_post_coins',
+    total: 'total_post_coins',
+  },
+  proxy: {
+    coins: 'tui_coins',
+    today: 'today_tui_coins',
+    total: 'total_tui_coins',
+  },
+}
+const dataKey = computed(() => {
+  return keys[props.type]
+})
 
 const {
   listData,
@@ -31,7 +56,7 @@ const {
 })
 
 function toWithdraw() {
-  emit('withdraw', income.value)
+  showWithdraw.value = true
 }
 </script>
 
@@ -52,7 +77,7 @@ function toWithdraw() {
               收入余额
             </h3>
             <p class="text-[24px] text-myellow">
-              {{ income.tui_coins }}
+              {{ income[dataKey?.coins] }}
             </p>
           </div>
         </div>
@@ -70,12 +95,12 @@ function toWithdraw() {
         <div class="flex-center">
           <h3>今日收入：</h3>
           <p class="text-myellow text-2xl font-medium">
-            {{ income.today_tui_coins }}
+            {{ income[dataKey?.today] }}
           </p>
         </div>
         <div class="flex-center">
           <h3>累计收入：</h3>
-          <p>{{ income.total_tui_coins }}</p>
+          <p>{{ income[dataKey?.total] }}</p>
         </div>
       </div>
     </div>
@@ -95,6 +120,13 @@ function toWithdraw() {
       </div>
     </div>
   </dx-list>
+
+  <withdraw-popup-my
+    v-model:show="showWithdraw"
+    :type="5"
+    :data="income"
+    @success="execute"
+  />
 </template>
 
 <style lang="less" scoped>

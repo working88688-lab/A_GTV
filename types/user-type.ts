@@ -2,10 +2,17 @@ import type { ResourceDiscount } from '~/types'
 
 export interface IncomeItem {
   can_withdraw: number
-  total_post_coins: number
-  today_post_coins: number
+  total_post_coins?: number
+  today_post_coins?: number
   rate: number
   post_coins?: number
+  today_tui_coins?: number
+  total_tui_coins?: string
+  tui_coins?: string
+  score?: number
+  score_total?: number
+  today_score?: number
+  [key: string]: string | number | undefined
 }
 
 export interface AcountInfo {
@@ -52,7 +59,7 @@ export interface MyInfo {
   discount_info: ResourceDiscount
   chat_auth: 0 | 1
   club_id: number
-  creator: 0 | 1 | 2 | 3 | 4 ,//0 缺省 1待审核  2 未通过  3. 禁用 4 正常   
+  creator: 0 | 1 | 2 | 3 | 4 // 0 缺省 1待审核  2 未通过  3. 禁用 4 正常
   [key: string]: any
 }
 

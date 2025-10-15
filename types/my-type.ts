@@ -4,16 +4,6 @@ export interface PromotionIncomeItem {
   amount: string
 }
 
-export interface IncomeType {
-  can_withdraw: string
-  is_fee: number
-  rate: number
-  rule: string
-  today_tui_coins: number
-  total_tui_coins: string
-  tui_coins: string
-}
-
 export interface NoticeItem {
   content: string
   count: number
