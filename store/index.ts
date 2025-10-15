@@ -5,6 +5,7 @@ import playerStore from './modules/player'
 import stackStore from './modules/stack'
 import userStore from './modules/user'
 import readModeStore from './modules/readMode'
+import accountStore from './modules/account'
 
 export default function useStore() {
   const store = {
@@ -30,6 +31,7 @@ export default function useStore() {
 }
 
 export {
+  accountStore as useAccountStore,
   dynamicStore as useDynamicStore,
   globalStore as useGlobalStore,
   historyStore as useHistoryStore,

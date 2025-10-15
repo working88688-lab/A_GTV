@@ -5,7 +5,7 @@ const { active = false } = defineProps<{
 }>()
 
 const { post_sort_tab } = useGlobalStore()
-const tab_state = ref<number | string | undefined>()
+const tab_state = ref<number | string | undefined>(1)
 const tabs = ref<TabItem[]>([])
 const ads = ref<AdItem[]>([])
 const { data } = useGtvFetch<{list: {tab: [],ads:[]}}>({
@@ -15,8 +15,7 @@ const { data } = useGtvFetch<{list: {tab: [],ads:[]}}>({
     tabs.value = data.value?.list?.tab ?? []
     ads.value = data.value?.list?.ads ?? []
     const activeItem = tabs.value.find(item => item.type !== 'follow')
-    // tab_state.value = activeItem?.id ?? 1
-    tab_state.value = -1
+    tab_state.value = activeItem?.id ?? 1
   }
 })
 </script>
@@ -51,7 +50,7 @@ const { data } = useGtvFetch<{list: {tab: [],ads:[]}}>({
         </template>
         <template #list="{ items }">
           <div class="dx-grid-1">
-            <post-item v-for="item in items" :key="item.id" :item="item" />
+            <post-item v-for="item in items" :key="item.id" bg-class="" lass="" :item="item" />
           </div>
         </template>
       </dx-resource-list>

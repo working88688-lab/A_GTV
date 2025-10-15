@@ -9,5 +9,14 @@ export default {
   updateFollow: { method: 'post', url: '/api/users/following' },
   // 更新用户信息
   updateInfo: { method: 'post', url: '/api/users/getBaseInfo' },
-
+  // 查询收益
+  userMoney: { method: 'post', url: '/api/proxy/userMoney' },
+  // 用户提现
+  withdraw: { method: 'post', url: '/api/proxy/withdraw', showSuccess: true },
+  // 我的账户
+  getAccount: { method: 'post', url: '/api/p/getAccount' },
+  // 新增账户
+  addAccount: { method: 'post', url: '/api/p/addAccount', showSuccess: true },
+  // 删除账户
+  delAccount: { method: 'post', url: '/api/p/delAccount', showSuccess: true },
 }

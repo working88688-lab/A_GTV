@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type {IncomeItem} from "@types";
+
 const tabs = [
   {
     title: '发布成功',
@@ -24,11 +26,42 @@ const tabs = [
   },
 ]
 
-const { key, activeTab } = useKeepAlive()
+const { data: profit, execute } = useGtvFetch<IncomeItem>({
+  api: '/api/videoincome/postProfit',
+  immediate: true,
+  success(){
+    console.log(profit)
+  }
+})
+const showWithdraw = ref(false)
+
+const { key, activeTab } = useKeepAlive(
+{
+  reset() {
+  activeTab.value = 0
+},
+
+  active() {
+    execute()
+  }
+})
 </script>
 
 <template>
   <div v-if="key" :key="key" class="container">
+    <div class="my-post-top">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center"><span>钱包余额：</span><span class="text-3xl text-myellow">{{profit?.post_coins}}</span></div>
+          <dx-button size="small" class="whitespace-nowrap !rounded-lg !px-2" @click="showWithdraw = true">立即提现</dx-button>
+        </div>
+      <div class="flex justify-between items-center mt-1">
+        <div class="flex items-center"><span>累计收益：</span><span class="text-2xl text-[#ff7300]">{{profit?.total_post_coins}}</span></div>
+        <div class="flex items-center justify-end">
+          <span>收益明细</span>
+          <nuxt-icon name="arrow-right"/>
+        </div>
+      </div>
+    </div>
     <dx-tabs v-model:active="activeTab" theme="line" class="dx-grid-1">
       <van-tab v-for="tab in tabs" :key="tab.status" :title="tab.title">
         <dx-hoc-list
@@ -44,4 +77,22 @@ const { key, activeTab } = useKeepAlive()
       </van-tab>
     </dx-tabs>
   </div>
+  <withdraw-popup-my
+    v-model:show="showWithdraw"
+    :type="5"
+    :data="profit"
+    @success="execute"
+  ></withdraw-popup-my>
 </template>
+<style lang="postcss" scoped>
+.my-post-top{
+  width: 343px;
+  height: 101px;
+  margin: 0 auto 15px;
+  padding: 14px;
+  box-sizing: border-box;
+  background-image: url("~/assets/images/my/my_post_bg.png");
+  background-size: 100% 100%;
+  
+}
+</style>

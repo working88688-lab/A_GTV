@@ -5,6 +5,7 @@ export interface IncomeItem {
   total_post_coins: number
   today_post_coins: number
   rate: number
+  post_coins?: number
 }
 
 export interface AcountInfo {

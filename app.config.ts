@@ -336,7 +336,13 @@ export default defineAppConfig({
         title: '发布规则',
       },
     },
-
+    {
+      name: 'withdraw-record',
+      path: `/my/withdraw-record`,
+      meta: {
+        title: '提现记录'
+      }
+    },
     {
       name: 'issues',
       path: '/my/issues',
