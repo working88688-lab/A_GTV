@@ -50,7 +50,7 @@
         </div>
       </div>
       <div class="user-account-list-bottom">
-        <dx-button class="user-public-btn" @click="onSelectAccount">确认提现</dx-button>
+        <dx-button class="user-public-btn !rounded-lg" @click="onSelectAccount">确认提现</dx-button>
       </div>
     </div>
 
