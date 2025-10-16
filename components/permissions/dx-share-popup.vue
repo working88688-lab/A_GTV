@@ -12,9 +12,9 @@ const props = withDefaults(
   }>(),
   {
     title: '温馨提示',
-    cancelText: '分享得VIP',
-    message: '开通VIP可畅享无限观看\n邀请好友注册立刻送3天VIP',
-    confirmText: '开通VIP',
+    cancelText: '取消',
+    message: '购买 VIP 解锁精彩完整版',
+    confirmText: '开通会员',
   },
 )
 
@@ -46,41 +46,44 @@ useDeactivated(onClose)
     :lock-scroll="false"
     teleport="body"
     class="no-bg"
+    id="vip-popup"
     close-on-popstate
     round
     v-bind="$attrs"
     closeable
     transition="van-dialog-bounce"
-    :style="{ width: '80%' }"
+    :style="{ width: '280px' }"
+    :close-icon="''"
     @click-overlay="onClose"
     @click-close-icon="onClose"
   >
-    <div class="text-normal flex flex-col bg-base7 px-2 py-2 leading-3 text-white">
-      <h2 class="mb-1 text-center text-xl font-medium">
+    <div class="text-normal flex flex-col bg-[#181920] px-[28px] pb-[28px] pt-2.2 leading-3 text-white">
+      <h2 class="mb-1.5 text-center text-xl font-medium">
         {{ props.title }}
       </h2>
       <div
         v-if="resource_vip_tip"
-        class="share-content whitespace-pre-line px-1 text-center text-default"
+        class="share-content whitespace-pre-line px-1 text-center text-normal"
         v-html="resource_vip_tip"
       />
-      <div v-else class="share-content whitespace-pre-line px-1 text-center text-default">
+      <div v-else class="share-content whitespace-pre-line px-1 text-center text-normal">
         {{ props.message }}
       </div>
-      <div class="mb-2 mt-4 flex gap-2 text-default">
+      <div class="mt-[18px] flex gap-2 text-base flex-center btn-box">
         <dx-button
           v-if="showCancel"
-          class="flex-1"
-          color="var(--dx-popup-first-button-color)"
-          block
-          to="/share/index"
+          color="rgba(255, 255, 255, 0.2)"
+          size="small"
+          round
           @click="onClose"
         >
           {{ props.cancelText }}
         </dx-button>
         <dx-button
-          class="flex-1"
-          block
+          class="sure"
+          color="linear-gradient(109deg, #ffe391 0%, #ff9500 100%)"
+          size="small"
+          round
           to="/my/vip"
           @click="onClose"
         >
@@ -92,7 +95,19 @@ useDeactivated(onClose)
 </template>
 
 <style lang="postcss" scoped>
-.share-content {
-  color: var(--dx-dialog-content-text-color);
+#vip-popup.no-bg {
+  width: 280px !important;
+
+  .btn-box {
+    :deep(.van-button) {
+      width: 98px;
+      border: none;
+    }
+    .sure {
+      :deep(.van-button__text) {
+        color: #333333;
+      }
+    }
+  }
 }
 </style>

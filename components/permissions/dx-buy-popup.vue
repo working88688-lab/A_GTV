@@ -6,7 +6,7 @@
 -->
 
 <script setup lang="ts">
-import type { ApiLike, AwResourceType, PayType, ResourceType, Result } from '~/types'
+import type { ApiLike, PayType, ResourceType, Result } from '~/types'
 
 const props = withDefaults(
   defineProps<{
@@ -54,15 +54,7 @@ const _title = computed(() => {
 const userStore = useUserStore()
 const { u: user } = storeToRefs(userStore)
 
-// const discount = computed(() => {
-//   const key = props.isAw === 1 ? `${props.type as AwResourceType}_discount_aw` as const : `${props.type}_discount` as const
-
-//   return (user.discount_info?.[key] ?? 100) / 100
-// })
-
-// const actual_coins = computed(() => {
-//   return Math.floor(props.coins * discount.value)
-// })
+const { value: show_balance, open: open_balance } = useBoolean()
 
 function onClose() {
   emit('update:show', false)
@@ -135,13 +127,8 @@ async function onPay() {
         __.$Store.user.info()
       }
       else {
-        await __.$Alert({
-          message: props.payType === 1 ? (res.msg || res.data?.msg) || '金币余额不足，立即充值' : '免费次数不足，立即充值',
-          confirmButtonText: '金币充值',
-          showCancelButton: true,
-        })
         onClose()
-        __.$NavigateTo('/my/recharge?type=1')
+        open_balance()
       }
     }
   }
@@ -176,16 +163,6 @@ useDeactivated(onClose)
       <div class="mb-2 mt-1.5 text-center text-xl font-medium">
         {{ _title }}
       </div>
-      <!-- <div v-if="payType === 1" class="flex items-center justify-between px-1 pb-1">
-        <span>金币余额：{{ user.coins ?? 0 }}</span>
-        <dx-link to="/my/recharge?type=1" class="text-primary underline underline-offset-2" @click="onClose">
-          立即充值
-        </dx-link>
-      </div>
-      <div v-else class="flex items-center justify-between px-1">
-        <span>免费解锁</span>
-        <span class="text-primary">剩余次数{{ props.freeNum }}</span>
-      </div> -->
       <div class="video-coin flex-center gap-0.5 py-3.5">
         <img class="w-3" src="~/assets/images/home/icon-gold.png" alt="">
         <b class="text-myellow text-4xl">{{ props.coins }}金币</b>
@@ -201,29 +178,7 @@ useDeactivated(onClose)
           <p class="text-base8">上传者</p>
           <p>{{ props.nickname }}</p>
         </div>
-
-        <!-- <div v-if="payType === 1" class="mb-1 flex items-end justify-between pb-1">
-          <span>支付金额</span>
-          <span class="text-myellow">{{ props.coins }}金币</span>
-        </div>
-        <div v-if="payType === 1" class="mb-1.5 flex items-center justify-between text-myellow">
-          <template v-if="discount === 1">
-            <span>您当前不享受折扣优惠</span>
-            <dx-link class="underline underline-offset-2" to="/my/recharge?type=0" @click="onClose">
-              购买vip享受折扣
-            </dx-link>
-          </template>
-          <template v-else>
-            <span>您当前享受折扣优惠</span>
-            <span>{{ discount * 10 }}折</span>
-          </template>
-        </div> -->
-
         <div class="van-hairline--top flex-1">
-          <!-- <div v-if="payType === 1" class="mb-2.5 flex items-center justify-between">
-            实际支付
-            <span class="ml-auto text-myellow">{{ actual_coins }}金币</span>
-          </div> -->
           <dx-link to="/my/recharge" @click="onClose">
             <dx-button
               v-if="user?.coins === 0 || user?.coins < props.coins"
@@ -257,11 +212,11 @@ useDeactivated(onClose)
           >
             {{ props.submitText }}
           </dx-button>
-          <!-- <div class="van-safe-area-bottom" /> -->
         </div>
       </div>
     </div>
   </van-popup>
+  <dx-to-withdraw v-model:show="show_balance" :coins="props.coins" :balance="user.coins"/>
 </template>
 
 <style lang="less" scoped>
