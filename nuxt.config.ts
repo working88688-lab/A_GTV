@@ -141,6 +141,10 @@ export default defineNuxtConfig({
         { name: 'referrer', content: 'same-origin' },
         { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
         { name: 'apple-mobile-web-app-title', content: 'GTV' },
+        { name: 'screen-orientation', content: 'portrait' },
+        { name: 'x5-orientatio', content: 'portrait' },
+        { name: 'full-screen', content: 'yes' },
+        { name: 'x5-fullscreen', content: 'true' },
 
       ],
       link: [
