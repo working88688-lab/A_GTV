@@ -11,7 +11,7 @@
         <!-- 关注 -->
         <tab-follow-item v-if="tab.type === 1" :item="tab" />
         <!-- 正太 shota -->
-        <tab-shota-item v-else-if="tab.type === 3" :item="tab" />
+        <dx-webview v-else-if="tab.type === 3" :key="tab.h5_url" :url="tab.h5_url" />
         <!-- 推荐 和 其他 -->
         <tab-recommend-item v-else :item="tab" />
         <!-- 其他 -->
