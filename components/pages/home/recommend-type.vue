@@ -48,19 +48,18 @@ function handlePage(type: number) {
 
 <template>
   <div class="flex justify-around gap-3">
-    <template v-for="item in items" :key="item.type">
-      <div
-        class="relative pb-0.5 icon-item"
-        @click.stop="handlePage(item.type)"
-      >
-        <div class="size-5 mx-auto">
-          <dx-image :src="item.icon" />
-        </div>
-        <div class="text-sm text-center text-[#c8c9cd]">
-          {{ item.title }}
-        </div>
+    <div
+      v-for="item in items" :key="item.type"
+      class="relative pb-0.5 icon-item"
+      @click.stop="handlePage(item.type)"
+    >
+      <div class="size-5 mx-auto">
+        <dx-image :src="item.icon" />
       </div>
-    </template>
+      <div class="text-sm text-center text-[#c8c9cd]">
+        {{ item.title }}
+      </div>
+    </div>
   </div>
 </template>
 
