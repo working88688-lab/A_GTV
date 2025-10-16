@@ -3,6 +3,7 @@ import CartoonItem from '@components/pages/search/cartoon-item.vue'
 import VideoItem from '~/components/pages/creator/video-item.vue'
 import EpisodesItem from '~/components/pages/home/episodes-item.vue'
 import PostItem from '~/components/pages/post/post-item.vue'
+import AnimeItem from '~/components/pages/resource/anime-item.vue'
 import ComicsItem from '~/components/pages/resource/comics-item.vue'
 import GameItem from '~/components/pages/resource/game-item.vue'
 import NovelItem from '~/components/pages/resource/novel-item.vue'
@@ -65,7 +66,7 @@ const tabs = [
     className: 'dx-grid-2',
     params: {
     },
-    component: VideoItem,
+    component: AnimeItem,
     extraProps: (props = {}) => {
       const { item } = props as any
       return {
