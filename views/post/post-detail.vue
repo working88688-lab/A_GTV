@@ -190,20 +190,31 @@ function onLoadComment(_item: any) {
             :images="mediaObj.imgs"
             :num="detail.photo_num || detail.video_num"
             :videos="mediaObj.videos"
+            :mask-type="2"
             v-bind="mask_config"
-          />
-          <div v-if="detail.is_pay === 0" class="mb-1.5 grid grid-cols-1">
-            <dx-button v-if="detail?.type === 1" @click="check_pay">
-              开通VIP解锁完整帖子
-            </dx-button>
+          >
+            <template #pay>
+              <div v-if="detail.is_pay === 0" class="btn-mask">
+                <dx-button
+                  v-if="detail?.type === 1"
+                  size="mini"
+                  round
+                  @click="check_pay"
+                >
+                  开通VIP解锁完整帖子
+                </dx-button>
 
-            <dx-button
-              v-else-if="detail?.type === 2"
-              @click="check_pay"
-            >
-              支付{{ detail?.price }}金币解锁原创帖子
-            </dx-button>
-          </div>
+                <dx-button
+                  v-else-if="detail?.type === 2"
+                  size="small"
+                  round
+                  @click="check_pay"
+                >
+                  支付{{ detail?.price }}金币解锁原创帖子
+                </dx-button>
+              </div>
+            </template>
+          </dx-media-preview>
 
           <!-- 标签 -->
           <div v-if="detail?.topic" class="flex flex-wrap">
@@ -302,4 +313,26 @@ function onLoadComment(_item: any) {
 
 <style lang="postcss" scoped>
 @import '@styles/post.css';
+
+.btn-mask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  :deep(.van-button) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border: none;
+    transform: translate(-50%, -50%);
+    background-image: linear-gradient(100deg, #afc7f5 0%, #4a95ff 100%);
+
+    .van-button__text {
+      font-size: 13px;
+      color: #333;
+    }
+  }
+}
 </style>

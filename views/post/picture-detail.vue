@@ -7,6 +7,7 @@ const router = useRouter()
 const __ = useNuxtApp()
 const imagePreivewVisible = ref(false)
 const startPosition = ref(1)
+const PAGE_RESOURCE = 'picture'
 
 const {
   data: pageData,
@@ -32,85 +33,23 @@ const buy = __.$Api.createGtvApi({
   },
 })
 async function handleBuyAction() {
-  try {
-    await __.$Alert({
-      title: '购买此套图片',
-      confirmButtonText: '立即购买',
-      closeOnClickOverlay: true,
-      message: () =>
-        h(
-          'div',
-          {
-            style: {
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              alignItems: 'center',
-              width: '100%',
-              marginTop: '0.4rem',
-            },
-          },
-          [
-            h(
-              'div',
-              {
-                style: { display: 'flex', flexDirection: 'row', alignItems: 'center', marginBottom: '0.6rem' },
-              },
-              [
-                h('img', { src: coinsicon, style: { width: '0.6rem', height: '0.6rem' } }),
-                h(
-                  'div',
-                  { style: { marginLeft: '0.2rem', fontSize: '0.65rem', color: '#fa8e2b' } },
-                  `${pageData.value!.coins}金币`,
-                ),
-              ],
-            ),
-            h(
-              'div',
-              {
-                style: {
-                  display: 'flex',
-                  flexDirection: 'row',
-                  alignItems: 'start',
-                  justifyContent: 'space-between',
-                  width: '100%',
-                },
-              },
-              [
-                h('div', { style: { whiteSpace: 'nowrap', marginRight: '0.3rem' } }, '套图名称'),
-                h('div', null, pageData.value!.title),
-              ],
-            ),
-          ],
-        ),
-    })
-    const { id } = route.query
-    const res = await buy({
+  const { id } = route.query
+  __.$Emitter.emit('pay', {
+    api: 'api/image/buy',
+    params: {
       id,
-    })
-
-    console.log('data: ', res)
-    if (res.status) {
-      __.$Toast('解锁成功')
+    },
+    onPay: () => {
       pageData.value!.is_pay = 1
       execute({
         id,
       })
-    }
-    else {
-      __.$Alert({
-        title: '解锁失败',
-        message: '金币余额不足，立即充值',
-        confirmButtonText: '去充值',
-        showCancelButton: true,
-      }).then(() => {
-        router.push('/my/recharge')
-      }).catch(() => {})
-    }
-  }
-  catch (error) {
-    console.log('error: ', error)
-  }
+    },
+    coins: pageData.value?.coins,
+    type: PAGE_RESOURCE,
+    title: '购买此套图片',
+    _type: pageData.value?.coins > 0 ? 2 : 1,
+  })
 }
 
 async function init(id: number) {
@@ -119,7 +58,7 @@ async function init(id: number) {
   })
 }
 
-const images = computed(() => pageData.value.series.map(it => it.img_url_full))
+const images = computed(() => pageData.value.series?.map(it => it.img_url_full))
 function imagePreview(index: number) {
   startPosition.value = index
   imagePreivewVisible.value = true

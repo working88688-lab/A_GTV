@@ -26,7 +26,11 @@ export default defineComponent({
     inDetail: {
       type: Boolean,
       default: false
-    }
+    },
+    maskType: {
+      type: Number,
+      default: 1,
+    },
   },
   emits: ['preview'],
   setup(props, { slots, emit }) {
@@ -153,6 +157,53 @@ export default defineComponent({
         </div>
       )
     }
+
+    const renderMiddle = () => {
+       if (medias === 0) {
+        return null
+      }
+      if (medias === 1) {
+        return (
+          <div class="relative w-full">
+            <DxImage class="rounded-sm" src={props.images?.[0]?.media_url_full || props.videos[0]?.cover_url_full || props.videos[0].cover}></DxImage>
+            {slots.cover?.()}
+            {slots.pay?.()}
+          </div>
+        )
+      }
+
+      if (props.images.length >= 2) {
+        return (
+          <div class="grid grid-cols-1 gap-1">
+            <DxImage class="rounded-sm" src={props.images?.[0]?.media_url_full}></DxImage>
+            <div class="relative">
+              <DxImage class="rounded-sm" src={props.images?.[1]?.media_url_full}></DxImage>
+              {slots.pay?.()}
+            </div>
+          </div>
+        )
+      }
+      if (props.images.length === 1) {
+        return (
+          <div class="grid grid-cols-1 gap-1">
+            <DxImage class="rounded-sm" src={props.images?.[0]?.media_url_full}></DxImage>
+            <div class="relative">
+              <DxImage class="rounded-sm" src={props.videos[0]?.cover_url_full || props.videos[0].cover}></DxImage>
+              {slots.pay?.()}
+            </div>
+          </div>
+        )
+      }
+      return (
+        <div class="grid grid-cols-1 gap-1">
+          <DxImage class="rounded-sm" src={props.videos[0]?.cover_url_full || props.videos[0].cover}></DxImage>
+          <div class="relative">
+            <DxImage class="rounded-sm" src={props.videos[1]?.cover_url_full || props.videos[1].cover}></DxImage>
+            {slots.pay?.()}
+          </div>
+        </div>
+      )
+    }
     
     const render_detail_preview_main = () => {
       if (props.images.length) {
@@ -173,7 +224,7 @@ export default defineComponent({
     }
     
     const render_preview = () => {
-      return medias
+      return medias && props.maskType === 1
         ? (
             <div class={{
               'flex overflow-hidden': true,
@@ -192,6 +243,10 @@ export default defineComponent({
 
             </div>
           )
+        : medias && props.maskType === 2
+        ? (
+          <div>{ renderMiddle() }</div>
+        )
         : null
     }
     return () => (props.showMask ? render_preview() : render_content())
