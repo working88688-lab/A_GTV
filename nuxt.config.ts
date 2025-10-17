@@ -23,7 +23,7 @@ export default defineNuxtConfig({
       icons: [
         {
           src: '/logo.png',
-          sizes: '1024x1024',
+          sizes: '108x108',
           type: 'image/png',
         },
 
