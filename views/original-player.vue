@@ -110,8 +110,6 @@ function beforePay() {
 }
 
 function onVideoEnd() {
-  console.log(123)
-
   if (preview_tip.value) {
     previewEnd.value = true
   }

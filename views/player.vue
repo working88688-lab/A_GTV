@@ -34,6 +34,7 @@ const {
   data,
   loading,
   execute: fetchVideo,
+  result,
 } = useGtvFetch<MvData>({
   api: 'api/mvnew/detail',
   useShallowRef: false,
@@ -49,11 +50,9 @@ const {
 })
 
 const play_url = computed(() => {
-  const { is_club, is_pay, isfree, preview_video } = data.value.row
-  if (is_club || is_pay || (isfree && __.$Store.user.u.vip_level)) {
-    return data.value.row.source_240 || preview_video
-  }
-  return preview_video
+  return (result.value?.isVV && data.value?.row?.coins === 0) || data.value?.row?.is_pay === 1
+    ? data.value?.row?.play_url
+    : data.value?.row?.preview_video
 })
 
 const {
