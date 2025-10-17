@@ -9,11 +9,13 @@ const props = withDefaults(
     moreText?: string
     border?: boolean
     sticky?: boolean
+    more?: boolean
   }>(),
   {
     icon: 'arrow-right',
     border: true,
     moreText: '更多',
+    more: true
   },
 )
 </script>
@@ -32,7 +34,7 @@ const props = withDefaults(
     </div>
 
     <slot name="more">
-      <div class="flex items-center text-base6 text-sm">
+      <div v-if="more" class="flex items-center text-base6 text-sm">
         {{ moreText }}
         <div class="flex items-center rounded-full">
           <nuxt-icon class="text-3xl" :name="icon" />

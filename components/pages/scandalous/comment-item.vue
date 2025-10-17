@@ -12,6 +12,7 @@ const props = withDefaults(defineProps<{
   commentKey?: string
   createKey?: string
   contentKey?: string
+  subKey?: string
 }>(), {
   avatarKey: 'thumb_url',
   userKey: 'user',
@@ -19,6 +20,7 @@ const props = withDefaults(defineProps<{
   commentKey: 'comment_id',
   createKey: 'createdAt',
   contentKey: 'comment',
+  subKey: 'child'
 })
 
 const emit = defineEmits<{
@@ -74,14 +76,14 @@ function onComment() {
         </p>
       </div>
 
-      <div v-if="!props.isSub && item.child?.length !== item.reply_num" class="mt-1 fit-content text-[#008fe9]">
-        <div v-if="item.reply_num > 0 && props.moreApi && (!item.child || item.child.length < item.reply_num)" class="flex items-center text-sm" @click="onLoadMore">
+      <div v-if="!props.isSub && item[subKey]?.length !== item.reply_num" class="mt-1 fit-content text-[#008fe9]">
+        <div v-if="item.reply_num > 0 && props.moreApi && (!item[subKey] || item[subKey].length < item.reply_num)" class="flex items-center text-sm" @click="onLoadMore">
           <van-icon class="mr-0.5" name="arrow-down" /> 展开全部评论
         </div>
       </div>
-      <div v-if="item.child?.length" class="mt-2">
+      <div v-if="item[subKey]?.length" class="mt-2">
         <comment-item
-          v-for="sub_item in item.child"
+          v-for="sub_item in item[subKey]"
           :key="sub_item.id"
           class="mt-1"
           is-sub

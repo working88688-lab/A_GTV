@@ -35,7 +35,7 @@ const props = withDefaults(
       />
     </dx-cover>
     <div class="card-right-info flex flex-col justify-around text-base text-base3">
-      <div class="video-title line-clamp-2 text-base">
+      <div class="video-title line-clamp-1 text-base">
         {{ item?.title }}
       </div>
       <div class="flex items-center text-sm text-base3">

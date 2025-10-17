@@ -51,7 +51,7 @@ function getCurrentId(item: DanMeiItem) {
   <!-- 最新更新 end -->
   <!-- 猜你喜欢 start-->
   <template v-else-if="data.type === 'guess_topic'">
-    <dx-more-link class="mt-1.5" more-text="查看更多">
+    <dx-more-link class="mt-1.5" :more="false">
       <template #title>
         <b class="text-white mr-1.5 text-normal">{{data.name}}</b>
       </template>
