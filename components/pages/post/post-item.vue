@@ -5,7 +5,8 @@ const props = withDefaults(
   defineProps<{
     item: PostItem
     isLink?: boolean
-    bgClass?:string
+    bgClass?:string,
+    status?: 'release' | 'refuse' | 'verify'
   }>(),
   {
     isLink: true,
@@ -13,6 +14,20 @@ const props = withDefaults(
   },
 )
 const __ = useNuxtApp()
+const statusMap = {
+  release: {
+    text: '',
+    color: ''
+  },
+  refuse: {
+    text: '未通过',
+    color: '#ff3629'
+  },
+  verify: {
+    text: '待审核',
+    color: '#ff7300'
+  }
+}
 const mediaObj = computed<{imgs:[],videos:[]}>(() => {
   return props.item?.medias.reduce((all,cur) => {
     if(cur.type === 1) {
@@ -34,8 +49,13 @@ function onLike(_item: any) {
 </script>
 
 <template>
-  <dx-link class="rounded-sm p-1" :class="bgClass" :to="props.isLink ? `/post/detail?id=${item.id}` : undefined">
+  <dx-link class="rounded-sm p-1" :class="bgClass" :to="isLink ? `/post/detail?id=${item.id}` : undefined">
+    <div v-if="status" class="flex items-center justify-between py-1">
+      <span class="text-sm text-base6">{{ item.created_at || item.updated_at }}</span>
+      <span :style="{color: statusMap[status].color}">{{statusMap[status].text}}</span>
+    </div>
     <user-item
+      v-else
       :item="{
         ...item.user,
         thumb: item.user?.avatar_url,
@@ -82,6 +102,7 @@ function onLike(_item: any) {
       />
     </div>
     <bottom-action
+      v-if="isLink"
       class="text-sm text-base3"
       :view-num="item.view_num"
       :comment-num="item.comment_num"

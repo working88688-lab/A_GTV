@@ -1,29 +1,19 @@
 <script setup lang="ts">
 import type {IncomeItem} from "@types";
 
-const tabs = [
-  {
-    title: '发布成功',
-    status: 'release',
-    props: {
-      isLink: false,
-    },
-  },
-  {
-    title: '审核中',
-    status: 'verify',
-    props: {
-      isLink: true,
-    },
-  },
 
-  {
-    title: '未通过',
-    status: 'refuse',
-    props: {
-      isLink: false,
-    },
-  },
+interface TabItem {
+  title: string
+  status: 'release' | 'verify' | 'refuse'
+  props: {
+    isLink: boolean
+  }
+}
+
+const tabs: TabItem[] = [
+  { title: '发布成功', status: 'release', props: { isLink: true } },
+  { title: '审核中', status: 'verify', props: { isLink: false } },
+  { title: '未通过', status: 'refuse', props: { isLink: false } },
 ]
 
 const { data: profit, execute } = useGtvFetch<IncomeItem>({
@@ -71,7 +61,7 @@ const { key, activeTab } = useKeepAlive(
           fields="post"
         >
           <template #item="{ item }">
-            <post-item :key="item.id" :item="item" v-bind="tab.props" />
+            <post-item :key="item.id" :item="item" :status="tab.status" v-bind="tab.props" />
           </template>
         </dx-hoc-list>
       </van-tab>
