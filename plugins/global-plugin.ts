@@ -70,16 +70,6 @@ class Global {
       }
     })
   }
-
-  getUploadUrl() {
-    const __ = useNuxtApp()
-
-    const api = __.$Api.createApi({
-      url: 'api/produce/r2upload_info',
-    })
-
-    return api({}).then(res => res.data)
-  }
 }
 
 export default defineNuxtPlugin(async () => {

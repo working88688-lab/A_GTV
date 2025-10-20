@@ -33,7 +33,7 @@ function toPost(id: string) {
   __.$NavigateTo(`/post-detailid=${id}`)
 }
 
-const clickApi = __.$Api.createApi({
+const clickApi = __.$Api.createGtvApi({
   url: 'api/system/adsclick',
   axiosConfig: {
     showError: false,

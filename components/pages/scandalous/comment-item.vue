@@ -30,7 +30,7 @@ const emit = defineEmits<{
 
 const __ = useNuxtApp()
 
-const getMore = __.$Api.createApi({
+const getMore = __.$Api.createGtvApi({
   url: props.moreApi,
 })
 

@@ -19,11 +19,6 @@ const __ = useNuxtApp()
 const { u: user } = storeToRefs(useUserStore())
 const { config } = storeToRefs(useGlobalStore())
 
-const { value: codeLayer, open: showCodeLayer } = useBoolean()
-const { value: inviteLayer, open: showInviteLayer } = useBoolean()
-
-const { value: showCredentials, open: openCredentials } = useBoolean()
-
 const menuList = [
   { icon: iconBuy, title: '我的购买', link: '/my/purchase' },
   { icon: iconVideo, title: '我的视频', link: '/my/video' },
@@ -59,10 +54,6 @@ function handleClick(key?: string) {
 function getVip(vip: number) {
   return config.value.vip_level.find(it => it.level === Number(vip))?.title || ''
 }
-
-onMounted(() => {
-  openCredentials()
-})
 </script>
 
 <template>
@@ -177,10 +168,6 @@ onMounted(() => {
         </div>
       </dx-list>
     </div>
-    <code-dialog v-model:show="codeLayer" />
-    <code-dialog v-model:show="inviteLayer" :type="2" />
-
-    <!-- <user-credentials v-model:show="showCredentials" /> -->
   </div>
 </template>
 

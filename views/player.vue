@@ -23,12 +23,9 @@ const recommendList = ref<VideoItem[]>()
 const reportTypeList = ref<string[]>([])
 
 // let isFristRender = true
-const { value: buyLayer, open: showBuyLayer } = useBoolean()
 const { value: payLayer, open: showPayLayer, close: closePayLayer } = useBoolean()
-const { value: groupLayer, open: showGroupLayer, close: closeGroupLayer } = useBoolean()
 const { value: shareLayer, open: showShare, close: closeShare } = useBoolean()
 const { value: hejiLayer, open: showHejiLayer, close: closeHejiLayer } = useBoolean()
-// const { value: showLook, open: showLookLayer } = useBoolean()
 const { value: videoReport, open: showReport, close: closeReport } = useBoolean()
 const {
   data,
@@ -67,38 +64,6 @@ const {
   api: 'api/comments/list',
   params: { limit: 15, id: route.query.id },
 })
-
-// const {
-//   data: ticket,
-//   loading: loading_ticket,
-//   execute: getTickets,
-// } = useGtvFetch<any>({
-//   api: 'api/user/myMvTicket',
-//   params: {
-//     page: 1,
-//     type: 'init',
-//   },
-// })
-async function onUseTicket(ticket_id: number) {
-  paying.value = true
-  closePayLayer()
-  try {
-    const res = await __.$Api.Video.checkinTicket({
-      mv_id: route.query.id,
-      ticket_id,
-    })
-    paying.value = false
-    if (res.data && res.data.code === 0) {
-      onPay()
-    }
-    __.$Alert({
-      message: res.data?.msg ?? res.msg,
-    })
-  }
-  catch (error) {
-    paying.value = false
-  }
-}
 
 function onLoadComment(_item: any) {
   listData.value = listData.value.map((item) => {
@@ -168,7 +133,6 @@ function _showGroupLayer() {
     }
   })
 }
-const { onTip } = useAndroid()
 function _getComments() {
   return getComments({
     mv_id: route.query.id,
@@ -213,7 +177,6 @@ function onBack() {
   reset()
   // @ts-ignore
   data.value = {}
-  closeGroupLayer()
   commentInputValue.value = ''
   previewEnd.value = false
 }
@@ -280,7 +243,7 @@ const { onBeforeComment, reply, commentValue } = useComment()
       <xg-player
         v-else
         ref="playerRef"
-        :active="!!id && !groupLayer"
+        :active="!!id"
         :src="play_url"
         :poster="data.row?.cover_thumb_url"
         :preview-config="{
@@ -532,57 +495,21 @@ const { onBeforeComment, reply, commentValue } = useComment()
       :nickname="data.row?.user.nickname"
       @pay:success="onPay"
     >
-      <!-- <template v-if="ticket.length">
-        <p class="my-1 px-1 text-xl font-medium">
-          免费观影券
-        </p>
-        <div class="scroll-container !overflow-auto">
-          <dx-list
-            :loading="loading_ticket"
-            :empty-size="['2.3rem', '2rem']"
-            empty-tip="没有观影券？快去参加活动免费领取吧"
-            :is-empty="ticket.length === 0"
-          >
-            <div class="dx-list">
-              <tiket-item
-                v-for="(item, index) in ticket"
-                :key="index"
-                :item="item"
-                @click="onUseTicket(item.id)"
-              />
-            </div>
-            <template #empty>
-              <img class="!w-12 !object-contain" src="~/assets/images/guanying_empty.png">
-            </template>
-          </dx-list>
-        </div>
-      </template> -->
     </dx-buy-popup>
     <!-- 预览VIP提示框 -->
     <dx-share-popup v-model:show="shareLayer" type="mv" show-cancel />
-    <!-- 预览金币购买提示框 -->
-    <buy-popup v-model:show="buyLayer" :video-info="data.row" @submit="showPayLayer" />
-    <!-- <tags-popup v-model:show="tagsLayer" :name="tag" /> -->
     <collect-popup
       :id="id"
       v-model:show="hejiLayer"
       :list="data.topic_mv"
       :title="data.collect?.row?.title"
     />
-    <!-- <look-mv-popup v-model:show="showLook" :data="data.row" /> -->
     <!-- 举报 -->
     <video-report-popup
       v-model:show="videoReport"
       :list="reportTypeList"
       title="请选择投诉理由"
       @submit="addReport"
-    />
-
-    <group-popup
-      :id="id"
-      v-model:show="groupLayer"
-      :coins="data.row?.coins ?? 0"
-      @submit="onLike"
     />
   </div>
 </template>

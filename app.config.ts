@@ -115,11 +115,6 @@ export default defineAppConfig({
       meta: { bottom: true, keepalive: true },
     },
     {
-      name: 'lookmv',
-      path: '/lookmv',
-      meta: { title: '发布求片' },
-    },
-    {
       name: 'info',
       path: '/my/info',
       meta: { title: '设置' },
@@ -454,11 +449,6 @@ export default defineAppConfig({
       meta: { keepalive: true },
     },
     {
-      name: 'tiktok',
-      path: '/tiktok',
-      meta: { keepalive: true, bottom: true },
-    },
-    {
       name: 'danmei',
       path: '/danmei',
       meta: { keepalive: true, bottom: true },
@@ -467,11 +457,6 @@ export default defineAppConfig({
       name: 'danmei-tab-list',
       path: '/danmei/danmei-tab-list',
       meta: { title: '耽美' },
-    },
-    {
-      name: 'short-player',
-      path: '/short-player',
-      meta: { keepalive: true },
     },
     {
       name: 'ai-home',
@@ -492,11 +477,6 @@ export default defineAppConfig({
       name: 'publish-video',
       path: '/video/publish',
       meta: { title: '视频发布', keepalive: true },
-    },
-    {
-      name: 'edit-video',
-      path: '/video/edit',
-      meta: { title: '编辑视频', keepalive: true },
     },
     // 直播
     {
