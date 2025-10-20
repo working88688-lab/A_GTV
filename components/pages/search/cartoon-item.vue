@@ -38,9 +38,9 @@ function nav() {
         />
       </div>
       <div class="absolute left-0 right-0 bottom-0 h-[30px] linear-bg">
-        <div v-if="item?.views_count_str" class="absolute left-[4px] bottom-[4px] text-tiny flex items-center">
+        <div v-if="item?.rating" class="absolute left-[4px] bottom-[4px] text-tiny flex items-center">
           <img class="size-[16px] block" src="~/assets/images/resource/tab/ic-eyes.png" alt="浏览量">
-          <div>{{ item?.views_count_str }}</div>
+          <div>{{ $Utils.formatNumber(item?.rating) }}</div>
         </div>
       </div>
     </dx-cover>

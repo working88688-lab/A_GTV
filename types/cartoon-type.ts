@@ -13,6 +13,7 @@ export interface BaseCard {
   sub_tips?: string
   thumb_full: string
   is_finish: 0 | 1
+  rating?: string | number
 }
 
 export interface SeryItem {
