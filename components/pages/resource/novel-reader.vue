@@ -74,7 +74,7 @@ async function onRead() {
   try {
     story.value = {} as unknown as Novel
     loading.value = true
-    const { data } = await __.$Api.gtvNovel.read(params)
+    const { data } = await __.$Api.novel.read(params)
     story.value = {
       ...data,
     }

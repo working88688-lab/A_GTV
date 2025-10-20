@@ -6,15 +6,12 @@ export default defineAppConfig({
   version: '9.3.0',
   // 接口配置
   api: {
-    baseURL: 'https://api3.vzabrvru.xyz/pwa.php',
-    // baseURL: 'https://pwa.abriyezu.xyz/pwa.php',
-    gtvBaseURL: 'https://pwa.abriyezu.xyz/pwa.php',
+    baseURL: 'https://pwa.abriyezu.xyz/pwa.php',
     withCredentials: false,
-    version: '9.3.2',
-    gtvVersion: '4.0.0',
+    version: '4.0.0',
     timeout: 30000,
     contentType: 'application/x-www-form-urlencoded',
-    lines: ['https://api3.vzabrvru.xyz/pwa.php'],
+    lines: ['https://pwa.abriyezu.xyz/pwa.php'],
     // lines: ['https://pwa.gwayapi100.com/pwa.php'],
   },
   // 页面路由

@@ -14,13 +14,13 @@ async function onSubmit() {
     return __.$Toast(pageType.value === 1 ? '请填写兑换码' : '请填写邀请码')
   }
   const api = pageType.value === 1
-    ? __.$Api.createGtvApi({
+    ? __.$Api.createApi({
         url: 'api/system/exchange',
         axiosConfig: {
           successCode: 1,
         },
       })
-    : __.$Api.createGtvApi({
+    : __.$Api.createApi({
         url: 'api/users/invitation',
         axiosConfig: {
           successCode: 1,

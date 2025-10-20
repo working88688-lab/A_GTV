@@ -25,7 +25,7 @@ const { validate } = useValidator(
     useToastWhenError: false,
   },
 )
-const addFeeback = __.$Api.createGtvApi({
+const addFeeback = __.$Api.createApi({
   url: '/api/system/feedback_reward',
 })
 async function onSubmit() {
@@ -48,7 +48,7 @@ async function onSubmit() {
 
 // 获取类型
 function getType() {
-  __.$Api.gtvMy.getFeedbackTypes().then((res) => {
+  __.$Api.my.getFeedbackTypes().then((res) => {
     const { list } = res.data
     typeList.value = list
     // formState.type = list[0]?.id || ''

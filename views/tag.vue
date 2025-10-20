@@ -241,7 +241,6 @@ export default defineComponent({
       return (
         <dx-hoc-list
           class={['px-2.2', module.value.className]}
-          is-gtv={true}
           v-slots={slots}
           {...module.value.config?.(_params)}
         >

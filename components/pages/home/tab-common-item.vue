@@ -17,7 +17,7 @@ const mid_style_recommend = ref<any[]>([])
 
 const is_recommend = props.item.name === '推荐'
 
-const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetchGtvList<any>({
+const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetchList<any>({
   api: getCurrentTabData(props.item.api) as unknown as ApiLike,
   params: {
     sort,
@@ -44,7 +44,7 @@ const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetch
 
 // 获取数据
 function getCurrentTabData(url: string) {
-  return __.$Api.createGtvApi({ url, method: 'post' })
+  return __.$Api.createApi({ url, method: 'post' })
 }
 
 function fetchData() {

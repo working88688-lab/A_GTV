@@ -85,12 +85,12 @@ const globalStore = defineStore('global', {
         const __ = useNuxtApp()
 
         if (parallel) {
-          const [user, { data }] = await Promise.all([__.$Store.user.info(), __.$Api.gtvConfig.getConfig()])
+          const [user, { data }] = await Promise.all([__.$Store.user.info(), __.$Api.config.getConfig()])
           this.setConfigByKeys(data)
           return data
         }
         else {
-          const { data } = await __.$Api.gtvConfig.getConfig()
+          const { data } = await __.$Api.config.getConfig()
           this.setConfigByKeys(data)
 
           await __.$Store.user.info()

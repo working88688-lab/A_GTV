@@ -5,7 +5,6 @@
 <template>
   <div class="container">
     <dx-tab-view
-      :is-gtv="true"
       api="api/ai/list_face_cate"
       label-key="name"
       fields="list"
@@ -15,7 +14,6 @@
           class="dx-grid-2 px-2.2 gap-[9px]"
           api="api/ai/list_face_material"
           :params="{ cate_id: tab.id }"
-          :is-gtv="true"
         >
           <template #item="{ item }">
             <face-item :item="item" />

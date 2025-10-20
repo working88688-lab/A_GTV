@@ -53,7 +53,7 @@ const {
   loading,
   execute: fetchVideo,
   result,
-} = useGtvFetch<OriginalData>({
+} = useMyFetch<OriginalData>({
   api: API_MAP.detail[mvType.value],
   success() {
     useDb(mvType.value === '2' ? 'original' : 'cartoon', toRaw(data.value.detail))
@@ -68,7 +68,7 @@ const {
   isEmpty,
   refresh,
   reset,
-} = useFetchGtvList<CommentItem>({
+} = useFetchList<CommentItem>({
   api: API_MAP.comments[mvType.value],
   startRefreshEmptyData: true,
 })
@@ -130,7 +130,7 @@ function refreshComments() {
 async function onPay() {
   try {
     paying.value = true
-    const _api = __.$Api.createGtvApi({
+    const _api = __.$Api.createApi({
       url: API_MAP.buy[mvType.value],
     })
     const res = await _api({ id: data.value.detail.video_id })
@@ -173,7 +173,7 @@ function onComment() {
   if (!commentInputValue.value) {
     return __.$Toast('请输入内容')
   }
-  __.$Api.gtvOriginal.comment({
+  __.$Api.original.comment({
     mv_id: id.value,
     c_id: '',
     comment: commentInputValue.value,
@@ -206,13 +206,13 @@ function onBack() {
 
 // 获取投诉类型
 function getReportType() {
-  __.$Api.gtvVideo.getReportType().then((res) => {
+  __.$Api.video.getReportType().then((res) => {
     reportTypeList.value = res.data
   })
 }
 // 投诉
 function addReport(content: string) {
-  __.$Api.gtvVideo.videoReportPush({
+  __.$Api.video.videoReportPush({
     content,
     mv_id: id.value,
   }).then(() => {

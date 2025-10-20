@@ -8,7 +8,7 @@ const { post_sort_tab } = useGlobalStore()
 const tab_state = ref<number | string | undefined>(1)
 const tabs = ref<TabItem[]>([])
 const ads = ref<AdItem[]>([])
-const { data } = useGtvFetch<{list: {tab: [],ads:[]}}>({
+const { data } = useMyFetch<{list: {tab: [],ads:[]}}>({
   api: '/api/community/home',
   immediate: true,
   success() {
@@ -34,7 +34,6 @@ const { data } = useGtvFetch<{list: {tab: [],ads:[]}}>({
       <post-follow v-if="tab.type === 'follow'" />
       <dx-resource-list
         v-else
-        is-gtv
         use-page
         api="api/community/list_construct"
         :loading-when-refresh="false"

@@ -13,15 +13,13 @@ const props = withDefaults(
     defaultKey?: string
     tabProps?: TabsProps
     recKey?: string
-    isGtv?: boolean
     fields?: string
   }>(),
   {
     labelKey: 'title',
     defaultKey: 'current',
     recKey: 'recommend',
-    params: {},
-    isGtv: false,
+    params: {}
   },
 )
 
@@ -29,7 +27,7 @@ const { activeTab, duration, updateActiveTab } = useActiveTab({
   key: props.defaultKey,
 })
 
-const { data, loading, isError, result } = (props.isGtv ? useGtvFetch : useMyFetch)<TabItem[]>({
+const { data, loading, isError, result } = useMyFetch<TabItem[]>({
   api: props.api,
   immediate: true,
   params: props.params,

@@ -17,11 +17,11 @@ const showSet = ref(false)
 const isEmpty = ref(false)
 const router = useRouter()
 const route = useRoute()
-const readApi = __.$Api.createGtvApi({
+const readApi = __.$Api.createApi({
   url: '/api/manhua/read',
 })
 
-const { data, loading, execute } = useGtvFetch<CartoonData>({
+const { data, loading, execute } = useMyFetch<CartoonData>({
   api: '/api/manhua/detail',
   success() {
     data.value.series.forEach(item => {

@@ -66,7 +66,6 @@ onMounted(() => {
           <dx-hoc-list
             class="dx-grid-1 mt-[7.5px]"
             api="api/search/mv"
-            :is-gtv="true"
             :params="params"
           >
             <template #item="{ item, index, items }">
@@ -83,7 +82,6 @@ onMounted(() => {
           <dx-hoc-list
             class="dx-grid-1"
             api="api/search/topic"
-            :is-gtv="true"
             :params="params"
           >
             <template #item="{ item }">
@@ -96,7 +94,6 @@ onMounted(() => {
             v-if="searchValue"
             class="dx-grid-1"
             api="api/search/user"
-            :is-gtv="true"
             :params="{ kwy: searchValue }"
           >
             <template #item="{ item, index }">

@@ -1,20 +1,20 @@
-import gtvConfig from './modules/gtvConfig'
-import gtvHome from './modules/gtvHome'
-import gtvMy from './modules/gtvMy'
-import gtvNovel from './modules/gtvNovel'
-import gtvOriginal from './modules/gtvOriginal'
-import gtvUser from './modules/gtvUser'
-import gtvVideo from './modules/gtvVideo'
+import config from './modules/config'
+import home from './modules/home'
+import my from './modules/my'
+import novel from './modules/novel'
+import original from './modules/original'
+import user from './modules/user'
+import video from './modules/video'
 
 export default {
-  gtvUser,
-  gtvConfig,
+  user,
+  config,
   globalConfig: { method: 'post', url: '/api/home/getOpenAdsAndVersion', showError: false },
   uploadImage: { method: 'uploadImage', url: `/imgUpload.php` },
   uploadVideo: { method: 'uploadvideo', url: '/' },
-  gtvHome,
-  gtvVideo,
-  gtvMy,
-  gtvNovel,
-  gtvOriginal,
+  home,
+  video,
+  my,
+  novel,
+  original,
 }

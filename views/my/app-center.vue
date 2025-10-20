@@ -27,7 +27,7 @@ interface LocalState {
  */
 const __ = useNuxtApp()
 
-const { data: localState, loading } = useGtvFetch<LocalState>({
+const { data: localState, loading } = useMyFetch<LocalState>({
   api: 'api/system/appcenter',
   immediate: true,
 })

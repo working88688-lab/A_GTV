@@ -58,7 +58,7 @@ const userStore = defineStore('user', {
     info(): Promise<MyInfo> {
       const __ = useNuxtApp()
       return new Promise((resolve, reject) => {
-        __.$Api.gtvUser.info()
+        __.$Api.user.info()
           .then(({ data }) => {
             const globalStore = useGlobalStore()
             Reflect.deleteProperty(this.u, 'vip_level')
@@ -85,7 +85,7 @@ const userStore = defineStore('user', {
       const { data } = info
       const __ = useNuxtApp()
       return new Promise((resolve, reject) => {
-        __.$Api.gtvUser.login(data)
+        __.$Api.user.login(data)
 
           // 1. 设置TOKEN
           .then(({ data: { token, uuid } }) => {
@@ -121,7 +121,7 @@ const userStore = defineStore('user', {
     register({ data }: LoginInfn) {
       const __ = useNuxtApp()
       return new Promise((resolve, reject) => {
-        __.$Api.gtvUser.register(data)
+        __.$Api.user.register(data)
 
           // 1. 设置TOKEN
           .then(({ data: { token } }) => {
@@ -145,10 +145,10 @@ const userStore = defineStore('user', {
     update({ data }: LoginInfn) {
       const __ = useNuxtApp()
       return new Promise((resolve, reject) => {
-        __.$Api.gtvUser.updateInfo(data)
+        __.$Api.user.updateInfo(data)
 
           // 2. 获取信息
-          .then(() => __.$Api.gtvUser.info())
+          .then(() => __.$Api.user.info())
 
           // 3. 设置信息
           .then(({ data }) => {

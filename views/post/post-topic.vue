@@ -7,7 +7,7 @@ const banner_bg = ref<string | Blob>('')
 const route = useRoute()
 
 const { data, execute, loading } = useMyFetch<TopicItem>({
-  api: __.$Api.createGtvApi({ url: 'api/community/topic_detail', method: 'post' }),
+  api: __.$Api.createApi({ url: 'api/community/topic_detail', method: 'post' }),
 })
 
 const { key, activeTab } = useKeepAlive({
@@ -84,7 +84,6 @@ const { key, activeTab } = useKeepAlive({
             api="/api/community/list_post_by_topic_id"
             :params="{ tag: item.name, topic_id: route.query.id, size: 12 }"
             fields="post"
-            is-gtv
             :fetch-options="{ usePageSize: true }"
           >
             <template #item="{ item }">

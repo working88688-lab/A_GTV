@@ -47,7 +47,7 @@ const {
   execute,
   reset,
   refresh,
-} = useFetchGtvList<PromotionIncomeItem>({
+} = useFetchList<PromotionIncomeItem>({
   api: props.api,
   params: { },
   immediate: true,

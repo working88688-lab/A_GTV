@@ -1,8 +1,8 @@
 <script setup lang="ts">
 const __ = useNuxtApp()
 
-const { data, loading } = useGtvFetch<any>({
-  api: __.$Api.createGtvApi({ url: '/api/porngame/construct' }),
+const { data, loading } = useMyFetch<any>({
+  api: __.$Api.createApi({ url: '/api/porngame/construct' }),
   immediate: true,
 })
 const activeTab = ref(0)
@@ -24,7 +24,6 @@ const activeTab = ref(0)
         :tabs="data.flags.map((item: Record<string, any>) => ({ name: item.key, title: item.name }))"
         :params="{ ...tab.api_params, size: 12 }"
         :show-top-banner="false"
-        :is-gtv="true"
         fields="list"
       >
         <template #config>

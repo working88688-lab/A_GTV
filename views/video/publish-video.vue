@@ -56,7 +56,7 @@ const { validate } = useValidator(
 const {
   data: topics,
   loading,
-} = useGtvFetch<VideoPreUpload>({
+} = useMyFetch<VideoPreUpload>({
   api: '/api/mv/preUpload',
   immediate: true,
   success() { },
@@ -87,7 +87,7 @@ function submit() {
   formRef.value?.submit()
 }
 async function onSubmit() {
-  const createSubmit = __.$Api.createGtvApi({
+  const createSubmit = __.$Api.createApi({
     url: '/api/mv/upload',
     axiosConfig: {
       showSuccess: true,

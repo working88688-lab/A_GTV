@@ -16,7 +16,7 @@ const tabs: TabItem[] = [
   { title: '未通过', status: 'refuse', props: { isLink: false } },
 ]
 
-const { data: profit, execute } = useGtvFetch<IncomeItem>({
+const { data: profit, execute } = useMyFetch<IncomeItem>({
   api: '/api/videoincome/postProfit',
   immediate: true,
   success(){
@@ -57,7 +57,6 @@ const { key, activeTab } = useKeepAlive(
         <dx-hoc-list
           api="/api/community/my_post"
           :params="{ stat: tab.status }"
-          :is-gtv="true"
           fields="post"
         >
           <template #item="{ item }">

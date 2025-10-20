@@ -8,7 +8,7 @@ const __ = useNuxtApp()
 const selectItem = ref<VipItem>()
 const { value: payLayer, open: showPay } = useBoolean()
 // const { value: withdrawLayer, open: showWithdraw } = useBoolean()
-const { data, loading, execute, result } = useGtvFetch<{
+const { data, loading, execute, result } = useMyFetch<{
   user: UserInfo
   desc: string
   list: {

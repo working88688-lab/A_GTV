@@ -96,7 +96,6 @@ export default defineComponent({
       comic: {
         config: (_params = {}) => ({
           api: '/api/manhua/cat_list',
-          isGtv: true,
           params: {
             size: 18,
             ...get_common_sort_route_query(),
@@ -170,7 +169,6 @@ export default defineComponent({
           class={['px-1', module.value.className]}
           v-slots={slots}
           {...module.value.config?.(_params)}
-          is-gtv={true}
         >
         </dx-hoc-list>
       )

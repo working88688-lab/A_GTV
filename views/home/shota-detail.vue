@@ -18,7 +18,7 @@ const scrollPosition = ref({
   3: 0,
   4: 0,
 })
-const { listData, execute, loading, refresh, isEnd, isEmpty } = useFetchGtvList<any>({
+const { listData, execute, loading, refresh, isEnd, isEmpty } = useFetchList<any>({
   api: 'api/tab/index',
   params: {},
   success() {

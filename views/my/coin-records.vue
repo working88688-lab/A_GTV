@@ -3,7 +3,7 @@
 
 <template>
   <div class="container">
-    <dx-hoc-list api="api/users/consume_log" :is-gtv="true" class="px-1.5">
+    <dx-hoc-list api="api/users/consume_log" class="px-1.5">
       <template #item="{ item }">
         <div class="oder_item">
           <div class="flex_row shouru">

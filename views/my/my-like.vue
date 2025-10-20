@@ -111,7 +111,6 @@ const { key, activeTab } = useKeepAlive({
           v-if="key"
           :class="tab.className"
           :api="tab.api"
-          :is-gtv="true"
           :fields="tab.fields"
           :params="tab.params"
         >

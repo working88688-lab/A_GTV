@@ -10,7 +10,7 @@ const body = ref<any>({
   item: [],
 })
 
-const { listData, loading, refresh, isEmpty, isEnd, result } = useFetchGtvList<any>({
+const { listData, loading, refresh, isEmpty, isEnd, result } = useFetchList<any>({
   api: '/api/tabnew/list_discovery',
   params: {
     size: 20,

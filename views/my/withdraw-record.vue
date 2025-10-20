@@ -21,7 +21,7 @@
 
 <script setup lang="ts">
 const __ = useNuxtApp()
-const { listData, loading, isEnd, isEmpty, execute } = useFetchGtvList<any>({
+const { listData, loading, isEnd, isEmpty, execute } = useFetchList<any>({
   api: '/api/users/myWithDrawList',
   immediate: true
 })

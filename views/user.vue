@@ -12,7 +12,7 @@ const {
   data: userInfo,
   loading,
   execute: getUserInfo,
-} = useGtvFetch<UserInfo>({
+} = useMyFetch<UserInfo>({
   api: '/api/users/getUserHome',
   params: {
     to_uid: uid.value,
@@ -34,7 +34,7 @@ const {
   result: buysResult,
   reset: restBuys,
   refresh: refreshBuys,
-} = useFetchGtvList<VideoItem>({
+} = useFetchList<VideoItem>({
   api: 'api/users/buys',
   params: {
     uid: uid.value,
@@ -48,7 +48,7 @@ const {
   execute: collectMore,
   reset: restCollects,
   refresh: refreshCollects,
-} = useFetchGtvList<VideoItem>({
+} = useFetchList<VideoItem>({
   api: 'api/users/likes',
   params: {
     uid: uid.value,
@@ -64,7 +64,7 @@ const {
   result: videosResult,
   reset: restVideos,
   refresh: refreshVideos,
-} = useFetchGtvList<VideoItem>({
+} = useFetchList<VideoItem>({
   api: '/api/users/videos',
   params: {
     uid: uid.value,
@@ -79,7 +79,7 @@ const {
   execute: episodesMore,
   reset: restEpisodes,
   refresh: refreshEpisodes,
-} = useFetchGtvList<DanMeiItem>({
+} = useFetchList<DanMeiItem>({
   api: '/api/usertopic/list_topic',
   params: {
     uid: uid.value,
@@ -94,7 +94,7 @@ const {
   execute: postMore,
   reset: restPosts,
   refresh: refreshPosts,
-} = useFetchGtvList<PostItem>({
+} = useFetchList<PostItem>({
   api: '/api/community/listPost',
   params: {
     uid: uid.value,

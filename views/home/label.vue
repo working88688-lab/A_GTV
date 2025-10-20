@@ -33,7 +33,6 @@ useKeepAlive({
             construct_id: route.query.construct_id,
             sort: item.sort,
           }"
-          :is-gtv="true"
           class="dx-grid-2 px-2.2"
         >
           <template #item="{ item: el }">

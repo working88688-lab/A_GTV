@@ -4,7 +4,6 @@
 <template>
   <dx-resource-list
     api="/api/manhua/index"
-    is-gtv
   >
     <template #config="{ data }">
       <div class="my-1 flex items-center justify-around">

@@ -3,7 +3,7 @@ const tab_state = ref(0)
 const {
   data,
   execute: fetchData,
-} = useGtvFetch({
+} = useMyFetch({
   api: '/api/community/follow_topics'
 })
 </script>
@@ -20,7 +20,6 @@ const {
   >
     <van-tab title="用户" :key="0" name="0">
       <dx-resource-list
-        is-gtv
         use-page
         api="/api/community/follow_user_post"
         :loading-when-refresh="false"

@@ -4,7 +4,6 @@
       label-key="name"
       gap="18px"
       api="/api/tabnew/index"
-      :is-gtv="true"
     >
       <!--  api="api/tab/listv1" api/tab/index -->
       <template #tab="{ tab }">

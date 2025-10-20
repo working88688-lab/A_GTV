@@ -66,7 +66,7 @@ async function onPayTicket() {
 
   try {
     const api = typeof props.api === 'string'
-      ? __.$Api.createGtvApi({ url: props.ticketApi, axiosConfig: {
+      ? __.$Api.createApi({ url: props.ticketApi, axiosConfig: {
           showError: false,
           throwError: false,
         } })
@@ -106,7 +106,7 @@ async function onPay() {
 
   try {
     const api = typeof props.api === 'string'
-      ? __.$Api.createGtvApi({ url: props.api, axiosConfig: {
+      ? __.$Api.createApi({ url: props.api, axiosConfig: {
           showError: false,
           throwError: false,
         } })

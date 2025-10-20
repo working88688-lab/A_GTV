@@ -25,7 +25,7 @@ const creatorBtnDisabled = computed(() => {
   return conditionList.value.filter(it => it.reached === 0).length > 0 || isCreator.value
 })
 
-const { loading, execute } = useGtvFetch<CreatorConfig>({
+const { loading, execute } = useMyFetch<CreatorConfig>({
   api: '/api/creator/preCheck',
   immediate: true,
   success(res) {
@@ -33,7 +33,7 @@ const { loading, execute } = useGtvFetch<CreatorConfig>({
   },
 })
 
-const apply = __.$Api.createGtvApi({
+const apply = __.$Api.createApi({
   url: '/api/creator/apply',
 })
 async function onSubmit() {
@@ -49,7 +49,7 @@ async function onSubmit() {
 }
 
 // 获取制片人信息
-const creatorInfo = __.$Api.createGtvApi({
+const creatorInfo = __.$Api.createApi({
   url: '/api/creator/info',
   axiosConfig: {
     showSuccess: false,

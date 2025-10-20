@@ -49,7 +49,6 @@ const { key, activeTab } = useKeepAlive({
           <dx-search @search="search" />
           <dx-hoc-list
             :api="tab.api"
-            :is-gtv="true"
             :filter="filter"
             class="dx-grid-2 px-2.2 gap-[7px]"
           >

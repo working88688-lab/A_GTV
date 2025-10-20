@@ -13,7 +13,7 @@ const { setMetaTitle, setNavbarTitle } = useNavbarTitle()
 
 const { cache } = storeToRefs(useDynamicStore())
 
-const { data, execute } = useGtvFetch<any>({
+const { data, execute } = useMyFetch<any>({
   api: 'api/ai/pre_face',
 })
 

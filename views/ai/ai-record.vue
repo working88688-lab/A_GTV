@@ -69,7 +69,6 @@ const { key, activeTab } = useKeepAlive({
           class="dx-grid-2"
           api="api/ai/my_face"
           :params="tab.params"
-          :is-gtv="true"
         >
           <template #item="{ item }">
             <div>

@@ -3,7 +3,7 @@ import type { DanMeiCatItem } from '~/types'
 
 const router = useRouter()
 const nowData = ref()
-const { execute, loading, refresh, result, isEmpty } = useFetchGtvList<any>({
+const { execute, loading, refresh, result, isEmpty } = useFetchList<any>({
   api: '/api/drama/index',
   fields: 'data',
   success() {

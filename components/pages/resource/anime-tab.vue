@@ -2,7 +2,6 @@
   <dx-resource-list
     api="/api/cartoon/construct"
     fields="list"
-    is-gtv
   >
     <template #config="{ data }">
       <div class="my-1 flex items-center justify-around">

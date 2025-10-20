@@ -16,7 +16,7 @@ const {
   data: pageData,
   execute,
   loading,
-} = useGtvFetch<StoryData>({
+} = useMyFetch<StoryData>({
   api: '/api/story/detail',
   success() {
     useDb('novels', toRaw(pageData.value))
@@ -26,7 +26,7 @@ const {
   data,
   execute: recommend,
   loading: recLoading,
-} = useGtvFetch<{ list: Array<Novel> }>({
+} = useMyFetch<{ list: Array<Novel> }>({
   api: '/api/story/recommend',
   success() {},
 })
@@ -50,7 +50,7 @@ function updateRead() {
     }
   }
 }
-const liking = __.$Api.createGtvApi({
+const liking = __.$Api.createApi({
   url: '/api/story/liking',
 })
 async function onLike() {
@@ -77,7 +77,7 @@ async function handleVipAction() {
 function onAlldirectory() {
   showAllDirectory.value = true
 }
-const buy = __.$Api.createGtvApi({
+const buy = __.$Api.createApi({
   url: '/api/story/buy',
 })
 function handleFreeAction(index: number) {

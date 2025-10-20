@@ -13,7 +13,7 @@ const {
   data: pageData,
   execute,
   loading,
-} = useGtvFetch<ImageData>({
+} = useMyFetch<ImageData>({
   api: 'api/image/detail',
   success() {
     useDb('images', toRaw(pageData.value))
@@ -25,7 +25,7 @@ function handleVipAction() {
   showShare()
 }
 
-const buy = __.$Api.createGtvApi({
+const buy = __.$Api.createApi({
   url: 'api/image/buy',
   axiosConfig: {
     showSuccess: true,

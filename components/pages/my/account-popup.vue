@@ -103,8 +103,8 @@ const formState = reactive({
 const onClose = () => {
   emit('update:show', false)
 }
-const { data: accountList, execute } = useGtvFetch<AcountInfo[]>({
-  api: __.$Api.gtvUser.getAccount
+const { data: accountList, execute } = useMyFetch<AcountInfo[]>({
+  api: __.$Api.user.getAccount
 })
 
 const { validate } = useValidator({
@@ -128,7 +128,7 @@ const { validate } = useValidator({
 const onAddAcount = async () => {
   try {
     await validate(formState)
-    await __.$Api.gtvUser.addAccount(formState)
+    await __.$Api.user.addAccount(formState)
     formState.account = ''
     formState.account_bank = ''
     formState.name = ''
@@ -169,7 +169,7 @@ const onDeleteItem = async () => {
     message: '是否删除当前账户',
     closeOnClickOverlay: true
   })
-  await __.$Api.gtvUser.delAccount({
+  await __.$Api.user.delAccount({
     id
   })
   execute()

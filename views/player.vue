@@ -32,7 +32,7 @@ const {
   loading,
   execute: fetchVideo,
   result,
-} = useGtvFetch<MvData>({
+} = useMyFetch<MvData>({
   api: 'api/mvnew/detail',
   useShallowRef: false,
   params: { id: route.query.id },
@@ -60,7 +60,7 @@ const {
   isEmpty,
   isEnd,
   refresh,
-} = useFetchGtvList<CommentItem>({
+} = useFetchList<CommentItem>({
   api: 'api/comments/list',
   params: { limit: 15, id: route.query.id },
 })
@@ -117,7 +117,7 @@ function onPay() {
 }
 
 function _showGroupLayer() {
-  __.$Api.gtvVideo.toggleLike({
+  __.$Api.video.toggleLike({
     id: id.value,
   }).then((res) => {
     if (!res.data)
@@ -149,7 +149,7 @@ function onComment() {
   if (!commentInputValue.value) {
     return __.$Toast('请输入内容')
   }
-  __.$Api.Video.pushComment({
+  __.$Api.video.pushComment({
     mv_id: id.value,
     c_id: '',
     comment: commentInputValue.value,
@@ -182,7 +182,7 @@ function onBack() {
 }
 // 获取推荐
 function getRecommendList(id: any) {
-  __.$Api.gtvVideo.getVideoDetailRecommend({
+  __.$Api.video.getVideoDetailRecommend({
     id,
   }).then((res) => {
     recommendList.value = res.data.list
@@ -190,13 +190,13 @@ function getRecommendList(id: any) {
 }
 // 获取投诉类型
 function getReportType() {
-  __.$Api.gtvVideo.getReportType().then((res) => {
+  __.$Api.video.getReportType().then((res) => {
     reportTypeList.value = res.data
   })
 }
 // 投诉
 function addReport(content: string) {
-  __.$Api.gtvVideo.videoReportPush({
+  __.$Api.video.videoReportPush({
     content,
     mv_id: id.value,
   }).then(() => {

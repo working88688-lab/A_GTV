@@ -53,7 +53,7 @@ const { validate } = useValidator({
 })
 const { value: loading, open: showLoading, close: hideLoading } = useBoolean()
 
-const updatePwd = __.$Api.createGtvApi({
+const updatePwd = __.$Api.createApi({
   url: 'api/users/changePassword',
 })
 async function onSubmit(type) {

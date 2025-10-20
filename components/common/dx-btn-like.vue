@@ -58,7 +58,7 @@ const localLikes = ref(props.likes || 0)
 
 const _api
   = typeof props.api === 'string'
-    ? (__.$Api.createGtvApi({ url: props.api, method: 'post', axiosConfig: props.axiosConfig }) as unknown as ApiLike)
+    ? (__.$Api.createApi({ url: props.api, method: 'post', axiosConfig: props.axiosConfig }) as unknown as ApiLike)
     : props.api
 
 const fontSize = computed(() => {

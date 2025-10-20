@@ -14,7 +14,7 @@ const {
   data: detail,
   loading,
   execute: fetch_data,
-} = useGtvFetch<GameDetail>({
+} = useMyFetch<GameDetail>({
   api: 'api/porngame/detail',
   success() {
     useDb('games', toRaw(detail.value.detail))
@@ -29,7 +29,7 @@ const {
   execute: fetch_comments,
   refresh,
   reset,
-} = useFetchGtvList<CommentItem>({
+} = useFetchList<CommentItem>({
   api: 'api/porngame/comment_list',
 })
 

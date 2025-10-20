@@ -109,7 +109,6 @@ const { key } = useKeepAlive({})
         v-if="key && module"
         ref="list"
         :key="module.key?.()"
-        is-gtv
         class="px-1"
         :use-watch="false"
         :class="module.className"

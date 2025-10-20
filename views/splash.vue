@@ -68,7 +68,7 @@ onMounted(() => {
   const affCode = getUrlParams(aff_code)
 
   if (affCode && !__.$Store.user.u.invited_by) {
-    const invitation = __.$Api.createGtvApi({
+    const invitation = __.$Api.createApi({
       url: '/api/users/invitation',
       axiosConfig: {
         showError: false,

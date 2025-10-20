@@ -37,7 +37,7 @@ function onSearch(val: string) {
 }
 
 function getData() {
-  __.$Api.gtvHome.getSearchHot().then((res: Result<SearchHotRes>) => {
+  __.$Api.home.getSearchHot().then((res: Result<SearchHotRes>) => {
     state.category = res.data.list as SearchCategoryItem[]
   })
 }

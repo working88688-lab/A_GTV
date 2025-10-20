@@ -23,7 +23,7 @@ const {
   data,
   loading,
   execute: fetch_data,
-} = useGtvFetch<{ads: any[], data: PostItem}>({
+} = useMyFetch<{ads: any[], data: PostItem}>({
   api: '/api/community/post_detail_by_id',
   success() {
     detail.value = data.value.data
@@ -38,7 +38,7 @@ const {
   isEnd,
   execute: fetch_comments,
   refresh,
-} = useFetchGtvList<CommentItem>({
+} = useFetchList<CommentItem>({
   api: '/api/community/list_commentsnew',
 })
 

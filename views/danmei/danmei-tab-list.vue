@@ -5,7 +5,7 @@ const globalStore = useGlobalStore()
 
 const affect = ref(false)
 const data = ref()
-const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetchGtvList<any>({
+const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetchList<any>({
   api: '/api/drama/getByType',
   params: {
     type: route.query.type

@@ -15,7 +15,7 @@ const { value: showBuy, open: open_Buy } = useBoolean()
 
 useNavbarTitle()
 
-const { data, loading, execute } = useGtvFetch<CartoonData>({
+const { data, loading, execute } = useMyFetch<CartoonData>({
   api: '/api/manhua/detail',
   success() {
     data.value.series.forEach(item => {
@@ -30,7 +30,7 @@ const {
   reset: _refresh,
   loading: loadingDirs,
   refresh: refreshRecommends,
-} = useFetchGtvList<CartoonData>({
+} = useFetchList<CartoonData>({
   api: '/api/manhua/recommend'
 })
 

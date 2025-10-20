@@ -21,7 +21,7 @@ const { u: user } = userStore
 const recommendList = ref<VideoItem[]>()
 const { value: reward, open: showReward, close: closeReward } = useBoolean()
 
-const { data, loading, execute: fetchVideo } = useGtvFetch<LiveDetail>({
+const { data, loading, execute: fetchVideo } = useMyFetch<LiveDetail>({
   api: 'api/live/detail',
   params: {
     id: route.query.id,
@@ -50,7 +50,7 @@ const maskVisible = computed(() => {
 
 // 获取推荐
 function getRecommendList(id: any) {
-  __.$Api.gtvVideo.getVideoDetailRecommend({
+  __.$Api.video.getVideoDetailRecommend({
     id,
   }).then((res: any) => {
     recommendList.value = res.data.list
@@ -114,7 +114,7 @@ function sendBarrage() {
 const {
   data: sao,
   execute: saoExcute,
-} = useGtvFetch<SaoItem[]>({
+} = useMyFetch<SaoItem[]>({
   api: 'comments/saoTalk',
 })
 function createComments() {
@@ -149,7 +149,7 @@ function beforePay() {
 }
 
 // 打赏
-const rewardApi = __.$Api.createGtvApi({
+const rewardApi = __.$Api.createApi({
   url: 'api/live/reward',
   axiosConfig: {
     showError: true,
@@ -409,7 +409,6 @@ onBeforeRouteUpdate(async (to) => {
         :pullup="false"
         api="api/live/recommend"
         :params="{ id: route.query.id }"
-        :is-gtv="true"
       >
         <template #item="{ item }">
           <live-item :key="item.id" replace :item />

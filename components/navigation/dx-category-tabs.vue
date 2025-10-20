@@ -1,6 +1,6 @@
 <script setup lang="tsx">
 import { useThrottleFn } from '@vueuse/core'
-import { useGtvFetch } from '~/composables/use-fetch'
+import { useMyFetch } from '~/composables/use-fetch'
 
 interface TabField {
   name: string
@@ -28,7 +28,7 @@ const priority: Record<string, number> = {
 }
 
 if (props.api) {
-  const { data } = useGtvFetch<any>({
+  const { data } = useMyFetch<any>({
     api: props.api,
     immediate: true,
     success() {

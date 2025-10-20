@@ -5,7 +5,7 @@ import { useClipboard } from '@vueuse/core'
 const __ = useNuxtApp()
 const route = useRoute()
 
-const { listData, loading, refresh, isEmpty, isEnd } = useFetchGtvList<RechargeItem>({
+const { listData, loading, refresh, isEmpty, isEnd } = useFetchList<RechargeItem>({
   api: 'api/p/orderList',
   immediate: true,
   params: {

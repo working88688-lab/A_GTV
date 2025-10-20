@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const __ = useNuxtApp()
 
-const { listData, loading, execute, isEmpty, isEnd } = useFetchGtvList<any>({
+const { listData, loading, execute, isEmpty, isEnd } = useFetchList<any>({
   api: 'api/proxy/userInviteList',
   immediate: true,
 })

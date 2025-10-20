@@ -7,9 +7,6 @@
 
 import type { FetchOption, Result } from '~/types'
 
-export function useGtvFetch<T>(options: FetchOption) {
-  return useMyFetch<T>(options, true)
-}
 export function useMyFetch<T>({
   api: _api,
   fields,
@@ -19,13 +16,13 @@ export function useMyFetch<T>({
   routeQueries,
   useShallowRef = false,
   axiosConfig,
-}: FetchOption, isGtv = false) {
+}: FetchOption) {
   const loading = ref(false) // 请求中
   const data = useShallowRef ? shallowRef<T>({} as unknown as T) : ref<T>({} as unknown as T) // 当前请求结果
   const result = useShallowRef ? ref<Result<T>>() : shallowRef<Result<T>>()
   const __ = useNuxtApp()
   const isError = ref(false)
-  const http = isGtv ? __.$Api.createGtvApi : __.$Api.createApi
+  const http = __.$Api.createApi
   const api
   = typeof _api === 'string'
     ? http({ url: _api, method: 'post', axiosConfig })

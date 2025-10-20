@@ -20,7 +20,6 @@ const props = withDefaults(
     tabs?: SortTab[]
     sortKey?: string
     active?: boolean
-    isGtv?: boolean
     usePage?: boolean
     fields?: string
   }>(),
@@ -30,7 +29,6 @@ const props = withDefaults(
     showTopRunner: true,
     sortKey: 'sort',
     usePage: false,
-    isGtv: false,
     fields: 'data'
   },
 )
@@ -64,7 +62,7 @@ const {
   isEmpty,
   effect,
   isReady,
-} = (props?.isGtv ? useFetchGtvList : useFetchList)<any>({
+} = useFetchList<any>({
   api: props.api,
   immediate: true,
   params: merge_params(),

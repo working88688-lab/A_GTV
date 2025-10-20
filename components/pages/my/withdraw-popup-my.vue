@@ -27,7 +27,7 @@ const params = reactive<{
   name: ''
 })
 
-const { data: info, execute } = useGtvFetch<{income: any}>({
+const { data: info, execute } = useMyFetch<{income: any}>({
   api: '/api/proxy/userMoney'
 })
 
@@ -74,7 +74,7 @@ const onWithdraw = async () => {
       withdraw_amount: Number(withdraw_amount),
       withdraw_account
     })
-    await __.$Api.gtvUser.withdraw({
+    await __.$Api.user.withdraw({
       withdraw_amount,
       withdraw_account,
       withdraw_from,

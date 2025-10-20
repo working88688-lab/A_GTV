@@ -18,7 +18,7 @@ const rank = ref<RankItem[]>([])
 
 const is_recommend = props.item.name === '推荐'
 
-const { listData, execute, loading, refresh, result, isEnd, page } = useFetchGtvList<any>({
+const { listData, execute, loading, refresh, result, isEnd, page } = useFetchList<any>({
   api: getCurrentTabData(props.item.api) as unknown as ApiLike,
   params: {
     ...(props.item?.params ?? {}),
@@ -57,7 +57,7 @@ const { listData, execute, loading, refresh, result, isEnd, page } = useFetchGtv
 
 // 获取数据
 function getCurrentTabData(url: string) {
-  return __.$Api.createGtvApi({ url, method: 'post' })
+  return __.$Api.createApi({ url, method: 'post' })
 }
 // huan
 function handlePage(item: RecommendList) {
@@ -67,7 +67,7 @@ function handlePage(item: RecommendList) {
     tabId: item.tabId,
     page: page.page,
   }
-  __.$Api.gtvHome.getHomeByCat(params).then((res) => {
+  __.$Api.home.getHomeByCat(params).then((res) => {
     // console.log(res);
     const { list } = res.data
     if (list.length) {

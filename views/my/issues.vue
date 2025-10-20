@@ -3,7 +3,7 @@ const __ = useNuxtApp()
 const selectItem = ref<any>({})
 const { config } = storeToRefs(useGlobalStore())
 const { value: layer, open: showLayer, close: closeLayer } = useBoolean()
-const { data } = useGtvFetch<any>({
+const { data } = useMyFetch<any>({
   api: '/api/helper/list',
   immediate: true,
 })

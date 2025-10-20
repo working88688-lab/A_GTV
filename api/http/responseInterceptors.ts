@@ -7,11 +7,11 @@ import type { NuxtApp } from '#app'
 import type { AxiosResponse } from 'axios'
 
 // 响应结果处理
-export function resConfig(res: AxiosResponse, isGtv=false, { $CryptoData, $Toast }: NuxtApp) {
+export function resConfig(res: AxiosResponse, { $CryptoData, $Toast }: NuxtApp) {
   const { data, status, config } = res
   const { showError = true, showSuccess = false, throwError = true, successCode = 200 } = config
   if (status === 200 && data.data && data.errcode === 0) {
-    const decryptData = $CryptoData.Decrypt(data.data, isGtv)
+    const decryptData = $CryptoData.Decrypt(data.data)
     if (import.meta.env.VITE_MODE === 'debug' || import.meta.env.DEV) {
       // @ts-ignore
       console.log(

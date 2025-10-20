@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ForumItem } from '@types'
 import type { FormInstance, UploaderFileListItem } from 'vant'
-import {useGtvFetch} from "~/composables/use-fetch";
+import {useMyFetch} from "~/composables/use-fetch";
 
 const __ = useNuxtApp()
 const route = useRoute()
@@ -47,7 +47,7 @@ const { validate } = useValidator(
   },
 )
 
-const createPost = __.$Api.createGtvApi({
+const createPost = __.$Api.createApi({
   url: 'api/community/post',
   axiosConfig: {
     showError: true,
@@ -131,7 +131,7 @@ const {
   data: topics,
   execute,
   loading,
-} = useGtvFetch<ForumItem[]>({
+} = useMyFetch<ForumItem[]>({
   api: '/api/community/topics',
 })
 function onOpen() {

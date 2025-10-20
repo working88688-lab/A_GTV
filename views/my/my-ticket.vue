@@ -36,7 +36,7 @@ const { key, activeTab } = useKeepAlive({
   },
 })
 
-const { listData, loading, isEmpty, isEnd, execute, result, reset, refresh } = useFetchGtvList<TicketItem>({
+const { listData, loading, isEmpty, isEnd, execute, result, reset, refresh } = useFetchList<TicketItem>({
   api: '/api/users/myMvTicket',
   params: {
     type: tabList[activeTab.value].id,

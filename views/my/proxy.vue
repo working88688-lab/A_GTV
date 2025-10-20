@@ -26,7 +26,7 @@ const __ = useNuxtApp()
 const { config } = storeToRefs(useGlobalStore())
 
 const { value: withdrawLayer, open: showWithdraw } = useBoolean()
-const { data } = useGtvFetch<ProxyData>({
+const { data } = useMyFetch<ProxyData>({
   api: 'api/users/yqzq',
   immediate: true,
 })

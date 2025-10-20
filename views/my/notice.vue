@@ -58,7 +58,7 @@ const {
   execute,
   reset,
   refresh,
-} = useFetchGtvList<NoticeItem>({
+} = useFetchList<NoticeItem>({
   api: 'api/message/mine',
   params: { }
 })

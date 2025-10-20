@@ -8,7 +8,7 @@ const fileRef = ref()
 const scrollerRef = ref()
 
 const message = ref<Feedback[]>([])
-const { listData, refresh, loading, setPage, isEmpty } = useFetchGtvList<Feedback>({
+const { listData, refresh, loading, setPage, isEmpty } = useFetchList<Feedback>({
   api: 'api/helper/feedList',
   immediate: true,
   params: {
@@ -53,7 +53,7 @@ async function onSetCover(event: Event) {
   }
 }
 
-const feeding = __.$Api.createGtvApi({
+const feeding = __.$Api.createApi({
   url: 'api/helper/feedSave',
   axiosConfig: {
     successCode: 1,

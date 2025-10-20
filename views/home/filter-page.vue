@@ -16,7 +16,7 @@ const defaultCategory = ref<HomeCategoryItem>({
   value: route.query.value as string || '',
 })
 
-const { execute, loading, refresh, result, isEnd, isEmpty } = useFetchGtvList<any>({
+const { execute, loading, refresh, result, isEnd, isEmpty } = useFetchList<any>({
   api: ['api/drama/filtertopic', 'api/mvnew/filtermv'][pageType.value],
   params: {},
   success() {

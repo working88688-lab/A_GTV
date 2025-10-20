@@ -121,7 +121,7 @@ const {
   execute,
   reset,
   refresh,
-} = useFetchGtvList<any>({
+} = useFetchList<any>({
   api: 'api/message/list',
   params: { 
     type: route.query.type,

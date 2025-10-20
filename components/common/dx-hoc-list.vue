@@ -27,7 +27,6 @@ const props = withDefaults(
     success?: (...args: any[]) => void
     useWatch?: boolean
     fetchOptions?: FetchListOption
-    isGtv?: boolean
   }>(),
   {
     params: undefined,
@@ -43,8 +42,7 @@ const props = withDefaults(
     useWatch: true,
     fields: 'list',
     filter: undefined,
-    fetchOptions: () => ({}),
-    isGtv: false,
+    fetchOptions: () => ({})
   },
 )
 
@@ -69,7 +67,7 @@ const {
   page,
   effect,
   refreshing,
-} = (props.isGtv ? useFetchGtvList : useFetchList)<any>({
+} = useFetchList<any>({
   api: props.api,
   fields: props.fields,
   params: props.params,

@@ -17,7 +17,6 @@ function onClickCell(index: number) {
       gap="0px"
       default-key="isDefault"
       api="/api/live/nav"
-      :is-gtv="true"
     >
       <template #tab="{ tab }">
         <dx-hoc-list
@@ -26,7 +25,6 @@ function onClickCell(index: number) {
           fields="lives"
           class="dx-grid-2 mt-1"
           :params="{ id: tab.id }"
-          :is-gtv="true"
         >
           <template #nav="{ data }">
             <dx-ads v-if="data?.banners?.length" class="px-2.2 mt-1" :list="data?.banners ?? []" />
@@ -41,7 +39,6 @@ function onClickCell(index: number) {
           fields="themes"
           class="mt-1"
           :params="{ id: tab.id }"
-          :is-gtv="true"
         >
           <template #nav="{ data }">
             <dx-ads class="mb-1 px-1" :list="data?.banners ?? []" />

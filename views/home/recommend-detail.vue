@@ -5,7 +5,7 @@ const globalStore = useGlobalStore()
 const affect = ref(false)
 const videoList = ref<any[]>([])
 
-const { listData, execute, loading, refresh, result, isEnd, isEmpty, page } = useFetchGtvList<any>({
+const { listData, execute, loading, refresh, result, isEnd, isEmpty, page } = useFetchList<any>({
   api: '/api/mvnew/listOfTab',
   params: {
     tabId: route.query.tabId,

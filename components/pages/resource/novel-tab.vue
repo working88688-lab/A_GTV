@@ -13,7 +13,6 @@ const props = defineProps<{
     :api="props.api"
     fields="data"
     :pullup="false"
-    :is-gtv="true"
   >
     <template #header="{ data }">
       <dx-ads class="px-1.5" :list="data?.ads ?? []" />

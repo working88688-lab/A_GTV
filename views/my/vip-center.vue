@@ -14,7 +14,7 @@ const isFixed = computed(() => {
   return scrollTop.value > 40
 })
 
-const { data, loading, execute } = useGtvFetch<{
+const { data, loading, execute } = useMyFetch<{
   list: { online: VipItem[] }
   privilege: any[]
   product_vip_text: string

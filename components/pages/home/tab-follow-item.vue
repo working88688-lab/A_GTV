@@ -9,7 +9,7 @@ const props = defineProps<{
 
 const __ = useNuxtApp()
 
-const { listData, execute, loading, refresh, isEnd } = useFetchGtvList<any>({
+const { listData, execute, loading, refresh, isEnd } = useFetchList<any>({
   api: getCurrentTabData(props.item.api) as unknown as ApiLike,
   params: {
     ...(props.item?.params ?? {}),
@@ -18,7 +18,7 @@ const { listData, execute, loading, refresh, isEnd } = useFetchGtvList<any>({
 })
 // 获取数据
 function getCurrentTabData(url: string) {
-  return __.$Api.createGtvApi({ url, method: 'post' })
+  return __.$Api.createApi({ url, method: 'post' })
 }
 function fetchData() {
   return execute({

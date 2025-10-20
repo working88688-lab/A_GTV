@@ -11,7 +11,6 @@ const { key } = useKeepAlive({
     <dx-hoc-list
       api="/api//users/followed"
       class="dx-grid-1"
-      :is-gtv="true"
       :params="{
         uid: route.query.uid,
       }"

@@ -40,7 +40,7 @@ const text = computed(() => {
 const classs = computed(() => {
   return [bem({ followed: follow.value })]
 })
-const _api = props.api || __.$Api.gtvUser.updateFollow
+const _api = props.api || __.$Api.user.updateFollow
 const params = props.params || {
   to_uid: props.uid,
   uuid: __.$Store.user.u.uuid,

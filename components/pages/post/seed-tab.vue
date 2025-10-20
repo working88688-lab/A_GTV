@@ -6,7 +6,7 @@ const { seed_tab } = storeToRefs(globalStore)
 const seedTab = ref(seed_tab.value[0]?.sort || '')
 
 const banners = ref<BannerItem[]>([])
-const { listData, execute, loading, refresh, isEmpty, isEnd, result } = useFetchGtvList<SeedResult>({
+const { listData, execute, loading, refresh, isEmpty, isEnd, result } = useFetchList<SeedResult>({
   api: 'api/seed/post',
   params: {
     sort: seedTab.value,

@@ -4,7 +4,7 @@ import type { DailyList } from '~/types'
 const affect = ref(false)
 const videoList = ref<DailyList[]>([])
 
-const { execute, loading, refresh, result, isEnd, isEmpty, page } = useFetchGtvList<any>({
+const { execute, loading, refresh, result, isEnd, isEmpty, page } = useFetchList<any>({
   api: 'api/dailyvideo/list',
   params: {},
   success() {

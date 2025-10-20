@@ -40,7 +40,7 @@ function onSelect(item: PayWay) {
   checked.value = item.type
 }
 
-const createPaying = __.$Api.createGtvApi({
+const createPaying = __.$Api.createApi({
   url: 'api/p/createP',
 })
 

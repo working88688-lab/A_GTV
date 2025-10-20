@@ -18,7 +18,7 @@ const __ = useNuxtApp()
 const icons = [itemIcon1, itemIcon2, itemIcon3, itemIcon4]
 const userIcons = [userIcon1, userIcon2, userIcon3]
 
-const { loading, result, isEmpty, isEnd, refresh } = useFetchGtvList<any>({
+const { loading, result, isEmpty, isEnd, refresh } = useFetchList<any>({
   api: getCurrentTabData(props.api) as unknown as ApiLike,
   immediate: true,
   params: {
@@ -29,7 +29,7 @@ const { loading, result, isEmpty, isEnd, refresh } = useFetchGtvList<any>({
 
 // 获取数据
 function getCurrentTabData(url: string) {
-  return __.$Api.createGtvApi({ url, method: 'post' })
+  return __.$Api.createApi({ url, method: 'post' })
 }
 </script>
 
