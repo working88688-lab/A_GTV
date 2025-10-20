@@ -145,10 +145,10 @@ const userStore = defineStore('user', {
     update({ data }: LoginInfn) {
       const __ = useNuxtApp()
       return new Promise((resolve, reject) => {
-        __.$Api.User.updateInfo(data)
+        __.$Api.gtvUser.updateInfo(data)
 
           // 2. 获取信息
-          .then(() => __.$Api.User.info())
+          .then(() => __.$Api.gtvUser.info())
 
           // 3. 设置信息
           .then(({ data }) => {
@@ -180,21 +180,7 @@ const userStore = defineStore('user', {
           resolve(true)
         }
       })
-    },
-
-    async getVideoGroups() {
-      try {
-        const __ = useNuxtApp()
-        const list_like_group = __.$Api.createApi({
-          url: 'api/mvdetail/list_like_group',
-        })
-        const res = await list_like_group({}) as any
-        this.videoGroups = [...(res.data ?? [])]
-      }
-      catch (error) {
-        console.log('error: ', error)
-      }
-    },
+    }
   },
   persist: {
     storage: localStorage,
