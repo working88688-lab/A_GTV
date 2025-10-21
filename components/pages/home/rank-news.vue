@@ -9,7 +9,7 @@
           <span>{{ item.date }}</span>
         </div>
       </div>
-      <dx-btn-follow :attention="item?.is_attention" :uid="item?.uuid">
+      <dx-btn-follow :attention="item?.is_attention" :uid="item?.uid">
         <template #default="{ text, follow }">
           <dx-button
             :class="{

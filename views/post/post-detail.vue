@@ -164,9 +164,9 @@ function onLoadComment(_item: any) {
           </template>
           <template #right>
             <dx-btn-follow
-              :key="detail.user?.uuid"
+              :key="detail.user?.uid"
               :attention="detail.user?.is_attention"
-              :uid="detail.user?.uuid"
+              :uid="detail.user?.uid"
             >
               <template #default="{ text, follow }">
                 <dx-button class="!h-[28px] !w-[60px] !p-0 !text-sm">

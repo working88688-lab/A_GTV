@@ -66,9 +66,9 @@ function onLike(_item: any) {
       </template>
       <template #right>
         <dx-btn-follow
-          :key="item?.user?.uuid"
+          :key="item?.user?.uid"
           :attention="item?.user?.is_attention"
-          :uid="item?.user?.uuid"
+          :uid="item?.user?.uid"
         >
           <template #default="{ text }">
             <dx-button class="!h-[28px] !w-[60px] !p-0 !text-sm">

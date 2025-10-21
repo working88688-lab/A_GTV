@@ -3,7 +3,7 @@
  */
 export default defineAppConfig({
   title: 'GTV',
-  version: '9.3.0',
+  version: '4.0.0',
   // 接口配置
   api: {
     baseURL: 'https://pwa.abriyezu.xyz/pwa.php',

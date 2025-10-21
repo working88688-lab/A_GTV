@@ -19,7 +19,7 @@ const props = defineProps<{
         <span class="max-w-16 truncate text-sm text-gray-400">发帖{{ item.video_num }}</span>
       </div>
     </div>
-    <dx-btn-follow :attention="item?.is_follow ? 1 : 0" :uid="item?.uuid">
+    <dx-btn-follow :attention="item?.is_follow ? 1 : 0" :uid="item?.uid">
       <template #default="{ text, follow }">
         <dx-button
           :class="{
