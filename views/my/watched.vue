@@ -108,7 +108,7 @@ const tabs = [
       const { item } = props as any
       return {
         ...item,
-        cover_thumb_url: changeDomain(item.cover_full),
+        cover_full: changeDomain(item.cover_full),
         rating: item.play_count,
       }
     },
