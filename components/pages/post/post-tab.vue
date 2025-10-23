@@ -24,13 +24,13 @@ const { data } = useMyFetch<{list: {tab: [],ads:[]}}>({
   <dx-tabs
     v-model:active="tab_state"
     class="text-medium first-no-padding"
-    gap="8px"
+    gap="18px"
     shrink
     theme="line"
     stop-propagation
   >
     <van-tab v-for="tab in tabs" :title="tab.name" :key="tab.id" :name="tab.id">
-      <dx-ads v-if="ads && ads.length" :list="ads" />
+      <dx-ads v-if="ads && ads.length" :list="ads" class="px-2.2" />
       <post-follow v-if="tab.type === 'follow'" />
       <dx-resource-list
         v-else
