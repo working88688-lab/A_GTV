@@ -5,7 +5,6 @@
       gap="18px"
       api="/api/tabnew/index"
     >
-      <!--  api="api/tab/listv1" api/tab/index -->
       <template #tab="{ tab }">
         <!-- 关注 -->
         <tab-follow-item v-if="tab.type === 1" :item="tab" />
