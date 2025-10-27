@@ -145,7 +145,17 @@ function createComments() {
 }
 // 购买
 function beforePay() {
-
+  __.$Emitter.emit('pay', {
+    api: 'api/live/buy',
+    params: {
+      id: route.query.id,
+    },
+    onPay,
+    coins: data.value.live?.coins,
+    type: 'live',
+    title: '购买直播',
+    _type: data.value.live?.type,
+  })
 }
 
 // 打赏

@@ -12,19 +12,14 @@ const { listData, refresh, loading, setPage, isEmpty } = useFetchList<Feedback>(
   api: 'api/helper/feedList',
   immediate: true,
   params: {
-    limit: 200
+    limit: 200,
   },
   success() {
     nextTick(() => {
       scrollerRef.value.scrollTo(0)
     })
-    const len = listData.value.length
-    const tmp: Feedback[] = []
-    for (let i = len - 1; i >= 0; i--) {
-      tmp.push(listData.value[i])
-    }
 
-    message.value = [...tmp]
+    message.value = [...listData.value]
   },
 })
 // 上传图片
@@ -71,8 +66,6 @@ async function sendMsg(data: any) {
       thumb: data?.image ?? '',
       // message_type: data.message_type,
     }
-    console.log(tempPrama);
-    
     const _reslut = await feeding(tempPrama)
     setPage({
       page: 1,
@@ -99,7 +92,6 @@ async function sendMsg(data: any) {
       >
         <div class="customer-service-list">
           <div v-for="(item,) in message" :key="item.id" class="customer-service-item">
-
             <div v-if="item.content || item.thumb_full" class="right-list">
               <p class="text-sm text-base8 text-center mb-2.5">{{ item.addtime_str }}</p>
               <div class="flex mb-2.1 justify-end">
@@ -109,7 +101,6 @@ async function sendMsg(data: any) {
                   <div v-if="item.thumb_full" class="h-[2rem]">
                     <dx-image :src="item.thumb_full" />
                   </div>
-                  
                 </div>
                 <div class="use-thumb size-[36px] round">
                   <dx-image :src="user.avatar_url" />

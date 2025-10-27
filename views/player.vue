@@ -27,6 +27,7 @@ const { value: payLayer, open: showPayLayer, close: closePayLayer } = useBoolean
 const { value: shareLayer, open: showShare, close: closeShare } = useBoolean()
 const { value: hejiLayer, open: showHejiLayer, close: closeHejiLayer } = useBoolean()
 const { value: videoReport, open: showReport, close: closeReport } = useBoolean()
+// shareVip
 const {
   data,
   loading,
@@ -145,22 +146,7 @@ function refreshComments() {
     lastId: 0,
   })
 }
-function onComment() {
-  if (!commentInputValue.value) {
-    return __.$Toast('请输入内容')
-  }
-  __.$Api.video.pushComment({
-    mv_id: id.value,
-    c_id: '',
-    comment: commentInputValue.value,
-  })
-    .then(() => {
-      refreshComments()
-    })
-    .finally(() => {
-      commentInputValue.value = ''
-    })
-}
+function onComment() { }
 function init_fetch(id: any) {
   fetchVideo({
     id,
@@ -463,8 +449,8 @@ const { onBeforeComment, reply, commentValue } = useComment()
               content-key="comment"
               user-key="member"
               api="api/comments/create"
-              :axios-config="{ successCode: 251 }"
               :params="{ commentId: reply.id, mv_id: route.query.id }"
+              :need-vip="true"
               @success="refreshComments"
               @submit="onComment"
             />
@@ -494,8 +480,7 @@ const { onBeforeComment, reply, commentValue } = useComment()
       :video-title="data.row?.title"
       :nickname="data.row?.user.nickname"
       @pay:success="onPay"
-    >
-    </dx-buy-popup>
+    />
     <!-- 预览VIP提示框 -->
     <dx-share-popup v-model:show="shareLayer" type="mv" show-cancel />
     <collect-popup

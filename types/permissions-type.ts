@@ -17,6 +17,7 @@ export type ResourceType =
 
   | 'chat'
   | 'seed'
+  | 'live'
 
 export type AwResourceType = 'mv' | 'mv_feature' | 'mv_original' | 'post' | 'seed'
 

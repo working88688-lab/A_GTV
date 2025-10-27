@@ -9,10 +9,10 @@ const props = defineProps<{
 <template>
   <dx-link :to="`/game/detail?id=${item.id}&title=${item.name}`">
     <dx-cover class="aspect-h-9 aspect-w-16" :poster="item.thumb">
-      <!-- <div class="absolute left-0 top-0 text-tiny">
-        <span v-if="item.type === 1" class="dx-coin-tag">金币</span>
-        <span v-if="item.type === 2" class="dx-vip-tag">VIP</span>
-      </div> -->
+      <dx-pay-type
+        :coins="item.coins"
+        class="absolute"
+      />
     </dx-cover>
     <div class="my-0.5 truncate">
       {{ item.name }}
