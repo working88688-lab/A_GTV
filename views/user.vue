@@ -4,8 +4,10 @@ import type { DanMeiItem, PostItem, UserInfo, VideoItem } from '~/types'
 
 const __ = useNuxtApp()
 const route = useRoute()
+const { u: user } = storeToRefs(useUserStore())
 const listRef = useTemplateRef('list')
 const uid = computed(() => route.query.uuid)
+const isMine = computed(() => user.value.uid === Number(uid.value))
 const { config } = useGlobalStore()
 
 const {
@@ -143,9 +145,6 @@ const { key, activeTab } = useKeepAlive({
   },
 
   active: () => {
-    getUserInfo({
-      to_uid: uid.value,
-    })
     refreshBuys({
       uid: uid.value,
     })
@@ -154,6 +153,13 @@ const { key, activeTab } = useKeepAlive({
   effect() {
     // setNavbarTitle(userInfo.value?.nickname)
   },
+})
+
+onActivated(() => {
+  // 修改个人资料更新
+  getUserInfo({
+    to_uid: uid.value,
+  })
 })
 
 function onSwipe(d: 'left' | 'right') {
@@ -351,8 +357,21 @@ async function onTabchange() {
           <!-- <span v-if="userInfo?.person_signnatrue?.length > 33" class="text-sm text-primary">展开</span> -->
         </div>
 
+        <!-- 编辑资料 -->
+        <div v-if="isMine" class="px-2.2">
+          <dx-button
+            color="rgba(255, 255, 255, 0.1)"
+            block
+            to="/my/edit"
+            class="!border-0"
+          >
+            编辑资料
+          </dx-button>
+        </div>
+
         <!-- 关注 -->
         <dx-btn-follow
+          v-else
           :key="userInfo?.uid"
           class="px-2.2 follow"
           :attention="userInfo?.is_attention"
@@ -378,11 +397,7 @@ async function onTabchange() {
       >
         <van-tab title="购买">
           <dx-search @search="search" />
-          <dx-list
-            :loading="tabConfig.loading"
-            :is-empty="tabConfig.isEmpty"
-            :is-end="tabConfig.isEnd"
-          >
+          <dx-list>
             <div class="dx-grid-2">
               <video-item
                 v-for="(item,) in buys"
@@ -396,11 +411,7 @@ async function onTabchange() {
         </van-tab>
         <van-tab title="收藏">
           <dx-search @search="search" />
-          <dx-list
-            :loading="tabConfig.loading"
-            :is-empty="tabConfig.isEmpty"
-            :is-end="tabConfig.isEnd"
-          >
+          <dx-list>
             <div class="dx-grid-2">
               <video-item
                 v-for="(item,) in collects"
@@ -414,11 +425,7 @@ async function onTabchange() {
         </van-tab>
         <van-tab title="视频">
           <dx-search @search="search" />
-          <dx-list
-            :loading="tabConfig.loading"
-            :is-empty="tabConfig.isEmpty"
-            :is-end="tabConfig.isEnd"
-          >
+          <dx-list>
             <div class="dx-grid-2">
               <feature-item
                 v-for="(item) in videos"
@@ -431,11 +438,7 @@ async function onTabchange() {
           </dx-list>
         </van-tab>
         <van-tab title="剧集">
-          <dx-list
-            :loading="tabConfig.loading"
-            :is-empty="tabConfig.isEmpty"
-            :is-end="tabConfig.isEnd"
-          >
+          <dx-list>
             <div class="dx-grid-2">
               <episodes-item
                 v-for="(item) in episodes"
@@ -452,11 +455,7 @@ async function onTabchange() {
         </van-tab>
         <van-tab title="帖子">
           <dx-search @search="search" />
-          <dx-list
-            :loading="tabConfig.loading"
-            :is-empty="tabConfig.isEmpty"
-            :is-end="tabConfig.isEnd"
-          >
+          <dx-list>
             <div class="dx-grid-1">
               <post-item
                 v-for="(item) in posts"

@@ -329,7 +329,7 @@ const { onBeforeComment, reply, commentValue } = useComment()
                     v-for="(item, index) in data.detail?.tags"
                     :key="index"
                     symbol=""
-                    :to="`/tag?_type=video&title=${item}&name=${item}`"
+                    :to="`/tag?_type=discover&title=${item}&has_sort=1&tag=${item}`"
                     :text="item"
                   />
                 </div>

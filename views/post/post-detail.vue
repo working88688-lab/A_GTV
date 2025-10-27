@@ -138,7 +138,7 @@ function onLoadComment(_item: any) {
 
 <template>
   <div v-if="key" :key="key" class="container">
-    <dx-ads :list="data?.ads" />
+    <dx-ads :list="data?.ads" class="px-2.2" />
     <dx-spin v-show="loading" />
     <div class="scroll-container px-1">
       <dx-list

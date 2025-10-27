@@ -32,7 +32,6 @@ const { data, loading, isError, result } = useMyFetch<TabItem[]>({
   immediate: true,
   params: props.params,
   success() {
-    // activeTab.value = data.value.findIndex(it => it.type === 'home')
     if (props.fields) {
       const list = (result.value?.data as unknown as TabItem)[props.fields]
       updateActiveTab(list ?? [])
