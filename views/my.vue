@@ -66,7 +66,7 @@ function getVip(vip: number) {
           </dx-link>
         </div>
         <div class="flex items-center justify-between pl-2.1">
-          <dx-link to="/my/info" class="flex-0 text-center flex-col-center">
+          <dx-link :to="`/user?uuid=${user.uid}`" class="flex-0 text-center flex-col-center">
             <div class="flex-center relative !size-[60px]">
               <dx-image class="!size-[60px]" round :src="user.avatar_url" />
             </div>

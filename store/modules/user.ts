@@ -4,6 +4,12 @@ interface LoginInfn {
   data: LoginData
 }
 
+interface UpdateInfo {
+  nickname: string
+  person_signnatrue: string
+  thumb?: string
+}
+
 const userStore = defineStore('user', {
   // 初始状态
   state: () => ({
@@ -142,7 +148,7 @@ const userStore = defineStore('user', {
     },
 
     // 用户修改
-    update({ data }: LoginInfn) {
+    update({ data }: { data: UpdateInfo }) {
       const __ = useNuxtApp()
       return new Promise((resolve, reject) => {
         __.$Api.user.updateInfo(data)
@@ -180,7 +186,7 @@ const userStore = defineStore('user', {
           resolve(true)
         }
       })
-    }
+    },
   },
   persist: {
     storage: localStorage,

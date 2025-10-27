@@ -176,8 +176,6 @@ class HttpApi {
     }) => {
       try {
         return this.app.$G.getConfig().then(({ imgUploadUrl }: any) => {
-          console.log(imgUploadUrl, 9888);
-          
           return UploadImage({
             baseURL: `${imgUploadUrl}`,
             method: 'POST',

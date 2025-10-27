@@ -14,7 +14,7 @@ const props = withDefaults(
     label: '添加图片',
     showTips: true,
     size: false,
-    customLabel: false
+    customLabel: false,
   },
 )
 
@@ -49,7 +49,7 @@ async function onImageUpload(_file: any) {
 <template>
   <van-field class="dx-form-input my-uploader-field" name="uploader" label-align="top">
     <template #label>
-      <slot v-if="customLabel" name="label"></slot>
+      <slot v-if="customLabel" name="label" />
       <template v-else>
         <span>{{ props.label }}</span>
         <span v-if="showTips" class="label-tips">(最多{{ limit }}张，每张不超过5M)</span>

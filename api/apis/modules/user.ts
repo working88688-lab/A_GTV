@@ -8,7 +8,7 @@ export default {
   // 关注、取关操作
   updateFollow: { method: 'post', url: '/api/users/following' },
   // 更新用户信息
-  updateInfo: { method: 'post', url: '/api/users/getBaseInfo' },
+  updateInfo: { method: 'post', url: '/api/users/personal' },
   // 查询收益
   userMoney: { method: 'post', url: '/api/proxy/userMoney' },
   // 用户提现

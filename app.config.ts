@@ -117,6 +117,11 @@ export default defineAppConfig({
       meta: { title: '设置' },
     },
     {
+      name: 'edit',
+      path: '/my/edit',
+      meta: { title: '编辑资料' },
+    },
+    {
       name: 'myshare',
       path: '/share/index',
     },
