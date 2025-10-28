@@ -102,7 +102,7 @@ onMounted(async () => {
       <div class="condition">
         <div v-for="item in conditionList" :key="item.icon" class="condition-item flex items-center justify-between">
           <div class="flex-center gap-2.1">
-            <img class="size-[32px]" :src="item.icon" alt="">
+            <dx-image class="!size-[32px]" :src="item.icon" alt="" />
             <h3>{{ item.title }}</h3>
           </div>
           <div :class="`text-sm ${item.reached === 0 ? 'text-[#666666]' : 'text-[#53ed94]'}`">

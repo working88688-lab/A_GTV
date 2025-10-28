@@ -41,7 +41,7 @@ function onFollow(e: any) {
     </div>
     <slot name="right">
       <dx-btn-follow
-        :attention="props.item.is_follow"
+        :attention="props.item.is_attention"
         :uid="item?.uid"
         symbol="+"
         @success="onFollow"

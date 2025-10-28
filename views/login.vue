@@ -119,6 +119,8 @@ function changeEyes() {
     <div class="btn-box">
       <dx-button
         :disabled="loginLoading || regLoadinng"
+        :loading="loginLoading"
+        loading-text="登录"
         class="flex-1 w-full"
         round
         @click="onSubmit(1)"
