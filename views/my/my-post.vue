@@ -16,11 +16,12 @@ const tabs: TabItem[] = [
   { title: '未通过', status: 'refuse', props: { isLink: false } },
 ]
 
-const { data: profit, execute } = useMyFetch<IncomeItem>({
+const profit = ref<IncomeItem>()
+const { data, execute } = useMyFetch<{income: IncomeItem}>({
   api: '/api/videoincome/postProfit',
   immediate: true,
   success(){
-    console.log(profit)
+    profit.value = data.value?.income
   }
 })
 const showWithdraw = ref(false)
