@@ -1,10 +1,14 @@
 <script setup lang="ts">
+const props = defineProps<{
+  activeTab?: number | string | undefined
+}>()
+
 const tab_state = ref(0)
 const {
   data,
   execute: fetchData,
 } = useMyFetch({
-  api: '/api/community/follow_topics'
+  api: '/api/community/follow_topics',
 })
 </script>
 
@@ -20,6 +24,7 @@ const {
   >
     <van-tab title="用户" :key="0" name="0">
       <dx-resource-list
+        v-if="props.activeTab === -1"
         use-page
         api="/api/community/follow_user_post"
         :loading-when-refresh="false"
@@ -35,11 +40,12 @@ const {
       </dx-resource-list>
     </van-tab>
     <van-tab title="话题" :key="1" :name="1">
-       <post-topic-items v-if="data && data.list && data.list.length" class="py-[16px]" :data="data" data-key="list" />
-       <dx-empty v-else />
+      <post-topic-items v-if="data && data.list && data.list.length" class="py-[16px]" :data="data" data-key="list" />
+      <dx-empty v-else />
     </van-tab>
   </dx-tabs>
 </template>
+
 <style lang="postcss" scoped>
 .post-follow-tab{
   :deep(.van-tabs__wrap){

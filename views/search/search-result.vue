@@ -100,7 +100,7 @@ onMounted(() => {
               <user-item
                 :key="item.id"
                 :index="index"
-                :is-follow="item.is_follow"
+                :is-follow="item.is_attention"
                 :item="item"
               />
             </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type {TabItem, AdItem} from "@types";
+import type { AdItem, TabItem } from '@types'
+
 const { active = false } = defineProps<{
   active?: boolean
 }>()
@@ -8,7 +9,7 @@ const { post_sort_tab } = useGlobalStore()
 const tab_state = ref<number | string | undefined>(1)
 const tabs = ref<TabItem[]>([])
 const ads = ref<AdItem[]>([])
-const { data } = useMyFetch<{list: {tab: [],ads:[]}}>({
+const { data } = useMyFetch<{ list: { tab: [], ads: [] } }>({
   api: '/api/community/home',
   immediate: true,
   success() {
@@ -16,7 +17,7 @@ const { data } = useMyFetch<{list: {tab: [],ads:[]}}>({
     ads.value = data.value?.list?.ads ?? []
     const activeItem = tabs.value.find(item => item.type !== 'follow')
     tab_state.value = activeItem?.id ?? 1
-  }
+  },
 })
 </script>
 
@@ -31,20 +32,20 @@ const { data } = useMyFetch<{list: {tab: [],ads:[]}}>({
   >
     <van-tab v-for="tab in tabs" :title="tab.name" :key="tab.id" :name="tab.id">
       <dx-ads v-if="ads && ads.length" :list="ads" class="px-2.2" />
-      <post-follow v-if="tab.type === 'follow'" />
+      <post-follow v-if="tab.type === 'follow'" :active-tab="tab_state" />
       <dx-resource-list
         v-else
         use-page
         api="api/community/list_construct"
         :loading-when-refresh="false"
         :tabs="post_sort_tab"
-        :params="{category_id: tab.id}"
+        :params="{ category_id: tab.id }"
         sort-key="sort"
         fields="list"
         :show-top-banner="false"
         :show-top-runner="false"
       >
-        <template #topic="{data}">
+        <template #topic="{ data }">
           <post-topic-items :data="data" />
         </template>
         <template #list="{ items }">
