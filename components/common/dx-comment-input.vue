@@ -14,12 +14,14 @@ const props = withDefaults(
     contentKey?: string
     axiosConfig?: AxiosCustomRequestConfig
     userKey?: string
+    needVip?: boolean
   }>(),
   {
     fixed: true,
     autoFocus: true,
     contentKey: 'content',
     userKey: 'user',
+    needVip: false,
   },
 )
 
@@ -31,6 +33,7 @@ const emit = defineEmits<{
 
 const model = defineModel<string>()
 const reply = defineModel<any>('reply')
+const { u: user } = storeToRefs(useUserStore())
 
 const _placeholder = computed(() => {
   return props.placeholder
@@ -45,6 +48,8 @@ const [, bem] = createNamespace('comment-input')
 const inputRef = ref()
 const containerRef = ref()
 const isFocus = ref(false)
+
+const { value: vip, open: shareVip, close: closeVip } = useBoolean()
 
 const api
   = typeof props.api === 'string'
@@ -62,6 +67,9 @@ const replyApi = typeof props.replyApi === 'string'
   : props.replyApi
 
 async function onSubmit() {
+  if (props.needVip && !user.value.is_vip) {
+    return shareVip()
+  }
   try {
     const _api = (reply.value?.[props.userKey] && replyApi) ? replyApi : api
 
@@ -156,6 +164,9 @@ defineExpose({
     </div>
     <!-- <div class="van-safe-area-bottom" /> -->
   </div>
+
+  <!-- to Vip -->
+  <dx-to-vip v-model:show="vip" />
 </template>
 
 <style lang="postcss" scoped>

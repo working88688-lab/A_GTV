@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { LiveItem } from '~/types/live-type';
+import type { LiveItem } from '~/types/live-type'
 
 const props = withDefaults(
   defineProps<{
@@ -7,7 +7,7 @@ const props = withDefaults(
     replace?: boolean
     showTop?: boolean
     isLink?: boolean
-    type?: 0 | 1
+    type?: 0 | 1 | 2
     hideInfo?: boolean
   }>(),
   {
@@ -16,7 +16,7 @@ const props = withDefaults(
     showTop: true,
     isLink: false,
     type: 1,
-    hideInfo: false
+    hideInfo: false,
   },
 )
 const router = useRouter()
@@ -38,13 +38,16 @@ function navigateToDetail(item: any) {
   >
     <dx-cover class="card-item-thumb" :poster="item.show === 'off' ? item.thumb : item.cover">
       <dx-pay-type
+        v-if="item.type === 1 || item.type === 2"
         :coins="item.coins"
         class="absolute"
       />
       <div class="live-icon flex-center">
-      <i />
-      <span>{{ item.show === 'off' ? '已下线' : '直播中'}}</span>
-    </div>
+        <i />
+        <span>
+          {{ item.show === 'off' ? '已下线' : '直播中'}}
+        </span>
+      </div>
     </dx-cover>
     <div class="card-right-info flex flex-col justify-around text-base text-base3">
       <div class="video-title line-clamp-2 text-base">

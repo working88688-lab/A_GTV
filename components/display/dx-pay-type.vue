@@ -7,6 +7,10 @@ export default defineComponent({
       type: [Number, Boolean],
       default: 0,
     },
+    showNum: {
+      type: Boolean,
+      default: true,
+    },
   },
 
   setup(props, { slots }) {
@@ -17,7 +21,7 @@ export default defineComponent({
           ? (
               <b class="flex-center">
                 <img src={iconCoin} alt="" />
-                {props.coins}
+                {props.showNum ? props.coins : '金币'}
               </b>
             )
           : 'VIP'}

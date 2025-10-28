@@ -141,7 +141,7 @@ onBeforeUnmount(() => {
         <dx-notice-bar v-if="showTopRunner" class="my-1" :text="init_data?.run_light" />
 
         <slot name="config" :data="init_data?.icon" />
-        <slot name="topic" :data="init_data"/>
+        <slot name="topic" :data="init_data" />
       </div>
     </template>
     <template #tabs>
