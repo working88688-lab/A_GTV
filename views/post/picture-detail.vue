@@ -129,7 +129,7 @@ onActivated(async () => {
           class="flex-1"
           round
           color="linear-gradient(to bottom, #36f, #4e3af9 200%)"
-          @click="pageData.coins === 0 ? handleVipAction() : handleBuyAction()"
+          @click="pageData.has_right ? ()=> {} : pageData.coins === 0 ? handleVipAction() : handleBuyAction()"
         >
           <template v-if="pageData?.is_pay === 0 && pageData.coins > 0">
             购买即可看全套{{ pageData?.total }}张

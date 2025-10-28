@@ -247,12 +247,13 @@ function submit() {
     <div class="my-1 mx-1.5">
       <dx-button
         block
+        class="!rounded-lg"
         :loading="submiting"
         loading-text="发布中"
         native-type="button"
         @click="submit"
       >
-        发布
+        确认发布
       </dx-button>
     </div>
   </div>

@@ -380,7 +380,7 @@ const { onBeforeComment, reply, commentValue } = useComment()
                 </dx-btn-follow>
               </div>
 
-              <dx-ads class="mt-1.5" :items="data?.ads ?? []" />
+              <dx-ads class="mt-1.5" :list="data?.ads ?? []" />
 
               <div v-if="data.recommend?.length" class="info-recommend">
                 <p class="info-recommend-title">

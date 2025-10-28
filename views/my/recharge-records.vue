@@ -33,12 +33,8 @@ function getData() {
       title="充值明细"
       :border="false"
       left-arrow
-      @click-right="__.$NavigateTo('/share/index')"
       @click-left="__.$Back"
     >
-      <template #right>
-        <!-- <span class="font-bold text-primary">马上赚钱</span> -->
-      </template>
     </van-nav-bar>
     <div class="scroll-container">
       <dx-list v-model:loading="loading" :is-empty="isEmpty" :is-end="isEnd" :pull-down-refresh="getData" >

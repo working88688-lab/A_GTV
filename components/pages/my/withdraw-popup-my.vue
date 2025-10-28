@@ -91,6 +91,7 @@ onDeactivated(() => {
 </script>
 <template>
   <van-popup
+    class="safe-top-popup"
     teleport="body"
     v-bind="$attrs"
     position="right"

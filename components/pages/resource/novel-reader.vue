@@ -209,7 +209,7 @@ watch(
     :lock-scroll="false"
     :style="{ width: '100% !important', height: '100%' }"
     teleport="body"
-    class="story-reader-popup"
+    class="story-reader-popup safe-top-popup"
     :overlay="false"
   >
     <div class="container">
@@ -306,6 +306,7 @@ watch(
     </div>
     <van-popup
       v-model:show="showDirectory"
+      class="safe-top-popup"
       position="right"
       :lock-scroll="false"
       :style="{ width: '70%', height: '100%' }"
