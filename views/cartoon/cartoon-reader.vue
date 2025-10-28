@@ -9,6 +9,8 @@ interface Item {
 
 const __ = useNuxtApp()
 const scrollerRef = useTemplateRef('scrollerRef')
+const userStore = useUserStore()
+const { u: user } = storeToRefs(userStore)
 const hide = ref(false)
 const showDirectory = ref(false)
 const comicsList = shallowRef<Item[]>([])
@@ -107,7 +109,7 @@ function toggleHide() {
 const refresh = useRefresh()
 function read_novel(chapter: CartoonChapter) {
   const url = `/cartoon/reader?id=${route.query.id}&sid=${chapter.episode}&title=第${chapter.episode}话`
-  if (data.value.is_pay === 1 || chapter.local_free) {
+  if (data.value.is_pay === 1 || chapter.local_free || user.value.is_vip === 1) {
     router.replace(url)
   } else {
     __.$Emitter.emit('pay', {

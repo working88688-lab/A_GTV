@@ -247,7 +247,7 @@ function submit() {
     <div class="my-1 mx-1.5">
       <dx-button
         block
-        class="!rounded-lg"
+        class="!rounded-lg !bg-blue-fade"
         :loading="submiting"
         loading-text="发布中"
         native-type="button"
