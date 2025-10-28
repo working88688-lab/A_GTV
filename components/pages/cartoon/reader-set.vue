@@ -11,7 +11,14 @@ const showPopup = computed({
   get: () => props.show,
   set: (val: boolean) => emit('update:show', val),
 })
-
+const manualMode = computed({
+  get() {
+    return readMode.manualMode
+  },
+  set(val) {
+    readMode.setManualMode(val)
+  }
+})
 // 关闭弹窗
 const closePopup = () => {
   showPopup.value = false
@@ -32,7 +39,7 @@ const increase = () => {
       <div class="popup-header">
         <van-icon name="arrow-left" size="20px" @click="closePopup" />
         <span class="title">阅读方式</span>
-        <van-switch v-model="readMode.manualMode" :class="readMode.manualMode ? 'manual' : 'auto'" inactive-color="#181920" active-color="#181920" size="28px" @change="readMode.setManualMode" />
+        <van-switch v-model="manualMode" :class="readMode.manualMode ? 'manual' : 'auto'" inactive-color="#181920" active-color="#181920" size="28px" />
       </div>
 
       <!-- Slider 部分 -->
