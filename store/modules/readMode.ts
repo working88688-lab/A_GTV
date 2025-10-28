@@ -21,7 +21,6 @@ const readModeStore = defineStore('readMode', {
       this.manualMode = val
       localStorage.setItem('manualMode', JSON.stringify(val))
     },
-
     setSpeed(val: number) {
       this.speed = val
       localStorage.setItem('speed', JSON.stringify(val))
