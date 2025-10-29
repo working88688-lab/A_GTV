@@ -22,6 +22,16 @@ export interface MvData {
     id: number
     title: string
   }
+  topic: {
+    id: number
+    user: UserInfo
+    year: string
+    type: string
+    area: string
+    like_count: number
+    desp: string
+    is_like: number
+  }
 }
 
 export interface CollectItem {

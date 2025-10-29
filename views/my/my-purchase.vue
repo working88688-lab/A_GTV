@@ -40,7 +40,7 @@ const tabs = [
   },
   {
     api: 'api/porngame/list_buy',
-    title: '黄游',
+    title: '黄油',
     className: 'dx-grid-2',
     component: GameItem,
   },

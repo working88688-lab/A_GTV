@@ -63,7 +63,7 @@ const { key, activeTab } = useKeepAlive({
       @click-left="router.back"
     />
 
-    <dx-tabs v-model:active="faceTab" theme="line">
+    <dx-tabs v-model:active="faceTab" theme="line" gap="18px">
       <van-tab v-for="tab in TABS" :key="tab.title" :title="tab.title">
         <dx-hoc-list
           class="dx-grid-2"

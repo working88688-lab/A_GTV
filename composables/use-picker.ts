@@ -18,18 +18,19 @@ export function usePicker<T>(key: keyof T, title: keyof T, options: PickerOption
 
   const { max, onChange } = options
   function onPick(tag: T) {
+    debugger
     const index = pickedValues.value.indexOf(tag[key])
     if (index >= 0) {
       picked.value.splice(index, 1)
     }
     else {
-      if (max && max > 1 && pickedValues.value.length >= max) {
+      if (max && max >= 1 && pickedValues.value.length >= max) {
         return __.$Toast(`最多可选择${max}个`)
       }
       picked.value.push(tag as any)
     }
 
-    if (max === 1) {
+    if (max === pickedValues.value.length) {
       close()
     }
 

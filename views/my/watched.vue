@@ -88,7 +88,7 @@ const tabs = [
     },
   },
   {
-    title: '黄游',
+    title: '黄油',
     tableName: 'games',
     component: GameItem,
     className: 'dx-grid-2',

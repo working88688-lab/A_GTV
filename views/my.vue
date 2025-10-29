@@ -85,27 +85,24 @@ function getVip(vip: number) {
             </div>
             <div class="text-normal text-base3 mt-0.5">
               ID: {{ user.uid }}
+
+              <span v-if="getVip(user?.vip_level)" class="vip_type">
+                {{ getVip(user?.vip_level) }}
+              </span>
             </div>
           </div>
         </div>
         <div class="pb-2">
-          <div class="my-2.5 grid grid-cols-4 text-sm">
-            <dx-link class="flex flex-col items-center justify-center border-item">
-              <span class="text-2xl font-medium number">
-                {{ user.vip_level === 0 ? `${user.can_watch}/${user.watch_count}` : '无限观看' }}
-              </span>
-              <span class="text-base6">观看次数</span>
-            </dx-link>
-
-            <dx-link :to="`/user/fans?uid=${user.uid}`" class="flex flex-col items-center justify-center border-item">
+          <div class="my-2.5 flex justify-between text-sm px-[8px]">
+            <dx-link :to="`/user/fans?uid=${user.uid}`" class="flex flex-col items-center justify-center border-item min-w-[60px]">
               <span class="text-2xl font-medium number">{{ user.fans_count }}</span>
               <span class="text-base6">粉丝</span>
             </dx-link>
-            <dx-link :to="`/user/follow?uid=${user.uid}`" class="flex flex-col items-center justify-center border-item">
+            <dx-link :to="`/user/follow?uid=${user.uid}`" class="flex flex-col items-center justify-center border-item min-w-[60px]">
               <span class="text-2xl font-medium number">{{ user.followed_count }}</span>
               <span class="text-base6">关注</span>
             </dx-link>
-            <div class="flex flex-col items-center justify-center">
+            <div class="flex flex-col items-center justify-center min-w-[60px]">
               <span class="text-2xl font-medium number">{{ user.likes_count }}</span>
               <span class="text-base6">获赞</span>
             </div>
@@ -113,8 +110,16 @@ function getVip(vip: number) {
 
           <div class="vip-banner flex">
             <dx-link class="banner-item vip relative" to="/my/vip">
-              <div v-if="user.is_vip" class="absolute bottom-[9px]">
+              <!-- <div v-if="user.is_vip" class="absolute bottom-[9px]">
                 {{ getVip(user?.vip_level) }}
+              </div> -->
+              <div v-if="user.is_vip">
+                <p class="text-base text-[var(--vip-active-color)] mb-0.5">
+                  立即续费
+                </p>
+                <p class="text-tiny text-[#dddddd]">
+                  到期时间:{{ user.expired_str.split(' ')[0] }}
+                </p>
               </div>
               <div v-else>
                 <p class="text-base text-[var(--vip-active-color)] mb-0.5">
@@ -180,6 +185,15 @@ function getVip(vip: number) {
 
     .btn-group {
       line-height: 24px;
+
+      .vip_type {
+        color: var(--dx-base12-color);
+        font-size: 9px;
+        padding: 1px 6px;
+        border-radius: 16px;
+        margin-left: 12px;
+        background-image: linear-gradient(to left, #41efff, #f48dff);
+      }
     }
   }
 }

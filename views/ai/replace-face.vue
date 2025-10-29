@@ -84,6 +84,7 @@ function onPay() {
     title: '支付成功',
     message: '提交成功，稍后请前往【AI换脸-记录】中查看！',
   })
+  __.$Store.user.info()
 }
 
 const { key } = useKeepAlive({
@@ -318,7 +319,6 @@ watch(is_custom_tpl, (val) => {
     :free-num="data.free_num"
     :pay-type="options.type ? 0 : 1"
     success-text="上传成功,等待处理"
-    :success-handler="res => res.status === 200"
     type="face"
     @pay:success="onPay"
   />

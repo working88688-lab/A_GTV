@@ -5,10 +5,12 @@ const props = withDefaults(
   defineProps<{
     tag?: 'copy' | 'share'
     shareTips?: string
+    copyText?: string
   }>(),
   {
     tag: 'copy',
     shareTips: '请自行截图分享二维码',
+    copyText: ''
   },
 )
 
@@ -19,7 +21,7 @@ const classs = computed(() => {
   return [name, bem(props.tag)]
 })
 function onCopy() {
-  copy(__.$Store.user.u.aff_url_copy)
+  copy(props.copyText || __.$Store.user.u.aff_url_copy)
   __.$Toast('复制成功，快去分享吧')
 }
 

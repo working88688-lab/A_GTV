@@ -7,7 +7,7 @@
       <div class="my-1 flex items-center justify-around">
         <template v-for="(item) in data">
           <dx-link class="flex-col-center mr-1" :to="`/category?title=动漫分类&type=anime&_type=${item.type}&key=${item.key}`">
-            <div class="h-3.5 w-3.5 rounded-full">
+            <div class="rounded-full">
               <dx-image :src="item.icon" />
             </div>
             <div class="my-0.5">

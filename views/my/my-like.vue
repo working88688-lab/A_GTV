@@ -55,7 +55,7 @@ const tabs = [
     },
   },
   {
-    api: '/api/porngame/list_like',
+    api: '/api/porngame/list_favorite',
     title: '黄油',
     className: 'dx-grid-2',
     component: GameItem,

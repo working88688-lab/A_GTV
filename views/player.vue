@@ -27,6 +27,8 @@ const { value: payLayer, open: showPayLayer, close: closePayLayer } = useBoolean
 const { value: shareLayer, open: showShare, close: closeShare } = useBoolean()
 const { value: hejiLayer, open: showHejiLayer, close: closeHejiLayer } = useBoolean()
 const { value: videoReport, open: showReport, close: closeReport } = useBoolean()
+const { value: introduction, open: showIntroduction, close: closeIntroduction } = useBoolean()
+const { value: shareVideo, open: showShareVideo, close: closeShareVideo } = useBoolean()
 // shareVip
 const {
   data,
@@ -97,7 +99,7 @@ function onVideoEnd() {
 }
 
 function onLike() {
-  data.value.row.is_like = !data.value.row.is_like
+  data.value.topic.is_like = Number(!data.value.topic.is_like)
 }
 
 function beforePay() {
@@ -136,14 +138,12 @@ function _showGroupLayer() {
 }
 function _getComments() {
   return getComments({
-    mv_id: route.query.id,
-    lastId: listData.value.length > 0 ? listData.value[listData.value.length - 1].id : 0,
+    id: route.query.id
   })
 }
 function refreshComments() {
   return refresh({
-    mv_id: route.query.id,
-    lastId: 0,
+    id: route.query.id
   })
 }
 function onComment() { }
@@ -152,8 +152,7 @@ function init_fetch(id: any) {
     id,
   })
   getComments({
-    mv_id: id,
-    lastId: 0,
+    id: route.query.id
   })
   getRecommendList(id)
   getReportType()
@@ -283,19 +282,23 @@ const { onBeforeComment, reply, commentValue } = useComment()
                   <p class="text-base3 line-clamp-2 flex-1">
                     {{ data.row?.title }}
                   </p>
-                  <!-- <p class="flex-center ml-1.5 text-default">
+                  <p
+                    v-if="data.topic_mv?.length > 0"
+                    class="flex-center ml-1.5 text-default"
+                    @click="showIntroduction"
+                  >
                     简介 <nuxt-icon class="text-3xl" name="arrow-right" />
-                  </p> -->
+                  </p>
                 </div>
                 <div class="play-info flex items-center justify-between">
                   <span>
                     播放次数:{{ $Utils.formatNumber(data.row?.rating) }}
                   </span>
                   <div class="btn-list flex-center">
-                    <dx-link to="/share/index" class="info-btn-item flex-center gap-0.5 mr-2.1">
+                    <div class="info-btn-item flex-center gap-0.5 mr-2.1" @click="showShareVideo">
                       <nuxt-icon class="text-4xl mb-[2px]" name="share" />
                       分享
-                    </dx-link>
+                    </div>
                     <div class="info-btn-item flex-center gap-0.5" @click="_showGroupLayer">
                       <nuxt-icon v-if="data.row?.is_like" class="text-4xl mb-[2px] text-mred" name="heart" />
                       <nuxt-icon v-else class="text-4xl mb-[2px]" name="heart-line" />
@@ -319,21 +322,34 @@ const { onBeforeComment, reply, commentValue } = useComment()
                   class="heji-link"
                   :border="false"
                   is-link
-                  @click="showHejiLayer"
                 >
                   <template #title>
                     <div class="collect-title flex items-center justify-between">
-                      <div class="flex-center gap-0.5">
+                      <div class="flex-center gap-0.5" @click="showHejiLayer">
                         <img class="size-3" src="~/assets/images/video/detail_xj.png" alt="">
                         <span class="text-base3 text-default">选集</span>
                       </div>
                       <div class="flex-center gap-2.5">
                         <p class="flex-center">
-                          <!-- <img v-if="data.row?.topic.is_like" class="size-3" src="~/assets/images/video/detail_yzj.png" alt=""> -->
-                          <img class="size-2 mr-0.5" src="~/assets/images/video/detail_zj.png" alt="">
-                          <span class="text-base3 text-base">追剧</span>
+                          <dx-btn-like
+                            :id="data.topic.id"
+                            class="tt_num_item"
+                            :like="data.topic.is_like === 1"
+                            :size="0.4"
+                            :params="{topic_id: data.topic.id}"
+                            api="/api/usertopic/toggle_like"
+                            :use-toast="false"
+                            activeIcon="start-o"
+                            icon="start"
+                            :filled="true"
+                            :show-count="false"
+                            align="row"
+                            @success="onLike"
+                          >
+                            <span :class="`text-base3 text-base ${data.topic.is_like === 1 ? 'like' : ''}`">追剧</span>
+                          </dx-btn-like>
                         </p>
-                        <p class="text-base3 text-base">
+                        <p class="text-base3 text-base" @click="showHejiLayer">
                           共{{ data.topic_mv?.length }}集
                         </p>
                       </div>
@@ -496,6 +512,10 @@ const { onBeforeComment, reply, commentValue } = useComment()
       title="请选择投诉理由"
       @submit="addReport"
     />
+    <!-- 耽美简介 -->
+    <danmei-introduction v-model:show="introduction" :topic="data.topic" />
+    <!-- 分享视频弹窗 -->
+    <video-share-popup v-if="data.row?.id" v-model:show="shareVideo" :row="data.row" />
   </div>
 </template>
 
@@ -517,5 +537,17 @@ const { onBeforeComment, reply, commentValue } = useComment()
     height: 0.3rem;
     margin-right: 3px;
   }
+}
+
+.tt_num_item {
+  :deep(.nuxt-icon) {
+    font-size: 14px;
+    margin-bottom: 0;
+    margin-right: 4px;
+  }
+}
+
+.like {
+  color: #f3b610;
 }
 </style>

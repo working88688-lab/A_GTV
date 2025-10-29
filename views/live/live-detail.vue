@@ -437,6 +437,15 @@ onBeforeRouteUpdate(async (to) => {
       margin-right: 4px;
     }
   }
+  .definition {
+    --van-border-color: #f5f5f5;
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 11; 
+  }
 }
 
 .live-content {

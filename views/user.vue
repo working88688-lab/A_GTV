@@ -101,6 +101,7 @@ const {
   params: {
     uid: uid.value,
   },
+  fields: 'post'
 })
 
 const renderedMap = new Map<any, any>()
@@ -155,12 +156,17 @@ const { key, activeTab } = useKeepAlive({
   },
 })
 
-onActivated(() => {
-  // 修改个人资料更新
+function updateUserInfo() {
   getUserInfo({
     to_uid: uid.value,
   })
+}
+
+onActivated(() => {
+  // 修改个人资料更新
+  updateUserInfo()
 })
+
 
 function onSwipe(d: 'left' | 'right') {
   if (d === 'left' && activeTab.value < 4) {
@@ -376,6 +382,7 @@ async function onTabchange() {
           class="px-2.2 follow"
           :attention="userInfo?.is_attention"
           :uid="userInfo?.uid"
+          @success="updateUserInfo"
         >
           <template #default="{ text }">
             <dx-button class="gz_btn w-full" round>

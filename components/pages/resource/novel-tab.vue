@@ -161,8 +161,8 @@ const props = defineProps<{
     position: relative;
     text-align: center;
     .icon {
-      width: 47px;
-      height: 47px;
+      /* width: 47px;
+      height: 47px; */
       margin-bottom: 0.2rem;
     }
     .atlasIcon {

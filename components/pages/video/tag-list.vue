@@ -83,7 +83,7 @@ function handleClick(item: string) {
 
 <style lang="less" scoped>
 .tag-wrapper {
-  height: 100vh;
+  height: 100%;
   display: flex;
   flex-direction: column;
 
