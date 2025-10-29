@@ -115,14 +115,13 @@ const {
   data: sao,
   execute: saoExcute,
 } = useMyFetch<SaoItem[]>({
-  api: 'comments/saoTalk',
+  api: '/api/comments/saoTalk',
 })
 function createComments() {
   // 直播中的才生成
   if (data.value.live?.show === 'public') {
     saoExcute().then(() => {
       const danmu = proxy_player.value?.proxy_player('getPlugin', 'danmu')
-
       sao.value.forEach((item) => {
         const delay = random(0, 10) * 1000
 
@@ -319,7 +318,8 @@ onBeforeRouteUpdate(async (to) => {
           <template #right-icon>
             <div class="icon relative" @click="toggleDanmu">
               <span class="text-normal">弹</span>
-              <img class="size-1 absolute left-[10px] bottom-[2px]" src="~/assets/images/live/right.png" alt="">
+              <img v-if="danmuOpen" class="size-1 absolute left-[10px] bottom-[2px]" src="~/assets/images/live/right.png" alt="">
+<!--              <img v-else class="!size-[18px]" src="~/assets/image-icon/live/danmu-off.png" alt="icon" />-->
             </div>
           </template>
         </van-field>
