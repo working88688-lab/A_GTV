@@ -108,6 +108,7 @@ function sendBarrage() {
   })
 
   barrage.value = ''
+  showToast('发送成功')
 }
 
 // 根据骚话生成随机弹幕

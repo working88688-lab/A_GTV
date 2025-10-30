@@ -6,6 +6,7 @@ const { u: user } = useUserStore()
 const content = ref('')
 const fileRef = ref()
 const scrollerRef = ref()
+const sending = ref(false)
 
 const message = ref<Feedback[]>([])
 const { listData, refresh, loading, setPage, isEmpty } = useFetchList<Feedback>({
@@ -57,9 +58,12 @@ const feeding = __.$Api.createApi({
 })
 // 发送消息
 async function sendMsg(data: any) {
+  if (sending.value) return
+
   if (!data?.image && !data?.content) {
     return __.$Toast('请输入内容！')
   }
+  sending.value = true
   try {
     const tempPrama = {
       content: data?.content ?? '',
@@ -74,9 +78,11 @@ async function sendMsg(data: any) {
     __.$Toast(_reslut.msg)
     refresh()
     content.value = ''
+    sending.value = false
   }
   catch (error) {
     console.log('error: ', error)
+    sending.value = false
   }
 }
 </script>

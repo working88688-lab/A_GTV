@@ -27,7 +27,7 @@ function onFollow(e: any) {
   <div class="user-item-default py-1">
     <div class="flex flex-1 items-center">
       <dx-avatar :item="props.item" :size="1.33" box-class="icon" />
-      <router-link :to="`/user?uuid=${props.item?.uuid}`" class="info">
+      <router-link :to="`/user?uuid=${props.item?.uid}`" class="info flex-1 pr-0.5">
         <div class="title text-base3">
           {{ props.item?.nickname }}
         </div>

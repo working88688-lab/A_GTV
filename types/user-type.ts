@@ -12,6 +12,7 @@ export interface IncomeItem {
   score?: number
   score_total?: number
   today_score?: number
+  rule: string
   [key: string]: string | number | undefined
 }
 

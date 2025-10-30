@@ -48,6 +48,7 @@ function handleClick(item: string) {
     v-bind="$attrs"
     teleport="body"
     :style="{ maxHeight: '100vh' }"
+    class="safe-top-popup"
   >
     <div class="tag-wrapper">
       <van-nav-bar

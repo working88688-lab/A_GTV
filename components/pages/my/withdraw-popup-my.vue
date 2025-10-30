@@ -27,10 +27,6 @@ const params = reactive<{
   name: ''
 })
 
-const { data: info, execute } = useMyFetch<{income: any}>({
-  api: '/api/proxy/userMoney'
-})
-
 const onInput = (e: Event) => {
   const target = e.target as unknown as HTMLInputElement
   const tempReplace = target.value.replace(/[^\d]/g, '')
@@ -97,7 +93,6 @@ onDeactivated(() => {
     position="right"
     :lock-scroll="false"
     :style="{ width: '100% !important', height: '100%' }"
-    @open="execute"
   >
     <div class="grey-bg container">
       <van-nav-bar
@@ -141,7 +136,7 @@ onDeactivated(() => {
             <img class="my-icon-arrow" src="~/assets/images/my/icon_right_grey_thin.png" alt=""/>
           </div>
           <div class="user-withdraw-prompt">提现规则</div>
-          <div class="user-withdraw-prompt text-base6" v-html="info?.income?.rule?.replaceAll('\n', '<br/>')" />
+          <div class="user-withdraw-prompt text-base6" v-html="props.data?.rule?.replaceAll('\n', '<br/>')" />
           <dx-button class="user-public-btn !rounded-lg" @click="onWithdraw">确认提现</dx-button>
         </div>
       </div>
