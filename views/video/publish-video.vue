@@ -38,6 +38,7 @@ const { validate } = useValidator(
         message: '请输入标题',
       },
       { min: 10, message: '标题长度不小于10个字数' },
+      { max: 20, message: '标题长度不多于20个字数' }
     ],
     cover: {
       type: 'string',
@@ -172,6 +173,7 @@ const { key } = useKeepAlive({
               class="dx-form-input"
               autocomplete="off"
               placeholder="输入标题，最多20字"
+              maxlength="20"
               clearable
             />
 

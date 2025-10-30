@@ -27,7 +27,7 @@ function onClose() {
   >
     <div class="tag-wrapper">
       <van-nav-bar
-        title="剧集简介"
+        title="耽美简介"
         @click-right="onClose"
       >
         <template #right>
@@ -37,7 +37,7 @@ function onClose() {
 
       <div class="danmei-info p-1.5">
         <h3 class="text-normal text-base3">
-          {{ topic.user.nickname }}的剧集
+          {{ topic.user.nickname }}的耽美
         </h3>
         <p class="py-1.5 text-sm text-base8">
           {{ topic.year }}

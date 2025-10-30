@@ -46,6 +46,7 @@ const emit = defineEmits<{
 
 const __ = useNuxtApp()
 const loading = ref(false)
+const ticketLoading = ref(false)
 const paying = defineModel<boolean>('paying')
 
 const _title = computed(() => {
@@ -62,7 +63,7 @@ function onClose() {
 
 async function onPayTicket() {
   paying.value = true
-  loading.value = true
+  ticketLoading.value = true
 
   try {
     const api = typeof props.api === 'string'
@@ -95,7 +96,7 @@ async function onPayTicket() {
     paying.value = false
   }
   finally {
-    loading.value = false
+    ticketLoading.value = false
     paying.value = false
   }
 }
@@ -196,7 +197,7 @@ useDeactivated(onClose)
             block
             round
             class="!h-[45px] !mt-3"
-            :loading="loading"
+            :loading="ticketLoading"
             @click="onPayTicket"
           >
             用观影券免费购

@@ -78,7 +78,7 @@ onMounted(() => {
             </template>
           </dx-hoc-list>
         </van-tab>
-        <van-tab title="剧集">
+        <van-tab title="耽美">
           <dx-hoc-list
             class="dx-grid-1"
             api="api/search/topic"

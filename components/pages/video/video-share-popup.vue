@@ -16,9 +16,6 @@ function onClose() {
 }
 
 useDeactivated(onClose)
-
-console.log(props.row);
-
 </script>
 
 <template>
@@ -47,7 +44,7 @@ console.log(props.row);
           <div class="right_btn_list">
             <dx-btn-share
               class="click_btn"
-              copy-text="user.share_text"
+              :copy-text="user.share_text"
               @click="onClose"
             >
               复制链接

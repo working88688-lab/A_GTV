@@ -444,7 +444,7 @@ async function onTabchange() {
             </div>
           </dx-list>
         </van-tab>
-        <van-tab title="剧集">
+        <van-tab title="耽美">
           <dx-list>
             <div class="dx-grid-2">
               <episodes-item

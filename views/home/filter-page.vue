@@ -40,7 +40,7 @@ function getCurrentId(item: any) {
 onMounted(() => {
   execute(defaultCategory.value.label ? { [defaultCategory.value.label]: defaultCategory.value.value } : {})
   // 设置标题
-  globalStore.setNavbarTitle(isVideo.value ? '视频' : '剧集')
+  globalStore.setNavbarTitle(isVideo.value ? '视频' : '耽美')
 })
 
 onUnmounted(() => {

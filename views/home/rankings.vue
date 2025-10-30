@@ -11,7 +11,7 @@ const tabList = [
     api: '/api/ranking/gv',
   },
   {
-    title: '剧集榜',
+    title: '耽美榜',
     name: Rankings.TV,
     id: 2,
     api: '/api/ranking/topic',
