@@ -22,8 +22,7 @@ const props = withDefaults(
     params: {}
   },
 )
-
-const { duration, activeTab, animated, updateActiveTab } = useActiveTab({
+const { duration, activeTab, animated, swipeable, updateActiveTab, updateAnimated } = useActiveTab({
   key: props.defaultKey,
 })
 
@@ -62,7 +61,7 @@ defineExpose({
     stop-propagation
     v-bind="tabProps"
     :animated="animated"
-    :swipeable="animated"
+    :swipeable="swipeable"
   >
     <template #nav-bottom>
       <dx-spin v-show="loading" size="0.6rem" class="my-2 text-center" />

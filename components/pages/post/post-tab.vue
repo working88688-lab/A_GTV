@@ -20,7 +20,7 @@ const { data } = useMyFetch<{ list: { tab: [], ads: [] } }>({
     const activeItem = tabs.value.find(item => item.type !== 'follow')
     tab_state.value = activeItem?.id ?? 1
 
-     nextTick(() => {
+    nextTick(() => {
       animated.value = true
 
       // 延迟回复duration

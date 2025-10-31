@@ -22,7 +22,7 @@ const activeTab = ref(0)
     <van-tab title="种子">
       <seed-tab :active="activeTab === 1" />
     </van-tab>
-    <van-tab title="黄油">
+    <van-tab title="黄游">
       <game-tab />
     </van-tab>
   </dx-tabs>

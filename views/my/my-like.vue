@@ -56,7 +56,7 @@ const tabs = [
   },
   {
     api: '/api/porngame/list_like',
-    title: '黄油',
+    title: '黄游',
     className: 'dx-grid-2',
     component: GameItem,
   },

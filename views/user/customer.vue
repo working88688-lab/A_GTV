@@ -75,7 +75,8 @@ async function sendMsg(data: any) {
       page: 1,
       isAll: false,
     })
-    __.$Toast(_reslut.msg)
+    // @ts-ignore
+    __.$Toast(_reslut.msg || _reslut.data.msg)
     refresh()
     content.value = ''
     sending.value = false

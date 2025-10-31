@@ -16,6 +16,7 @@ export function useActiveTab(config?: IConfig) {
   const activeTab = ref(defaultActive)
   const duration = ref(0)
   const animated = ref(false)
+  const swipeable = ref(false)
 
   const updateDuration = (_duration = 0.3) => {
     nextTick(() => {
@@ -34,6 +35,7 @@ export function useActiveTab(config?: IConfig) {
   const updateAnimated = () => {
     nextTick(() => {
       animated.value = true
+      swipeable.value = true
     })
   }
 
@@ -41,6 +43,7 @@ export function useActiveTab(config?: IConfig) {
     activeTab,
     duration,
     animated,
+    swipeable,
     updateDuration,
     updateActiveTab,
     updateAnimated,
