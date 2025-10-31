@@ -23,7 +23,7 @@ const props = withDefaults(
   },
 )
 
-const { activeTab, duration, updateActiveTab } = useActiveTab({
+const { duration, activeTab, animated, updateActiveTab } = useActiveTab({
   key: props.defaultKey,
 })
 
@@ -36,7 +36,6 @@ const { data, loading, isError, result } = useMyFetch<TabItem[]>({
       const list = (result.value?.data as unknown as TabItem)[props.fields]
       updateActiveTab(list ?? [])
       data.value = list
-
       return
     }
     updateActiveTab(data.value ?? [])
@@ -62,6 +61,8 @@ defineExpose({
     theme="line"
     stop-propagation
     v-bind="tabProps"
+    :animated="animated"
+    :swipeable="animated"
   >
     <template #nav-bottom>
       <dx-spin v-show="loading" size="0.6rem" class="my-2 text-center" />

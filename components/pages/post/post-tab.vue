@@ -6,6 +6,8 @@ const { active = false } = defineProps<{
 }>()
 
 const { post_sort_tab } = useGlobalStore()
+const duration = ref(0)
+const animated = ref(false)
 const tab_state = ref<number | string | undefined>(1)
 const tabs = ref<TabItem[]>([])
 const ads = ref<AdItem[]>([])
@@ -17,6 +19,15 @@ const { data } = useMyFetch<{ list: { tab: [], ads: [] } }>({
     ads.value = data.value?.list?.ads ?? []
     const activeItem = tabs.value.find(item => item.type !== 'follow')
     tab_state.value = activeItem?.id ?? 1
+
+     nextTick(() => {
+      animated.value = true
+
+      // 延迟回复duration
+      setTimeout(() => {
+        duration.value = 0.3
+      }, 1000)
+    })
   },
 })
 </script>
@@ -27,8 +38,11 @@ const { data } = useMyFetch<{ list: { tab: [], ads: [] } }>({
     class="text-medium first-no-padding"
     gap="18px"
     shrink
+    :duration="duration"
     theme="line"
     stop-propagation
+    :animated="animated"
+    :swipeable="animated"
   >
     <van-tab v-for="tab in tabs" :title="tab.name" :key="tab.id" :name="tab.id">
       <dx-ads v-if="ads && ads.length" :list="ads" class="px-2.2" />

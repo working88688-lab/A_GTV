@@ -21,7 +21,7 @@ const classs = computed(() => {
   return [name, bem(props.tag)]
 })
 function onCopy() {
-  copy(props.copyText || __.$Store.user.u.user.share_text)
+  copy(props.copyText || __.$Store.user.u.share_text)
   __.$Toast('复制成功，快去分享吧')
 }
 
