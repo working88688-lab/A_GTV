@@ -35,6 +35,10 @@ if (props.stopPropagation) {
     tabsRef.value?.$el.removeEventListener('touchmove', handle_touch_move)
   })
 }
+
+defineExpose({
+  tabsRef,
+})
 </script>
 
 <template>

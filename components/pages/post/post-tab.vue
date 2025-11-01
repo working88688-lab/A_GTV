@@ -23,7 +23,7 @@ const { data } = useMyFetch<{ list: { tab: [], ads: [] } }>({
     nextTick(() => {
       animated.value = true
 
-      // 延迟回复duration
+      // 延迟恢复duration
       setTimeout(() => {
         duration.value = 0.3
       }, 1000)

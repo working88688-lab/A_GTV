@@ -1,5 +1,6 @@
 <template>
   <van-popup
+    lass="safe-top-popup"
     teleport="body"
     v-bind="$attrs"
     position="right"
