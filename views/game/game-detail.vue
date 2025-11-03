@@ -355,6 +355,7 @@ const { key } = useKeepAlive({
               class="van-hairline--bottom"
               :item="item"
               avatar-key="avatar_url"
+              create-key="created_at"
               @comment="onBeforeComment"
             />
           </div>
@@ -370,7 +371,7 @@ const { key } = useKeepAlive({
       :params="{ comment_id: reply.id, porn_id: route.query.id }"
     >
       <template #left>
-        <dx-image class="!size-[32px]" round :src="user.avatar_url"/>
+        <dx-image class="!size-[32px]" round :src="user.avatar_url" />
       </template>
     </dx-comment-input>
 

@@ -180,7 +180,9 @@ const { key } = useKeepAlive({
                       :id="Number(route.query.id)"
                       :key="item.id"
                       :item="item"
-                      like-api="seed/like"
+                      like-api="api/seed/like"
+                      create-key="created_at"
+                      avatar-key="avatar_url"
                       @comment="onBeforeComment"
                     >
                       <template #right="{ comment }">
