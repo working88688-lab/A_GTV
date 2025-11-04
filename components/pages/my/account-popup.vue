@@ -55,7 +55,7 @@
       </div>
     </div>
 
-    <van-dialog v-model:show="showDialog" title="添加提现账户" close-on-click-overlay>
+    <van-dialog v-model:show="showDialog" teleport="body" title="添加提现账户" close-on-click-overlay>
       <div class="user-account-list-alert">
         <div class="user-input-box" style="--van-cell-vertical-padding: 0; --van-cell-horizontal-padding: 0">
           <van-field v-model="formState.account_bank" placeholder="请输入银行名称" />
