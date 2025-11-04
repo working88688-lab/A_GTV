@@ -5,7 +5,7 @@
     v-bind="$attrs"
     position="right"
     :lock-scroll="false"
-    :style="{ width: '100% !important', height: '100%' }"
+    :style="{ width: '100% !important', height: 'auto' }"
     @open="onOpen"
     @closed="onClosed"
   >

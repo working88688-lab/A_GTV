@@ -228,7 +228,8 @@ body {
     }
   }
   &.safe-bottom-popup {
-    padding-bottom: env(safe-area-inset-bottom) !important;
+    bottom: constant(safe-area-inset-bottom) !important;
+    bottom: env(safe-area-inset-bottom) !important;
   }
 }
 

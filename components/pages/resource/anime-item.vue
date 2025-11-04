@@ -30,7 +30,9 @@ const props = withDefaults(
         <img src="~/assets/images/icon_video_top.png">
       </div>
       <dx-pay-type
-        :coins="item.coins"
+      v-if="item.is_free === 1 || item.is_free === 2"
+        :coins="item.is_free === 2"
+        :show-num="false"
         class="absolute"
       />
     </dx-cover>
