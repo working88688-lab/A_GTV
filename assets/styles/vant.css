@@ -227,6 +227,9 @@ body {
       transform: translate3d(100%, 0%, 0) ;
     }
   }
+  &.safe-bottom-popup {
+    padding-bottom: env(safe-area-inset-bottom) !important;
+  }
 }
 
 .van-overlay {

@@ -1,6 +1,6 @@
 <template>
   <van-popup
-    class="safe-top-popup"
+    class="safe-top-popup safe-bottom-popup"
     teleport="body"
     v-bind="$attrs"
     position="right"
