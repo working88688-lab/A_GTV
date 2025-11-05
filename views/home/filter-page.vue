@@ -16,13 +16,14 @@ const defaultCategory = ref<HomeCategoryItem>({
   value: route.query.value as string || '',
 })
 
-const { execute, loading, refresh, result, isEnd, isEmpty } = useFetchList<any>({
+const { listData, execute, loading, refresh, result, isEnd, isEmpty } = useFetchList<any>({
   api: ['api/drama/filtertopic', 'api/mvnew/filtermv'][pageType.value],
   params: {},
   success() {
     const { data } = result.value
-    checkData.value = data.category
-    videoList.value = data.list
+    if (data.category.length) {
+      checkData.value = data.category
+    }
   },
 })
 
@@ -37,8 +38,12 @@ function getCurrentId(item: any) {
   return item.id
 }
 
+function load() {
+  return execute(defaultCategory.value.label ? { [defaultCategory.value.label]: defaultCategory.value.value } : {})
+}
+
 onMounted(() => {
-  execute(defaultCategory.value.label ? { [defaultCategory.value.label]: defaultCategory.value.value } : {})
+  refresh(defaultCategory.value.label ? { [defaultCategory.value.label]: defaultCategory.value.value } : {})
   // 设置标题
   globalStore.setNavbarTitle(isVideo.value ? '视频' : '耽美')
 })
@@ -49,24 +54,25 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="filter-wrapper px-1.5">
+  <div class="container px-1.5">
     <dx-check
       v-for="item in checkData"
       :data="item"
       :default-select="defaultCategory"
       @change="fetchData"
     />
-
     <!-- list -->
     <dx-list
-      :pull-down-refresh="refresh"
       :loading="loading"
       :is-empty="isEmpty"
       :is-end="isEnd"
+      :pull-down-refresh="refresh"
+      :pullup="load"
+      class="flex-1"
     >
       <div class="filter-list dx-grid-2">
         <dx-stack-link
-          v-for="item in videoList"
+          v-for="item in listData"
           :id="getCurrentId(item)"
           :item="item"
           class="mb-2.1 flex w-full flex-col items-center last:mb-0"

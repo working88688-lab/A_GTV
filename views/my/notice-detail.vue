@@ -1,3 +1,53 @@
+<script setup lang="ts">
+const __ = useNuxtApp()
+const route = useRoute()
+const globalStore = useGlobalStore()
+
+const {
+  listData,
+  loading,
+  isEmpty,
+  isEnd,
+  execute,
+  reset,
+  refresh,
+} = useFetchList<any>({
+  api: 'api/message/list',
+  params: {
+    type: route.query.type,
+    limit: 15,
+  },
+  success() {
+    // listData.value = [
+    //   {
+    //     user: {
+    //       uid: 1,
+    //       avatar_url: 'avatar_url',
+    //       nickname: 'nickname',
+    //       is_attention: false
+    //     },
+    //     created_at: 'created_at',
+    //     description: 'description',
+    //     title: 'title',
+    //     mv: {
+    //       id: 1,
+    //       title: '32132',
+    //       cover_thumb_url: '32321'
+    //     }
+    //   }
+    // ]
+  },
+})
+
+onMounted(() => {
+  execute()
+  globalStore.setNavbarTitle((route.query.title as string) || '')
+})
+onUnmounted(() => {
+  globalStore.setNavbarTitle('')
+})
+</script>
+
 <template>
   <div class="container">
     <dx-list
@@ -5,6 +55,7 @@
       :is-empty="isEmpty"
       :is-end="isEnd"
       :pull-down-refresh="refresh"
+      :pullup="execute"
     >
       <!-- 评论 -->
       <template v-if="Number(route.query.type) === 1">
@@ -103,62 +154,9 @@
           </div>
         </div>
       </template>
-      
     </dx-list>
   </div>
 </template>
-
-<script setup lang="ts">
-const __ = useNuxtApp()
-const route = useRoute()
-const globalStore = useGlobalStore()
-
-const {
-  listData,
-  loading,
-  isEmpty,
-  isEnd,
-  execute,
-  reset,
-  refresh,
-} = useFetchList<any>({
-  api: 'api/message/list',
-  params: { 
-    type: route.query.type,
-    limit: 15
-  },
-  success() {
-    // listData.value = [
-    //   {
-    //     user: {
-    //       uid: 1,
-    //       avatar_url: 'avatar_url',
-    //       nickname: 'nickname',
-    //       is_attention: false
-    //     },
-    //     created_at: 'created_at',
-    //     description: 'description',
-    //     title: 'title',
-    //     mv: {
-    //       id: 1,
-    //       title: '32132',
-    //       cover_thumb_url: '32321'
-    //     }
-    //   }
-    // ]
-  }
-})
-
-onMounted(() => {
-  execute()
-  globalStore.setNavbarTitle((route.query.title as string) || '')
-})
-onUnmounted(() => {
-  globalStore.setNavbarTitle('')
-})
-
-</script>
-
 
 <style lang="less" scoped>
 .mv-box {

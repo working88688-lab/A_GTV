@@ -23,7 +23,6 @@ const { data, loading, execute, result } = useMyFetch<{
   immediate: true,
 })
 
-
 function onConfirm(item: VipItem) {
   selectItem.value = item
   showPay()
@@ -37,7 +36,12 @@ function onScroll(e: Event) {
 <template>
   <div class="container">
     <div class="scroll-container">
-      <dx-list :pull-down-refresh="execute" :loading="loading" :is-ready="!loading" @scroll="onScroll">
+      <dx-list
+        :pull-down-refresh="execute"
+        :loading="loading"
+        :is-ready="!loading"
+        @scroll="onScroll"
+      >
         <div class="coin_card" style="pointer-events: auto;">
           <div>
             <div class="coin_num">{{ data?.user?.coins }}</div>

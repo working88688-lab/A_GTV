@@ -68,6 +68,7 @@ function toWithdraw() {
     :is-empty="isEmpty"
     :is-end="isEnd"
     :pull-down-refresh="refresh"
+    :pullup="execute"
   >
     <div v-if="income" class="card-box flex flex-col justify-between m-2.2 px-[17.5px] px-2.2">
       <div class="flex item-center justify-between pb-1.5 border-bottom">
