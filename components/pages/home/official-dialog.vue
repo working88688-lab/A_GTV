@@ -46,11 +46,17 @@ const official_content = computed(() => {
     :lock-scroll="false"
     teleport="body"
     close-on-click-overlay
+    :style="{ background: 'transparent' }"
   >
     <template #title>
-      <img style="width: 100%; height: auto" src="/images/modal/notice_head.png" alt="">
+      <div class="official-header">
+        <img style="width: 100%; height: auto" src="~/assets/images/notice_head.png" alt="">
+        <h3 class="official-title">
+          官方消息
+        </h3>
+      </div>
     </template>
-    <div class="dx-list">
+    <div class="dx-list bg-white">
       <dx-list>
         <!-- eslint-disable-next-line -->
         <div class="text-default whitespace-pre-line" v-html="official_content"></div>
@@ -58,18 +64,23 @@ const official_content = computed(() => {
     </div>
 
     <template #footer>
-      <div class="my-1.5 grid grid-cols-2 gap-1 px-1">
-        <dx-button class="!h-[38px]" :round="false" @click="onClose">
+      <div class="grid grid-cols-2 bg-white">
+        <dx-button
+          class="!h-[42px] app-store"
+          color="rgba(32, 112, 255, 0.1)"
+          :round="false"
+          @click="onClose"
+        >
           应用中心
         </dx-button>
 
         <dx-button
-          class="!h-[38px]"
-          color="var(--dx-red-color)"
+          class="!h-[42px]"
+          color="var(--dx-primary-color)"
           :round="false"
           @click="onConfirm"
         >
-          朕知道了
+          我知道了
         </dx-button>
       </div>
     </template>
@@ -86,6 +97,11 @@ const official_content = computed(() => {
 </style>
 
 <style lang="less" scoped>
+.dx-list {
+  height: 5rem;
+  color: #000;
+  padding: 0 0.533rem;
+}
 :deep(.dialog-item-title) {
   color: var(--van-button-warning-background);
   margin: 4px 0;
@@ -101,7 +117,35 @@ const official_content = computed(() => {
 }
 .scroller {
   padding: 12px;
-  overflow: hidden;
   z-index: 99;
+}
+
+.official-header {
+  position: relative;
+
+  .official-title {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: #000;
+    font-size: 0.666rem;
+    font-weight: bold;
+    background-color: #fff;
+    padding-bottom: 8px;
+  }
+}
+
+.official-dialog {
+  :deep(.van-button) {
+    border-radius: 0;
+  }
+}
+
+.app-store {
+  :deep(.van-button__text) {
+    color: var(--dx-primary-color);
+  }
 }
 </style>

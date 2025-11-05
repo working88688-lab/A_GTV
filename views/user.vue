@@ -167,7 +167,6 @@ onActivated(() => {
   updateUserInfo()
 })
 
-
 function onSwipe(d: 'left' | 'right') {
   if (d === 'left' && activeTab.value < 4) {
     activeTab.value += 1
@@ -400,80 +399,75 @@ async function onTabchange() {
         center
         static
         gap="15px"
+        :class="activeTab === 3 ? 'danmei' : ''"
         @change="onTabchange"
       >
         <van-tab title="购买">
           <dx-search @search="search" />
-          <dx-list>
-            <div class="dx-grid-2">
-              <video-item
-                v-for="(item,) in buys"
-                :key="item.id"
-                :type="0"
-                show-top
-                :item="item"
-              />
-            </div>
-          </dx-list>
         </van-tab>
         <van-tab title="收藏">
           <dx-search @search="search" />
-          <dx-list>
-            <div class="dx-grid-2">
-              <video-item
-                v-for="(item,) in collects"
-                :key="item.id"
-                :type="0"
-                show-top
-                :item="item"
-              />
-            </div>
-          </dx-list>
         </van-tab>
         <van-tab title="视频">
           <dx-search @search="search" />
-          <dx-list>
-            <div class="dx-grid-2">
-              <feature-item
-                v-for="(item) in videos"
-                :data="item"
-                type="showFollow"
-                :show-info="false"
-                class="block mb-3.5"
-              />
-            </div>
-          </dx-list>
         </van-tab>
-        <van-tab title="耽美">
-          <dx-list>
-            <div class="dx-grid-2">
-              <episodes-item
-                v-for="(item) in episodes"
-                :key="item.id"
-                :item="item"
-                class="!w-[auto]"
-              >
-                <template #playCount>
-                  {{ $Utils.formatNumber(item.play_count) }}次播放
-                </template>
-              </episodes-item>
-            </div>
-          </dx-list>
-        </van-tab>
+        <van-tab title="耽美" />
         <van-tab title="帖子">
           <dx-search @search="search" />
-          <dx-list>
-            <div class="dx-grid-1">
-              <post-item
-                v-for="(item) in posts"
-                :key="item.id"
-                :item
-                show-title
-              />
-            </div>
-          </dx-list>
         </van-tab>
       </dx-tabs>
+    </template>
+
+    <template #list>
+      <div v-show="activeTab === 0">
+        <div class="dx-grid-2">
+          <video-item
+            v-for="(item,) in buys"
+            :key="item.id"
+            :type="0"
+            show-top
+            :item="item"
+          />
+        </div>
+      </div>
+      <div v-show="activeTab === 1" class="dx-grid-2">
+        <video-item
+          v-for="(item,) in collects"
+          :key="item.id"
+          :type="0"
+          show-top
+          :item="item"
+        />
+      </div>
+      <div v-show="activeTab === 2" class="dx-grid-2">
+        <feature-item
+          v-for="(item) in videos"
+          :data="item"
+          type="showFollow"
+          :show-info="false"
+          class="block mb-3.5"
+        />
+      </div>
+      <div v-show="activeTab === 3" class="dx-grid-2">
+        <episodes-item
+          v-for="(item) in episodes"
+          :key="item.id"
+          :item="item"
+          class="!w-[auto]"
+        >
+          <template #playCount>
+            {{ $Utils.formatNumber(item.play_count) }}次播放
+          </template>
+        </episodes-item>
+      </div>
+      <div v-show="activeTab === 4" class="dx-grid-1">
+        <post-item
+          v-for="(item) in posts"
+          :key="item.id"
+          :item
+          show-title
+        />
+      </div>
     </template>
   </dx-list-view>
 </template>
@@ -641,5 +635,11 @@ async function onTabchange() {
 .dx-grid-1 {
   padding-left: 16px;
   padding-right: 16px;
+}
+
+.danmei {
+  :deep(.van-tabs__content--animated) {
+    display: none;
+  }
 }
 </style>

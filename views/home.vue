@@ -46,6 +46,13 @@ onDeactivated(() => {
 onActivated(() => {
   showAd.value = true
 })
+
+// 初始入口
+onBeforeMount(async () => {
+  if (globalStore.config.maintain_tips && globalStore.config.maintain_switch === '1') {
+    showOfficialNewsDialog.value = true
+  }
+})
 </script>
 
 <template>

@@ -159,6 +159,7 @@ export interface GlobalState {
     pop_ads: AdItem[]
     vip_level: VipLevelItem[]
     img_app_cn: string
+    maintain_switch: string
   }
 }
 
