@@ -32,6 +32,14 @@ function onClose() {
     :close-on-click-overlay="false"
   >
     <div class="activity-dialog-content">
+      <div class="notice-header">
+        <img
+          class="cursor-pointer"
+          src="@assets/images/home/activity_close.png"
+          alt="icon"
+          @click="onClose"
+        >
+      </div>
       <dx-ad-link
         v-if="props.type === 1"
         class="ad-item"
@@ -54,14 +62,6 @@ function onClose() {
           </div>
         </div>
       </div>
-      <div class="notice-header">
-        <img
-          class="cursor-pointer"
-          src="@assets/images/home/activity_close.png"
-          alt="icon"
-          @click="onClose"
-        >
-      </div>
     </div>
   </van-popup>
 </template>
@@ -82,6 +82,7 @@ function onClose() {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    transform: rotate(180deg);
   }
 }
 .activity-dialog-content {
