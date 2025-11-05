@@ -178,7 +178,7 @@ useEmitterListener('cache', async (cacheData) => {
         <div v-for="el in listData" :key="`${el.type}-${el.tabId}`" class="recommend-wrapper mt-2.5">
           <template v-if="el.list?.length">
             <dx-more-link
-              :to="`/tag?_type=home&construct_id=${el.id}&has_sort=0&${format_url_params({ title: el.title })}`"
+              :to="`/tag?_type=home&construct_id=${el.id}&has_sort=${el.has_tab}&${format_url_params({ title: el.title })}`"
               class="px-2.2"
               :border="false"
             >
