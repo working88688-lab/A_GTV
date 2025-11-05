@@ -41,7 +41,12 @@ const { data, loading, isError } = useMyFetch<TabItem[]>({
 
         <dx-empty v-if="isError" />
       </template>
-      <van-tab v-for="(tab, index) in data" :key="tab.id" :title="tab.name" :name="index">
+      <van-tab
+        v-for="(tab, index) in data"
+        :key="tab.id"
+        :title="tab.name"
+        :name="index"
+      >
         <!-- 关注 -->
         <tab-follow-item v-if="tab.type === 1 && duration" :item="tab" />
         <!-- 正太 shota -->

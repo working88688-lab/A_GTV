@@ -5,12 +5,14 @@ import zyIconActive from '@assets/images/post/tab/ic-zy-a.png'
 import zyIcon from '@assets/images/post/tab/ic-zy.png'
 
 const route = useRoute()
+const router = useRouter()
 const activeTab = ref(0)
 
 onActivated(() => {
   const type = route.query.type
   if (type) {
     activeTab.value = Number(type)
+    router.replace({ query: {} })
   }
 })
 </script>

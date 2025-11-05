@@ -39,7 +39,7 @@ const tabs = [
     },
   },
   {
-    title: '耿美',
+    title: '耽美',
     tableName: 'collect',
     component: EpisodesItem,
     className: 'dx-grid-2',

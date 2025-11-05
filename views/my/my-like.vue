@@ -22,7 +22,7 @@ const tabs = [
   },
   {
     api: '/api/usertopic/like_topic',
-    title: '耿美',
+    title: '耽美',
     className: 'dx-grid-2',
     params: {
       uid: user.uid,
