@@ -9,7 +9,6 @@
 const __ = useNuxtApp()
 const showAd = ref(true)
 
-const show_16_grid_ad = ref(false)
 const globalStore = useGlobalStore()
 const { config, hasShowHomeNotice } = storeToRefs(globalStore)
 /**
@@ -25,9 +24,15 @@ function officialDialogClose() {
 }
 function onAdlDialogClose() {
   adsShowIndex.value += 1
-  if (adsShowIndex.value === config.value.pop_ads?.length) {
+  if (adsShowIndex.value === config.value.pop_ads_v2?.length) {
     adsShowIndex.value += 1
-    show_16_grid_ad.value = true
+    globalStore.updateHomeNoticeStatus()
+
+    if (globalStore.config.maintain_tips && globalStore.config.maintain_switch === '1') {
+      setTimeout(() => {
+        showOfficialNewsDialog.value = true
+      }, 300)
+    }
   }
 }
 
@@ -49,7 +54,7 @@ onActivated(() => {
 
 // 初始入口
 onBeforeMount(async () => {
-  if (globalStore.config.maintain_tips && globalStore.config.maintain_switch === '1') {
+  if (!config.value.pop_ads_v2?.length && globalStore.config.maintain_tips && globalStore.config.maintain_switch === '1') {
     showOfficialNewsDialog.value = true
   }
 })
@@ -65,7 +70,7 @@ onBeforeMount(async () => {
     <!-- 轮播列表 end -->
     <!-- gif广告 start -->
     <activity-popup
-      v-for="(item, index) in config?.pop_ads"
+      v-for="(item, index) in config?.pop_ads_v2"
       :key="index"
       :item="item"
       :show="!hasShowHomeNotice && showAd && adsShowIndex === index"
