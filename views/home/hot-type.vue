@@ -70,7 +70,7 @@ function onTap(item: HotTypeIcon) {
             {{ body.name }}
           </h2>
         </div>
-        <div class="relative z-[2] grid grid-cols-3 gap-y-[9.5px] gap-x-[8px] mt-[8px]">
+        <div class="relative z-[2] grid grid-cols-3 gap-1 mt-[8px]">
           <dx-link
             v-for="(item, index) in listData"
             :key="index"
@@ -94,5 +94,20 @@ function onTap(item: HotTypeIcon) {
 </template>
 
 <style lang="less" scoped>
-
+.cover-item {
+  width: 110px;
+  height: 110px;
+  border-radius: 4px;
+  overflow: hidden;
+  &:after {
+    content: '';
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+  }
+}
 </style>
