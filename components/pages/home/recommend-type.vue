@@ -49,7 +49,8 @@ function handlePage(type: number) {
 <template>
   <div class="flex justify-around gap-3">
     <div
-      v-for="item in items" :key="item.type"
+      v-for="item in items"
+      :key="item.type"
       class="relative pb-0.5 icon-item"
       @click.stop="handlePage(item.type)"
     >
