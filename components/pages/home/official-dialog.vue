@@ -101,6 +101,8 @@ const official_content = computed(() => {
   height: 5rem;
   color: #000;
   padding: 0 0.533rem;
+  margin-top: -5px;
+  padding-top: 5px;
 }
 :deep(.dialog-item-title) {
   color: var(--van-button-warning-background);
@@ -125,14 +127,13 @@ const official_content = computed(() => {
 
   .official-title {
     position: absolute;
-    bottom: -1px;
+    bottom: 0;
     left: 0;
     width: 100%;
     text-align: center;
     color: #000;
     font-size: 0.666rem;
     font-weight: bold;
-    background-color: #fff;
     padding-bottom: 8px;
   }
 }
