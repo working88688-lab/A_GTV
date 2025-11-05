@@ -61,6 +61,7 @@ onMounted(() => {
         class="text-medium"
         shrink
         theme="line"
+        gap="7.5px"
       >
         <van-tab title="视频">
           <dx-hoc-list
