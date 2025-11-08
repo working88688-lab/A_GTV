@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import type { AdItem } from '~/types'
-
+// 1 => '1',//外部跳转连接
+//   2 => '2',//内部跳转标签
+//   3 => '3',//内部跳转连接
+//   4 => '4',//内部跳转视频详情
+// // 5 => '直接安装App',
+//   6 => '6',//跳转到VIP
+//   7 => '7',//跳转金币商城
 const props = defineProps<{
   data: AdItem
 }>()
@@ -13,26 +19,21 @@ const __ = useNuxtApp()
 function toWebView() {
   __.$Utils.onWinOpen(props.data.url)
 }
-function toCharge(type = 0) {
-  __.$NavigateTo(`/my/recharge?type=${type}`)
+function toCharge() {
+  __.$NavigateTo(`/my/recharge`)
 }
 
 function toTagList(url: string) {
-  __.$NavigateTo(`/?id=${url}&title=${url}`)
+  __.$NavigateTo(`/tag?_type=discover&title=${url}&has_sort=1&tag=${url}`)
 }
 
 function toDetail(id: string) {
-  __.$NavigateTo(`/player?id=${id}`)
+  __.$NavigateTo(`/player?type=1&id=${id}`)
 }
 
-function toEveryday() {
-  __.$NavigateTo(`/daily-pick`)
+function toVip() {
+  __.$NavigateTo('/my/vip')
 }
-
-function toPost(id: string) {
-  __.$NavigateTo(`/post-detailid=${id}`)
-}
-
 const clickApi = __.$Api.createApi({
   url: 'api/system/adsclick',
   axiosConfig: {
@@ -53,26 +54,19 @@ function onClick() {
       toWebView()
       break
     case 2:
+      toTagList(url)
+      break
+    case 3:
       toWebView()
       break
     case 4:
       toDetail(url)
       break
     case 6:
+      toVip()
+      break
+    case 7:
       toCharge()
-      break
-
-    case 10:
-      toCharge()
-      break
-    case 11:
-      toCharge(1)
-      break
-    case 12:
-      toEveryday()
-      break
-    case 15:
-      toTagList(url)
       break
     default:
       toWebView()
