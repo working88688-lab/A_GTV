@@ -27,7 +27,7 @@ function onClickCell(index: number) {
           :params="{ id: tab.id }"
         >
           <template #nav="{ data }">
-            <dx-ads v-if="data?.banners?.length" class="px-2.2 mt-1" :list="data?.banners ?? []" />
+            <dx-ads v-if="data?.banners?.length" class="mt-1" :list="data?.banners ?? []" />
           </template>
           <template #item="{ item }">
             <live-item :key="item.id" :item />
@@ -41,7 +41,7 @@ function onClickCell(index: number) {
           :params="{ id: tab.id }"
         >
           <template #nav="{ data }">
-            <dx-ads class="mb-1 px-1" :list="data?.banners ?? []" />
+            <dx-ads class="mb-1" :list="data?.banners ?? []" />
           </template>
           <template #item="{ item, index }">
             <div class="list-content px-2.2 mt-1.5">

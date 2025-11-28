@@ -160,6 +160,7 @@ export interface GlobalState {
     vip_level: VipLevelItem[]
     img_app_cn: string
     maintain_switch: string
+    apps?: any[]
   }
 }
 

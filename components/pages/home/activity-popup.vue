@@ -49,16 +49,16 @@ function onClose() {
         <dx-image class="items-end" fit="fill" :src="props.item.img_url" />
       </dx-ad-link>
       <div v-else>
-        <img src="/images/modal/16-grid.png" alt="">
-        <div class="grid grid-cols-4 rounded-b bg-[#131313] px-[12px] pt-2">
+<!--        <img src="/images/modal/16-grid.png" alt="">-->
+        <div class="grid grid-cols-4 rounded-md bg-[#fff] px-[12px] pt-2 max-h-[300px] overflow-y-auto">
           <div
             v-for="(ad, index) in item"
             :key="index"
-            class="flex-col-center px-[12px]"
+            class="flex-col-center px-[4px]"
             @click="$Utils.onWinOpen(ad.link_url)"
           >
             <dx-image class="!h-4.5 !w-4.5 rounded" fit="fill" :src="ad.img_url" />
-            <span class="mb-[8px] mt-[7px] whitespace-nowrap text-center text-mini text-white">{{ ad.title }}</span>
+            <span class="mb-[8px] mt-[7px] whitespace-nowrap text-center text-mini text-[#000]">{{ ad.title }}</span>
           </div>
         </div>
       </div>

@@ -405,7 +405,7 @@ onBeforeRouteUpdate(async (to) => {
         </dx-link>
       </div>
       <!-- 广告 -->
-      <dx-ads v-if="data.banners?.length" :list="data.banners" />
+      <dx-ads v-if="data.banners?.length" :list="data.banners" padding-x="px-0" />
 
       <div class="text-2xl font-medium mb-1.5">
         热门直播

@@ -58,7 +58,7 @@ function onTap(item: HotTypeIcon) {
     >
       <template #header>
         <!-- 广告 -->
-        <dx-ads v-if="banners.length" class="mt-2.1 px-2.2" :list="banners" />
+        <dx-ads v-if="banners.length" class="mt-2.1" :list="banners" />
 
         <!-- 明星创作者 -->
         <div v-if="icons?.length" class="grid grid-cols-2 gap-x-[13px] gap-y-1 px-2.2">

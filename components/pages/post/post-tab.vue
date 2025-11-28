@@ -45,7 +45,7 @@ const { data } = useMyFetch<{ list: { tab: [], ads: [] } }>({
     :swipeable="animated"
   >
     <van-tab v-for="tab in tabs" :title="tab.name" :key="tab.id" :name="tab.id">
-      <dx-ads v-if="ads && ads.length" :list="ads" class="px-2.2" />
+      <dx-ads v-if="ads && ads.length" :list="ads" />
       <post-follow v-if="tab.type === 'follow'" :active-tab="tab_state" />
       <dx-resource-list
         v-else

@@ -388,14 +388,10 @@ const { onBeforeComment, reply, commentValue } = useComment()
                   </template>
                 </dx-btn-follow>
               </div>
-
-              <dx-ads class="mt-1.5" :list="data.ads">
-                <template #item="{ item }">
-                  <div class="aspect-h-2 aspect-w-7">
-                    <dx-image fit="fill" :src="item.img_url" :alt="item.title" />
-                  </div>
-                </template>
-              </dx-ads>
+              
+              <div class="mx-[-0.25rem]">
+                <dx-ads class="mt-1.5" :list="data.ads"></dx-ads>
+              </div>
 
               <div v-if="recommendList?.length" class="info-recommend">
                 <p class="info-recommend-title flex items-center gap-0.5">

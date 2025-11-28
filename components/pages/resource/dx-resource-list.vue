@@ -136,10 +136,10 @@ onBeforeUnmount(() => {
     :has-tabs="!!tabs?.length"
   >
     <template #header>
+      <dx-ads v-if="showTopBanner" class="mt-0.5" :list="init_data?.[props.bannerKey]" />
+      <slot name="banner" :data="init_data"></slot>
       <div class="px-1">
-        <dx-ads v-if="showTopBanner" class="mt-0.5" :list="init_data?.[props.bannerKey]" />
         <dx-notice-bar v-if="showTopRunner" class="my-1" :text="init_data?.run_light" />
-
         <slot name="config" :data="init_data?.icon" />
         <slot name="topic" :data="init_data" />
       </div>

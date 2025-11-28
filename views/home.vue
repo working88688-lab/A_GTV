@@ -8,7 +8,7 @@
 <script setup lang="ts">
 const __ = useNuxtApp()
 const showAd = ref(true)
-
+const show_16_grid_ad = ref(false)
 const globalStore = useGlobalStore()
 const { config, hasShowHomeNotice } = storeToRefs(globalStore)
 /**
@@ -22,17 +22,33 @@ const adsShowIndex = ref(0)
 function officialDialogClose() {
   showOfficialNewsDialog.value = false
 }
+
 function onAdlDialogClose() {
   adsShowIndex.value += 1
   if (adsShowIndex.value === config.value.pop_ads_v2?.length) {
     adsShowIndex.value += 1
-    globalStore.updateHomeNoticeStatus()
+    if(config.value.apps?.length) {
+      show_16_grid_ad.value = true
+    } else {
+      globalStore.updateHomeNoticeStatus()
 
-    if (globalStore.config.maintain_tips && globalStore.config.maintain_switch === '1') {
-      setTimeout(() => {
-        showOfficialNewsDialog.value = true
-      }, 300)
+      if (globalStore.config.maintain_tips && globalStore.config.maintain_switch === '1') {
+        setTimeout(() => {
+          showOfficialNewsDialog.value = true
+        }, 300)
+      }
     }
+  }
+}
+
+function on_grid_ad_close() {
+  show_16_grid_ad.value = false
+  globalStore.updateHomeNoticeStatus()
+
+  if (globalStore.config.maintain_tips && globalStore.config.maintain_switch === '1') {
+    setTimeout(() => {
+      showOfficialNewsDialog.value = true
+    }, 300)
   }
 }
 
@@ -79,7 +95,16 @@ onBeforeMount(async () => {
       @close="onAdlDialogClose"
     />
     <!-- gif广告 end -->
-
+    <!-- 16宫格 -->
+    <activity-popup
+      v-if="config?.apps?.length"
+      :item="config?.apps"
+      :type="2"
+      :show="show_16_grid_ad"
+      class="active-dialog"
+      :close-on-click-overlay="false"
+      @close="on_grid_ad_close"
+    />
     <!-- 官方消息dialog start -->
     <official-dialog
       v-model:show="showOfficialNewsDialog"

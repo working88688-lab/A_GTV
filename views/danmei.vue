@@ -29,6 +29,9 @@ const toList = (item:DanMeiCatItem) => {
     <!-- 搜索  start -->
     <search-bar />
     <!-- 搜索  end -->
+    <!-- 广告  start -->
+    <dx-ads v-if="nowData?.ads?.length" class="mt-[17px]" :list="nowData?.ads" />
+    <!-- 广告  start -->
     <!-- 列表 start -->
     <dx-list
       class="px-2.2"
@@ -39,7 +42,6 @@ const toList = (item:DanMeiCatItem) => {
       :is-ready="!loading"
       :pull-down-refresh="refresh"
     >
-      <dx-ads v-if="nowData?.ads?.length" class="mt-[17px]" :list="nowData?.ads" />
     <!-- 分类 start-->
       <dx-x-list class="mt-[17px]" v-if="nowData?.cat?.items?.length" :scrollbar="false">
         <ul class="flex justify-between items-center gap-x-[10px]">

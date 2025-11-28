@@ -71,7 +71,7 @@ function onClickTab(data: any) {
     >
       <focus-list v-if="restData?.idol?.length" :items="restData.idol" />
       <!-- 广告 -->
-      <dx-ads v-if="banners.length" class="px-2.2 mt-2.5" :list="banners" />
+      <dx-ads v-if="banners.length" class="mt-2.5" :list="banners" />
       <!-- 标签 -->
       <dx-labels v-if="mid_style_category.length" class="px-2.2 !mt-0" :items="mid_style_category.slice(0, 12)" />
 

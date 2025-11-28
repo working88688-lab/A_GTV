@@ -15,7 +15,7 @@ const props = defineProps<{
     :pullup="false"
   >
     <template #header="{ data }">
-      <dx-ads class="px-1.5" :list="data?.ads ?? []" />
+      <dx-ads :list="data?.ads ?? []" />
       <div class="graphic-filter-state between" :class="props.type === 'comics' ? 'icon-type-two' : 'icon-type-one'">
         <div
           v-for="(_item, index) in data?.icon"

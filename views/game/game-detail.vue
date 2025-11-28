@@ -264,7 +264,7 @@ const { key } = useKeepAlive({
         </div>
         <!-- 广告 -->
         <div v-if="detail?.ads?.length" class="mb-2.5">
-          <dx-ads :list="detail.ads" />
+          <dx-ads :list="detail.ads" padding-x="px-0" />
         </div>
 
         <!-- 上一篇，下一篇 -->

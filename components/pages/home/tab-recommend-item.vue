@@ -123,7 +123,7 @@ useEmitterListener('cache', async (cacheData) => {
       :pull-down-refresh="refresh"
     >
       <!-- 广告 -->
-      <dx-ads v-if="banners?.length" class="px-2.2" :list="banners" />
+      <dx-ads v-if="banners?.length" :list="banners" />
 
       <!-- 标签 -->
       <dx-labels v-if="mid_style_category.length" class="px-2.2" :items="mid_style_category.slice(0, 12)" />
@@ -169,9 +169,6 @@ useEmitterListener('cache', async (cacheData) => {
 
       <!-- 榜单 -->
       <rankings v-if="rank?.length" :data="rank" class="mt-2.5 ml-2.2" />
-
-      <!-- 广告 -->
-      <!-- <dx-ads v-if="banners.length" :list="banners" class="mt-2.5 px-2.2" /> -->
 
       <template v-if="is_recommend">
         <!-- 遍历list -->

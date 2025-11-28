@@ -26,7 +26,7 @@ const activeTab = ref(0)
         :show-top-banner="false"
         fields="list"
       >
-        <template #config>
+        <template #banner>
           <dx-ads :list="data.ads" />
         </template>
         <template #list="{ items }">
