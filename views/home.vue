@@ -77,7 +77,7 @@ onBeforeMount(async () => {
         show_16_grid_ad.value = true
       }, 500)
     }
-    else if (globalStore.config.maintain_tips) {
+    else if (globalStore.config.maintain_tips && globalStore.config.maintain_switch === '1') {
       setTimeout(() => {
         showOfficialNewsDialog.value = true
       }, 500)
