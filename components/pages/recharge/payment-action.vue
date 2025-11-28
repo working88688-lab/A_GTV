@@ -62,6 +62,7 @@ async function onSubmit() {
     if (!res) {
       return __.$Toast('网络异常')
     }
+    debugger
     if (res?.status === 1) {
       onClosed()
       close()
@@ -108,7 +109,7 @@ async function onSubmit() {
   }
   catch (error) {
     __.$Alert({
-      message: '请求支付失败',
+      message: error?.msg ?? '请求支付失败',
       confirmButtonText: '知道了',
     })
     if (winRef) {
@@ -118,7 +119,7 @@ async function onSubmit() {
 }
 
 function onOpen() {
-  checked.value = props.data.ways[0].type
+  checked.value = props.data?.pw_new[0]?.type ?? ''
 }
 
 useDeactivated(close)

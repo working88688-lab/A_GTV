@@ -70,8 +70,18 @@ onActivated(() => {
 
 // 初始入口
 onBeforeMount(async () => {
-  if (!config.value.pop_ads_v2?.length && globalStore.config.maintain_tips && globalStore.config.maintain_switch === '1') {
-    showOfficialNewsDialog.value = true
+  if (!config.value?.pop_ads_v2?.length) {
+    // 无广告：优先显示16宫格，其次显示官方消息
+    if (config.value?.apps?.length) {
+      setTimeout(() => {
+        show_16_grid_ad.value = true
+      }, 500)
+    }
+    else if (globalStore.config.maintain_tips) {
+      setTimeout(() => {
+        showOfficialNewsDialog.value = true
+      }, 500)
+    }
   }
 })
 </script>

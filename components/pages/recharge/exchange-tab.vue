@@ -70,7 +70,7 @@ function onScroll(e: Event) {
             </div>
           </div>
           <div className="recharge_title">温馨提示</div>
-          <div class="tips_text" v-html="data.desc.replaceAll('##', '<br/>')" />
+          <div class="tips_text" v-html="data?.desc?.replaceAll('##', '<br/>')" />
         </div>
       </dx-list>
     </div>
