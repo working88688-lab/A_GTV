@@ -3,6 +3,7 @@
     date: 2024.03.28
 -->
 <script setup lang="ts">
+const __ = useNuxtApp()
 const search_ref = ref()
 
 const searchValue = ref()
@@ -15,6 +16,13 @@ function onSearch(value: string) {
     return
   }
   searchValue.value = value
+}
+
+function onTrack(data: any) {
+  __.$Tracker.trackKeywordSearch({
+    keyword: searchValue.value,
+    search_result_count: data.count
+  })
 }
 
 const { key, activeTab } = useKeepAlive({
@@ -67,15 +75,26 @@ onMounted(() => {
           <dx-hoc-list
             class="dx-grid-1 mt-[7.5px]"
             api="api/search/mv"
+            :on-track
             :params="params"
           >
             <template #item="{ item, index, items }">
-              <video-card-h
-                :key="item.id"
-                :list="items"
-                :item="item"
-                :index="index"
-              />
+              <report-click-item :data="{
+                event: 'keyword_click',
+                keyword: searchValue,
+                click_item_type_key: 'video',
+                click_item_type_name: '视频',
+                click_item_id: item.id,
+                click_position: index,
+                stopPropagation: true
+              }">
+                <video-card-h
+                  :key="item.id"
+                  :list="items"
+                  :item="item"
+                  :index="index"
+                />
+              </report-click-item>
             </template>
           </dx-hoc-list>
         </van-tab>
@@ -83,10 +102,21 @@ onMounted(() => {
           <dx-hoc-list
             class="dx-grid-1"
             api="api/search/topic"
+            :on-track
             :params="params"
           >
-            <template #item="{ item }">
-              <episodes-item-h :id="item.id" :key="item.id" :item="item" />
+            <template #item="{ item, index }">
+              <report-click-item :data="{
+                event: 'keyword_click',
+                keyword: searchValue,
+                click_item_type_key: 'danmei',
+                click_item_type_name: '耽美',
+                click_item_id: item.id,
+                click_position: index,
+                stopPropagation: true
+              }">
+                <episodes-item-h :id="item.id" :key="item.id" :item="item" />
+              </report-click-item>
             </template>
           </dx-hoc-list>
         </van-tab>
@@ -95,15 +125,25 @@ onMounted(() => {
             v-if="searchValue"
             class="dx-grid-1"
             api="api/search/user"
+            :on-track
             :params="{ kwy: searchValue }"
           >
             <template #item="{ item, index }">
-              <user-item
-                :key="item.id"
-                :index="index"
-                :is-follow="item.is_attention"
-                :item="item"
-              />
+              <report-click-item :data="{
+                event: 'keyword_click',
+                keyword: searchValue,
+                click_item_type_key: 'user',
+                click_item_type_name: '用户',
+                click_item_id: item.id,
+                click_position: index
+              }">
+                <user-item
+                  :key="item.id"
+                  :index="index"
+                  :is-follow="item.is_attention"
+                  :item="item"
+                />
+              </report-click-item>
             </template>
           </dx-hoc-list>
         </van-tab>

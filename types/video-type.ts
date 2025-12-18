@@ -85,6 +85,7 @@ export interface VideoItem {
   is_aw: 0 | 1
   like: number
   is_top: number
+  duration: number | string
   duration_str: string
   rating: number
   title: string
@@ -181,7 +182,9 @@ export interface OriginalItem {
   play_count: number
   source: string
   preview_video: string
+  duration: number | string
   tags: string[]
+  tags_list: string[]
   title: string
   video_id: number
   like_count: number

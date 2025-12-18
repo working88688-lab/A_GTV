@@ -99,6 +99,7 @@ export default defineNuxtConfig({
     { src: '@plugins/oauth-plugin' },
     { src: '@api/http' },
     { src: '@api' },
+    { src: '@plugins/report-plugin', mode: 'client' },
     { src: '@plugins/global-plugin' },
 
     // 工具配置

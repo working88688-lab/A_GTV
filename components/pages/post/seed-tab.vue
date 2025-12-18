@@ -34,7 +34,7 @@ watch(
   <dx-container>
     <template #default=" { height }">
       <dx-list>
-        <dx-ads class="mb-1" :list="banners" />
+        <dx-ads class="mb-1" :list="banners" ad-key="seed" ad-name="种子"/>
         <div :style="`height: ${height}px`">
           <dx-tabs
             v-if="seed_tab?.length"

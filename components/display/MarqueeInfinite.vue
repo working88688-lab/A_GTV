@@ -4,7 +4,7 @@
     <div ref="track" class="track" :style="trackStyle">
       <!-- 重复渲染多份以实现无缝循环 -->
       <div v-for="(item, i) in renderItems" :key="i" class="item" :style="{ marginRight: props.gap }">
-        <slot name="item" :item="item">{{ item }}</slot>
+        <slot name="item" :index="i" :item="item">{{ item }}</slot>
       </div>
     </div>
   </div>

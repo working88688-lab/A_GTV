@@ -49,11 +49,19 @@ export interface TabItem {
 }
 
 export interface AdItem {
-  id: number
-  img_url: string
-  title: string
   type: number
+  img_url?: string
   url: string
+  id: number
+  expired_date?: string
+  title?: string
+  is_expired?: boolean
+  advertise_code?: string
+  advertise_location_code?: string
+  page_key?: string
+  page_name?: string
+  ad_slot_name?: string
+  ad_type?: string
 }
 
 export type Local = 'en' | 'zh-cn'

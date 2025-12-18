@@ -15,7 +15,7 @@ const props = defineProps<{
     :pullup="false"
   >
     <template #header="{ data }">
-      <dx-ads class="mb-1" :list="data?.ads ?? []" />
+      <dx-ads class="mb-1" :list="data?.ads ?? []" ad-key="picture" ad-name="色图" />
       <div class="flex gap-x-[14px] px-2.2 mb-2.1">
         <dx-link
           v-for="(_item, index) in data?.icon"

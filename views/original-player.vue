@@ -261,6 +261,15 @@ const { onBeforeComment, reply, commentValue } = useComment()
           :preview-config="{
             mode: +!!preview_tip,
           }"
+          :video-info="{
+            video_id: data.detail?.id,
+            video_type_id: '',
+            video_type_name: '',
+            video_tag_key: '',
+            video_title: data.detail?.title,
+            video_tag_name: data.detail?.tags_list ? data.detail?.tags_list.join(',') : '',
+            duration: data.detail?.duration
+          }"
           @end="onVideoEnd"
         />
       </template>

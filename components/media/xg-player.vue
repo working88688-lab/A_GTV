@@ -35,6 +35,7 @@ const props = withDefaults(
     disabled?: boolean
     playOnActivated?: boolean
     destroyOnDeactivated?: boolean
+    videoInfo?: any
   }>(),
   {
     src: undefined,
@@ -48,7 +49,7 @@ const props = withDefaults(
     }),
     disabled: false,
     playOnActivated: true,
-    destroyOnDeactivated: false,
+    destroyOnDeactivated: false
   },
 )
 
@@ -104,6 +105,16 @@ function onError(e: any) {
   }
 }
 
+function getVideoInfo() {
+  const { duration: video_duration, currentTime: play_duration } = (xg_player || {}) as SimplePlayer
+  return {
+    video_duration: video_duration || props.videoInfo.duration || 0,
+    play_duration,
+    play_progress:
+      !play_duration || !video_duration ? 0 : (parseFloat((play_duration / video_duration).toFixed(2)) * 100).toFixed(0)
+  }
+}
+
 async function init_player() {
   const base_option = {
     el: playerRef.value,
@@ -156,6 +167,61 @@ async function init_player() {
   xg_player.on(Events.ERROR, onError)
   xg_player.on(Events.PLAY, on_play)
   xg_player.on(Events.PAUSE, on_paused)
+  // 视频埋点
+  if (props.videoInfo) {
+    // @ts-ignore
+
+    let seek_at = 0
+    const event = 'video_event'
+    xg_player.on(Events.PLAY, () => {
+      setTimeout(() => {
+        __.$Tracker.trackVideoEvent({
+          event,
+          ...props.videoInfo,
+          video_behavior_key: 'video_play',
+          ...getVideoInfo(),
+          video_behavior_name: '播放'
+        })
+      })
+    })
+    xg_player.on(Events.PAUSE, () => {
+      __.$Tracker.trackVideoEvent({
+        event,
+        ...props.videoInfo,
+        video_behavior_key: 'video_pause',
+        ...getVideoInfo(),
+        video_behavior_name: '暂停'
+      })
+    })
+    xg_player.on(Events.ENDED, () => {
+      __.$Tracker.trackVideoEvent({
+        event,
+        ...props.videoInfo,
+        video_behavior_key: 'video_complete',
+        ...getVideoInfo(),
+        video_behavior_name: '播放完成'
+      })
+    })
+    xg_player.on(Events.TIME_UPDATE, () => {
+      seek_at = xg_player?.currentTime
+    })
+    xg_player.on(Events.SEEKING, () => {
+      const diff = xg_player?.currentTime - seek_at
+      __.$Tracker.trackVideoEvent({
+        event,
+        ...props.videoInfo,
+        video_behavior_key: diff > 0 ? 'video_forward' : 'video_rewind',
+        ...getVideoInfo(),
+        video_behavior_name: diff > 0 ? '前进' : '后退'
+      })
+    })
+    __.$Tracker.trackVideoEvent({
+      event,
+      ...props.videoInfo,
+      video_behavior_key: 'video_view',
+      video_behavior_name: '展示'
+    })
+  }
 }
 
 function _destroy() {

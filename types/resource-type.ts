@@ -122,6 +122,9 @@ export interface SeedItem {
   thumb_width: number
   type: number
   cover_url_full?: string
+  title?: string
+  duration?: string | number
+  tags_list?: string[]
 }
 
 export interface PictureItem {

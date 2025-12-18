@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useIntersectionObserver } from '@vueuse/core'
 import type { AdItem } from '~/types'
 // 1 => '1',//外部跳转连接
 //   2 => '2',//内部跳转标签
@@ -8,7 +9,12 @@ import type { AdItem } from '~/types'
 //   6 => '6',//跳转到VIP
 //   7 => '7',//跳转金币商城
 const props = defineProps<{
-  data: AdItem
+  data: AdItem,
+  adType?: string
+  adName?: string
+  adKey?: string | number
+  index?: number
+  isVirtual?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -16,6 +22,7 @@ const emit = defineEmits<{
 }>()
 
 const __ = useNuxtApp()
+const route = useRoute()
 function toWebView() {
   __.$Utils.onWinOpen(props.data.url)
 }
@@ -34,20 +41,25 @@ function toDetail(id: string) {
 function toVip() {
   __.$NavigateTo('/my/vip')
 }
-const clickApi = __.$Api.createApi({
-  url: 'api/system/adsclick',
-  axiosConfig: {
-    showError: false,
-    throwError: false,
-  },
+// const clickApi = __.$Api.createApi({
+//   url: 'api/system/adsclick',
+//   axiosConfig: {
+//     showError: false,
+//     throwError: false,
+//   },
+// })
+const page_key = ((route.name as string) || '').replace(/-/g, '_')
+const page_name = route.meta?.title || route.meta?.trackPageName
+const ad_type = props.adType || 'banner'
+
+const name = computed(() => {
+  return [page_name, props.adName, props.index].filter(i => i).join('_')
 })
 function onClick() {
-
   emit('click')
-  clickApi({
-    id: props.data.id,
-  })
-
+  // clickApi({
+  //   id: props.data.id,
+  // })
   const url = props.data.url
   switch (props.data.type) {
     case 1:
@@ -73,10 +85,39 @@ function onClick() {
       break
   }
 }
+
+const target = useTemplateRef('link')
+
+const { stop } = useIntersectionObserver(target, ([entry]) => {
+  if (entry?.isIntersecting) {
+    if (!props.isVirtual) {
+      __.$Tracker.trackAdImpression({
+        page_key: props.data.page_key || page_key,
+        ad_type: props.data.ad_type || ad_type,
+        page_name: props.data.page_name || page_name,
+        ad_slot_key: props.data.advertise_location_code,
+        ad_slot_name: props.data.ad_slot_name || name.value || props.data.title,
+        ad_id: props.data.advertise_code
+      })
+    }
+
+    stop()
+  }
+})
 </script>
 
 <template>
-  <div @click.stop.prevent="onClick">
-    <slot />
-  </div>
+  <report-click-item stop-propagation :data="{
+    page_key: props.data.page_key || page_key,
+    ad_type: props.data.ad_type || ad_type,
+    page_name: props.data.page_name || page_name,
+    ad_slot_key: props.data.advertise_location_code,
+    ad_slot_name: props.data.ad_slot_name || name || props.data.title,
+    ad_id: props.data.advertise_code,
+    event: 'ad_click'
+  }">
+    <div ref="link" v-bind="$attrs" class="tracker-item cursor-pointer" @click="onClick">
+      <slot></slot>
+    </div>
+  </report-click-item>
 </template>

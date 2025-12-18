@@ -43,6 +43,8 @@ function onClose() {
       <dx-ad-link
         v-if="props.type === 1"
         class="ad-item"
+        ad-type="popup"
+        ad-name="首页弹框"
         :data="props.item"
         @click="onClose"
       >
@@ -51,15 +53,14 @@ function onClose() {
       <div v-else>
 <!--        <img src="/images/modal/16-grid.png" alt="">-->
         <div class="grid grid-cols-4 rounded-md bg-[#fff] px-[12px] pt-2 max-h-[300px] overflow-y-auto">
-          <div
-            v-for="(ad, index) in item"
-            :key="index"
+          <dx-ad-link v-for="(ad, index) in item" :key="index" :index ad-key="16grid" ad-type="popup" ad-name="16宫格弹框"
+                   :data="{ ...ad, type: 1, url: ad.link_url, id: ad.id }"
             class="flex-col-center px-[4px]"
-            @click="$Utils.onWinOpen(ad.link_url)"
+            @click="onClose"
           >
             <dx-image class="!h-4.5 !w-4.5 rounded" fit="fill" :src="ad.img_url" />
             <span class="mb-[8px] mt-[7px] whitespace-nowrap text-center text-mini text-[#000]">{{ ad.title }}</span>
-          </div>
+          </dx-ad-link>
         </div>
       </div>
     </div>

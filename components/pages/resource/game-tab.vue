@@ -27,7 +27,7 @@ const activeTab = ref(0)
         fields="list"
       >
         <template #banner>
-          <dx-ads :list="data.ads" />
+          <dx-ads :list="data.ads" ad-key="game" ad-name="黄游"/>
         </template>
         <template #list="{ items }">
           <div class="dx-grid-2">

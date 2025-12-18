@@ -96,14 +96,21 @@ onBeforeUnmount(() => {
     <div class="welcome-ad">
       <Swiper :modules="modules" :slides-per-view="1" class="app-swiper w-full h-full">
         <SwiperSlide>
-          <dx-link
+          <dx-ad-link
             class="block w-full h-full"
-            :to="config.index_ads_url"
-            external
-            target="__blank"
+            :data="{ url: config.index_ads_url ?? '', id: 0, type: 1 }" :index="0"
+            ad-type="splash" ad-name="开屏广告"
           >
             <dx-image :src="config.index_ads_thumb" />
-          </dx-link>
+          </dx-ad-link>
+<!--          <dx-link-->
+<!--            class="block w-full h-full"-->
+<!--            :to="config.index_ads_url"-->
+<!--            external-->
+<!--            target="__blank"-->
+<!--          >-->
+<!--            <dx-image :src="config.index_ads_thumb" />-->
+<!--          </dx-link>-->
         </SwiperSlide>
       </Swiper>
       <div v-if="showBtn" class="welcome-ad-btn">
@@ -177,5 +184,9 @@ onBeforeUnmount(() => {
 .cut-text {
   /* prettier-ignore */
   font-size: 14PX;
+}
+:deep(.report-click-item) {
+  width: 100%;
+  height: 100%
 }
 </style>

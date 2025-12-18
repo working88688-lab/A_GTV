@@ -4,6 +4,8 @@
 <template>
   <dx-resource-list
     api="/api/manhua/index"
+    ad-key="comic"
+    ad-name="漫画"
   >
     <template #config="{ data }">
       <div class="my-1 flex items-center justify-around">

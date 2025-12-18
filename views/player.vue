@@ -236,6 +236,15 @@ const { onBeforeComment, reply, commentValue } = useComment()
         }"
         :autoplay="true"
         @end="onVideoEnd"
+        :video-info="{
+            video_id: data.row?.id,
+            video_type_id: '',
+            video_type_name: '',
+            video_tag_key: '',
+            video_title: data.row?.title,
+            video_tag_name: data.row?.tags_list ? data.row?.tags_list.join(',') : '',
+            duration: data.row?.duration
+          }"
       />
 
       <div

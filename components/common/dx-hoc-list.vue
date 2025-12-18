@@ -27,6 +27,7 @@ const props = withDefaults(
     success?: (...args: any[]) => void
     useWatch?: boolean
     fetchOptions?: FetchListOption
+    onTrack?: (data: any) => void
   }>(),
   {
     params: undefined,
@@ -82,7 +83,11 @@ const {
         ...rest,
       }
     }
-
+    if (props.onTrack) {
+      props.onTrack({
+        count: listData.value.length
+      })
+    }
     props.success?.(result.value)
 
     if (import.meta.dev) {

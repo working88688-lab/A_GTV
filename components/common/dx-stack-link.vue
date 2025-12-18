@@ -58,7 +58,8 @@ function navigateToVideo() {
 </script>
 
 <template>
-  <div class="stack-link" @click.stop="navigateToVideo">
+<!-- .stop 冒泡触发埋点，去除 -->
+  <div class="stack-link" @click="navigateToVideo">
     <slot />
   </div>
 </template>

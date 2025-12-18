@@ -15,11 +15,11 @@ export default defineAppConfig({
   },
   // 页面路由
   pages: [
-    // 落地页
+    // 启动页
     {
       name: 'splash',
       path: '/',
-      meta: {},
+      meta: { trackPageName: '启动页'},
     },
     // 首页
     {
@@ -28,6 +28,7 @@ export default defineAppConfig({
       meta: {
         keepalive: true,
         bottom: true,
+        trackPageName: '首页'
       },
     },
     // 标签详情页
@@ -37,6 +38,7 @@ export default defineAppConfig({
       meta: {
         keepalive: true,
         title: '',
+        trackPageName: '标签详情'
       },
     },
     // 每日推荐 daily-recommend
@@ -59,6 +61,7 @@ export default defineAppConfig({
           iconText: '搜索',
           to: '/search?_index=0',
         },
+        trackPageName: '分类查询'
       },
     },
     // 排行榜
@@ -77,6 +80,7 @@ export default defineAppConfig({
       meta: {
         keepalive: true,
         title: '',
+        trackPageName: '推荐列表详情'
       },
     },
     // 正太详情页
@@ -86,29 +90,30 @@ export default defineAppConfig({
       meta: {
         keepalive: true,
         title: '',
-      },
+        trackPageName: '正太详情'
+      }
     },
     {
       name: 'search',
       path: '/search',
-      meta: { keepalive: true },
+      meta: { keepalive: true, trackPageName: '搜索' },
     },
     {
       name: 'search-result',
       path: '/search/result',
-      meta: { keepalive: true },
+      meta: { keepalive: true, trackPageName: '搜索结果' },
     },
 
     {
       name: 'post',
       path: '/post',
-      meta: { bottom: true, keepalive: true },
+      meta: { bottom: true, keepalive: true, trackPageName: '广场' }
     },
 
     {
       name: 'my',
       path: '/my',
-      meta: { bottom: true, keepalive: true },
+      meta: { bottom: true, keepalive: true, trackPageName: '我的' }
     },
     {
       name: 'info',
@@ -123,10 +128,7 @@ export default defineAppConfig({
     {
       name: 'myshare',
       path: '/share/index',
-    },
-    {
-      name: 'promotion',
-      path: '/share/promotion',
+      meta: { trackPageName: '分享' }
     },
     {
       name: 'promotion',
@@ -181,7 +183,7 @@ export default defineAppConfig({
     {
       name: 'notice-detail',
       path: '/my/notice-detail',
-      meta: { title: '' },
+      meta: { title: '', trackPageName: '通知详情'}
     },
     {
       name: 'post-detail',
@@ -212,7 +214,7 @@ export default defineAppConfig({
     {
       name: 'code',
       path: '/my/code',
-      meta: { title: '' },
+      meta: {  title: '', trackPageName: '兑换码&邀请码'}
     },
     // 保存账号凭证
     {
@@ -229,7 +231,7 @@ export default defineAppConfig({
     {
       name: 'vip-center',
       path: '/my/vip',
-      meta: {},
+      meta: {trackPageName: '会员中心'},
     },
     // 我的视频
     {
@@ -240,7 +242,7 @@ export default defineAppConfig({
     {
       name: 'recharge-records',
       path: '/my/recharge-records',
-      meta: {},
+      meta: {trackPageName: '充值记录'}
     },
     {
       name: 'coin-records',
@@ -252,24 +254,24 @@ export default defineAppConfig({
       path: '/my/consumptions',
       meta: {
         keepalive: true,
+        trackPageName: '消费明细'
       },
     },
 
     {
       name: 'webview',
       path: '/webview',
-      meta: { title: '' },
+      meta: {  title: '', trackPageName: 'webview' },
     },
     {
       name: 'player',
       path: '/player',
-      meta: { keepalive: true },
+      meta: { keepalive: true, trackPageName: '视频详情' },
     },
     {
       name: 'original-player',
       path: `/original-player`,
-
-      meta: { keepalive: true },
+      meta: { keepalive: true, trackPageName: '视频详情' },
     },
     {
       name: 'customer',
@@ -298,7 +300,7 @@ export default defineAppConfig({
     {
       name: 'my-income',
       path: '/my/income',
-      meta: { keepalive: true },
+      meta: { keepalive: true, trackPageName: '收入详情' },
     },
     {
       name: 'my-purchase',
@@ -323,7 +325,7 @@ export default defineAppConfig({
     {
       name: 'publish-post',
       path: `/post/publish`,
-      meta: { keepalive: true },
+      meta: { keepalive: true, trackPageName: '帖子发布' },
     },
     {
       name: 'post-rule',
@@ -348,28 +350,24 @@ export default defineAppConfig({
     {
       name: 'cartoon-detail',
       path: '/cartoon/detail',
-      meta: { keepalive: true },
+      meta: { keepalive: true, trackPageName: '漫画详情' },
     },
     {
       name: 'cartoon-reader',
       path: '/cartoon/reader',
-      meta: { keepalive: true },
+      meta: { keepalive: true, trackPageName: '漫画阅读' },
     },
     {
       name: 'resource',
       path: '/resource',
-      meta: { keepalive: true, bottom: true },
+      meta: { keepalive: true, bottom: true, trackPageName: '二次元' },
     },
     {
       name: 'novel-detail',
       path: '/novel/detail',
       meta: {
         keepalive: true,
-        // title: '',
-        // nav: {
-        //   icon: 'share2',
-        //   to: '/share/index',
-        // },
+        trackPageName: '小说详情'
       },
     },
     {
@@ -378,15 +376,13 @@ export default defineAppConfig({
       meta: {
         title: '',
         keepalive: true,
-        nav: {
-          // backgroundColor: 'rgba(0, 0, 0, 0.7)'
-        },
+        trackPageName: '小说阅读'
       },
     },
     {
       name: 'game-detail',
       path: '/game/detail',
-      meta: { keepalive: true, title: '' },
+      meta: { keepalive: true, title: '', trackPageName: '黄游详情' },
     },
 
     {
@@ -394,6 +390,7 @@ export default defineAppConfig({
       path: '/ai/replace-face',
       meta: {
         title: '',
+        trackPageName: '图片换脸',
         keepalive: true,
       },
     },
@@ -402,6 +399,7 @@ export default defineAppConfig({
       path: '/ai/record',
       meta: {
         keepalive: true,
+        trackPageName: '我的AI'
       },
     },
 
@@ -410,6 +408,7 @@ export default defineAppConfig({
       path: '/ai/preview-face',
       meta: {
         title: '',
+        trackPageName: '换脸预览'
       },
     },
     {
@@ -417,6 +416,7 @@ export default defineAppConfig({
       path: '/post/picture',
       meta: {
         keepalive: true,
+        trackPageName: '图集详情'
       },
     },
     // 种子详情页
@@ -425,14 +425,15 @@ export default defineAppConfig({
       path: '/post/seed',
       meta: {
         keepalive: true,
-        title: '资源详情',
+        title: '种子详情',
       },
     },
     {
       name: 'Tag',
       path: '/tag',
-      meta: { keepalive: true, title: '' },
+      meta: { keepalive: true, title: '', trackPageName: '标签' },
     },
+    //取query?.title
     {
       name: 'Series',
       path: '/series',
@@ -452,7 +453,7 @@ export default defineAppConfig({
     {
       name: 'danmei',
       path: '/danmei',
-      meta: { keepalive: true, bottom: true },
+      meta: { keepalive: true, bottom: true, trackPageName: '耽美' },
     },
     {
       name: 'danmei-tab-list',
@@ -467,7 +468,7 @@ export default defineAppConfig({
     {
       name: 'creation',
       path: '/my/creation',
-      meta: { keepalive: true },
+      meta: { keepalive: true,trackPageName: '加入创作者' },
     },
     {
       name: 'feedback',
@@ -489,7 +490,7 @@ export default defineAppConfig({
     {
       name: 'live-detail',
       path: '/live/detail',
-      // meta: { keepalive: true },
+      meta: { trackPageName: '直播详情' },
     },
     // 热门分类
     {

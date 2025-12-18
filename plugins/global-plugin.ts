@@ -81,6 +81,15 @@ export default defineNuxtPlugin(async () => {
 
   try {
     await g.init()
+    const globalStore = useGlobalStore()
+    const userStore = useUserStore()
+    nuxtApp.$Tracker.init({
+      channel: userStore.u.build_id,
+      appId: globalStore.config.click_app_id,
+      uid: userStore.u.uid,
+      deviceId: nuxtApp.$Oauth.auth_data.system_oauth_id,
+      reportUrl: globalStore.config.click_transit_path
+    })
   }
   catch (error) {
     console.log('error: ', error)

@@ -22,6 +22,8 @@ const props = withDefaults(
     active?: boolean
     usePage?: boolean
     fields?: string
+    adKey?: string
+    adName?: string
   }>(),
   {
     bannerKey: 'ads',
@@ -136,7 +138,7 @@ onBeforeUnmount(() => {
     :has-tabs="!!tabs?.length"
   >
     <template #header>
-      <dx-ads v-if="showTopBanner" class="mt-0.5" :list="init_data?.[props.bannerKey]" />
+      <dx-ads v-if="showTopBanner" class="mt-0.5" :list="init_data?.[props.bannerKey]" :ad-key="props.adKey" :ad-name="props.adName" />
       <slot name="banner" :data="init_data"></slot>
       <div class="px-1">
         <dx-notice-bar v-if="showTopRunner" class="my-1" :text="init_data?.run_light" />

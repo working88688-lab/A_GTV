@@ -3,7 +3,10 @@ import type { AdItem, BannerItem } from '@types'
 
 const props =  withDefaults(defineProps<{
   list?: BannerItem[] | AdItem[]
-  paddingX?: string
+  paddingX?: string,
+  adKey?: string | number
+  adName?: string
+  adType?: string
 }>(),{
   paddingX: 'px-2.2'
 })
@@ -27,8 +30,9 @@ const rowTwoItems = computed(() => {
   >
     <div class="grid grid-cols-5 gap-x-1 gap-y-0.5">
       <dx-ad-link
-        v-for="item in rowOneItems"
-        :key="item.id"
+        v-for="(item, index) in rowOneItems"
+        :key="item.id" :ad-key="props.adKey" :ad-name="props.adName"
+        :ad-type="props.adType" :index
         :data="item"
       >
         <slot name="item" :item="item">
@@ -46,8 +50,10 @@ const rowTwoItems = computed(() => {
       :items="rowTwoItems"
       gap="0.25rem"
     >
-      <template #item="{ item }">
-        <dx-ad-link :key="item.id" class="ad-swipe-item" :data="item">
+      <template #item="{ item, index }">
+        <dx-ad-link :key="item.id" :ad-key="props.adKey" :ad-name="props.adName"
+                    :index="index >= 0 && index < rowTwoItems.length - 1 ? index + 5 : (index % rowTwoItems.length) + 5"
+                    :ad-type="props.adType" class="ad-swipe-item" :data="item" :is-virtual="index > rowTwoItems.length - 1">
           <slot name="item" :item="item">
             <div class="aspect-h-1 aspect-w-1 overflow-hidden rounded">
               <dx-image fit="fill" :src="item.img_url" :alt="item.title" />
@@ -66,5 +72,8 @@ const rowTwoItems = computed(() => {
 .ad-swipe-item {
   width: 61px;
   height: 61px;
+}
+:deep(.report-click-item) {
+  width: 61px;
 }
 </style>

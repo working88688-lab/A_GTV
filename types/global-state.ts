@@ -161,6 +161,8 @@ export interface GlobalState {
     img_app_cn: string
     maintain_switch: string
     apps?: any[]
+    click_app_id?: string
+    click_transit_path: string
   }
 }
 

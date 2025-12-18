@@ -22,7 +22,17 @@ const video = computed(() => {
   <dx-link :to="`/post/seed?id=${item.id}&title=${item.title}`">
     <div class="relative rounded-[4px] overflow-hidden">
       <dx-image v-if="isImage" class="aspect-h-5 aspect-w-4" :src="image.media_url_full"/>
-      <xg-player v-else :src="video.media_url_full" :autoplay="false" :poster="video.cover" />
+      <xg-player v-else :src="video.media_url_full" :autoplay="false" :poster="video.cover"
+           :video-info="{
+            video_id: video?.id,
+            video_type_id: '',
+            video_type_name: '',
+            video_tag_key: '',
+            video_title: video?.title ?? '',
+            video_tag_name: video?.tags_list ? video?.tags_list.join(',') : '',
+            duration: video?.duration
+          }"
+      />
 
       <div class="absolute left-0.5 top-0.5 text-tiny">
         <span class="type-tag">{{ isImage ? '图片' : '视频' }}</span>
