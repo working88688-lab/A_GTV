@@ -163,6 +163,7 @@ export interface GlobalState {
     apps?: any[]
     click_app_id?: string
     click_transit_path: string
+    bury_point?: any
   }
 }
 

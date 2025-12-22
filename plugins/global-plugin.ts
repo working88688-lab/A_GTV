@@ -83,12 +83,21 @@ export default defineNuxtPlugin(async () => {
     await g.init()
     const globalStore = useGlobalStore()
     const userStore = useUserStore()
+    function createSign(data = {}, keyString: string, ivString: string, signKey: string) {
+      const _data = JSON.stringify({
+        ...nuxtApp.$Oauth.auth_data,
+        ...data,
+        system_token: useUserStore().token
+      })
+      return nuxtApp.$CryptoData.encryptReportParamsBrowser(_data, { keyString, ivString, signKey })
+    }
     nuxtApp.$Tracker.init({
       channel: userStore.u.build_id,
       appId: globalStore.config.click_app_id,
       uid: userStore.u.uid,
       deviceId: nuxtApp.$Oauth.auth_data.system_oauth_id,
-      reportUrl: globalStore.config.click_transit_path
+      bury_point: toRaw(globalStore.config.bury_point),
+      createSign
     })
   }
   catch (error) {

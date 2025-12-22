@@ -26,15 +26,17 @@ class Oauth {
     const config = useAppConfig()
     this._LOCAL_OAUTHID = config.tokenKey || Oauth._LOCAL_OAUTHID
     this.$LocalStorage = $LocalStorage
+    const parmas = new URLSearchParams(location.search)
     this.auth_data = {
-      system_version: config.api.version,
-      system_token: useUserStore().token,
-      system_oauth_new_id: '',
-      system_oauth_type: 'pwa',
-      system_oauth_id: this.$LocalStorage.get(this._LOCAL_OAUTHID) || this.generate_id(),
-      system_app_type: '',
-      system_build: '',
-      system_build_id: '',
+      version: config.api.version,
+      token: useUserStore().token,
+      oauth_new_id: '',
+      oauth_type: 'pwa',
+      trace_id: parmas.get('trace_id') || '',
+      oauth_id: this.$LocalStorage.get(this._LOCAL_OAUTHID) || this.generate_id(),
+      app_type: '',
+      build: '',
+      build_id: '',
     }
   }
 
@@ -47,7 +49,7 @@ class Oauth {
 
   reset() {
     // 生成
-    this.auth_data.system_oauth_id = this.generate_id()
+    this.auth_data.oauth_id = this.generate_id()
   }
 }
 

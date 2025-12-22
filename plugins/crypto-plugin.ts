@@ -153,13 +153,43 @@ function SeralizeOrdered(params, splitStr = '&') {
   return client + splitStr + timestamp + splitStr + data + splitStr + sign
 }
 
+function getReportSign(obj, signKey = '') {
+  const text = `client=${obj.client}&data=${obj.data}&timestamp=${obj.timestamp}${signKey}`
+  const sha256Hex = CryptoJS.SHA256(text).toString(CryptoJS.enc.Hex)
+  const md5Hex = CryptoJS.MD5(sha256Hex).toString(CryptoJS.enc.Hex)
+  return md5Hex
+}
+
+function encryptReportParamsBrowser(value, { keyString = '', ivString = '', signKey = '' } = {}) {
+  const word = typeof value === 'string' ? value : JSON.stringify(value)
+
+  // CryptoJS requires WordArray
+  const key = CryptoJS.enc.Utf8.parse(keyString)
+  const iv = CryptoJS.enc.Utf8.parse(ivString)
+
+  const encrypted = CryptoJS.AES.encrypt(word, key, {
+    iv: iv,
+    mode: CryptoJS.mode.CBC,
+    padding: CryptoJS.pad.Pkcs7
+  })
+
+  const data = encrypted.ciphertext.toString(CryptoJS.enc.Base64)
+
+  const timestamp = Math.floor(Date.now() / 1000)
+
+  const sign = getReportSign({ client: 'pwa', data, timestamp }, signKey)
+
+  return `client=pwa&timestamp=${timestamp}&data=${data}&sign=${sign}`
+}
+
 export default defineNuxtPlugin((nuxtApp) => {
   return {
     provide: {
       CryptoData: {
         Decrypt,
         Encrypt,
-      },
-    },
+        encryptReportParamsBrowser
+      }
+    }
   }
 })

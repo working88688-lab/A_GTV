@@ -16,13 +16,6 @@ export function reqConfig(config: AxiosRequestConfig, { $CryptoData, $Oauth }: N
       ...config.data,
       system_token: useUserStore().token,
     }
-    Object.keys(data).forEach(key => {
-      if (key.startsWith('system_')) {
-        const newKey = key.replace(/^system_/, '');
-        data[newKey] = data[key];
-        delete data[key];
-      }
-    });
     config.successCode = config.successCode ||1
   }
   config.data = JSON.stringify(data)
