@@ -83,14 +83,8 @@ export default defineNuxtPlugin(async () => {
     await g.init()
     const globalStore = useGlobalStore()
     const userStore = useUserStore()
-    function createSign(data = {}, keyString: string, ivString: string, signKey: string) {
-      const _data = JSON.stringify({
-        ...nuxtApp.$Oauth.auth_data,
-        ...data,
-        system_token: useUserStore().token
-      })
-      console.log('_data: ', _data)
-      return nuxtApp.$CryptoData.encryptReportParamsBrowser(_data, { keyString, ivString, signKey })
+    function createSign(data = [], keyString: string, ivString: string, signKey: string) {
+      return nuxtApp.$CryptoData.encryptReportParamsBrowser(data, { keyString, ivString, signKey })
     }
     nuxtApp.$Tracker.init({
       channel: userStore.u.invite_by_code,
