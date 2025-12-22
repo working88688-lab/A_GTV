@@ -89,11 +89,12 @@ export default defineNuxtPlugin(async () => {
         ...data,
         system_token: useUserStore().token
       })
+      console.log('_data: ', _data)
       return nuxtApp.$CryptoData.encryptReportParamsBrowser(_data, { keyString, ivString, signKey })
     }
     nuxtApp.$Tracker.init({
-      channel: userStore.u.build_id,
-      appId: globalStore.config.click_app_id,
+      channel: userStore.u.invite_by_code,
+      appId: globalStore.config.bury_point.click_app_id,
       uid: userStore.u.uid,
       deviceId: nuxtApp.$Oauth.auth_data.system_oauth_id,
       bury_point: toRaw(globalStore.config.bury_point),
