@@ -190,6 +190,9 @@ export interface OriginalItem {
   like_count: number
   videos: Array<VideoEpisode>
   user: UserInfo
+  video_type_id?: string
+  video_type_name?: string
+  video_tag_key?: string
 }
 
 export interface OriginalData {

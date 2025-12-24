@@ -197,7 +197,7 @@ function openShare() {
     event: 'video_event',
     video_id: data.value.row?.id,
     video_title: data.value.row?.title,
-    video_tag_name: data.value.row?.tags,
+    video_tag_name: data.value.row?.tags_list ? data.value.row?.tags_list?.join(',') : '',
     video_behavior_key: 'video_share',
     video_behavior_name: '分享',
     ...(playerRef.value?.getReportInfo() ?? {})

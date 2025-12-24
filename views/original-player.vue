@@ -220,6 +220,20 @@ function addReport(content: string) {
   })
 }
 
+const playerRef = ref()
+
+function onShare() {
+  __.$Tracker.trackVideoEvent({
+    event: 'video_event',
+    video_id: data.value.detail?.id,
+    video_title: data.value.detail?.title,
+    video_tag_name: data.value.detail?.tags_list ? data.value.detail?.tags_list.join(',') : '',
+    video_behavior_key: 'video_share',
+    video_behavior_name: '分享',
+    ...(playerRef.value?.getReportInfo() ?? {})
+  })
+}
+
 onActivated(() => {
   isActive = true
   if (id.value || (id.value && id.value !== route.query.id)) {
@@ -255,6 +269,7 @@ const { onBeforeComment, reply, commentValue } = useComment()
       <video-placeholder v-else-if="previewEnd" :coins="data.detail?.coins" @confirm="beforePay" />
       <template v-else-if="data.detail">
         <xg-player
+          ref="playerRef"
           :active="is_player_active"
           :src="play_url"
           :poster="data.detail?.cover_full"
@@ -263,10 +278,10 @@ const { onBeforeComment, reply, commentValue } = useComment()
           }"
           :video-info="{
             video_id: data.detail?.id,
-            video_type_id: '',
-            video_type_name: '',
-            video_tag_key: '',
             video_title: data.detail?.title,
+            video_type_id: data.detail?.video_type_id || '',
+            video_type_name: data.detail?.video_type_name || '',
+            video_tag_key: data.detail?.video_tag_key || '',
             video_tag_name: data.detail?.tags_list ? data.detail?.tags_list.join(',') : '',
             duration: data.detail?.duration
           }"
@@ -313,7 +328,7 @@ const { onBeforeComment, reply, commentValue } = useComment()
                     播放次数:{{ $Utils.formatNumber(data.detail?.play_count) }}
                   </span>
                   <div class="btn-list flex-center text-base3">
-                    <dx-link to="/share/index" class="info-btn-item flex-center gap-0.5 mr-2.1 !bg-transparent">
+                    <dx-link to="/share/index" @click="onShare" class="info-btn-item flex-center gap-0.5 mr-2.1 !bg-transparent">
                       <nuxt-icon class="text-3xl" name="share5" :filled="true" />
                       分享
                     </dx-link>
