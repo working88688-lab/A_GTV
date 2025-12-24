@@ -27,7 +27,7 @@ const props = withDefaults(
     :height="height"
     class="my-swipe flex-shrink-0 rounded-sm"
   >
-    <van-swipe-item v-for="item in props.list" :key="item.id">
+    <van-swipe-item class="dx-swiper-item-report" v-for="item in props.list" :key="item.id">
       <dx-ad-link v-if="isLink" class="my-swipe-item" :data="item">
         <slot name="item" :item="item">
           <div class="h-full aspect-w-7">
@@ -52,7 +52,14 @@ const props = withDefaults(
 </template>
 
 <style lang="less">
+
 .my-swipe {
+  .dx-swiper-item-report {
+    .report-click-item{
+      width: 100%;
+      height: 100%;
+    }
+  }
   .my-swipe-item {
     height: 100%;
   }
