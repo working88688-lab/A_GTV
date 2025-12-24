@@ -189,6 +189,21 @@ function addReport(content: string) {
   })
 }
 
+//分享
+function openShare() {
+  showShareVideo()
+
+  __.$Tracker.trackVideoEvent({
+    event: 'video_event',
+    video_id: data.value.row?.id,
+    video_title: data.value.row?.title,
+    video_tag_name: data.value.row?.tags,
+    video_behavior_key: 'video_share',
+    video_behavior_name: '分享',
+    ...(playerRef.value?.getReportInfo() ?? {})
+  })
+}
+
 onActivated(() => {
   if (!id.value || (id.value && id.value !== route.query.id)) {
     onBack()
@@ -304,7 +319,7 @@ const { onBeforeComment, reply, commentValue } = useComment()
                     播放次数:{{ $Utils.formatNumber(data.row?.rating) }}
                   </span>
                   <div class="btn-list flex-center">
-                    <div class="info-btn-item flex-center gap-0.5 mr-2.1" @click="showShareVideo">
+                    <div class="info-btn-item flex-center gap-0.5 mr-2.1" @click="openShare">
                       <nuxt-icon class="text-4xl mb-[2px]" name="share" />
                       分享
                     </div>

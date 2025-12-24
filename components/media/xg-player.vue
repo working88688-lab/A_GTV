@@ -307,6 +307,7 @@ onBeforeUnmount(() => {
 
 defineExpose({
   proxy_player,
+  getReportInfo: getVideoInfo
 })
 </script>
 
