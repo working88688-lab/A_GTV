@@ -62,7 +62,6 @@ async function onSubmit() {
     if (!res) {
       return __.$Toast('网络异常')
     }
-    debugger
     if (res?.status === 1) {
       onClosed()
       close()
@@ -112,8 +111,14 @@ async function onSubmit() {
       message: error?.msg ?? '请求支付失败',
       confirmButtonText: '知道了',
     })
-    if (winRef) {
-      winRef.location = `${origin}error.html`
+    try {
+      if (winRef) {
+        winRef.close()
+      }
+    } catch (e) {
+      if (winRef) {
+        winRef.location = `${origin}error.html`
+      }
     }
   }
 }

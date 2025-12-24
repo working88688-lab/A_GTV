@@ -21,6 +21,7 @@ export function encryptSecret(key: string, time: number): string {
 
 function checkRule(ctx, role_key) {
   const key = `is_report_${role_key}`
+  console.log(key, '-------', +new Date(), '-----', ctx)
   return ctx.bury_point[key] === 1
 }
 
