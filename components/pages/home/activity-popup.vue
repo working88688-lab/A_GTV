@@ -46,6 +46,19 @@ function onClose() {
         ad-type="popup"
         ad-name="首页弹框"
         :data="props.item"
+        :trace-click-data="{
+        event: 'advertising',
+        event_type: 'click',
+        advertising_key: 'home_popup',
+        advertising_name: item.ad_slot_name,
+        advertising_id: item.advertise_code
+      }" :trace-show-data="{
+          event: 'advertising',
+          event_type: 'show',
+          advertising_key: 'home_popup',
+          advertising_name: item.ad_slot_name,
+          advertising_id: item.advertise_code
+        }"
         @click="onClose"
       >
         <dx-image class="items-end" fit="fill" :src="props.item.img_url" />

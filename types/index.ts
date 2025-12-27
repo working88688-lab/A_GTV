@@ -62,6 +62,7 @@ export interface AdItem {
   page_name?: string
   ad_slot_name?: string
   ad_type?: string
+  creative_id?: string | number
 }
 
 export type Local = 'en' | 'zh-cn'
