@@ -6,12 +6,12 @@ export default defineAppConfig({
   version: '4.0.0',
   // 接口配置
   api: {
-    baseURL: 'https://pwa.ldamqlkz.com/pwa.php',
+    baseURL: 'https://pwa.pmlrdipi.cc/pwa.php',
     withCredentials: false,
     version: '4.0.0',
     timeout: 30000,
     contentType: 'application/x-www-form-urlencoded',
-    lines: ['https://pwa.ldamqlkz.com/pwa.php'],
+    lines: ['https://pwa.pmlrdipi.cc/pwa.php'],
   },
   // 页面路由
   pages: [
