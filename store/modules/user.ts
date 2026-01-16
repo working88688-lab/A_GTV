@@ -32,6 +32,7 @@ const userStore = defineStore('user', {
       fans_count: 0, // 粉丝数
       followed_count: 0, // 关注数
       invite_by_code: '', // 被邀请人code
+      build_id: '',
       is_attention: 0,
       is_recommend: 0,
       is_reg: 0, // 用来判定是否登录/注册{0: 未登录, 1: 已登录}

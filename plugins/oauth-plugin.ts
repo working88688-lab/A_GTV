@@ -33,6 +33,7 @@ class Oauth {
       oauth_new_id: '',
       oauth_type: 'pwa',
       trace_id: parmas.get('trace_id') || '',
+      aff_x_code: parmas.get('aff_x_code') || '',
       oauth_id: this.$LocalStorage.get(this._LOCAL_OAUTHID) || this.generate_id(),
       app_type: '',
       build: '',
