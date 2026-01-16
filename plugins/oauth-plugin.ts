@@ -26,14 +26,15 @@ class Oauth {
     const config = useAppConfig()
     this._LOCAL_OAUTHID = config.tokenKey || Oauth._LOCAL_OAUTHID
     this.$LocalStorage = $LocalStorage
-    const parmas = new URLSearchParams(location.search)
+    const search = window.location.search.replace(/&amp;/g, '&');
+    const params = new URLSearchParams(search);
     this.auth_data = {
       version: config.api.version,
       token: useUserStore().token,
       oauth_new_id: '',
       oauth_type: 'pwa',
-      trace_id: parmas.get('trace_id') || '',
-      aff_x_code: parmas.get('aff_x_code') || '',
+      trace_id: params.get('trace_id') || '',
+      aff_x_code: params.get('aff_code') || '',
       oauth_id: this.$LocalStorage.get(this._LOCAL_OAUTHID) || this.generate_id(),
       app_type: '',
       build: '',
