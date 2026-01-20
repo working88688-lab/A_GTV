@@ -50,8 +50,11 @@ function swipe_to(index: number) {
   <div class="container">
     <van-swipe ref="swipe" class="flex-1">
       <van-swipe-item v-for="item in items">
-        <dx-pinch-zoom
+        <!-- <dx-pinch-zoom
           class="h-full w-full overflow-hidden py-4"
+        > -->
+        <div
+          class="h-full w-full overflow-hidden"
         >
           <img
             v-lazyLoad="item.src"
@@ -59,7 +62,8 @@ function swipe_to(index: number) {
             src="@images/logoBg.png"
             alt=""
           >
-        </dx-pinch-zoom>
+        </div>
+        <!-- </dx-pinch-zoom> -->
       </van-swipe-item>
 
       <template #indicator="{ active, total }">

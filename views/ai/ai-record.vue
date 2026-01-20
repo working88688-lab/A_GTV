@@ -75,9 +75,9 @@ const { key, activeTab } = useKeepAlive({
               <dx-cover
                 class="aspect-h-5 aspect-w-4"
                 :poster="item[tab.poster]"
-                @click="preview_image(item, tab.params.status, 2)"
+                @click="preview_image(item, tab.params.status, 1)"
               >
-                <div v-if="tab.params.status === 2" class="flex-center absolute bottom-0.5 left-0 right-0">
+                <div v-if="tab.params.status === 2" class="flex-center absolute bottom-0.5 left-0 z-10 right-0">
                   <dx-button
                     class="w-[60px]"
                     size="mini"

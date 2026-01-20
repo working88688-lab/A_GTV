@@ -88,10 +88,10 @@ export default defineNuxtPlugin(async () => {
     }
     nuxtApp.$Tracker.init({
       channel: userStore.u.build_id,
-      appId: globalStore.config.bury_point.click_app_id,
+      appId: globalStore.config?.bury_point.click_app_id,
       uid: userStore.u.uid,
       deviceId: nuxtApp.$Oauth.auth_data.system_oauth_id,
-      bury_point: toRaw(globalStore.config.bury_point),
+      bury_point: toRaw(globalStore.config?.bury_point),
       createSign
     })
   }

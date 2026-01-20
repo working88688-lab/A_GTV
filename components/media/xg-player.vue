@@ -36,6 +36,7 @@ const props = withDefaults(
     playOnActivated?: boolean
     destroyOnDeactivated?: boolean
     videoInfo?: any
+    controls?: boolean
   }>(),
   {
     src: undefined,
@@ -49,7 +50,8 @@ const props = withDefaults(
     }),
     disabled: false,
     playOnActivated: true,
-    destroyOnDeactivated: false
+    destroyOnDeactivated: false,
+    controls: true,
   },
 )
 
@@ -143,20 +145,21 @@ async function init_player() {
         background: 'rgb(255,255,254, 0.4)',
       },
     },
+    controls: props.controls,
     plugins: [Start, Enter, Loading, Mobile, CustomProgress, MiniProgress, Time, Play, Error, Poster, Volume] as any,
   }
   if (!props.short) {
     base_option.plugins.push(Fullscreen)
   }
 
-  if (document.createElement('video').canPlayType('application/vnd.apple.mpegurl')) {
-    xg_player = new SimplePlayer(base_option)
-  }
-  else if (HlsJsPlugin.isSupported()) {
+  if (HlsJsPlugin.isSupported()) {
     xg_player = new SimplePlayer({
       ...base_option,
       plugins: [...base_option.plugins, HlsJsPlugin],
     })
+  }
+  else if (document.createElement('video').canPlayType('application/vnd.apple.mpegurl')) {
+    xg_player = new SimplePlayer(base_option)
   }
   else {
     xg_player = new SimplePlayer(base_option)

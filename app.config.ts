@@ -389,7 +389,7 @@ export default defineAppConfig({
       name: 'replace-face',
       path: '/ai/replace-face',
       meta: {
-        title: '',
+        title: '记录',
         trackPageName: '图片换脸',
         keepalive: true,
       },
@@ -399,7 +399,7 @@ export default defineAppConfig({
       path: '/ai/record',
       meta: {
         keepalive: true,
-        trackPageName: '我的AI'
+        trackPageName: '我的记录'
       },
     },
 
@@ -497,6 +497,34 @@ export default defineAppConfig({
       name: 'hot-type',
       path: '/home/type',
       meta: { keepalive: true, title: '热门分类' },
+    },
+
+    // AI
+    {
+      name: 'ai-index',
+      path: '/ai/index',
+      meta: { title: 'AI科技', nav: {
+        rightTitle: '我的记录',
+        to: '/ai/record',
+      }, keepalive: true },
+    },
+    {
+      name: 'ai-magic',
+      path: '/ai/magic',
+      meta: { title: 'AI魔法', keepalive: true },
+    },
+    {
+      name: 'ai-undressing',
+      path: '/ai/undressing',
+      meta: { title: 'AI去衣', keepalive: true },
+    },
+    {
+      name: 'embedPlayer',
+      path: '/embedPlayer',
+      meta: {
+        keepalive: true,
+        title: '视频播放',
+      },
     },
   ],
   // 底部菜单

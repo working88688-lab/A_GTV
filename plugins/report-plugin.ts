@@ -371,10 +371,10 @@ export default defineNuxtPlugin((nuxtApp) => {
       options = options || {};
       this._ctx.appId = options.appId || '';
       this._ctx.channel = options.channel || '';
-      this._ctx.uid = options.uid.toString() || ''
+      this._ctx.uid = options.uid.toString?.() || ''
       this._ctx.deviceId = options.deviceId
-      this._ctx.bury_point = options.bury_point
-      this._ctx.createSign = options.createSign
+      this._ctx.bury_point = options.bury_point || {}
+      this._ctx.createSign = options.createSign || {}
       console.log('options.bury_point: ', options.bury_point);
       if (options.rule) {
 

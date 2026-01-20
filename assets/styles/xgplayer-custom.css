@@ -7,7 +7,9 @@
       position: static;
     }
   }
-
+  .xgplayer-poster {
+    background-size: cover;
+  }
   &.is-tiktok {
     xg-trigger .time-preview {
       padding-bottom: 0;
