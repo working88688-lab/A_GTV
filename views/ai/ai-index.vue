@@ -10,19 +10,15 @@ const { data, loading, execute } = useMyFetch<{
     cover: string
     title: string
     id: number
-    type: 1 | 2 | 3
+    type: 1 | 3 | 6
   }>
 }>({
   api: '/api/ai/ai_nav',
-  success() {
-    console.log(data.value, 123);
-    
-  }
 })
 
 const NAV_MAP = {
   1: '/ai/undressing',
-  2: '/ai/home',
+  6: '/ai/home',
   3: '/ai/magic',
 } as const
 
