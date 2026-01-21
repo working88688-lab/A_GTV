@@ -15,7 +15,7 @@ const props = withDefaults(
     successText?: string
     submitText?: string
     showSuccessAlert?: boolean
-    successHandler?: (res: Result<any>) => boolean
+    successHandler?: (res: Result<any>) => boolean | string
     api?: ApiLike | string
     params?: Record<string, any>
     ticketParams?: Record<string, any>
@@ -104,7 +104,6 @@ async function onPayTicket() {
 async function onPay() {
   paying.value = true
   loading.value = true
-
   try {
     const api = typeof props.api === 'string'
       ? __.$Api.createApi({ url: props.api, axiosConfig: {
@@ -119,7 +118,11 @@ async function onPay() {
       paying.value = false
       onClose()
 
-      if (props.successHandler(res)) {
+      const successStatus = props.successHandler(res)
+      if (successStatus) {
+        if (successStatus === 'notAlert') {
+          return
+        }
         emit('pay:success', res)
         props.showSuccessAlert
         && __.$Alert({

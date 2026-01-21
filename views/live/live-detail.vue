@@ -320,7 +320,7 @@ onBeforeRouteUpdate(async (to) => {
             <div class="icon relative" @click="toggleDanmu">
               <span class="text-normal">弹</span>
               <img v-if="danmuOpen" class="size-1 absolute left-[10px] bottom-[2px]" src="~/assets/images/live/right.png" alt="">
-<!--              <img v-else class="!size-[18px]" src="~/assets/image-icon/live/danmu-off.png" alt="icon" />-->
+<!--              <img v-else class="!size-[18px]" src="~/assets/image-icons/live/danmu-off.png" alt="icon" />-->
             </div>
           </template>
         </van-field>

@@ -143,6 +143,10 @@ export function useFetchList<T>({
       const res = await api!<T>(combineParams)
       if (latestRequest === currentRequest) {
         const _data = _getData(res.data, fields, subFields)
+
+        console.log(_data, 1234);
+        
+
         // @ts-ignore
         data.value = [..._data]
         // @ts-ignore

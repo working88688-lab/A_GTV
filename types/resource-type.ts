@@ -91,6 +91,9 @@ export interface Ai {
   strip_thumb: string
   strip_thumb_h: number
   strip_thumb_w: number
+
+  video: string
+  cover: string
 }
 
 export interface Picture {

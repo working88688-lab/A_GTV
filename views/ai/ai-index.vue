@@ -14,11 +14,15 @@ const { data, loading, execute } = useMyFetch<{
   }>
 }>({
   api: '/api/ai/ai_nav',
+  success() {
+    console.log(data.value, 123);
+    
+  }
 })
 
 const NAV_MAP = {
   1: '/ai/undressing',
-  2: '/ai/face',
+  2: '/ai/home',
   3: '/ai/magic',
 } as const
 
@@ -32,7 +36,7 @@ const { key } = useKeepAlive({
 <template>
   <div v-if="key" :key class="container px-1.5">
     <dx-spin v-show="loading" />
-    <dx-ads :items="data.ads" />
+    <dx-ads :list="data.ads" />
     <div class="grid grid-cols-1 gap-1 mt-2">
       <nuxt-link v-for="item in data?.list " :to="NAV_MAP[item.type]">
         <dx-image :src="item.cover" loading-height="3rem" />

@@ -81,7 +81,7 @@ async function submit() {
   if (data.value.ai_ty_coins > u.value.coins && Number(data.value.free_num) === 0) {
     const message = () =>
       h('div', null, [
-        h('div', { class: 'flex items-center justify-between mb-1' }, [h('span', `金币余额：${u.value.coins}`), h('span', { style: 'color:#FF3C3C;text-decoration:underline', onClick: nav }, { default: () => `立即充值` })]),
+        h('div', { class: 'flex items-center justify-between mb-1' }, [h('span', `金币余额：${u.value.coins}`), h('span', { style: 'color:var(--dx-primary-color);text-decoration:underline', onClick: nav }, { default: () => `立即充值` })]),
         h('div', { class: 'flex items-center justify-between' }, [h('span', '支付金额'), h('span', `${data.value.ai_ty_coins}金币`)]),
       ])
     return __.$Alert({
@@ -109,7 +109,7 @@ async function submit() {
   <div class="container  pt-2">
     <div class="flex-1 overflow-auto">
       <div class="dx-grid-1 h-[150px]">
-        <div class="h-[150px] rounded-sm  bg-[#0505050D]">
+        <div class="h-[150px] rounded-sm bg-[#FFFFFF0D]">
           <van-field
             class="my-upload h-full w-full"
             name="uploader"
@@ -127,7 +127,7 @@ async function submit() {
                 @delete="delete_target_image"
               >
                 <div v-if="images.length < 1" class="flex-col-center h-full w-full px-3">
-                  <img class="w-[48px]" src="@assets/image-icon/upload.png" alt="icon">
+                  <img class="w-[48px]" src="@assets/image-icons/upload.png" alt="icon">
                   <div class="mt-1 text-base3 text-center text-sm leading-[1.4]">
                     <div>点击上传人物信息</div>
                     <div class="mt-1">
@@ -148,7 +148,7 @@ async function submit() {
       <div v-if="data.ai_ty_tips" class="my-1.5 px-1">
         注意事项：
       </div>
-      <div class="whitespace-pre-line px-1 text-base3" v-html="data.ai_ty_tips" />
+      <div class="whitespace-pre-line px-1.5 text-sm text-[#FFFFFF99]" v-html="data.ai_ty_tips" />
       <div>
         <div class="mb-1 mt-2 px-1 text-default">
           效果示例图：
@@ -170,6 +170,7 @@ async function submit() {
     <div class="dx-grid-1 py-2">
       <dx-button
         class="h-[40px]"
+        style="border-radius: 2.5rem;"
         :loading="paying"
         block
         @click="submit"

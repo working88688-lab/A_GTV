@@ -21,7 +21,7 @@ const ICONS = {
   3: {
     name: 'AI',
     tap: () => {
-      router.push('/ai/home')
+      router.push('/ai/index')
     },
   },
   4: {

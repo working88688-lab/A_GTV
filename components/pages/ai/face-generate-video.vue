@@ -99,12 +99,10 @@ function submit(type: number) {
       confirmButtonColor: 'var(--dx-primary-color)',
     })
   }
-
   const user_coins = u.value.coins
-  const message
-    = () =>
+  const message = () =>
       h('div', null, [
-        h('div', { class: 'flex items-center justify-between mb-1' }, [h('span', `金币余额：${u.value.coins}`), h('span', { style: 'color:#FF3C3C;text-decoration:underline', onClick: nav }, { default: () => `立即充值` })]),
+        h('div', { class: 'flex items-center justify-between mb-1' }, [h('span', `金币余额：${u.value.coins}`), h('span', { style: 'color:var(--dx-primary-color);text-decoration:underline', onClick: nav }, { default: () => `立即充值` })]),
         h('div', { class: 'flex items-center justify-between' }, [h('span', '支付金额'), h('span', `${data.value.ai_magic_coins}金币`)]),
       ])
   if (
@@ -135,6 +133,15 @@ function submit(type: number) {
   open_buy()
 }
 
+function handleSuccess(res: any) {
+  if (res.status === 1) {
+    return true
+  } else {
+    __.$Alert(res.msg)
+    return 'notAlert'
+  }
+}
+
 const playing = ref(false)
 const playerRef = useTemplateRef('player')
 
@@ -158,12 +165,12 @@ function onPlay() {
     @open="execute"
     @closed="onClose"
   >
-    <div class="container bg-white">
+    <div class="container bg-[#070202]">
       <div class="flex items-center justify-center text-normal  mx-1.5 py-1 relative">
         <span class="max-w-[180px] truncate">{{ props.cache?.title ?? '上传模板' }}</span>
-        <nuxt-icon name="close" class="text-[#383838] text-2xl absolute top-1/2 -translate-y-1/2 right-0" @click="onClose" />
+        <nuxt-icon name="close" class="text-white text-2xl absolute top-1/2 -translate-y-1/2 right-0" @click="onClose" />
       </div>
-      <div class="dx-grid-1">
+      <div class="dx-grid-1 pl-2.1 pr-2.1">
         <div class=" h-[200px] overflow-hidden rounded-sm relative">
           <div class="h-[200px] w-[200px] mx-auto">
             <!-- <dx-image fit="cover" :src="props.cache.thumb" /> -->
@@ -182,13 +189,12 @@ function onPlay() {
           <img
             v-show="!playing"
             class="preview-play"
-            src="~/assets/image-icon/ai/play2.png"
+            src="~/assets/image-icons/ai/play2.png"
             alt=""
             @click="onPlay"
           >
         </div>
-
-        <div class="h-[150px] rounded  bg-[#0505050D] mt-1">
+        <div class="h-[150px] rounded  bg-[#FFFFFF0D] mt-1">
           <van-field class="my-upload h-full w-full" name="uploader" label-align="top">
             <template #input>
               <van-uploader
@@ -201,7 +207,7 @@ function onPlay() {
                 @delete="delete_target_image"
               >
                 <div v-if="images.length < 1" class="flex-col-center h-full w-full px-3">
-                  <img class="w-[56px]" src="@assets/image-icon/upload.png" alt="icon">
+                  <img class="w-[47px]" src="@assets/image-icons/upload.png" alt="icon">
                   <div class="mt-1 text-center text-sm text-base3 leading-[1.4]">
                     <div>
                       点击上传人脸照片
@@ -226,28 +232,28 @@ function onPlay() {
           <div class="flex-col-center">
             <div class="mb-1 h-6 w-6 relative">
               <dx-image :src="data.exp_correct_img" class="rounded" />
-              <img class="absolute !size-2.5 right-0 bottom-0" src="~assets/image-icon/ai/success.png" alt="">
+              <img class="absolute !size-2.5 right-0 bottom-0" src="~assets/image-icons/ai/success.png" alt="">
             </div>
             <span>近身照</span>
           </div>
           <div class="flex-col-center">
             <div class="mb-1 h-6 w-6 relative">
               <dx-image :src="data.exp_error1_img" class="rounded" />
-              <img class="absolute !size-2.5 right-0 bottom-0" src="~assets/image-icon/ai/fail.png" alt="">
+              <img class="absolute !size-2.5 right-0 bottom-0" src="~assets/image-icons/ai/fail.png" alt="">
             </div>
             <span>上身有遮挡</span>
           </div>
           <div class="flex-col-center ">
             <div class="mb-1 h-6 w-6 relative">
               <dx-image :src="data.exp_error2_img" class="rounded" />
-              <img class="absolute !size-2.5 right-0 bottom-0" src="~assets/image-icon/ai/fail.png" alt="">
+              <img class="absolute !size-2.5 right-0 bottom-0" src="~assets/image-icons/ai/fail.png" alt="">
             </div>
             <span>不是正面</span>
           </div>
           <div class="flex-col-center ">
             <div class="mb-1 h-6 w-6 relative">
               <dx-image :src="data.exp_error3_img" class="rounded" />
-              <img class="absolute !size-2.5 right-0 bottom-0" src="~assets/image-icon/ai/fail.png" alt="">
+              <img class="absolute !size-2.5 right-0 bottom-0" src="~assets/image-icons/ai/fail.png" alt="">
             </div>
             <span>过于模糊</span>
           </div>
@@ -261,14 +267,14 @@ function onPlay() {
       <div class="dx-grid-1 mt-3 mb-1.5">
         <dx-button
           v-if="Number(data.free_num)"
-          style="color: rgb(155, 62, 20)"
+          style="color: rgb(155, 62, 20); border-radius: 2.5rem;"
           color="linear-gradient(to right, #ffc501, #ffb250)"
           block
           @click="submit(1)"
         >
           免费解锁（剩余{{ data.free_num || 0 }}次）
         </dx-button>
-        <dx-button class="text-white" @click="submit(0)">
+        <dx-button style="border-radius: 2.5rem;" class="text-white" @click="submit(0)">
           需要消耗{{ data.ai_magic_coins ?? 0 }}金币 （当前余额{{ u.coins }}）
         </dx-button>
       </div>
@@ -285,7 +291,7 @@ function onPlay() {
         :free-num="Number(data.free_num)"
         :pay-type="options.type ? 0 : 1"
         success-text="上传成功,等待处理"
-        :success-handler="res => res.status === 1"
+        :success-handler="handleSuccess"
         type="face"
         @pay:success="onPay"
       />

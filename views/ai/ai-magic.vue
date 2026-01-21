@@ -40,9 +40,7 @@ const target = useTemplateRef('target')
       <template #item="{ item }">
         <div @click="beforeReplace(item)">
           <dx-cover class="aspect-h-5 aspect-w-4 cursor-pointer" :poster="item.cover">
-            <dx-pay-type :coins="true" class="absolute left-0.5 top-0.5 text-tiny">
-              {{ item.coins }}
-            </dx-pay-type>
+            <dx-pay-type :coins="item.coins" class="absolute text-tiny" />
           </dx-cover>
           <div class="text-center my-0.5 truncate">
             {{ item.title }}
