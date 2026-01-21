@@ -90,7 +90,7 @@ function onPay() {
 
 const router = useRouter()
 function nav() {
-  router.push('/coin-recharge')
+  router.push('/my/recharge')
 }
 function submit(type: number) {
   if (!options.value.thumb) {
@@ -117,7 +117,7 @@ function submit(type: number) {
       confirmButtonText: '立即购买',
       beforeClose(action) {
         if (action === 'confirm') {
-          router.push('/coin-recharge')
+          router.push('/my/recharge')
         }
 
         return true
@@ -155,7 +155,7 @@ function onPlay() {
     v-bind="$attrs"
     close-on-click-overlay
     position="bottom"
-    :style="{ height: '15rem', width: '100%' }"
+    :style="{ height: 'auto', maxHeight: '98%', width: '100%' }"
     :lock-scroll="false"
     teleport="body"
     safe-area-inset-bottom
@@ -283,7 +283,7 @@ function onPlay() {
       <dx-buy-popup
         v-model:paying="paying"
         v-model:show="show_buy"
-        title="图生视频"
+        title="AI魔法"
         api="api/aimagic/generate_video"
         :params="options"
         :show-success-alert="false"
