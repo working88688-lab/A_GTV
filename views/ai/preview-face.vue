@@ -59,6 +59,7 @@ function swipe_to(index: number) {
           <img
             v-lazyLoad="item.src"
             class="dx-media-auto"
+            style="width: 100%;"
             src="@images/logoBg.png"
             alt=""
           >
