@@ -16,7 +16,7 @@ const TABS = [
     },
   },
   {
-    title: '排队中',
+    title: '处理中',
     poster: 'ground',
     params: {
       status: 1,
@@ -129,7 +129,7 @@ const { key, activeTab } = useKeepAlive({
           v-model:active="magicTab"
           center
           line-width="0"
-          class="tab-item cocoon "
+          class="tab-item cocoon"
           gap="0.1rem"
         >
           <van-tab v-for="tab in MAGIC_TABS" :key="tab.title" :title="tab.title">
@@ -138,6 +138,7 @@ const { key, activeTab } = useKeepAlive({
                 <div>
                   <dx-cover
                     class="aspect-h-5 aspect-w-4"
+                    :class="`status${tab.params.status}`"
                     :poster="item[tab.poster]"
                     @click="previewVideo(item.video, item.thumb, tab.params.status)"
                   >
@@ -189,6 +190,7 @@ const { key, activeTab } = useKeepAlive({
                   <dx-cover
                     class="aspect-h-5 aspect-w-4"
                     :poster="item[tab.poster]"
+                    :class="`status${tab.params.status}`"
                     @click="preview_image(item, tab.params.status, 1)"
                   >
                     <div v-if="tab.params.status === 2" class="flex-center absolute bottom-0.5 left-0 z-10 right-0">
@@ -251,20 +253,36 @@ const { key, activeTab } = useKeepAlive({
                   <dx-cover
                     class="aspect-h-5 aspect-w-4"
                     :poster="item[tab.poster]"
+                    :class="`status${tab.params.status}`"
                     @click="preview_image(item, tab.params.status, 2)"
                   >
                     <div v-if="tab.params.status === 2" class="flex-center absolute bottom-0.5 left-0 right-0">
                       <dx-button
                         class="w-[60px]"
                         size="mini"
-                        color="var(--dx-red-color)"
+                        color="var(--dx-primary-color)"
                         @click.stop="on_download(item.face_thumb)"
                       >
                         保存
                       </dx-button>
                     </div>
 
-                    <div v-if="tab.params.status === 1" class="backdrop-blur absolute left-0 top-0 w-full h-full" />
+                    <div class="absolute left-0 top-0 w-full h-full">
+                      <div v-if="tab.params.status === 1" class="dx-mask w-full h-full">
+                        <img
+                          class="absolute left-1/2 top-1/2 translate-50 size-4 cursor-pointer"
+                          src="~/assets/image-icons/ai/loading.png"
+                          alt=""
+                        >
+                      </div>
+                      <div v-if="tab.params.status === 3" class="dx-mask w-full h-full">
+                        <img
+                          class="absolute left-1/2 top-1/2 translate-50 size-4 cursor-pointer"
+                          src="~/assets/image-icons/ai/error.png"
+                          alt=""
+                        >
+                      </div>
+                    </div>
                   </dx-cover>
                   <div class="my-0.5 truncate text-sm">
                     {{ item.status === 2 ? "生成" : '提交' }}时间：{{ item.created_at }}
@@ -308,6 +326,11 @@ const { key, activeTab } = useKeepAlive({
           font-size: 0.4rem;
           font-weight: 400;
         }
+      }
+
+      .status1 .dx-image--element,
+      .status3 .dx-image--element {
+        filter: blur(5px);
       }
     }
   }
