@@ -112,7 +112,6 @@ const { key, activeTab } = useKeepAlive({
 </script>
 
 <template>
-  
   <div :key="key" class="container">
     <van-nav-bar
       title="我的记录"
@@ -192,7 +191,8 @@ const { key, activeTab } = useKeepAlive({
                       <dx-button
                         class="w-[60px]"
                         size="mini"
-                        color="var(--dx-red-color)"
+                        round
+                        color="var(--dx-primary-color)"
                         @click.stop="on_download(item.strip_thumb)"
                       >
                         保存
@@ -200,13 +200,13 @@ const { key, activeTab } = useKeepAlive({
                     </div>
 
                     <div class="absolute left-0 top-0 w-full h-full">
-                      <div v-if="tab.params.status === 2" class="w-full h-full">
+                      <!-- <div v-if="tab.params.status === 2" class="w-full h-full">
                         <img
                           class="absolute left-1/2 top-1/2 translate-50 size-4 cursor-pointer"
                           src="~/assets/image-icons/ai/play.png"
                           alt=""
                         >
-                      </div>
+                      </div> -->
                       <div v-if="tab.params.status === 1" class="dx-mask w-full h-full">
                         <img
                           class="absolute left-1/2 top-1/2 translate-50 size-4 cursor-pointer"
