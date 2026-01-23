@@ -433,7 +433,7 @@ export default defineAppConfig({
       path: '/tag',
       meta: { keepalive: true, title: '', trackPageName: '标签' },
     },
-    //取query?.title
+    // 取query?.title
     {
       name: 'Series',
       path: '/series',
@@ -463,12 +463,15 @@ export default defineAppConfig({
     {
       name: 'ai-home',
       path: '/ai/home',
-      meta: { title: 'AI换脸', keepalive: true },
+      meta: { title: 'AI换脸', keepalive: true, nav: {
+        rightTitle: '记录',
+        to: '/ai/record?_index=2',
+      } },
     },
     {
       name: 'creation',
       path: '/my/creation',
-      meta: { keepalive: true,trackPageName: '加入创作者' },
+      meta: { keepalive: true, trackPageName: '加入创作者' },
     },
     {
       name: 'feedback',

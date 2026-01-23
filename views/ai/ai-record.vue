@@ -107,6 +107,10 @@ const { key, activeTab } = useKeepAlive({
 
   active() {
     activeTab.value = Number(route.query._index)
+    route.query._index = ''
+    const query = { ...route.query } // 复制当前查询参数
+    delete query._index // 删除指定参数
+    router.replace({ query }) // 更新 URL，不添加历史记录
   },
 })
 </script>
