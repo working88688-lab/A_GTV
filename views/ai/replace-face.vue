@@ -215,13 +215,13 @@ watch(is_custom_tpl, (val) => {
       <div v-else class="aspect-h-4  aspect-w-3 h-[220px] overflow-hidden rounded-sm">
         <dx-image class="h-[220px]" :src="cache[CACHE_KEY.AI_FACE].thumb" />
         <div class="h-[220px]">
-          <div class="flex justify-end">
+          <!-- <div class="flex justify-end">
             <nuxt-icon
               class="rounded-full bg-white text-4xl text-primary"
               name="minus"
               @click="delete_tpl_img"
             />
-          </div>
+          </div> -->
         </div>
       </div>
 
@@ -272,13 +272,13 @@ watch(is_custom_tpl, (val) => {
           <div class="w-full h-full">
             <dx-image :src="data.exp_error1_img" />
           </div>
-          <span>不遮挡脸部</span>
+          <span>遮挡脸部</span>
         </div>
         <div class="flex-col-center tips-item">
           <div class="w-full h-full">
             <dx-image :src="data.exp_error2_img" />
           </div>
-          <span>不遮挡眼睛</span>
+          <span>遮挡眼睛</span>
         </div>
       </div>
       <div class="text-base3 whitespace-pre-line mt-[41px]" v-html="data.ai_ht_tips" />
@@ -378,6 +378,10 @@ watch(is_custom_tpl, (val) => {
     bottom: 0;
     width: 100%;
     text-align: center;
+  }
+  :deep(.dx-image--element) {
+    object-fit: contain !important;
+
   }
 }
 
