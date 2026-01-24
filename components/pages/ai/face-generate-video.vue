@@ -74,8 +74,7 @@ function onPay() {
   emit('clear')
   const message = () =>
     h('div', null, [
-      h('div', null, '提交成功'),
-      h('div', null, [h('span', '提交成功稍后前往（我的记录）中查看')]),
+      h('div', null, [h('span', '提交成功,稍后前往（我的记录）中查看')]),
     ])
   return __.$Alert({
     title: '支付成功',
@@ -275,7 +274,7 @@ function onPlay() {
           免费解锁（剩余{{ data.free_num || 0 }}次）
         </dx-button>
         <dx-button style="border-radius: 2.5rem;" class="text-white" @click="submit(0)">
-          需要消耗{{ data.ai_magic_coins ?? 0 }}金币 （当前余额{{ u.coins }}）
+          需要消耗{{ cache.coins ?? 0 }}金币 （当前余额{{ u.coins }}）
         </dx-button>
       </div>
 
@@ -287,7 +286,7 @@ function onPlay() {
         api="api/aimagic/generate_video"
         :params="options"
         :show-success-alert="false"
-        :coins="Number(data.ai_magic_coins)"
+        :coins="Number(cache.coins)"
         :free-num="Number(data.free_num)"
         :pay-type="options.type ? 0 : 1"
         success-text="上传成功,等待处理"
