@@ -3,12 +3,12 @@
  */
 export default defineAppConfig({
   title: 'GTV',
-  version: '4.0.0',
+  version: '4.0.2',
   // 接口配置
   api: {
     baseURL: 'https://pwa.pmlrdipi.cc/pwa.php',
     withCredentials: false,
-    version: '4.0.0',
+    version: '4.0.2',
     timeout: 30000,
     contentType: 'application/x-www-form-urlencoded',
     lines: ['https://pwa.pmlrdipi.cc/pwa.php'],
