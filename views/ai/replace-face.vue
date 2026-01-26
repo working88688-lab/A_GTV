@@ -84,6 +84,7 @@ function onPay() {
     title: '支付成功',
     message: '提交成功，稍后请前往【AI换脸-记录】中查看！',
   })
+  execute()
   __.$Store.user.info()
 }
 
