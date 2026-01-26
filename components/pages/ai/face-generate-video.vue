@@ -102,11 +102,11 @@ function submit(type: number) {
   const message = () =>
       h('div', null, [
         h('div', { class: 'flex items-center justify-between mb-1' }, [h('span', `金币余额：${u.value.coins}`), h('span', { style: 'color:var(--dx-primary-color);text-decoration:underline', onClick: nav }, { default: () => `立即充值` })]),
-        h('div', { class: 'flex items-center justify-between' }, [h('span', '支付金额'), h('span', `${data.value.ai_magic_coins}金币`)]),
+        h('div', { class: 'flex items-center justify-between' }, [h('span', '支付金额'), h('span', `${props.cache.coins}金币`)]),
       ])
   if (
     (type === 0
-      && (data.value.ai_magic_coins > user_coins))
+      && (props.cache.coins > user_coins))
     || (type === 1 && Number(data.value.free_num) === 0)
   ) {
     return __.$Alert({
@@ -286,7 +286,7 @@ function onPlay() {
         api="api/aimagic/generate_video"
         :params="options"
         :show-success-alert="false"
-        :coins="Number(cache.coins)"
+        :coins="cache.coins"
         :free-num="Number(data.free_num)"
         :pay-type="options.type ? 0 : 1"
         success-text="上传成功,等待处理"
