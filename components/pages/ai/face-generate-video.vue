@@ -91,8 +91,12 @@ const router = useRouter()
 function nav() {
   router.push('/my/recharge')
 }
-function submit() {
-  const type = data.value.free_num ? 1 : 0
+
+const aimagicApi = __.$Api.createApi({
+  url: '/api/aimagic/generate_video',
+})
+
+function submit(type:number) {
   if (!options.value.thumb) {
     return __.$Alert({
       message: '请上传图片',
@@ -130,7 +134,20 @@ function submit() {
     type,
     material_id: props.cache.id,
   }
-  open_buy()
+  if(type === 0) {
+    open_buy()
+  } else {
+    paying.value = true
+    aimagicApi(options.value).then(res => {
+      if(res.status === 1){
+        onPay()
+      }
+    }).finally(() => {
+      paying.value = false
+    }).catch(_ => {
+      paying.value = false
+    })
+  }
 }
 
 function handleSuccess(res: any) {
@@ -267,14 +284,16 @@ function onPlay() {
       <div class="dx-grid-1 mt-3 mb-1.5">
         <dx-button
           v-if="Number(data.free_num)"
+          loading-text="上传中..."
+          :loading="paying"
           style="color: rgb(155, 62, 20); border-radius: 2.5rem;"
           color="linear-gradient(to right, #ffc501, #ffb250)"
           block
-          @click="submit"
+          @click="submit(1)"
         >
-          免费解锁（剩余{{ data.free_num || 0 }}次）
+          免费生成（剩余{{ data.free_num || 0 }}次）
         </dx-button>
-        <dx-button style="border-radius: 2.5rem;" class="text-white" @click="submit">
+        <dx-button  style="border-radius: 2.5rem;" class="text-white" @click="submit(0)">
           需要消耗{{ cache.coins ?? 0 }}金币 （当前余额{{ u.coins }}）
         </dx-button>
       </div>

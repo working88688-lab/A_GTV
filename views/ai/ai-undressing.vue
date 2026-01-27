@@ -71,7 +71,12 @@ function onPay() {
 function nav() {
   router.push('/coin-recharge')
 }
-async function submit() {
+
+const aiStrip = __.$Api.createApi({
+  url: '/api/ai/strip',
+})
+
+async function submit(type: number) {
   if (!options.value.thumb) {
     return __.$Alert({
       message: '请上传图片',
@@ -101,7 +106,20 @@ async function submit() {
   // options.value = {
   //   ...options.value
   // }
-  open_buy()
+  if(type === 0) {
+    open_buy()
+  } else {
+    paying.value = true
+    aiStrip(options.value).then(res => {
+      if(res.status === 1){
+        onPay()
+      }
+    }).finally(() => {
+      paying.value = false
+    }).catch(_ => {
+      paying.value = false
+    })
+  }
 }
 </script>
 
@@ -169,20 +187,21 @@ async function submit() {
     </div>
     <div class="dx-grid-1 py-2">
       <dx-button
-        v-if="data.free_num"
+        v-if="data.free_num > 0"
         style="color: rgb(155, 62, 20); border-radius: 2.5rem;"
         color="linear-gradient(to right, #ffc501, #ffb250)"
+        :loading="paying"
+        loading-text="上传中..."
         block
-        @click="submit"
+        @click="submit(1)"
       >
-        免费解锁（剩余{{ data.free_num || 0 }}次）
+        免费生成（剩余{{ data.free_num || 0 }}次）
       </dx-button>
       <dx-button
         class="h-[40px]"
         style="border-radius: 2.5rem;"
-        :loading="paying"
         block
-        @click="submit"
+        @click="submit(0)"
       >
         需要消耗{{ data.ai_ty_coins }}金币 （当前余额{{ u.coins }}）
       </dx-button>
