@@ -55,7 +55,7 @@ function onPay() {
   options.value = {}
   tpl_images.value = []
   images.value = []
-
+  execute()
   const message = () =>
 
     h('div', null, [
@@ -168,6 +168,15 @@ async function submit() {
       </div>
     </div>
     <div class="dx-grid-1 py-2">
+      <dx-button
+        v-if="data.free_num"
+        style="color: rgb(155, 62, 20); border-radius: 2.5rem;"
+        color="linear-gradient(to right, #ffc501, #ffb250)"
+        block
+        @click="submit"
+      >
+        免费解锁（剩余{{ data.free_num || 0 }}次）
+      </dx-button>
       <dx-button
         class="h-[40px]"
         style="border-radius: 2.5rem;"

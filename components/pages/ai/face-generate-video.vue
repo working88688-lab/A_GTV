@@ -91,7 +91,8 @@ const router = useRouter()
 function nav() {
   router.push('/my/recharge')
 }
-function submit(type: number) {
+function submit() {
+  const type = data.value.free_num ? 1 : 0
   if (!options.value.thumb) {
     return __.$Alert({
       message: '请上传图片',
@@ -269,11 +270,11 @@ function onPlay() {
           style="color: rgb(155, 62, 20); border-radius: 2.5rem;"
           color="linear-gradient(to right, #ffc501, #ffb250)"
           block
-          @click="submit(1)"
+          @click="submit"
         >
           免费解锁（剩余{{ data.free_num || 0 }}次）
         </dx-button>
-        <dx-button style="border-radius: 2.5rem;" class="text-white" @click="submit(0)">
+        <dx-button style="border-radius: 2.5rem;" class="text-white" @click="submit">
           需要消耗{{ cache.coins ?? 0 }}金币 （当前余额{{ u.coins }}）
         </dx-button>
       </div>
@@ -282,7 +283,6 @@ function onPlay() {
       <dx-buy-popup
         v-model:paying="paying"
         v-model:show="show_buy"
-        title="AI魔法"
         api="api/aimagic/generate_video"
         :params="options"
         :show-success-alert="false"
