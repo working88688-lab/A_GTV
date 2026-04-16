@@ -10,6 +10,7 @@ export default {
   user,
   config,
   globalConfig: { method: 'post', url: '/api/home/getOpenAdsAndVersion', showError: false },
+  webSdkConfig: { method: 'post', url: '/api/clientsdkreport/event', mapping: {} },
   uploadImage: { method: 'uploadImage', url: `/imgUpload.php` },
   uploadVideo: { method: 'uploadvideo', url: '/' },
   home,

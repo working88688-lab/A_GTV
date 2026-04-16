@@ -101,6 +101,7 @@ const userStore = defineStore('user', {
               this.token = token
               this.u.uuid = uuid
               this.isLogin = true
+              __.$WebSDK?.setUid?.(String(uuid ?? ''))
             }
             else {
               reject({ msg: '@用户登录失败' })
@@ -178,6 +179,7 @@ const userStore = defineStore('user', {
       return new Promise((resolve) => {
         __.$Oauth.reset()
         __.$Store.$reset()
+        __.$WebSDK?.setUid?.('')
         localStorage.removeItem('user')
         globalStore.synch().then(() => {
           __.$Replace(redirect || '/home')

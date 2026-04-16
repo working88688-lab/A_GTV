@@ -94,6 +94,20 @@ export default defineNuxtPlugin(async () => {
       bury_point: toRaw(globalStore.config?.bury_point),
       createSign
     })
+
+    // WebSDK 初始化：拉取 encryptedConfig 后初始化 SDK
+    try {
+      const { data: webSdkData } = await nuxtApp.$Api.webSdkConfig()
+      nuxtApp.$WebSDK.init({
+        appId: globalStore.config?.bury_point?.click_app_id ?? '',
+        uid: String(userStore.u.uuid ?? ''),
+        channel: userStore.u.build_id ?? '',
+        encryptedConfig: webSdkData ?? '',
+      })
+    }
+    catch (e) {
+      console.error('@WebSDK初始化失败', e)
+    }
   }
   catch (error) {
     console.log('error: ', error)

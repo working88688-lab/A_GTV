@@ -100,6 +100,7 @@ export default defineNuxtConfig({
     { src: '@api/http' },
     { src: '@api' },
     { src: '@plugins/report-plugin', mode: 'client' },
+    { src: '@plugins/web-sdk-plugin', mode: 'client' },
     { src: '@plugins/global-plugin' },
 
     // 工具配置
@@ -150,6 +151,9 @@ export default defineNuxtConfig({
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+      ],
+      script: [
+        { src: '/js/web-sdk-v1.0.9.js', defer: true },
       ],
     },
   },
